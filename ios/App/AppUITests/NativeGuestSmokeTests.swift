@@ -64,36 +64,43 @@ class NativeGuestUITestCase: XCTestCase {
     }
 
     @MainActor
+    private func copyingControlSnapshots(_ app: XCUIApplication) -> [(element: XCUIElement, snapshot: XCUIElementSnapshot)]? {
+        let obsoleteLabels = ["Cuộn liên tục", "Trang gõ", "Trang gõ trước", "Trang gõ sau"]
+        let candidates = app.descendants(matching: .any).matching(NSPredicate(
+            format: "label == %@ OR label BEGINSWITH %@ OR label BEGINSWITH %@ OR label IN %@",
+            "Tự gõ bản chép của bạn", "Phông chữ: ", "Cỡ chữ bản chép: ", obsoleteLabels as NSArray
+        )).allElementsBoundByAccessibilityElement
+        var controls: [(element: XCUIElement, snapshot: XCUIElementSnapshot)] = []
+        for candidate in candidates {
+            do {
+                controls.append((element: candidate, snapshot: try candidate.snapshot()))
+            } catch {
+                XCTFail("Phải đọc được snapshot của từng control chép kinh đã resolve")
+                return nil
+            }
+        }
+        return controls
+    }
+
+    @MainActor
     func assertNativeCopyingContinuousDefault(_ app: XCUIApplication, phase: String, closeTools: Bool = false) -> Bool {
         let keyboardClosedAtStart = !app.keyboards.firstMatch.exists
         XCTAssertTrue(keyboardClosedAtStart)
-        let web = app.webViews.firstMatch
-        let tools = web.buttons.matching(NSPredicate(format: "label == %@", "Tùy chọn"))
-        guard tools.count == 1, tools.element.isEnabled, tools.element.isHittable else {
+        let tools = app.buttons.matching(NSPredicate(format: "label == %@", "Tùy chọn")).allElementsBoundByAccessibilityElement
+        guard tools.count == 1, tools[0].isEnabled, tools[0].isHittable else {
             evidence(phase + "-missing-editor-tools", app: app)
             XCTFail("Phải mở được tùy chọn editor thực trước khi kiểm tra control bị ẩn trên mobile")
             return false
         }
-        tools.element.tap()
-        guard let snapshot = try? web.snapshot() else {
-            XCTFail("Không đọc được snapshot giao diện chép kinh")
-            return false
-        }
+        tools[0].tap()
+        guard let controls = copyingControlSnapshots(app) else { return false }
         let viewport = app.frame
-        var pending = snapshot.children
-        var editors: [XCUIElementSnapshot] = []
-        var fonts: [XCUIElementSnapshot] = []
-        var sizes: [XCUIElementSnapshot] = []
-        var obsolete: [String] = []
-        while let node = pending.popLast() {
-            if node.elementType == .textView && node.label == "Tự gõ bản chép của bạn" { editors.append(node) }
-            if node.elementType == .other && node.label.hasPrefix("Phông chữ: ") { fonts.append(node) }
-            if node.elementType == .other && node.label.hasPrefix("Cỡ chữ bản chép: ") { sizes.append(node) }
-            if node.label == "Cuộn liên tục" || ["Trang gõ", "Trang gõ trước", "Trang gõ sau"].contains(node.label) {
-                obsolete.append(node.label)
-            }
-            pending.append(contentsOf: node.children)
-        }
+        let snapshots = controls.map { $0.snapshot }
+        let editors = snapshots.filter { $0.elementType == .textView && $0.label == "Tự gõ bản chép của bạn" }
+        let fonts = snapshots.filter { $0.elementType == .other && $0.label.hasPrefix("Phông chữ: ") }
+        let sizes = snapshots.filter { $0.elementType == .other && $0.label.hasPrefix("Cỡ chữ bản chép: ") }
+        let obsoleteLabels = ["Cuộn liên tục", "Trang gõ", "Trang gõ trước", "Trang gõ sau"]
+        let obsolete = snapshots.filter { obsoleteLabels.contains($0.label) }.map { $0.label }
         let editorVisible = editors.count == 1 && editors[0].frame.width > 0 && editors[0].frame.height > 0 &&
             viewport.intersects(editors[0].frame)
         let toolsVisible = fonts.count == 1 && sizes.count == 1 &&
@@ -106,12 +113,12 @@ class NativeGuestUITestCase: XCTestCase {
         note.lifetime = .keepAlways
         add(note)
         if closeTools {
-            let close = web.buttons.matching(NSPredicate(format: "label == %@", "Thu gọn"))
-            guard close.count == 1, close.element.isEnabled, close.element.isHittable else {
+            let close = app.buttons.matching(NSPredicate(format: "label == %@", "Thu gọn")).allElementsBoundByAccessibilityElement
+            guard close.count == 1, close[0].isEnabled, close[0].isHittable else {
                 XCTFail("Phải đóng được công cụ editor bằng nút hiện có")
                 return false
             }
-            close.element.tap()
+            close[0].tap()
         }
         let keyboardClosedAtEnd = !app.keyboards.firstMatch.exists
         XCTAssertTrue(keyboardClosedAtEnd)
@@ -120,67 +127,80 @@ class NativeGuestUITestCase: XCTestCase {
 
     @MainActor
     func copyingEditorDisplaySelection(_ app: XCUIApplication) -> [String]? {
-        let fonts = app.otherElements.matching(NSPredicate(format: "label BEGINSWITH %@", "Phông chữ: "))
-        let sizes = app.otherElements.matching(NSPredicate(format: "label BEGINSWITH %@", "Cỡ chữ bản chép: "))
+        guard let controls = copyingControlSnapshots(app) else { return nil }
+        let fonts = controls.filter { $0.snapshot.elementType == .other && $0.snapshot.label.hasPrefix("Phông chữ: ") }
+        let sizes = controls.filter { $0.snapshot.elementType == .other && $0.snapshot.label.hasPrefix("Cỡ chữ bản chép: ") }
         guard fonts.count == 1, sizes.count == 1,
-              fonts.element.isEnabled, fonts.element.isHittable,
-              sizes.element.isEnabled, sizes.element.isHittable else {
+              fonts[0].snapshot.isEnabled, fonts[0].element.isHittable,
+              sizes[0].snapshot.isEnabled, sizes[0].element.isHittable else {
             XCTFail("Phải đọc được đúng hai lựa chọn font/cỡ chữ thực đang hiển thị")
             return nil
         }
         // Selector labels prove the selected settings, not the rasterized glyph font.
-        return [fonts.element.label, sizes.element.label]
+        return [fonts[0].snapshot.label, sizes[0].snapshot.label]
     }
 
     @MainActor
     func captureCopyingDisplayBeforeGhost(_ app: XCUIApplication, phase: String) -> [String]? {
         guard assertNativeCopyingContinuousDefault(app, phase: phase),
               let selected = copyingEditorDisplaySelection(app) else { return nil }
-        let close = app.buttons.matching(NSPredicate(format: "label == %@", "Thu gọn"))
-        guard close.count == 1, close.element.isEnabled, close.element.isHittable else {
+        let close = app.buttons.matching(NSPredicate(format: "label == %@", "Thu gọn")).allElementsBoundByAccessibilityElement
+        guard close.count == 1, close[0].isEnabled, close[0].isHittable else {
             XCTFail("Phải thu gọn đúng công cụ bản chép trước khi kiểm tra Chữ mờ")
             return nil
         }
-        close.element.tap()
-        waitUntil("Công cụ bản chép phải thu gọn bằng nút thực") {
-            app.buttons.matching(NSPredicate(format: "label == %@", "Tùy chọn")).count == 1
+        close[0].tap()
+        let collapsedTools = app.buttons.matching(NSPredicate(format: "label == %@", "Tùy chọn")).allElementsBoundByAccessibilityElement
+        guard collapsedTools.count == 1 else {
+            XCTFail("Công cụ bản chép phải thu gọn bằng nút thực")
+            return nil
         }
         return selected
     }
 
     @MainActor
     func assertCopyingReferencePanel(_ app: XCUIApplication, visible: Bool) {
-        let contents = app.otherElements.matching(NSPredicate(format: "label == %@", "Mục lục"))
-        let tools = app.buttons.matching(NSPredicate(format: "label == %@", "Tùy chọn kinh mẫu"))
-        waitUntil(visible ? "Tắt Chữ mờ phải hiện lại toàn bộ kinh mẫu và công cụ" : "Bật Chữ mờ phải ẩn hẳn tiêu đề, mục lục, công cụ và nội dung kinh mẫu") {
-            // One AX snapshot avoids spending the predicate's deadline on repeated remote queries.
-            guard let snapshot = try? app.webViews.firstMatch.snapshot() else { return false }
-            var pending = [snapshot]
-            var documentNodes: [XCUIElementSnapshot] = []
-            var headingNodes: [XCUIElementSnapshot] = []
-            var contentNodes: [XCUIElementSnapshot] = []
-            var toolNodes: [XCUIElementSnapshot] = []
-            while let node = pending.popLast() {
-                if node.elementType == .other && node.label.hasPrefix("Nội dung kinh mẫu") { documentNodes.append(node) }
-                if node.elementType == .other && node.label == "Kinh mẫu" { headingNodes.append(node) }
-                if node.elementType == .other && node.label == "Mục lục" { contentNodes.append(node) }
-                if node.elementType == .button && node.label == "Tùy chọn kinh mẫu" { toolNodes.append(node) }
-                pending.append(contentsOf: node.children)
+        let labels = ["Kinh mẫu", "Mục lục", "Tùy chọn kinh mẫu", "Tự gõ bản chép của bạn"]
+        let candidates = app.descendants(matching: .any).matching(NSPredicate(
+            format: "label BEGINSWITH %@ OR label IN %@", "Nội dung kinh mẫu", labels as NSArray
+        )).allElementsBoundByAccessibilityElement
+        var documents: [XCUIElement] = []
+        var headings: [XCUIElementSnapshot] = []
+        var contents: [(element: XCUIElement, snapshot: XCUIElementSnapshot)] = []
+        var tools: [(element: XCUIElement, snapshot: XCUIElementSnapshot)] = []
+        var editors: [(element: XCUIElement, snapshot: XCUIElementSnapshot)] = []
+        for candidate in candidates {
+            if candidate.label.hasPrefix("Nội dung kinh mẫu") {
+                if candidate.elementType == .other { documents.append(candidate) }
+                continue
             }
-            if !visible {
-                return documentNodes.isEmpty && headingNodes.isEmpty && contentNodes.isEmpty && toolNodes.isEmpty
+            do {
+                let snapshot = try candidate.snapshot()
+                if snapshot.elementType == .other && snapshot.label == "Kinh mẫu" { headings.append(snapshot) }
+                if snapshot.elementType == .other && snapshot.label == "Mục lục" { contents.append((candidate, snapshot)) }
+                if snapshot.elementType == .button && snapshot.label == "Tùy chọn kinh mẫu" { tools.append((candidate, snapshot)) }
+                if snapshot.elementType == .textView && snapshot.label == "Tự gõ bản chép của bạn" { editors.append((candidate, snapshot)) }
+            } catch {
+                XCTFail("Phải đọc được từng control panel kinh mẫu đã resolve")
+                return
             }
-            return documentNodes.count == 1 && documentNodes[0].frame.height > 0 && headingNodes.count == 1
-                && contentNodes.count == 1 && contentNodes[0].isEnabled
-                && toolNodes.count == 1 && toolNodes[0].isEnabled
         }
         if visible {
-            XCTAssertTrue(contents.firstMatch.isEnabled && contents.firstMatch.isHittable)
-            XCTAssertTrue(tools.firstMatch.isEnabled && tools.firstMatch.isHittable)
+            let present = documents.count == 1 && headings.count == 1 && contents.count == 1 && tools.count == 1
+            // Read only the document's frame; its full scripture contents are checked separately.
+            let panelVisible = present && documents[0].frame.height > 0
+                && contents[0].snapshot.isEnabled && tools[0].snapshot.isEnabled
+            XCTAssertTrue(panelVisible, "Tắt Chữ mờ phải hiện lại toàn bộ kinh mẫu và công cụ")
+            guard panelVisible else { return }
+            XCTAssertTrue(contents[0].element.isHittable)
+            XCTAssertTrue(tools[0].element.isHittable)
+        } else {
+            XCTAssertTrue(documents.isEmpty && headings.isEmpty && contents.isEmpty && tools.isEmpty,
+                          "Bật Chữ mờ phải ẩn hẳn tiêu đề, mục lục, công cụ và nội dung kinh mẫu")
         }
-        let editors = app.textViews.matching(NSPredicate(format: "label == %@", "Tự gõ bản chép của bạn"))
         XCTAssertEqual(editors.count, 1, "Bật/tắt Chữ mờ phải giữ một editor thực")
-        XCTAssertTrue(editors.element.isEnabled && editors.element.isHittable,
+        guard editors.count == 1 else { return }
+        XCTAssertTrue(editors[0].snapshot.isEnabled && editors[0].element.isHittable,
                       "Editor phải dùng được sau khi bật/tắt toàn bộ panel kinh mẫu")
     }
 
@@ -4297,11 +4317,12 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
 
     @MainActor
     private func assertTyped(_ expected: String, editor: XCUIElement) {
-        waitUntil("Bản chép phải giữ nguyên prefix thực sau thao tác TOC/ghost") {
-            guard let snapshot = try? editor.snapshot(), snapshot.elementType == .textView,
-                  snapshot.label == "Tự gõ bản chép của bạn", let value = snapshot.value as? String else { return false }
-            return self.words(value) == self.words(expected)
+        guard let snapshot = try? editor.snapshot(), snapshot.elementType == .textView,
+              snapshot.label == "Tự gõ bản chép của bạn", let value = snapshot.value as? String else {
+            XCTFail("Phải đọc được editor thực và giá trị bản chép sau thao tác TOC/ghost")
+            return
         }
+        XCTAssertEqual(words(value), words(expected), "Bản chép phải giữ nguyên prefix thực sau thao tác TOC/ghost")
     }
 
     @MainActor
@@ -4533,9 +4554,8 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
         tapVisible(ghost, app: app)
         XCTAssertEqual(ghost.value as? String, "0")
         assertCopyingReferencePanel(app, visible: true)
-        waitUntil("Tắt Chữ mờ phải trả lại đúng mục tham chiếu mà không gõ phím tiếp") {
-            self.counterMatches(0, fixture: fixture, app: app)
-        }
+        XCTAssertTrue(counterMatches(0, fixture: fixture, app: app),
+                      "Tắt Chữ mờ phải trả lại đúng mục tham chiếu mà không gõ phím tiếp")
         assertReference(fixture.firstAnchor, app: app)
         XCTAssertTrue(app.keyboards.firstMatch.exists, "Tắt chữ mờ khi đang gõ phải giữ bàn phím")
         let keyboardEditorHeightWithReference = editor.frame.height
@@ -4559,9 +4579,8 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
         tapVisible(ghost, app: app)
         XCTAssertEqual(ghost.value as? String, "0")
         assertCopyingReferencePanel(app, visible: true)
-        waitUntil("Đóng bàn phím và tắt Chữ mờ phải giữ nguyên mục tham chiếu") {
-            self.counterMatches(0, fixture: fixture, app: app)
-        }
+        XCTAssertTrue(counterMatches(0, fixture: fixture, app: app),
+                      "Đóng bàn phím và tắt Chữ mờ phải giữ nguyên mục tham chiếu")
         assertReference(fixture.firstAnchor, app: app)
         guard assertNativeCopyingContinuousDefault(app, phase: "copying-" + fixture.id) else { return }
         XCTAssertEqual(copyingEditorDisplaySelection(app), displaySelection,
@@ -4576,14 +4595,12 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
         XCTAssertEqual(next.isEnabled, fixture.titles.count > 1)
         if fixture.titles.count > 1 {
             tapVisible(next, app: app)
-            waitUntil("Đoạn sau phải chuyển sang mục thứ hai thực") {
-                self.counterMatches(1, fixture: fixture, app: app)
-            }
+            XCTAssertTrue(counterMatches(1, fixture: fixture, app: app),
+                          "Đoạn sau phải chuyển sang mục thứ hai thực")
             XCTAssertTrue(previous.isEnabled)
             tapVisible(previous, app: app)
-            waitUntil("Đoạn trước phải trở về mục đầu thực") {
-                self.counterMatches(0, fixture: fixture, app: app)
-            }
+            XCTAssertTrue(counterMatches(0, fixture: fixture, app: app),
+                          "Đoạn trước phải trở về mục đầu thực")
             XCTAssertFalse(previous.isEnabled)
             guard selectReference(fixture.titles.count - 1, from: 0, fixture: fixture, app: app) else { return }
         }

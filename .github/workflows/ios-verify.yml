@@ -1,10 +1,10 @@
-name: Diagnose native iOS copying counter reads
+name: Diagnose native iOS copying control snapshots
 'on':
   workflow_dispatch: {}
 permissions:
   contents: read
 concurrency:
-  group: ios-copying-counter-read-${{ github.ref }}
+  group: ios-copying-control-snapshot-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   ios:
@@ -142,7 +142,7 @@ jobs:
         node --input-type=module <<'JS'
         import fs from 'node:fs'; import {createHash} from 'node:crypto';
         const sha=b=>createHash('sha256').update(b).digest('hex');
-        if(sha(fs.readFileSync('ios/App/AppUITests/NativeGuestSmokeTests.swift'))!=='de4cc5359d3e2d0bd4cee243bd1819b769cd76d5e29db4d423181f9dc1119838')throw Error('UI test source changed');
+        if(sha(fs.readFileSync('ios/App/AppUITests/NativeGuestSmokeTests.swift'))!=='970c6176b94e0fec9cdd98961c10f174b46e91be154d29a1097818049bf9bc01')throw Error('UI test source changed');
         JS
         # Compile before starting Simulator so its first boot cannot compete with the cold build.
         sysctl hw.ncpu hw.memsize
@@ -168,7 +168,7 @@ jobs:
         const raw=fs.readFileSync(path.join(root,'mobile-assets-manifest.json'));
         if(sha(raw)!=='d29bb5800243a494a54010a5a2ca58fe719496304171632523b158bf91d750fe')throw Error('Simulator bundle differs from frozen release');
         for(const file of JSON.parse(raw).files){const data=fs.readFileSync(path.join(root,file.path));if(data.length!==file.bytes||sha(data)!==file.sha256)throw Error(file.path);}
-        fs.writeFileSync('build/release-evidence/simulator-assets-proof.json',JSON.stringify({manifestSHA256:sha(raw),assets:JSON.parse(raw).files.length,testSourceSHA256:'de4cc5359d3e2d0bd4cee243bd1819b769cd76d5e29db4d423181f9dc1119838',commit:process.env.GITHUB_SHA,pass:true},null,2));
+        fs.writeFileSync('build/release-evidence/simulator-assets-proof.json',JSON.stringify({manifestSHA256:sha(raw),assets:JSON.parse(raw).files.length,testSourceSHA256:'970c6176b94e0fec9cdd98961c10f174b46e91be154d29a1097818049bf9bc01',commit:process.env.GITHUB_SHA,pass:true},null,2));
         JS
     - name: Boot the selected iPhone after native build
       timeout-minutes: 8
@@ -347,16 +347,12 @@ jobs:
       if: always()
       run: |
         mkdir -p build/release-evidence
-        xcrun xcresulttool help get > build/release-evidence/xcresulttool-help-get.txt 2>&1 || true
-        xcrun xcresulttool help get log > build/release-evidence/xcresulttool-help-get-log.txt 2>&1 || true
-        xcrun xcresulttool help export diagnostics > build/release-evidence/xcresulttool-help-export-diagnostics.txt 2>&1 || true
         if [ -n "${TUTAM_QA_SIMULATOR:-}" ]; then
           xcrun simctl io "$TUTAM_QA_SIMULATOR" screenshot build/release-evidence/native-copying-final.png || true
         fi
         for result in build/release-evidence/*.xcresult; do
           if [ -d "$result" ]; then
             xcrun xcresulttool export attachments --path "$result" --output-path "${result%.xcresult}-attachments" || true
-            xcrun xcresulttool export diagnostics --path "$result" --output-path "${result%.xcresult}-diagnostics" > "${result%.xcresult}-diagnostics-export.log" 2>&1 || true
           fi
         done
         # DEBUG observer writes this bounded sanitized JSONL in this disposable guest app container.
@@ -386,51 +382,6 @@ jobs:
                 target=out/(str(len(copied))+'-'+file.name);target.write_bytes(raw);copied.append({'file':target.name,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()})
         pathlib.Path('build/release-evidence/guest-diagnostic-reports.json').write_text(json.dumps(copied,indent=2))
         PY
-    - name: Capture bounded native WebKit and accessibility log
-      if: always()
-      timeout-minutes: 5
-      run: |
-        mkdir -p build/release-evidence
-        if [ -n "${TUTAM_QA_SIMULATOR:-}" ]; then
-          python3 - "$TUTAM_QA_SIMULATOR" <<'PY'
-        import json,os,pathlib,selectors,subprocess,sys,time
-        out=pathlib.Path('build/release-evidence')
-        predicate='process CONTAINS[c] "WebContent" OR process CONTAINS[c] "accessibility" OR process CONTAINS[c] "testmanager" OR subsystem CONTAINS[c] "accessibility" OR eventMessage CONTAINS[c] "snapshot"'
-        command=['xcrun','simctl','spawn',sys.argv[1],'log','show','--style','json','--info','--debug','--last','10m','--predicate',predicate]
-        limit=20*1024*1024; written=0; truncated=False; timed_out=False
-        started=time.monotonic(); deadline=started+120
-        process=subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
-        selector=selectors.DefaultSelector(); selector.register(process.stdout,selectors.EVENT_READ)
-        try:
-            with (out/'native-webkit-ax-console.log').open('wb') as target:
-                while True:
-                    remaining=deadline-time.monotonic()
-                    if remaining<=0:
-                        timed_out=True; break
-                    ready=selector.select(min(1,remaining))
-                    if not ready:
-                        if process.poll() is not None: break
-                        continue
-                    chunk=os.read(process.stdout.fileno(),65536)
-                    if not chunk: break
-                    take=min(len(chunk),limit-written)
-                    target.write(chunk[:take]); written+=take
-                    if take<len(chunk) or written>=limit:
-                        truncated=True; break
-        finally:
-            selector.close(); process.stdout.close()
-            if process.poll() is None:
-                process.terminate()
-                try: process.wait(timeout=10)
-                except subprocess.TimeoutExpired:
-                    process.kill(); process.wait(timeout=5)
-        metadata={'diagnosticOnly':True,'releaseEligible':False,'archiveEligible':False,'guestSimulator':sys.argv[1],
-          'command':command,'maxBytes':limit,'bytes':written,'truncated':truncated,'timeoutSeconds':120,
-          'timedOut':timed_out,'exitCode':process.wait(),'elapsedSeconds':round(time.monotonic()-started,3)}
-        (out/'native-webkit-ax-console-export.json').write_text(json.dumps(metadata,indent=2))
-        print(json.dumps(metadata))
-        PY
-        fi
     - name: Restore ephemeral runner hosts
       if: always()
       run: |
@@ -445,7 +396,7 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ios-copying-counter-read-suite-${{ github.run_id }}-${{ matrix.suite }}
+        name: ios-copying-control-snapshot-suite-${{ github.run_id }}-${{ matrix.suite }}
         path: build/release-evidence/
         retention-days: 3
         if-no-files-found: error
