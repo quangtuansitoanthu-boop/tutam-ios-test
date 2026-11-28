@@ -4,7 +4,7 @@ name: Verify iOS native copying audit
 permissions:
   contents: read
 concurrency:
-  group: ios-copying-accessibility-${{ github.ref }}
+  group: ios-antigravity-retest-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   ios:
@@ -38,7 +38,7 @@ jobs:
         import fs from 'node:fs'; import path from 'node:path'; import {createHash} from 'node:crypto';
         const sha=b=>createHash('sha256').update(b).digest('hex');
         const root='ios/App/App/public', raw=fs.readFileSync(path.join(root,'mobile-assets-manifest.json'));
-        if(sha(raw)!=='8869d2651b6c13a6c78d455b05045a60457443fc00e0b570ef9c28958f6da57c')throw Error('Frozen manifest changed');
+        if(sha(raw)!=='26f8285d6f4a07eb8f9995a743075c89e56ef4659d555e4dbfaf6b39283f9111')throw Error('Frozen manifest changed');
         const manifest=JSON.parse(raw);if(manifest.version!==1||manifest.files.length!==1105)throw Error('Unexpected frozen asset count');
         for(const f of manifest.files){const b=fs.readFileSync(path.join(root,f.path));if(b.length!==f.bytes||sha(b)!==f.sha256)throw Error(f.path);}
         JS
@@ -142,16 +142,19 @@ jobs:
         node --input-type=module <<'JS'
         import fs from 'node:fs'; import {createHash} from 'node:crypto';
         const sha=b=>createHash('sha256').update(b).digest('hex');
-        if(sha(fs.readFileSync('ios/App/AppUITests/NativeGuestSmokeTests.swift'))!=='f95435581557846707da4bb179560234679de47647fc9ebb5aff96dc24150881')throw Error('UI test source changed');
+        if(sha(fs.readFileSync('ios/App/AppUITests/NativeGuestSmokeTests.swift'))!=='024abbf167f9113c12e2c11938b2cd0c1e4e923a6107e223cf0ba8c8bb41fda2')throw Error('UI test source changed');
         JS
         # Compile before starting Simulator so its first boot cannot compete with the cold build.
         sysctl hw.ncpu hw.memsize
         vm_stat > build/release-evidence/memory-before-native-build.txt
         case "$IOS_TEST_SUITE" in
-          copying) testing_args=(-only-testing:AppUITests/NativeCopyingReferenceTests) ;;
+          copying-dia-tang) testing_args=(-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingDiaTangReferenceTOCAndTypedGhost) ;;
+          copying-phap-hoa) testing_args=(-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingPhapHoaReferenceTOCAndTypedGhost) ;;
+          copying-lang-nghiem) testing_args=(-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingLangNghiemReferenceTOCAndTypedGhost) ;;
+          copying-duoc-su) testing_args=(-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingDuocSuReferenceFormattingAndTypedGhost) ;;
           copying-paragraphs) testing_args=(-only-testing:AppUITests/NativeCopyingParagraphTests/testNativeCopyingPreservesEmptyParagraphsInDurableDraft) ;;
           copying-smoke) testing_args=(-only-testing:AppUITests/NativeExtendedGuestTests/testNativeScriptureCopyingReferenceAndGhost) ;;
-          *) echo 'Unexpected matrix suite'; exit 1 ;;
+          *) echo 'Unexpected isolated native suite'; exit 1 ;;
         esac
         /usr/bin/time -l xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug \
           -sdk iphonesimulator -destination "platform=iOS Simulator,id=$TUTAM_QA_SIMULATOR" \
@@ -163,9 +166,9 @@ jobs:
         const sha=b=>createHash('sha256').update(b).digest('hex');
         const root='build/ios-simulator/Build/Products/Debug-iphonesimulator/App.app/public';
         const raw=fs.readFileSync(path.join(root,'mobile-assets-manifest.json'));
-        if(sha(raw)!=='8869d2651b6c13a6c78d455b05045a60457443fc00e0b570ef9c28958f6da57c')throw Error('Simulator bundle differs from frozen release');
+        if(sha(raw)!=='26f8285d6f4a07eb8f9995a743075c89e56ef4659d555e4dbfaf6b39283f9111')throw Error('Simulator bundle differs from frozen release');
         for(const file of JSON.parse(raw).files){const data=fs.readFileSync(path.join(root,file.path));if(data.length!==file.bytes||sha(data)!==file.sha256)throw Error(file.path);}
-        fs.writeFileSync('build/release-evidence/simulator-assets-proof.json',JSON.stringify({manifestSHA256:sha(raw),assets:JSON.parse(raw).files.length,testSourceSHA256:'f95435581557846707da4bb179560234679de47647fc9ebb5aff96dc24150881',commit:process.env.GITHUB_SHA,pass:true},null,2));
+        fs.writeFileSync('build/release-evidence/simulator-assets-proof.json',JSON.stringify({manifestSHA256:sha(raw),assets:JSON.parse(raw).files.length,testSourceSHA256:'024abbf167f9113c12e2c11938b2cd0c1e4e923a6107e223cf0ba8c8bb41fda2',commit:process.env.GITHUB_SHA,pass:true},null,2));
         JS
     - name: Boot the selected iPhone after native build
       timeout-minutes: 8
@@ -175,7 +178,7 @@ jobs:
           xcrun simctl boot "$TUTAM_QA_SIMULATOR"
         fi
         xcrun simctl bootstatus "$TUTAM_QA_SIMULATOR" -b
-    - name: Run only this isolated native copying class
+    - name: Run exactly one isolated native copying method
       timeout-minutes: 40
       run: |
         set -uo pipefail
@@ -193,17 +196,15 @@ jobs:
         xcrun simctl install "$TUTAM_QA_SIMULATOR" "$app"
         command_status=$?
         if [ "$command_status" -ne 0 ]; then setup_status=$command_status; fi
-        testing_args=(-only-testing:AppUITests/NativeCopyingParagraphTests/testNativeCopyingPreservesEmptyParagraphsInDurableDraft)
-        if [ "$suite" = copying ]; then
-          testing_args=(
-            -only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingDiaTangReferenceTOCAndTypedGhost
-            -only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingPhapHoaReferenceTOCAndTypedGhost
-            -only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingLangNghiemReferenceTOCAndTypedGhost
-            -only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingDuocSuReferenceFormattingAndTypedGhost
-          )
-        elif [ "$suite" = copying-smoke ]; then
-          testing_args=(-only-testing:AppUITests/NativeExtendedGuestTests/testNativeScriptureCopyingReferenceAndGhost)
-        fi
+        case "$IOS_TEST_SUITE" in
+          copying-dia-tang) testing_args=(-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingDiaTangReferenceTOCAndTypedGhost) ;;
+          copying-phap-hoa) testing_args=(-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingPhapHoaReferenceTOCAndTypedGhost) ;;
+          copying-lang-nghiem) testing_args=(-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingLangNghiemReferenceTOCAndTypedGhost) ;;
+          copying-duoc-su) testing_args=(-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingDuocSuReferenceFormattingAndTypedGhost) ;;
+          copying-paragraphs) testing_args=(-only-testing:AppUITests/NativeCopyingParagraphTests/testNativeCopyingPreservesEmptyParagraphsInDurableDraft) ;;
+          copying-smoke) testing_args=(-only-testing:AppUITests/NativeExtendedGuestTests/testNativeScriptureCopyingReferenceAndGhost) ;;
+          *) echo 'Unexpected isolated native suite'; exit 1 ;;
+        esac
         result="build/release-evidence/$suite.xcresult"
         xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug \
           -sdk iphonesimulator -destination "platform=iOS Simulator,id=$TUTAM_QA_SIMULATOR" \
@@ -314,10 +315,10 @@ jobs:
             persistence_status=$container_status
           fi
         fi
-        python3 - "$setup_status" "$test_status" "$summary_status" "$persistence_status" <<'PY'
+        python3 - "$setup_status" "$test_status" "$summary_status" "$persistence_status" "${testing_args[0]}" <<'PY'
         import json,os,pathlib,sys
         suite=os.environ['IOS_TEST_SUITE']
-        row=dict(suite=suite,setupExitCode=int(sys.argv[1]),testExitCode=int(sys.argv[2]),summaryExitCode=int(sys.argv[3]),persistenceExitCode=int(sys.argv[4]))
+        row=dict(suite=suite,setupExitCode=int(sys.argv[1]),testExitCode=int(sys.argv[2]),summaryExitCode=int(sys.argv[3]),persistenceExitCode=int(sys.argv[4]),testSelector=sys.argv[5])
         pathlib.Path('build/release-evidence/'+suite+'-execution.json').write_text(json.dumps(row,indent=2))
         print(json.dumps(row))
         PY
@@ -328,7 +329,7 @@ jobs:
             row=json.loads((out/(suite+'-execution.json')).read_text())
             for key in ['setupExitCode','testExitCode','summaryExitCode','persistenceExitCode']:
                 if row.get(key)!=0: errors.append(key+'='+str(row.get(key)))
-            data=json.loads((out/(suite+'-summary.json')).read_text()); expected={'copying':4,'copying-paragraphs':1,'copying-smoke':1}[suite]
+            data=json.loads((out/(suite+'-summary.json')).read_text()); expected=1
             if data['passedTests']!=expected or data['failedTests']!=0 or data['skippedTests']!=0: errors.append('Expected exact native test counts with no failures or skips')
         except Exception as error: errors.append('Missing or invalid native execution evidence: '+type(error).__name__)
         (out/'suite-gate.json').write_text(json.dumps({'suite':suite,'pass':not errors,'errors':errors,'commit':os.environ['GITHUB_SHA']},indent=2))
@@ -389,17 +390,20 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ios-copying-accessibility-suite-${{ github.run_id }}-${{ matrix.suite }}
+        name: ios-antigravity-retest-suite-${{ github.run_id }}-${{ matrix.suite }}
         path: build/release-evidence/
         retention-days: 3
         if-no-files-found: error
     name: iOS copying (${{ matrix.suite }})
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 6
       matrix:
         suite:
-        - copying
+        - copying-dia-tang
+        - copying-phap-hoa
+        - copying-lang-nghiem
+        - copying-duoc-su
         - copying-paragraphs
         - copying-smoke
   aggregate:
@@ -412,10 +416,10 @@ jobs:
     steps:
     - uses: actions/download-artifact@v4
       with:
-        pattern: ios-copying-accessibility-suite-${{ github.run_id }}-*
+        pattern: ios-antigravity-retest-suite-${{ github.run_id }}-*
         path: qa-artifacts
         merge-multiple: false
-    - name: Require exact 4 + 1 + 1 results and matching frozen bundle
+    - name: Require all six isolated methods and matching frozen bundle
       if: always()
       env:
         MATRIX_RESULT: ${{ needs.ios.result }}
@@ -423,14 +427,15 @@ jobs:
         python3 - <<'PY'
         import hashlib,json,os,pathlib,shutil
         root=pathlib.Path('qa-artifacts');out=pathlib.Path('aggregate-evidence');out.mkdir(parents=True,exist_ok=True)
-        expected={'copying':4,'copying-paragraphs':1,'copying-smoke':1}; errors=[]; classes={}; passed=failed=skipped=0
-        prefix='ios-copying-accessibility-suite-'+os.environ['GITHUB_RUN_ID']+'-'
+        selectors={'copying-dia-tang': '-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingDiaTangReferenceTOCAndTypedGhost', 'copying-phap-hoa': '-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingPhapHoaReferenceTOCAndTypedGhost', 'copying-lang-nghiem': '-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingLangNghiemReferenceTOCAndTypedGhost', 'copying-duoc-su': '-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingDuocSuReferenceFormattingAndTypedGhost', 'copying-paragraphs': '-only-testing:AppUITests/NativeCopyingParagraphTests/testNativeCopyingPreservesEmptyParagraphsInDurableDraft', 'copying-smoke': '-only-testing:AppUITests/NativeExtendedGuestTests/testNativeScriptureCopyingReferenceAndGhost'}
+        expected={suite:1 for suite in selectors}; errors=[]; suites={}; passed=failed=skipped=0
+        prefix='ios-antigravity-retest-suite-'+os.environ['GITHUB_RUN_ID']+'-'
         if os.environ.get('MATRIX_RESULT')!='success': errors.append('Native matrix did not succeed: '+str(os.environ.get('MATRIX_RESULT')))
         for suite,count in expected.items():
-            source=root/(prefix+suite);entry={};classes[suite]=entry
+            source=root/(prefix+suite);entry={};suites[suite]=entry
             try:
                 execution=json.loads((source/(suite+'-execution.json')).read_text());entry['execution']=execution
-                if execution.get('suite')!=suite: errors.append(suite+': suite identity mismatch')
+                if execution.get('suite')!=suite or execution.get('testSelector')!=selectors[suite]: errors.append(suite+': suite/method identity mismatch')
                 for key in ['setupExitCode','testExitCode','summaryExitCode','persistenceExitCode']:
                     if execution.get(key)!=0: errors.append(suite+': '+key+'='+str(execution.get(key)))
             except Exception as error: errors.append(suite+': missing/invalid execution receipt: '+type(error).__name__)
@@ -441,12 +446,20 @@ jobs:
             except Exception as error: errors.append(suite+': missing/invalid native summary: '+type(error).__name__)
             try:
                 assets=json.loads((source/'simulator-assets-proof.json').read_text());entry['assets']=assets
-                if (assets.get('pass') is not True or assets.get('commit')!=os.environ['GITHUB_SHA'] or assets.get('manifestSHA256')!='8869d2651b6c13a6c78d455b05045a60457443fc00e0b570ef9c28958f6da57c' or assets.get('assets')!=1105 or assets.get('testSourceSHA256')!='f95435581557846707da4bb179560234679de47647fc9ebb5aff96dc24150881'): errors.append(suite+': built source/manifest identity mismatch')
+                if (assets.get('pass') is not True or assets.get('commit')!=os.environ['GITHUB_SHA'] or assets.get('manifestSHA256')!='26f8285d6f4a07eb8f9995a743075c89e56ef4659d555e4dbfaf6b39283f9111' or assets.get('assets')!=1105 or assets.get('testSourceSHA256')!='024abbf167f9113c12e2c11938b2cd0c1e4e923a6107e223cf0ba8c8bb41fda2'): errors.append(suite+': built source/manifest identity mismatch')
             except Exception as error: errors.append(suite+': missing/invalid built source proof: '+type(error).__name__)
             try:
                 gate=json.loads((source/'suite-gate.json').read_text())
                 if gate.get('pass') is not True or gate.get('suite')!=suite or gate.get('commit')!=os.environ['GITHUB_SHA']: errors.append(suite+': isolated suite gate failed')
             except Exception as error: errors.append(suite+': isolated gate missing/invalid: '+type(error).__name__)
+        # Preserve the release validator's 4/1/1 class schema while retaining each actual book runner.
+        books=['copying-dia-tang','copying-phap-hoa','copying-lang-nghiem','copying-duoc-su']
+        book_summary={key:sum(suites.get(s,{}).get('summary',{}).get(key,0) for s in books) for key in ['passedTests','failedTests','skippedTests']}
+        book_execution={'suite':'copying','derivedFrom':books}
+        for key in ['setupExitCode','testExitCode','summaryExitCode','persistenceExitCode']:
+            codes=[suites.get(s,{}).get('execution',{}).get(key,125) for s in books]
+            book_execution[key]=next((code for code in codes if code!=0),0)
+        classes={'copying':{'summary':book_summary,'execution':book_execution,'summaryOrigin':'sum of four actual isolated XCTest summaries','cases':{s:suites.get(s,{}) for s in books}},'copying-paragraphs':suites.get('copying-paragraphs',{}),'copying-smoke':suites.get('copying-smoke',{})}
         try:
             file=root/(prefix+'copying-paragraphs')/'copying-paragraphs-persistence.json';raw=file.read_bytes();p=json.loads(raw)
             slots=p.get('slotProofs',[])
@@ -454,7 +467,7 @@ jobs:
             (out/'copying-paragraphs-persistence.json').write_bytes(raw)
         except Exception as error: errors.append('Durable paragraph evidence missing/invalid: '+type(error).__name__)
         if passed!=6 or failed!=0 or skipped!=0: errors.append('Aggregate must contain exactly 6 passed, 0 failed, 0 skipped')
-        proof={'pass':not errors,'passedTests':passed,'failedTests':failed,'skippedTests':skipped,'commit':os.environ['GITHUB_SHA'],'classes':classes,'errors':errors,'realDevice':False,'matrixResult':os.environ.get('MATRIX_RESULT'),'manifestSHA256':'8869d2651b6c13a6c78d455b05045a60457443fc00e0b570ef9c28958f6da57c','assetCount':1105}
+        proof={'pass':not errors,'passedTests':passed,'failedTests':failed,'skippedTests':skipped,'commit':os.environ['GITHUB_SHA'],'classes':classes,'isolatedSuites':suites,'errors':errors,'realDevice':False,'matrixResult':os.environ.get('MATRIX_RESULT'),'manifestSHA256':'26f8285d6f4a07eb8f9995a743075c89e56ef4659d555e4dbfaf6b39283f9111','assetCount':1105}
         (out/'native-copying-gate.json').write_text(json.dumps(proof,indent=2))
         print(json.dumps({'pass':proof['pass'],'passedTests':passed,'failedTests':failed,'skippedTests':skipped,'errors':errors}))
         raise SystemExit(0 if proof['pass'] else 1)
@@ -463,7 +476,7 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ios-copying-accessibility-aggregate-${{ github.run_id }}
+        name: ios-antigravity-retest-aggregate-${{ github.run_id }}
         path: aggregate-evidence/
         retention-days: 3
         if-no-files-found: error

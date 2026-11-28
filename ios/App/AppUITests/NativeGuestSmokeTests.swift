@@ -1549,6 +1549,18 @@ final class NativeExtendedGuestTests: NativeGuestUITestCase {
                 && !words.contains("(3 lần)")
         }
         evidence("copy-ghost-text-retained-after-keyboard", app: app)
+        tap(editor, app: app)
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
+        let review = app.buttons["Rà soát đoạn này"].firstMatch
+        XCTAssertTrue(review.exists && review.isHittable)
+        tap(review, app: app)
+        let reviewDialog = app.otherElements.matching(NSPredicate(
+            format: "label BEGINSWITH %@ AND (label ENDSWITH %@ OR label ENDSWITH %@)",
+            "Rà soát đoạn này", "hộp thoại web", "web dialog"
+        )).firstMatch
+        XCTAssertTrue(reviewDialog.waitForExistence(timeout: 10), "Rà soát phải mở ngay từ lần chạm đầu khi bàn phím đang hiện")
+        XCTAssertTrue(reviewDialog.buttons["Đóng rà soát"].firstMatch.isHittable)
+        evidence("copy-review-opens-from-active-keyboard", app: app)
     }
 
     @MainActor
