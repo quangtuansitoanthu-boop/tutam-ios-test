@@ -4405,9 +4405,13 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
                 XCTFail("Phải nhận diện được header và đúng Button mục tham chiếu")
                 return false
             }
-            let visible = rows.filter { row in
-                row.enabled && row.frame.width >= 44 && row.frame.height >= 44 &&
-                row.frame.minY >= header.maxY && bounds.contains(row.frame)
+            let belowHeader = CGRect(x: bounds.minX, y: max(bounds.minY, header.maxY),
+                                     width: bounds.width, height: max(0, bounds.maxY - max(bounds.minY, header.maxY)))
+            // WebKit includes the shared border in both AX frames; require 44pt of usable area below it.
+            let visible = rows.compactMap { row -> TOCRow? in
+                let usable = row.frame.intersection(belowHeader)
+                guard row.enabled && usable.width >= 44 && usable.height >= 44 else { return nil }
+                return TOCRow(identity: row.identity, label: row.label, frame: usable, enabled: row.enabled, current: row.current)
             }.sorted { $0.frame.minY < $1.frame.minY }
             let tolerance = 0.5 / UIScreen.main.scale
             if let previous = previousVisible, previous.count == visible.count,
