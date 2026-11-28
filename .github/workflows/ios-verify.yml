@@ -1,10 +1,10 @@
-name: Verify iOS native copying audit
+name: Diagnose native iOS copying accessibility
 'on':
   workflow_dispatch: {}
 permissions:
   contents: read
 concurrency:
-  group: ios-connected-close-retest-${{ github.ref }}
+  group: ios-copying-ax-diagnostic-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   ios:
@@ -187,6 +187,7 @@ jobs:
         app='build/ios-simulator/Build/Products/Debug-iphonesimulator/App.app'
         suite="$IOS_TEST_SUITE"
         export IOS_TEST_SUITE="$suite"
+        test "$suite" = copying-phap-hoa || exit 1
         setup_status=0
         if xcrun simctl get_app_container "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam data >/dev/null 2>&1; then
           xcrun simctl uninstall "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam
@@ -327,12 +328,13 @@ jobs:
         suite=os.environ['IOS_TEST_SUITE']; out=pathlib.Path('build/release-evidence'); errors=[]
         try:
             row=json.loads((out/(suite+'-execution.json')).read_text())
+            if suite!='copying-phap-hoa' or row.get('suite')!=suite or row.get('testSelector')!='-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingPhapHoaReferenceTOCAndTypedGhost': errors.append('Wrong diagnostic suite or test selector')
             for key in ['setupExitCode','testExitCode','summaryExitCode','persistenceExitCode']:
                 if row.get(key)!=0: errors.append(key+'='+str(row.get(key)))
             data=json.loads((out/(suite+'-summary.json')).read_text()); expected=1
             if data['passedTests']!=expected or data['failedTests']!=0 or data['skippedTests']!=0: errors.append('Expected exact native test counts with no failures or skips')
         except Exception as error: errors.append('Missing or invalid native execution evidence: '+type(error).__name__)
-        (out/'suite-gate.json').write_text(json.dumps({'suite':suite,'pass':not errors,'errors':errors,'commit':os.environ['GITHUB_SHA']},indent=2))
+        (out/'suite-gate.json').write_text(json.dumps({'suite':suite,'pass':not errors,'errors':errors,'commit':os.environ['GITHUB_SHA'],'diagnosticOnly':True,'releaseEligible':False,'archiveEligible':False},indent=2))
         print(json.dumps({'suite':suite,'pass':not errors,'errors':errors}))
         raise SystemExit(0 if not errors else 1)
         PY
@@ -341,12 +343,16 @@ jobs:
       if: always()
       run: |
         mkdir -p build/release-evidence
+        xcrun xcresulttool help get > build/release-evidence/xcresulttool-help-get.txt 2>&1 || true
+        xcrun xcresulttool help get log > build/release-evidence/xcresulttool-help-get-log.txt 2>&1 || true
+        xcrun xcresulttool help export diagnostics > build/release-evidence/xcresulttool-help-export-diagnostics.txt 2>&1 || true
         if [ -n "${TUTAM_QA_SIMULATOR:-}" ]; then
           xcrun simctl io "$TUTAM_QA_SIMULATOR" screenshot build/release-evidence/native-copying-final.png || true
         fi
         for result in build/release-evidence/*.xcresult; do
           if [ -d "$result" ]; then
             xcrun xcresulttool export attachments --path "$result" --output-path "${result%.xcresult}-attachments" || true
+            xcrun xcresulttool export diagnostics --path "$result" --output-path "${result%.xcresult}-diagnostics" > "${result%.xcresult}-diagnostics-export.log" 2>&1 || true
           fi
         done
         # DEBUG observer writes this bounded sanitized JSONL in this disposable guest app container.
@@ -376,6 +382,51 @@ jobs:
                 target=out/(str(len(copied))+'-'+file.name);target.write_bytes(raw);copied.append({'file':target.name,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()})
         pathlib.Path('build/release-evidence/guest-diagnostic-reports.json').write_text(json.dumps(copied,indent=2))
         PY
+    - name: Capture bounded native WebKit and accessibility log
+      if: always()
+      timeout-minutes: 5
+      run: |
+        mkdir -p build/release-evidence
+        if [ -n "${TUTAM_QA_SIMULATOR:-}" ]; then
+          python3 - "$TUTAM_QA_SIMULATOR" <<'PY'
+        import json,os,pathlib,selectors,subprocess,sys,time
+        out=pathlib.Path('build/release-evidence')
+        predicate='process CONTAINS[c] "WebContent" OR process CONTAINS[c] "accessibility" OR process CONTAINS[c] "testmanager" OR subsystem CONTAINS[c] "accessibility" OR eventMessage CONTAINS[c] "snapshot"'
+        command=['xcrun','simctl','spawn',sys.argv[1],'log','show','--style','json','--info','--debug','--last','10m','--predicate',predicate]
+        limit=20*1024*1024; written=0; truncated=False; timed_out=False
+        started=time.monotonic(); deadline=started+120
+        process=subprocess.Popen(command,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+        selector=selectors.DefaultSelector(); selector.register(process.stdout,selectors.EVENT_READ)
+        try:
+            with (out/'native-webkit-ax-console.log').open('wb') as target:
+                while True:
+                    remaining=deadline-time.monotonic()
+                    if remaining<=0:
+                        timed_out=True; break
+                    ready=selector.select(min(1,remaining))
+                    if not ready:
+                        if process.poll() is not None: break
+                        continue
+                    chunk=os.read(process.stdout.fileno(),65536)
+                    if not chunk: break
+                    take=min(len(chunk),limit-written)
+                    target.write(chunk[:take]); written+=take
+                    if take<len(chunk) or written>=limit:
+                        truncated=True; break
+        finally:
+            selector.close(); process.stdout.close()
+            if process.poll() is None:
+                process.terminate()
+                try: process.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    process.kill(); process.wait(timeout=5)
+        metadata={'diagnosticOnly':True,'releaseEligible':False,'archiveEligible':False,'guestSimulator':sys.argv[1],
+          'command':command,'maxBytes':limit,'bytes':written,'truncated':truncated,'timeoutSeconds':120,
+          'timedOut':timed_out,'exitCode':process.wait(),'elapsedSeconds':round(time.monotonic()-started,3)}
+        (out/'native-webkit-ax-console-export.json').write_text(json.dumps(metadata,indent=2))
+        print(json.dumps(metadata))
+        PY
+        fi
     - name: Restore ephemeral runner hosts
       if: always()
       run: |
@@ -390,93 +441,14 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ios-connected-close-retest-suite-${{ github.run_id }}-${{ matrix.suite }}
+        name: ios-copying-ax-diagnostic-suite-${{ github.run_id }}-${{ matrix.suite }}
         path: build/release-evidence/
         retention-days: 3
         if-no-files-found: error
     name: iOS copying (${{ matrix.suite }})
     strategy:
       fail-fast: false
-      max-parallel: 5
+      max-parallel: 1
       matrix:
         suite:
         - copying-phap-hoa
-        - copying-lang-nghiem
-        - copying-dia-tang
-        - copying-duoc-su
-        - copying-smoke
-        - copying-paragraphs
-  aggregate:
-    name: Require all six isolated native copying results
-    if: always()
-    needs:
-    - ios
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-    - uses: actions/download-artifact@v4
-      with:
-        pattern: ios-connected-close-retest-suite-${{ github.run_id }}-*
-        path: qa-artifacts
-        merge-multiple: false
-    - name: Require all six isolated methods and matching frozen bundle
-      if: always()
-      env:
-        MATRIX_RESULT: ${{ needs.ios.result }}
-      run: |
-        python3 - <<'PY'
-        import hashlib,json,os,pathlib,shutil
-        root=pathlib.Path('qa-artifacts');out=pathlib.Path('aggregate-evidence');out.mkdir(parents=True,exist_ok=True)
-        selectors={'copying-dia-tang': '-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingDiaTangReferenceTOCAndTypedGhost', 'copying-phap-hoa': '-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingPhapHoaReferenceTOCAndTypedGhost', 'copying-lang-nghiem': '-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingLangNghiemReferenceTOCAndTypedGhost', 'copying-duoc-su': '-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingDuocSuReferenceFormattingAndTypedGhost', 'copying-paragraphs': '-only-testing:AppUITests/NativeCopyingParagraphTests/testNativeCopyingPreservesEmptyParagraphsInDurableDraft', 'copying-smoke': '-only-testing:AppUITests/NativeExtendedGuestTests/testNativeScriptureCopyingReferenceAndGhost'}
-        expected={suite:1 for suite in selectors}; errors=[]; suites={}; passed=failed=skipped=0
-        prefix='ios-connected-close-retest-suite-'+os.environ['GITHUB_RUN_ID']+'-'
-        if os.environ.get('MATRIX_RESULT')!='success': errors.append('Native matrix did not succeed: '+str(os.environ.get('MATRIX_RESULT')))
-        for suite,count in expected.items():
-            source=root/(prefix+suite);entry={};suites[suite]=entry
-            try:
-                execution=json.loads((source/(suite+'-execution.json')).read_text());entry['execution']=execution
-                if execution.get('suite')!=suite or execution.get('testSelector')!=selectors[suite]: errors.append(suite+': suite/method identity mismatch')
-                for key in ['setupExitCode','testExitCode','summaryExitCode','persistenceExitCode']:
-                    if execution.get(key)!=0: errors.append(suite+': '+key+'='+str(execution.get(key)))
-            except Exception as error: errors.append(suite+': missing/invalid execution receipt: '+type(error).__name__)
-            try:
-                summary=json.loads((source/(suite+'-summary.json')).read_text());entry['summary']=summary
-                passed+=summary['passedTests'];failed+=summary['failedTests'];skipped+=summary['skippedTests']
-                if summary['passedTests']!=count or summary['failedTests']!=0 or summary['skippedTests']!=0: errors.append(suite+': expected '+str(count)+' pass, 0 fail, 0 skip')
-            except Exception as error: errors.append(suite+': missing/invalid native summary: '+type(error).__name__)
-            try:
-                assets=json.loads((source/'simulator-assets-proof.json').read_text());entry['assets']=assets
-                if (assets.get('pass') is not True or assets.get('commit')!=os.environ['GITHUB_SHA'] or assets.get('manifestSHA256')!='d29bb5800243a494a54010a5a2ca58fe719496304171632523b158bf91d750fe' or assets.get('assets')!=1105 or assets.get('testSourceSHA256')!='bbf64982a3cdfff6ea0c1754cb4dcd560b9e7745ad654051ea87f84978dd5044'): errors.append(suite+': built source/manifest identity mismatch')
-            except Exception as error: errors.append(suite+': missing/invalid built source proof: '+type(error).__name__)
-            try:
-                gate=json.loads((source/'suite-gate.json').read_text())
-                if gate.get('pass') is not True or gate.get('suite')!=suite or gate.get('commit')!=os.environ['GITHUB_SHA']: errors.append(suite+': isolated suite gate failed')
-            except Exception as error: errors.append(suite+': isolated gate missing/invalid: '+type(error).__name__)
-        # Preserve the release validator's 4/1/1 class schema while retaining each actual book runner.
-        books=['copying-dia-tang','copying-phap-hoa','copying-lang-nghiem','copying-duoc-su']
-        book_summary={key:sum(suites.get(s,{}).get('summary',{}).get(key,0) for s in books) for key in ['passedTests','failedTests','skippedTests']}
-        book_execution={'suite':'copying','derivedFrom':books}
-        for key in ['setupExitCode','testExitCode','summaryExitCode','persistenceExitCode']:
-            codes=[suites.get(s,{}).get('execution',{}).get(key,125) for s in books]
-            book_execution[key]=next((code for code in codes if code!=0),0)
-        classes={'copying':{'summary':book_summary,'execution':book_execution,'summaryOrigin':'sum of four actual isolated XCTest summaries','cases':{s:suites.get(s,{}) for s in books}},'copying-paragraphs':suites.get('copying-paragraphs',{}),'copying-smoke':suites.get('copying-smoke',{})}
-        try:
-            file=root/(prefix+'copying-paragraphs')/'copying-paragraphs-persistence.json';raw=file.read_bytes();p=json.loads(raw)
-            slots=p.get('slotProofs',[])
-            if (p.get('pass') is not True or p.get('sourceVersionMatches') is not True or not isinstance(p.get('textSha256'),str) or len(p.get('textSha256',''))!=64 or p.get('textSha256')!=p.get('expectedTextSha256') or p.get('textCount')!=28 or p.get('firstTextNewlines')!=4 or p.get('otherNonemptyTexts')!=0 or len(slots)!=2 or {s.get('slot') for s in slots}!={0,1} or len({s.get('sequence') for s in slots})!=2 or not all(s.get('checksumVerified') is True for s in slots)): errors.append('Durable paragraph checksum/slot/text verification failed')
-            (out/'copying-paragraphs-persistence.json').write_bytes(raw)
-        except Exception as error: errors.append('Durable paragraph evidence missing/invalid: '+type(error).__name__)
-        if passed!=6 or failed!=0 or skipped!=0: errors.append('Aggregate must contain exactly 6 passed, 0 failed, 0 skipped')
-        proof={'pass':not errors,'passedTests':passed,'failedTests':failed,'skippedTests':skipped,'commit':os.environ['GITHUB_SHA'],'classes':classes,'isolatedSuites':suites,'errors':errors,'realDevice':False,'matrixResult':os.environ.get('MATRIX_RESULT'),'manifestSHA256':'d29bb5800243a494a54010a5a2ca58fe719496304171632523b158bf91d750fe','assetCount':1105}
-        (out/'native-copying-gate.json').write_text(json.dumps(proof,indent=2))
-        print(json.dumps({'pass':proof['pass'],'passedTests':passed,'failedTests':failed,'skippedTests':skipped,'errors':errors}))
-        raise SystemExit(0 if proof['pass'] else 1)
-        PY
-    - name: Upload aggregate native QA proof
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: ios-connected-close-retest-aggregate-${{ github.run_id }}
-        path: aggregate-evidence/
-        retention-days: 3
-        if-no-files-found: error

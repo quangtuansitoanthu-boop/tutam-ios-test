@@ -457,6 +457,68 @@ class TuTapBridgeViewController: CAPBridgeViewController {
           let footerContact = false;
           let footerMoveCount = 0;
           const numericRect = (rect) => ({ x: rect.x, y: rect.y, width: rect.width, height: rect.height });
+          let copyingInteractions = 0;
+          const copyingIdentity = (element) => element instanceof Element ? {
+            tag: element.tagName, id: element.id.slice(0, 80), role: element.getAttribute('role')?.slice(0, 40) || null,
+          } : null;
+          const copyingGeometry = (element) => {
+            if (!(element instanceof Element)) return null;
+            const rect = element.getBoundingClientRect();
+            const style = getComputedStyle(element);
+            return { rect: numericRect(rect), display: style.display, visibility: style.visibility, opacity: style.opacity,
+              pointerEvents: style.pointerEvents, hidden: element.hasAttribute('hidden'),
+              ariaHidden: Boolean(element.closest('[aria-hidden="true"]')), inert: Boolean(element.closest('[inert]')),
+              visible: rect.width > 0 && rect.height > 0 && rect.right > 0 && rect.bottom > 0
+                && rect.left < window.innerWidth && rect.top < window.innerHeight
+                && style.display !== 'none' && style.visibility === 'visible' && Number(style.opacity) > 0 };
+          };
+          const logCopyingState = (interaction, control, phase, originalDialog) => {
+            if (location.pathname !== '/tu-tap/chep-kinh') return;
+            const dialog = document.getElementById('copy-reference-toc') || originalDialog;
+            const counter = document.querySelector('.source-panel .reference-counter');
+            const editor = document.getElementById('copy-text');
+            const source = document.getElementById('copy-source-text');
+            const active = document.activeElement;
+            const counterText = (counter?.textContent || '').trim();
+            const detail = { type: 'copying-dom-state', path: '/tu-tap/chep-kinh', interaction, control, phase,
+              time: performance.now(), epochMilliseconds: Date.now(), focused: document.hasFocus(),
+              dialog: dialog instanceof HTMLDialogElement ? { connected: dialog.isConnected, open: dialog.open,
+                modal: dialog.matches(':modal'), ...copyingGeometry(dialog) } : null,
+              modalCount: document.querySelectorAll('dialog:modal').length,
+              ariaModalCount: document.querySelectorAll('[aria-modal="true"]').length,
+              inertCount: document.querySelectorAll('[inert]').length,
+              active: copyingIdentity(active), activeModalOwner: copyingIdentity(active?.closest('[aria-modal="true"]')),
+              counter: counter ? { text: new RegExp('^(Phẩm|Quyển|Chapter|Volume) [0-9]+/[0-9]+$', 'u').test(counterText)
+                  ? counterText.slice(0, 48) : null, ...copyingGeometry(counter) } : null,
+              editor: editor ? { connected: editor.isConnected, contenteditable: editor.getAttribute('contenteditable'),
+                ...copyingGeometry(editor) } : null,
+              source: source ? { connected: source.isConnected, textLength: source.textContent?.length || 0,
+                children: source.childElementCount, descendants: source.querySelectorAll('*').length,
+                paragraphs: source.querySelectorAll('.source-paragraph').length,
+                wordSpans: source.querySelectorAll('[data-copy-word]').length, ...copyingGeometry(source) } : null,
+              page: copyingGeometry(document.querySelector('.copy-page')), body: copyingGeometry(document.body),
+              viewport: { width: window.innerWidth, height: window.innerHeight } };
+            // Only counts, fixed counter text, attributes and geometry; never scripture or editor contents.
+            if (new TextEncoder().encode(JSON.stringify(detail)).byteLength <= 4096) log(detail);
+          };
+          window.addEventListener('click', (event) => {
+            if (copyingInteractions >= 6 || location.pathname !== '/tu-tap/chep-kinh') return;
+            const origin = event.target instanceof Element ? event.target : event.target?.parentElement;
+            const target = origin?.closest('#copy-reference-toc button, .source-toc-trigger, .editor-tools-trigger');
+            if (!target) return;
+            const interaction = ++copyingInteractions;
+            const control = target.matches('.source-toc-trigger') ? 'toc-trigger'
+              : target.matches('.editor-tools-trigger') ? 'editor-tools'
+              : target.closest('#copy-reference-toc nav') ? 'toc-select' : 'toc-close';
+            const dialog = document.getElementById('copy-reference-toc');
+            logCopyingState(interaction, control, 'capture', dialog);
+            queueMicrotask(() => {
+              logCopyingState(interaction, control, 'microtask', dialog);
+              requestAnimationFrame(() => requestAnimationFrame(() => {
+                logCopyingState(interaction, control, 'after-two-frames', dialog);
+              }));
+            });
+          }, { capture: true, passive: true });
           const libraryInputTokens = new WeakMap();
           let nextLibraryInputToken = 0;
           let libraryInputSamples = 0;
