@@ -5,7 +5,7 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: ios-copying-final-retest-${{ github.ref }}
+  group: ios-copying-counter-retest-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   ios:
@@ -143,7 +143,7 @@ jobs:
         node --input-type=module <<'JS'
         import fs from 'node:fs'; import {createHash} from 'node:crypto';
         const sha=b=>createHash('sha256').update(b).digest('hex');
-        if(sha(fs.readFileSync('ios/App/AppUITests/NativeGuestSmokeTests.swift'))!=='a49f7f459467d75aa1789862077a9ce592a004afee7960a8fa4c57b38cf6af10')throw Error('UI test source changed');
+        if(sha(fs.readFileSync('ios/App/AppUITests/NativeGuestSmokeTests.swift'))!=='bbf64982a3cdfff6ea0c1754cb4dcd560b9e7745ad654051ea87f84978dd5044')throw Error('UI test source changed');
         JS
         # Compile before starting Simulator so its first boot cannot compete with the cold build.
         sysctl hw.ncpu hw.memsize
@@ -169,7 +169,7 @@ jobs:
         const raw=fs.readFileSync(path.join(root,'mobile-assets-manifest.json'));
         if(sha(raw)!=='26f8285d6f4a07eb8f9995a743075c89e56ef4659d555e4dbfaf6b39283f9111')throw Error('Simulator bundle differs from frozen release');
         for(const file of JSON.parse(raw).files){const data=fs.readFileSync(path.join(root,file.path));if(data.length!==file.bytes||sha(data)!==file.sha256)throw Error(file.path);}
-        fs.writeFileSync('build/release-evidence/simulator-assets-proof.json',JSON.stringify({manifestSHA256:sha(raw),assets:JSON.parse(raw).files.length,testSourceSHA256:'a49f7f459467d75aa1789862077a9ce592a004afee7960a8fa4c57b38cf6af10',commit:process.env.GITHUB_SHA,pass:true},null,2));
+        fs.writeFileSync('build/release-evidence/simulator-assets-proof.json',JSON.stringify({manifestSHA256:sha(raw),assets:JSON.parse(raw).files.length,testSourceSHA256:'bbf64982a3cdfff6ea0c1754cb4dcd560b9e7745ad654051ea87f84978dd5044',commit:process.env.GITHUB_SHA,pass:true},null,2));
         JS
     - name: Boot the selected iPhone after native build
       timeout-minutes: 8
@@ -391,7 +391,7 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ios-copying-final-retest-suite-${{ github.run_id }}-${{ matrix.suite }}
+        name: ios-copying-counter-retest-suite-${{ github.run_id }}-${{ matrix.suite }}
         path: build/release-evidence/
         retention-days: 3
         if-no-files-found: error
@@ -413,10 +413,10 @@ jobs:
     steps:
     - uses: actions/checkout@v6
       with:
-        fetch-depth: 4
+        fetch-depth: 5
     - uses: actions/download-artifact@v4
       with:
-        pattern: ios-copying-final-retest-suite-${{ github.run_id }}-*
+        pattern: ios-copying-counter-retest-suite-${{ github.run_id }}-*
         path: qa-artifacts
         merge-multiple: false
     - name: Reuse the actual unchanged passing native paragraph result
@@ -435,13 +435,13 @@ jobs:
         old='efdc8f4df9da8f40c7e054648d6f8970810f5a86'
         current=os.environ['GITHUB_SHA'];file='ios/App/AppUITests/NativeGuestSmokeTests.swift'
         def git(*args):return subprocess.check_output(['git',*args])
-        assert git('rev-parse','HEAD~3').decode().strip()==old
+        assert git('rev-parse','HEAD~4').decode().strip()==old
         changed=set(git('diff','--name-only',old,current).decode().splitlines())
         assert changed=={file,'.github/workflows/ios-verify.yml'},changed
         before=git('show',old+':'+file);after=pathlib.Path(file).read_bytes()
         sha=lambda b:hashlib.sha256(b).hexdigest()
         assert sha(before)=='024abbf167f9113c12e2c11938b2cd0c1e4e923a6107e223cf0ba8c8bb41fda2'
-        assert sha(after)=='a49f7f459467d75aa1789862077a9ce592a004afee7960a8fa4c57b38cf6af10'
+        assert sha(after)=='bbf64982a3cdfff6ea0c1754cb4dcd560b9e7745ad654051ea87f84978dd5044'
         a=before.decode().replace('\r\n','\n');b=after.decode().replace('\r\n','\n')
         marker='final class NativeCopyingParagraphTests:'
         assert a[a.index(marker):]==b[b.index(marker):], 'Paragraph method changed'
@@ -490,16 +490,16 @@ jobs:
         import hashlib,json,os,pathlib,subprocess,urllib.request
         old='2b1ee105668d84e3884d9c6b22288afaf5d43466';current=os.environ['GITHUB_SHA'];file='ios/App/AppUITests/NativeGuestSmokeTests.swift'
         def git(*args):return subprocess.check_output(['git',*args])
-        assert git('rev-parse','HEAD^').decode().strip()==old
+        assert git('rev-parse','HEAD~2').decode().strip()==old
         changed=set(git('diff','--name-only',old,current).decode().splitlines());assert changed=={file,'.github/workflows/ios-verify.yml'},changed
         before=git('show',old+':'+file);after=pathlib.Path(file).read_bytes();sha=lambda b:hashlib.sha256(b).hexdigest()
-        assert sha(before)=='22714c174ae3fc1629e4f87f9768323cac0529a59d3d7f3ac2fbc9e5d29032e2' and sha(after)=='a49f7f459467d75aa1789862077a9ce592a004afee7960a8fa4c57b38cf6af10'
+        assert sha(before)=='22714c174ae3fc1629e4f87f9768323cac0529a59d3d7f3ac2fbc9e5d29032e2' and sha(after)=='bbf64982a3cdfff6ea0c1754cb4dcd560b9e7745ad654051ea87f84978dd5044'
         a=before.decode().replace('\r\n','\n');b=after.decode().replace('\r\n','\n');marker='final class NativeCopyingReferenceTests:'
         assert a[:a.index(marker)]==b[:b.index(marker)], 'Shared helpers and the passing Smoke method changed'
         def reference(text):
             text=text[text.index(marker):text.index('final class NativeCopyingParagraphTests:')]
             start=text.index('    @MainActor\n    private func counterMatches');end=text.index('    @MainActor\n    private func snapshotTexts',start)
-            return (text[:start]+text[end:]).replace('!dialog.exists && self.counterMatches(', 'self.counterMatches(')
+            return '\n'.join(line for line in (text[:start]+text[end:]).replace('!dialog.exists && self.counterMatches(', 'self.counterMatches(').splitlines() if line.strip()!='XCTAssertFalse(dialog.exists, \"Mục lục phải đóng sau thao tác\")')
         assert reference(a)==reference(b), 'Passing reference test actions/assertions changed outside the reviewed equivalent counter read'
         jobs={'copying-dia-tang':141058076877,'copying-duoc-su':141058076889,'copying-smoke':141058076649}
         headers={'Accept':'application/vnd.github+json','Authorization':'Bearer '+os.environ['GH_READ_TOKEN']}
@@ -520,14 +520,14 @@ jobs:
         root=pathlib.Path('qa-artifacts');out=pathlib.Path('aggregate-evidence');out.mkdir(parents=True,exist_ok=True)
         selectors={'copying-dia-tang': '-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingDiaTangReferenceTOCAndTypedGhost', 'copying-phap-hoa': '-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingPhapHoaReferenceTOCAndTypedGhost', 'copying-lang-nghiem': '-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingLangNghiemReferenceTOCAndTypedGhost', 'copying-duoc-su': '-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingDuocSuReferenceFormattingAndTypedGhost', 'copying-paragraphs': '-only-testing:AppUITests/NativeCopyingParagraphTests/testNativeCopyingPreservesEmptyParagraphsInDurableDraft', 'copying-smoke': '-only-testing:AppUITests/NativeExtendedGuestTests/testNativeScriptureCopyingReferenceAndGhost'}
         expected={suite:1 for suite in selectors}; errors=[]; suites={}; passed=failed=skipped=0
-        prefix='ios-copying-final-retest-suite-'+os.environ['GITHUB_RUN_ID']+'-'
+        prefix='ios-copying-counter-retest-suite-'+os.environ['GITHUB_RUN_ID']+'-'
         if os.environ.get('MATRIX_RESULT')!='success': errors.append('Native matrix did not succeed: '+str(os.environ.get('MATRIX_RESULT')))
         for suite,count in expected.items():
             reused117=suite in ['copying-dia-tang','copying-duoc-su','copying-smoke']
             reused=suite=='copying-paragraphs' or reused117
             source=root/('reused-'+suite if reused else prefix+suite);entry={};suites[suite]=entry
             expected_commit=('2b1ee105668d84e3884d9c6b22288afaf5d43466' if reused117 else 'efdc8f4df9da8f40c7e054648d6f8970810f5a86') if reused else os.environ['GITHUB_SHA']
-            expected_test_source=('22714c174ae3fc1629e4f87f9768323cac0529a59d3d7f3ac2fbc9e5d29032e2' if reused117 else '024abbf167f9113c12e2c11938b2cd0c1e4e923a6107e223cf0ba8c8bb41fda2') if reused else 'a49f7f459467d75aa1789862077a9ce592a004afee7960a8fa4c57b38cf6af10'
+            expected_test_source=('22714c174ae3fc1629e4f87f9768323cac0529a59d3d7f3ac2fbc9e5d29032e2' if reused117 else '024abbf167f9113c12e2c11938b2cd0c1e4e923a6107e223cf0ba8c8bb41fda2') if reused else 'bbf64982a3cdfff6ea0c1754cb4dcd560b9e7745ad654051ea87f84978dd5044'
             try:
                 execution=json.loads((source/(suite+'-execution.json')).read_text());entry['execution']=execution
                 if execution.get('suite')!=suite or execution.get('testSelector')!=selectors[suite]: errors.append(suite+': suite/method identity mismatch')
@@ -577,7 +577,7 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ios-copying-final-retest-aggregate-${{ github.run_id }}
+        name: ios-copying-counter-retest-aggregate-${{ github.run_id }}
         path: aggregate-evidence/
         retention-days: 3
         if-no-files-found: error

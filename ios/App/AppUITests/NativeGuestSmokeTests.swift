@@ -4257,20 +4257,8 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
     @MainActor
     private func counterMatches(_ index: Int, fixture: Fixture, app: XCUIApplication) -> Bool {
         let expected = counter(index, fixture: fixture)
-        // Read modal absence and the exact counter from one AX snapshot, within one predicate deadline.
-        guard let snapshot = try? app.webViews.firstMatch.snapshot() else { return false }
-        var pending = [snapshot]
-        var foundCounter = false
-        var foundContentsDialog = false
-        while let node = pending.popLast() {
-            if node.label == expected || node.value as? String == expected { foundCounter = true }
-            if node.elementType == .other && node.label.hasPrefix("Mục lục kinh mẫu") &&
-                (node.label.hasSuffix("web dialog") || node.label.hasSuffix("hộp thoại web")) {
-                foundContentsDialog = true
-            }
-            pending.append(contentsOf: node.children)
-        }
-        return foundCounter && !foundContentsDialog
+        // The observed output has an exact StaticText child; avoid exporting the entire sutra AX tree.
+        return app.webViews.firstMatch.staticTexts.matching(identifier: expected).firstMatch.exists
     }
 
     @MainActor
@@ -4383,6 +4371,7 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
         waitUntil("Đóng TOC phải trả tương tác và giữ counter mục đầu") {
             self.counterMatches(0, fixture: fixture, app: app)
         }
+        XCTAssertFalse(dialog.exists, "Mục lục phải đóng sau thao tác")
     }
 
     @MainActor
@@ -4443,6 +4432,7 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
                 waitUntil("Chọn mục TOC phải đóng dialog và đổi đúng counter") {
                     self.counterMatches(index, fixture: fixture, app: app)
                 }
+                XCTAssertFalse(dialog.exists, "Mục lục phải đóng sau thao tác")
                 return true
             }
             guard visible.count >= 2, let first = visible.first, let last = visible.last,
