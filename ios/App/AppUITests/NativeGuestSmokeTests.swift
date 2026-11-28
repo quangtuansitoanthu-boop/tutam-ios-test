@@ -4229,6 +4229,96 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
         firstAnchor: "Đốt nén tâm hương trước Phật đài", lastAnchor: "Tự quy y Tăng")
 
     @MainActor
+    func testNativeCopyingTOCChapterRoundTripAndGhostPreserveBothDrafts() {
+        let app = launchGuest()
+        openNativeLink(URL(string: "vn.quangtu.tutam:///tu-tap/chep-kinh")!, app: app)
+        deferStartupNotificationPrompt(app, timeout: 7)
+        let fixture = Self.diaTang
+
+        func bound(_ query: XCUIElementQuery, _ phase: String) -> XCUIElement? {
+            let matches = query.allElementsBoundByAccessibilityElement
+            guard matches.count == 1 else {
+                XCTFail("Round-trip \(phase) phải có đúng một control AX thực, nhận \(matches.count)")
+                return nil
+            }
+            return matches[0]
+        }
+        func editorShowing(_ expected: String) -> XCUIElement? {
+            guard let editor = bound(app.textViews.matching(NSPredicate(format: "label == %@", "Tự gõ bản chép của bạn")), "editor"),
+                  let snapshot = try? editor.snapshot(), snapshot.elementType == .textView,
+                  snapshot.label == "Tự gõ bản chép của bạn", let value = snapshot.value as? String else {
+                XCTFail("Round-trip phải đọc được giá trị của editor thực")
+                return nil
+            }
+            XCTAssertEqual(value, expected, "Mỗi phẩm phải khôi phục đúng prefix riêng, không chép hoặc xóa nháp phẩm khác")
+            guard value == expected else { return nil }
+            XCTAssertTrue(snapshot.isEnabled && editor.isHittable)
+            return editor
+        }
+        func typePrefix(_ prefix: String) {
+            guard let editor = editorShowing("") else { return }
+            tapVisible(editor, app: app)
+            XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
+            editor.typeText(prefix)
+            guard let done = bound(app.toolbars.buttons.matching(NSPredicate(
+                format: "label IN %@", ["Done", "Xong", "Hoàn tất"] as NSArray
+            )), "keyboard-done") else { return }
+            tapVisible(done, app: app)
+            XCTAssertFalse(app.keyboards.firstMatch.exists)
+            _ = editorShowing(prefix)
+        }
+        func toggleGhostAndKeep(_ expected: String, counter: Int) {
+            for state in ["1", "0"] {
+                guard let ghost = bound(app.switches.matching(NSPredicate(format: "label == %@", "Chữ mờ")), "ghost") else { return }
+                tapVisible(ghost, app: app)
+                guard let snapshot = try? ghost.snapshot() else {
+                    XCTFail("Round-trip phải đọc được công tắc Chữ mờ sau thao tác thật")
+                    return
+                }
+                XCTAssertEqual(snapshot.value as? String, state)
+                assertCopyingReferencePanel(app, visible: state == "0")
+                _ = editorShowing(expected)
+            }
+            XCTAssertTrue(counterMatches(counter, fixture: fixture, app: app),
+                          "Tắt Chữ mờ phải khôi phục counter của đúng nháp hiện tại")
+        }
+
+        let books = app.switches.matching(NSPredicate(format: "label == %@", "01 KINH ĐỊA TẠNG BỒ TÁT BỔN NGUYỆN 13 phẩm"))
+        XCTAssertTrue(books.firstMatch.waitForExistence(timeout: 45))
+        guard let book = bound(books, "book") else { return }
+        tapVisible(book, app: app)
+        let guides = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Tôi đã đọc, tiếp tục chép"))
+        XCTAssertTrue(guides.firstMatch.waitForExistence(timeout: 30))
+        guard let guide = bound(guides, "guide") else { return }
+        tapVisible(guide, app: app)
+        guard let ghost = bound(app.switches.matching(NSPredicate(format: "label == %@", "Chữ mờ")), "initial-ghost") else { return }
+        XCTAssertEqual(ghost.value as? String, "0", "Ca mới phải bắt đầu với Chữ mờ tắt")
+        XCTAssertTrue(counterMatches(0, fixture: fixture, app: app))
+
+        guard selectReference(2, from: 0, fixture: fixture, app: app) else { return }
+        XCTAssertTrue(app.staticTexts.matching(identifier: fixture.titles[2]).firstMatch.exists)
+        let chapterTwoPrefix = "KINH ĐỊA TẠNG"
+        typePrefix(chapterTwoPrefix)
+        toggleGhostAndKeep(chapterTwoPrefix, counter: 2)
+        assertReference("PHÂN THÂN TẬP HỘI", app: app)
+
+        // Chapter 1 begins inside block 19; its fresh actual cursor is still in the opening.
+        guard selectReference(1, from: 2, fixture: fixture, app: app, expectedIndex: 0) else { return }
+        XCTAssertTrue(app.staticTexts.matching(identifier: fixture.titles[1]).firstMatch.exists)
+        let chapterOnePrefix = "BÀI KỆ KHAI KINH"
+        typePrefix(chapterOnePrefix)
+        toggleGhostAndKeep(chapterOnePrefix, counter: 0)
+        assertReference(fixture.firstAnchor, app: app)
+
+        guard selectReference(2, from: 0, fixture: fixture, app: app) else { return }
+        XCTAssertTrue(app.staticTexts.matching(identifier: fixture.titles[2]).firstMatch.exists)
+        _ = editorShowing(chapterTwoPrefix)
+        toggleGhostAndKeep(chapterTwoPrefix, counter: 2)
+        assertReference("PHÂN THÂN TẬP HỘI", app: app)
+        evidence("copying-chapter-two-one-two-ghost-prefixes-retained", app: app)
+    }
+
+    @MainActor
     func testCopyingDiaTangReferenceTOCAndTypedGhost() { verifyBook(Self.diaTang) }
 
     @MainActor
@@ -4414,7 +4504,7 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
     }
 
     @MainActor
-    private func selectReference(_ index: Int, from current: Int, fixture: Fixture, app: XCUIApplication) -> Bool {
+    private func selectReference(_ index: Int, from current: Int, fixture: Fixture, app: XCUIApplication, expectedIndex: Int? = nil) -> Bool {
         guard let opened = openTOC(fixture, current: current, app: app) else { return false }
         let dialog = opened.dialog
         let wanted = option(index, fixture: fixture)
@@ -4468,7 +4558,7 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
                 let choice = dialog.buttons.matching(NSPredicate(format: "label == %@", target.label)).element
                 guard choice.isEnabled && choice.isHittable else { XCTFail("Mục TOC hiện tại phải có hit point thực"); return false }
                 choice.tap()
-                XCTAssertTrue(counterMatches(index, fixture: fixture, app: app),
+                XCTAssertTrue(counterMatches(expectedIndex ?? index, fixture: fixture, app: app),
                               "Chọn mục TOC phải đóng dialog và đổi đúng counter")
                 XCTAssertFalse(dialog.exists, "Mục lục phải đóng sau thao tác")
                 return true
@@ -4679,6 +4769,42 @@ final class NativeCopyingParagraphTests: NativeGuestUITestCase {
             return nil
         }
         return matches[0]
+    }
+
+    @MainActor
+    func testNativeCopyingUpgradeRetainsExistingEmptyParagraphDraft() {
+        // The workflow first writes this fixture with the old app, then installs the new app over it.
+        // This verifier only opens the existing draft; it never creates, clears or types its contents.
+        let app = launchGuest()
+        openNativeLink(URL(string: "vn.quangtu.tutam:///tu-tap/chep-kinh")!, app: app)
+        deferStartupNotificationPrompt(app, timeout: 7)
+        let books = app.switches.matching(NSPredicate(format: "label == %@", "04 KINH DƯỢC SƯ 1 quyển"))
+        XCTAssertTrue(books.firstMatch.waitForExistence(timeout: 45))
+        let bookMatches = books.allElementsBoundByAccessibilityElement
+        guard bookMatches.count == 1 else { XCTFail("Nâng cấp phải mở đúng thẻ Dược Sư thực"); return }
+        XCTAssertTrue(bookMatches[0].isEnabled && bookMatches[0].isHittable)
+        bookMatches[0].tap()
+        let guides = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Tôi đã đọc, tiếp tục chép"))
+        XCTAssertTrue(guides.firstMatch.waitForExistence(timeout: 30))
+        let guideMatches = guides.allElementsBoundByAccessibilityElement
+        guard guideMatches.count == 1 else { XCTFail("Nâng cấp phải xác nhận đúng hướng dẫn thực"); return }
+        XCTAssertTrue(guideMatches[0].isEnabled && guideMatches[0].isHittable)
+        guideMatches[0].tap()
+        let editors = app.textViews.matching(NSPredicate(format: "label == %@", "Tự gõ bản chép của bạn")).allElementsBoundByAccessibilityElement
+        guard editors.count == 1, let snapshot = try? editors[0].snapshot(),
+              snapshot.elementType == .textView, snapshot.label == "Tự gõ bản chép của bạn",
+              let value = snapshot.value as? String else {
+            XCTFail("Nâng cấp phải đọc được editor và nháp cũ thực")
+            return
+        }
+        let expected = "Nam\n\nmo Phat\n\n"
+        XCTAssertEqual(value, expected, "Bản nâng cấp phải giữ nguyên cả hai dòng trống và hai Return cuối")
+        XCTAssertEqual(Array(value.utf8), Array(expected.utf8), "Không chuẩn hóa hoặc tái tạo fixture sau nâng cấp")
+        XCTAssertEqual(value.utf8.count, 14)
+        XCTAssertEqual(value.filter { $0 == "\n" }.count, 4)
+        XCTAssertTrue(snapshot.isEnabled && editors[0].isHittable)
+        XCTAssertFalse(app.keyboards.firstMatch.exists, "Đọc nháp sau nâng cấp không cần mở bàn phím hoặc gõ lại")
+        evidence("copying-upgrade-existing-four-newlines-read-only", app: app)
     }
 
     @MainActor
