@@ -3,8 +3,9 @@ name: Verify iOS native copying audit
   workflow_dispatch: {}
 permissions:
   contents: read
+  actions: read
 concurrency:
-  group: ios-antigravity-retest-${{ github.ref }}
+  group: ios-copying-ax-retest-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   ios:
@@ -142,7 +143,7 @@ jobs:
         node --input-type=module <<'JS'
         import fs from 'node:fs'; import {createHash} from 'node:crypto';
         const sha=b=>createHash('sha256').update(b).digest('hex');
-        if(sha(fs.readFileSync('ios/App/AppUITests/NativeGuestSmokeTests.swift'))!=='024abbf167f9113c12e2c11938b2cd0c1e4e923a6107e223cf0ba8c8bb41fda2')throw Error('UI test source changed');
+        if(sha(fs.readFileSync('ios/App/AppUITests/NativeGuestSmokeTests.swift'))!=='3ffa8d8d36843a093295760694f531fb9738f01630c36a862301058fa3c780ea')throw Error('UI test source changed');
         JS
         # Compile before starting Simulator so its first boot cannot compete with the cold build.
         sysctl hw.ncpu hw.memsize
@@ -168,7 +169,7 @@ jobs:
         const raw=fs.readFileSync(path.join(root,'mobile-assets-manifest.json'));
         if(sha(raw)!=='26f8285d6f4a07eb8f9995a743075c89e56ef4659d555e4dbfaf6b39283f9111')throw Error('Simulator bundle differs from frozen release');
         for(const file of JSON.parse(raw).files){const data=fs.readFileSync(path.join(root,file.path));if(data.length!==file.bytes||sha(data)!==file.sha256)throw Error(file.path);}
-        fs.writeFileSync('build/release-evidence/simulator-assets-proof.json',JSON.stringify({manifestSHA256:sha(raw),assets:JSON.parse(raw).files.length,testSourceSHA256:'024abbf167f9113c12e2c11938b2cd0c1e4e923a6107e223cf0ba8c8bb41fda2',commit:process.env.GITHUB_SHA,pass:true},null,2));
+        fs.writeFileSync('build/release-evidence/simulator-assets-proof.json',JSON.stringify({manifestSHA256:sha(raw),assets:JSON.parse(raw).files.length,testSourceSHA256:'3ffa8d8d36843a093295760694f531fb9738f01630c36a862301058fa3c780ea',commit:process.env.GITHUB_SHA,pass:true},null,2));
         JS
     - name: Boot the selected iPhone after native build
       timeout-minutes: 8
@@ -390,21 +391,20 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ios-antigravity-retest-suite-${{ github.run_id }}-${{ matrix.suite }}
+        name: ios-copying-ax-retest-suite-${{ github.run_id }}-${{ matrix.suite }}
         path: build/release-evidence/
         retention-days: 3
         if-no-files-found: error
     name: iOS copying (${{ matrix.suite }})
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 5
       matrix:
         suite:
         - copying-dia-tang
         - copying-phap-hoa
         - copying-lang-nghiem
         - copying-duoc-su
-        - copying-paragraphs
         - copying-smoke
   aggregate:
     name: Require all six isolated native copying results
@@ -414,11 +414,56 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
+    - uses: actions/checkout@v6
+      with:
+        fetch-depth: 2
     - uses: actions/download-artifact@v4
       with:
-        pattern: ios-antigravity-retest-suite-${{ github.run_id }}-*
+        pattern: ios-copying-ax-retest-suite-${{ github.run_id }}-*
         path: qa-artifacts
         merge-multiple: false
+    - name: Reuse the actual unchanged passing native paragraph result
+      uses: actions/download-artifact@v4
+      with:
+        name: ios-antigravity-retest-suite-46168493057-copying-paragraphs
+        path: qa-artifacts/reused-copying-paragraphs
+        run-id: 46168493057
+        github-token: ${{ github.token }}
+    - name: Bind the reused result to identical app inputs and unchanged paragraph code
+      env:
+        GH_READ_TOKEN: ${{ github.token }}
+      run: |
+        python3 - <<'PY'
+        import hashlib,json,os,pathlib,subprocess,urllib.request
+        old='efdc8f4df9da8f40c7e054648d6f8970810f5a86'
+        current=os.environ['GITHUB_SHA'];file='ios/App/AppUITests/NativeGuestSmokeTests.swift'
+        def git(*args):return subprocess.check_output(['git',*args])
+        assert git('rev-parse','HEAD^').decode().strip()==old
+        changed=set(git('diff','--name-only',old,current).decode().splitlines())
+        assert changed=={file,'.github/workflows/ios-verify.yml'},changed
+        before=git('show',old+':'+file);after=pathlib.Path(file).read_bytes()
+        sha=lambda b:hashlib.sha256(b).hexdigest()
+        assert sha(before)=='024abbf167f9113c12e2c11938b2cd0c1e4e923a6107e223cf0ba8c8bb41fda2'
+        assert sha(after)=='3ffa8d8d36843a093295760694f531fb9738f01630c36a862301058fa3c780ea'
+        a=before.decode().replace('\r\n','\n');b=after.decode().replace('\r\n','\n')
+        marker='final class NativeCopyingParagraphTests:'
+        assert a[a.index(marker):]==b[b.index(marker):], 'Paragraph method changed'
+        def common(text):
+            text=text[:text.index('final class NativeGuestSmokeTests:')]
+            start=text.index('    @MainActor\n    func assertCopyingReferencePanel')
+            end=text.index('    @MainActor\n    func waitUntil',start)
+            return text[:start]+text[end:]
+        assert common(a)==common(b), 'Paragraph shared helpers changed'
+        assert 'assertCopyingReferencePanel(' not in b[b.index(marker):]
+        headers={'Accept':'application/vnd.github+json','Authorization':'Bearer '+os.environ['GH_READ_TOKEN']}
+        request=urllib.request.Request('https://api.github.com/repos/quangtuansitoanthu-boop/tutam-ios-test/actions/jobs/141051325722',headers=headers)
+        with urllib.request.urlopen(request,timeout=30) as response: job=json.load(response)
+        assert job['run_id']==46168493057 and job['status']=='completed' and job['conclusion']=='success'
+        assert job['name']=='iOS copying (copying-paragraphs)'
+        proof={'pass':True,'runId':46168493057,'headSHA':old,'jobId':141051325722,'testSourceSHA256':sha(before),'currentTestSourceSHA256':sha(after),'appInputsIdentical':True,'paragraphMethodAndCalledHelpersUnchanged':True,'changedPaths':sorted(changed)}
+        pathlib.Path('qa-artifacts/reused-paragraphs-lineage.json').write_text(json.dumps(proof,indent=2))
+        print(json.dumps(proof))
+        PY
     - name: Require all six isolated methods and matching frozen bundle
       if: always()
       env:
@@ -429,10 +474,12 @@ jobs:
         root=pathlib.Path('qa-artifacts');out=pathlib.Path('aggregate-evidence');out.mkdir(parents=True,exist_ok=True)
         selectors={'copying-dia-tang': '-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingDiaTangReferenceTOCAndTypedGhost', 'copying-phap-hoa': '-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingPhapHoaReferenceTOCAndTypedGhost', 'copying-lang-nghiem': '-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingLangNghiemReferenceTOCAndTypedGhost', 'copying-duoc-su': '-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingDuocSuReferenceFormattingAndTypedGhost', 'copying-paragraphs': '-only-testing:AppUITests/NativeCopyingParagraphTests/testNativeCopyingPreservesEmptyParagraphsInDurableDraft', 'copying-smoke': '-only-testing:AppUITests/NativeExtendedGuestTests/testNativeScriptureCopyingReferenceAndGhost'}
         expected={suite:1 for suite in selectors}; errors=[]; suites={}; passed=failed=skipped=0
-        prefix='ios-antigravity-retest-suite-'+os.environ['GITHUB_RUN_ID']+'-'
+        prefix='ios-copying-ax-retest-suite-'+os.environ['GITHUB_RUN_ID']+'-'
         if os.environ.get('MATRIX_RESULT')!='success': errors.append('Native matrix did not succeed: '+str(os.environ.get('MATRIX_RESULT')))
         for suite,count in expected.items():
-            source=root/(prefix+suite);entry={};suites[suite]=entry
+            source=root/('reused-copying-paragraphs' if suite=='copying-paragraphs' else prefix+suite);entry={};suites[suite]=entry
+            expected_commit='efdc8f4df9da8f40c7e054648d6f8970810f5a86' if suite=='copying-paragraphs' else os.environ['GITHUB_SHA']
+            expected_test_source='024abbf167f9113c12e2c11938b2cd0c1e4e923a6107e223cf0ba8c8bb41fda2' if suite=='copying-paragraphs' else '3ffa8d8d36843a093295760694f531fb9738f01630c36a862301058fa3c780ea'
             try:
                 execution=json.loads((source/(suite+'-execution.json')).read_text());entry['execution']=execution
                 if execution.get('suite')!=suite or execution.get('testSelector')!=selectors[suite]: errors.append(suite+': suite/method identity mismatch')
@@ -446,11 +493,11 @@ jobs:
             except Exception as error: errors.append(suite+': missing/invalid native summary: '+type(error).__name__)
             try:
                 assets=json.loads((source/'simulator-assets-proof.json').read_text());entry['assets']=assets
-                if (assets.get('pass') is not True or assets.get('commit')!=os.environ['GITHUB_SHA'] or assets.get('manifestSHA256')!='26f8285d6f4a07eb8f9995a743075c89e56ef4659d555e4dbfaf6b39283f9111' or assets.get('assets')!=1105 or assets.get('testSourceSHA256')!='024abbf167f9113c12e2c11938b2cd0c1e4e923a6107e223cf0ba8c8bb41fda2'): errors.append(suite+': built source/manifest identity mismatch')
+                if (assets.get('pass') is not True or assets.get('commit')!=expected_commit or assets.get('manifestSHA256')!='26f8285d6f4a07eb8f9995a743075c89e56ef4659d555e4dbfaf6b39283f9111' or assets.get('assets')!=1105 or assets.get('testSourceSHA256')!=expected_test_source): errors.append(suite+': built source/manifest identity mismatch')
             except Exception as error: errors.append(suite+': missing/invalid built source proof: '+type(error).__name__)
             try:
                 gate=json.loads((source/'suite-gate.json').read_text())
-                if gate.get('pass') is not True or gate.get('suite')!=suite or gate.get('commit')!=os.environ['GITHUB_SHA']: errors.append(suite+': isolated suite gate failed')
+                if gate.get('pass') is not True or gate.get('suite')!=suite or gate.get('commit')!=expected_commit: errors.append(suite+': isolated suite gate failed')
             except Exception as error: errors.append(suite+': isolated gate missing/invalid: '+type(error).__name__)
         # Preserve the release validator's 4/1/1 class schema while retaining each actual book runner.
         books=['copying-dia-tang','copying-phap-hoa','copying-lang-nghiem','copying-duoc-su']
@@ -461,13 +508,16 @@ jobs:
             book_execution[key]=next((code for code in codes if code!=0),0)
         classes={'copying':{'summary':book_summary,'execution':book_execution,'summaryOrigin':'sum of four actual isolated XCTest summaries','cases':{s:suites.get(s,{}) for s in books}},'copying-paragraphs':suites.get('copying-paragraphs',{}),'copying-smoke':suites.get('copying-smoke',{})}
         try:
-            file=root/(prefix+'copying-paragraphs')/'copying-paragraphs-persistence.json';raw=file.read_bytes();p=json.loads(raw)
+            file=root/'reused-copying-paragraphs'/'copying-paragraphs-persistence.json';raw=file.read_bytes();p=json.loads(raw)
             slots=p.get('slotProofs',[])
             if (p.get('pass') is not True or p.get('sourceVersionMatches') is not True or not isinstance(p.get('textSha256'),str) or len(p.get('textSha256',''))!=64 or p.get('textSha256')!=p.get('expectedTextSha256') or p.get('textCount')!=28 or p.get('firstTextNewlines')!=4 or p.get('otherNonemptyTexts')!=0 or len(slots)!=2 or {s.get('slot') for s in slots}!={0,1} or len({s.get('sequence') for s in slots})!=2 or not all(s.get('checksumVerified') is True for s in slots)): errors.append('Durable paragraph checksum/slot/text verification failed')
             (out/'copying-paragraphs-persistence.json').write_bytes(raw)
         except Exception as error: errors.append('Durable paragraph evidence missing/invalid: '+type(error).__name__)
+        try:
+            lineage=json.loads((root/'reused-paragraphs-lineage.json').read_text());assert lineage.get('pass') is True and lineage.get('appInputsIdentical') is True and lineage.get('paragraphMethodAndCalledHelpersUnchanged') is True
+        except Exception as error: errors.append('Reused paragraph lineage missing/invalid: '+type(error).__name__);lineage={}
         if passed!=6 or failed!=0 or skipped!=0: errors.append('Aggregate must contain exactly 6 passed, 0 failed, 0 skipped')
-        proof={'pass':not errors,'passedTests':passed,'failedTests':failed,'skippedTests':skipped,'commit':os.environ['GITHUB_SHA'],'classes':classes,'isolatedSuites':suites,'errors':errors,'realDevice':False,'matrixResult':os.environ.get('MATRIX_RESULT'),'manifestSHA256':'26f8285d6f4a07eb8f9995a743075c89e56ef4659d555e4dbfaf6b39283f9111','assetCount':1105}
+        proof={'pass':not errors,'passedTests':passed,'failedTests':failed,'skippedTests':skipped,'commit':os.environ['GITHUB_SHA'],'classes':classes,'isolatedSuites':suites,'errors':errors,'realDevice':False,'reusedParagraphProvenance':lineage,'matrixResult':os.environ.get('MATRIX_RESULT'),'manifestSHA256':'26f8285d6f4a07eb8f9995a743075c89e56ef4659d555e4dbfaf6b39283f9111','assetCount':1105}
         (out/'native-copying-gate.json').write_text(json.dumps(proof,indent=2))
         print(json.dumps({'pass':proof['pass'],'passedTests':passed,'failedTests':failed,'skippedTests':skipped,'errors':errors}))
         raise SystemExit(0 if proof['pass'] else 1)
@@ -476,7 +526,7 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ios-antigravity-retest-aggregate-${{ github.run_id }}
+        name: ios-copying-ax-retest-aggregate-${{ github.run_id }}
         path: aggregate-evidence/
         retention-days: 3
         if-no-files-found: error

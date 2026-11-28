@@ -150,17 +150,33 @@ class NativeGuestUITestCase: XCTestCase {
 
     @MainActor
     func assertCopyingReferencePanel(_ app: XCUIApplication, visible: Bool) {
-        let documents = app.otherElements.matching(NSPredicate(format: "label BEGINSWITH %@", "Nội dung kinh mẫu"))
-        let headings = app.otherElements.matching(NSPredicate(format: "label == %@", "Kinh mẫu"))
         let contents = app.otherElements.matching(NSPredicate(format: "label == %@", "Mục lục"))
         let tools = app.buttons.matching(NSPredicate(format: "label == %@", "Tùy chọn kinh mẫu"))
         waitUntil(visible ? "Tắt Chữ mờ phải hiện lại toàn bộ kinh mẫu và công cụ" : "Bật Chữ mờ phải ẩn hẳn tiêu đề, mục lục, công cụ và nội dung kinh mẫu") {
-            if !visible {
-                return documents.count == 0 && headings.count == 0 && contents.count == 0 && tools.count == 0
+            // One AX snapshot avoids spending the predicate's deadline on repeated remote queries.
+            guard let snapshot = try? app.webViews.firstMatch.snapshot() else { return false }
+            var pending = [snapshot]
+            var documentNodes: [XCUIElementSnapshot] = []
+            var headingNodes: [XCUIElementSnapshot] = []
+            var contentNodes: [XCUIElementSnapshot] = []
+            var toolNodes: [XCUIElementSnapshot] = []
+            while let node = pending.popLast() {
+                if node.elementType == .other && node.label.hasPrefix("Nội dung kinh mẫu") { documentNodes.append(node) }
+                if node.elementType == .other && node.label == "Kinh mẫu" { headingNodes.append(node) }
+                if node.elementType == .other && node.label == "Mục lục" { contentNodes.append(node) }
+                if node.elementType == .button && node.label == "Tùy chọn kinh mẫu" { toolNodes.append(node) }
+                pending.append(contentsOf: node.children)
             }
-            return documents.count == 1 && documents.element.frame.height > 0 && headings.count == 1
-                && contents.count == 1 && contents.element.isEnabled && contents.element.isHittable
-                && tools.count == 1 && tools.element.isEnabled && tools.element.isHittable
+            if !visible {
+                return documentNodes.isEmpty && headingNodes.isEmpty && contentNodes.isEmpty && toolNodes.isEmpty
+            }
+            return documentNodes.count == 1 && documentNodes[0].frame.height > 0 && headingNodes.count == 1
+                && contentNodes.count == 1 && contentNodes[0].isEnabled
+                && toolNodes.count == 1 && toolNodes[0].isEnabled
+        }
+        if visible {
+            XCTAssertTrue(contents.firstMatch.isEnabled && contents.firstMatch.isHittable)
+            XCTAssertTrue(tools.firstMatch.isEnabled && tools.firstMatch.isHittable)
         }
         let editors = app.textViews.matching(NSPredicate(format: "label == %@", "Tự gõ bản chép của bạn"))
         XCTAssertEqual(editors.count, 1, "Bật/tắt Chữ mờ phải giữ một editor thực")
@@ -1448,8 +1464,8 @@ final class NativeExtendedGuestTests: NativeGuestUITestCase {
         XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout: 45), "Native WKWebView must load after opening scripture copying URL")
         deferStartupNotificationPrompt(app, timeout: 7)
         evidence("copy-after-native-url-open", app: app)
-        let bookChoiceSwitch = app.switches.matching(NSPredicate(format: "label CONTAINS %@", "Kinh Địa Tạng Bồ Tát Bổn Nguyện")).firstMatch
-        let bookChoiceButton = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Kinh Địa Tạng Bồ Tát Bổn Nguyện")).firstMatch
+        let bookChoiceSwitch = app.switches.matching(NSPredicate(format: "label == %@", "01 KINH ĐỊA TẠNG BỒ TÁT BỔN NGUYỆN 13 phẩm")).firstMatch
+        let bookChoiceButton = app.buttons.matching(NSPredicate(format: "label == %@", "01 KINH ĐỊA TẠNG BỒ TÁT BỔN NGUYỆN 13 phẩm")).firstMatch
         waitUntil("The actual book selector must finish loading before selection", timeout: 45) {
             (bookChoiceSwitch.exists && bookChoiceSwitch.isEnabled) || (bookChoiceButton.exists && bookChoiceButton.isEnabled)
         }
@@ -4276,7 +4292,8 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
         // WebKit exposes this aria-haspopup="dialog" control as Other in the native AX tree.
         let trigger = app.otherElements.matching(NSPredicate(format: "label == %@", "Mục lục"))
         waitUntil("Nút Mục lục phải sẵn sàng sau khi mở màn chép", timeout: 20) {
-            trigger.count == 1 && trigger.element.isEnabled
+            guard let snapshot = try? trigger.firstMatch.snapshot() else { return false }
+            return snapshot.elementType == .other && snapshot.label == "Mục lục" && snapshot.isEnabled
         }
         guard trigger.count == 1 else { XCTFail("Phải có đúng một nút Mục lục"); return nil }
         tapVisible(trigger.element, app: app)
