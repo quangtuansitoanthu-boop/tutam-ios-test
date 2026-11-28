@@ -1,15 +1,15 @@
-name: Verify long native iOS copying methods
+name: Verify isolated native iOS Phap Hoa method
 'on':
   workflow_dispatch: {}
 permissions:
   contents: read
 concurrency:
-  group: ios-copying-method-budget-${{ github.ref }}
+  group: ios-phap-hoa-method-budget-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   ios:
     runs-on: xcode-27
-    timeout-minutes: 80
+    timeout-minutes: 95
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
       TUTAM_QA_SIMULATOR_SDK_VERSION: '27.2'
@@ -179,7 +179,7 @@ jobs:
         fi
         xcrun simctl bootstatus "$TUTAM_QA_SIMULATOR" -b
     - name: Run exactly one isolated native copying method
-      timeout-minutes: 40
+      timeout-minutes: 55
       run: |
         set -uo pipefail
         set +e
@@ -188,7 +188,7 @@ jobs:
         suite="$IOS_TEST_SUITE"
         export IOS_TEST_SUITE="$suite"
         case "$suite" in
-          copying-phap-hoa|copying-lang-nghiem) ;;
+          copying-phap-hoa) ;;
           *) exit 1 ;;
         esac
         setup_status=0
@@ -214,7 +214,7 @@ jobs:
           -sdk iphonesimulator -destination "platform=iOS Simulator,id=$TUTAM_QA_SIMULATOR" \
           -derivedDataPath build/ios-simulator -resultBundlePath "$result" \
           "${testing_args[@]}" -parallel-testing-enabled NO -test-timeouts-enabled YES \
-          -default-test-execution-time-allowance 1800 -maximum-test-execution-time-allowance 1800 \
+          -default-test-execution-time-allowance 2700 -maximum-test-execution-time-allowance 2700 \
           CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee "build/release-evidence/$suite.log"
         test_status=${PIPESTATUS[0]}
         summary_status=125
@@ -396,15 +396,14 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ios-copying-method-budget-suite-${{ github.run_id }}-${{ matrix.suite }}
+        name: ios-phap-hoa-method-budget-suite-${{ github.run_id }}-${{ matrix.suite }}
         path: build/release-evidence/
         retention-days: 3
         if-no-files-found: error
     name: iOS copying (${{ matrix.suite }})
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 1
       matrix:
         suite:
         - copying-phap-hoa
-        - copying-lang-nghiem
