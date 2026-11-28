@@ -87,8 +87,8 @@ class NativeGuestUITestCase: XCTestCase {
         var obsolete: [String] = []
         while let node = pending.popLast() {
             if node.elementType == .textView && node.label == "Tự gõ bản chép của bạn" { editors.append(node) }
-            if node.elementType == .button && node.label.hasPrefix("Phông chữ: ") { fonts.append(node) }
-            if node.elementType == .button && node.label.hasPrefix("Cỡ chữ bản chép: ") { sizes.append(node) }
+            if node.elementType == .other && node.label.hasPrefix("Phông chữ: ") { fonts.append(node) }
+            if node.elementType == .other && node.label.hasPrefix("Cỡ chữ bản chép: ") { sizes.append(node) }
             if node.label == "Cuộn liên tục" || ["Trang gõ", "Trang gõ trước", "Trang gõ sau"].contains(node.label) {
                 obsolete.append(node.label)
             }
@@ -116,6 +116,56 @@ class NativeGuestUITestCase: XCTestCase {
         let keyboardClosedAtEnd = !app.keyboards.firstMatch.exists
         XCTAssertTrue(keyboardClosedAtEnd)
         return keyboardClosedAtStart && editorVisible && toolsVisible && obsolete.isEmpty && keyboardClosedAtEnd
+    }
+
+    @MainActor
+    func copyingEditorDisplaySelection(_ app: XCUIApplication) -> [String]? {
+        let fonts = app.otherElements.matching(NSPredicate(format: "label BEGINSWITH %@", "Phông chữ: "))
+        let sizes = app.otherElements.matching(NSPredicate(format: "label BEGINSWITH %@", "Cỡ chữ bản chép: "))
+        guard fonts.count == 1, sizes.count == 1,
+              fonts.element.isEnabled, fonts.element.isHittable,
+              sizes.element.isEnabled, sizes.element.isHittable else {
+            XCTFail("Phải đọc được đúng hai lựa chọn font/cỡ chữ thực đang hiển thị")
+            return nil
+        }
+        // Selector labels prove the selected settings, not the rasterized glyph font.
+        return [fonts.element.label, sizes.element.label]
+    }
+
+    @MainActor
+    func captureCopyingDisplayBeforeGhost(_ app: XCUIApplication, phase: String) -> [String]? {
+        guard assertNativeCopyingContinuousDefault(app, phase: phase),
+              let selected = copyingEditorDisplaySelection(app) else { return nil }
+        let close = app.buttons.matching(NSPredicate(format: "label == %@", "Thu gọn"))
+        guard close.count == 1, close.element.isEnabled, close.element.isHittable else {
+            XCTFail("Phải thu gọn đúng công cụ bản chép trước khi kiểm tra Chữ mờ")
+            return nil
+        }
+        close.element.tap()
+        waitUntil("Công cụ bản chép phải thu gọn bằng nút thực") {
+            app.buttons.matching(NSPredicate(format: "label == %@", "Tùy chọn")).count == 1
+        }
+        return selected
+    }
+
+    @MainActor
+    func assertCopyingReferencePanel(_ app: XCUIApplication, visible: Bool) {
+        let documents = app.otherElements.matching(NSPredicate(format: "label BEGINSWITH %@", "Nội dung kinh mẫu"))
+        let headings = app.otherElements.matching(NSPredicate(format: "label == %@", "Kinh mẫu"))
+        let contents = app.otherElements.matching(NSPredicate(format: "label == %@", "Mục lục"))
+        let tools = app.buttons.matching(NSPredicate(format: "label == %@", "Tùy chọn kinh mẫu"))
+        waitUntil(visible ? "Tắt Chữ mờ phải hiện lại toàn bộ kinh mẫu và công cụ" : "Bật Chữ mờ phải ẩn hẳn tiêu đề, mục lục, công cụ và nội dung kinh mẫu") {
+            if !visible {
+                return documents.count == 0 && headings.count == 0 && contents.count == 0 && tools.count == 0
+            }
+            return documents.count == 1 && documents.element.frame.height > 0 && headings.count == 1
+                && contents.count == 1 && contents.element.isEnabled && contents.element.isHittable
+                && tools.count == 1 && tools.element.isEnabled && tools.element.isHittable
+        }
+        let editors = app.textViews.matching(NSPredicate(format: "label == %@", "Tự gõ bản chép của bạn"))
+        XCTAssertEqual(editors.count, 1, "Bật/tắt Chữ mờ phải giữ một editor thực")
+        XCTAssertTrue(editors.element.isEnabled && editors.element.isHittable,
+                      "Editor phải dùng được sau khi bật/tắt toàn bộ panel kinh mẫu")
     }
 
 
@@ -1412,16 +1462,27 @@ final class NativeExtendedGuestTests: NativeGuestUITestCase {
         let ghost = app.switches["Chữ mờ"].firstMatch
         XCTAssertTrue(ghost.waitForExistence(timeout: 20))
         XCTAssertEqual(ghost.value as? String, "0")
-        tap(ghost, app: app)
-        XCTAssertEqual(ghost.value as? String, "1")
+        guard let displaySelection = captureCopyingDisplayBeforeGhost(app, phase: "copy-reference-before-ghost") else { return }
+        assertCopyingReferencePanel(app, visible: true)
 
         let editor = app.textViews["Tự gõ bản chép của bạn"].firstMatch
         let reference = app.otherElements.matching(NSPredicate(format: "label BEGINSWITH %@", "Nội dung kinh mẫu")).firstMatch
         let header = app.buttons["Đổi kinh hoặc phẩm"].firstMatch
+        // WebKit groups this heading into one StaticText; require its actual whole frame, not an invented word rectangle.
+        let laterReferenceHeading = "TỊNH PHÁP GIỚI CHÂN NGÔN"
+        let headerTopBeforeKeyboard = header.frame.minY
         tap(editor, app: app)
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
+        let keyboardToolbar = app.toolbars.firstMatch
+        waitUntil("Keyboard panning must keep the header anchored and the writing/reference controls above its toolbar", timeout: 20) {
+            header.exists && self.insideViewport(header, app: app)
+                && header.frame.minY <= headerTopBeforeKeyboard + 2
+                && reference.exists && keyboardToolbar.exists
+                && reference.frame.maxY <= keyboardToolbar.frame.minY + 1
+                && editor.exists && editor.isHittable
+        }
         XCTAssertTrue(reference.exists)
-        XCTAssertEqual(referenceContainsUniqueWord(reference, label: "GIỚI"), false, "The later word must start outside the reference viewport")
+        XCTAssertEqual(referenceContainsUniqueText(reference, label: laterReferenceHeading), false, "The later heading must start outside the reference viewport")
         evidence("copy-ghost-keyboard-before-typing", app: app)
 
         editor.typeText("TI")
@@ -1432,11 +1493,11 @@ final class NativeExtendedGuestTests: NativeGuestUITestCase {
         typed.name = "copy-ghost-keyboard-immediately-after-typing"
         typed.lifetime = .keepAlways
         add(typed)
-        waitUntil("The reference must scroll the later word into view while typing", timeout: 20) {
-            self.referenceContainsUniqueWord(reference, label: "GIỚI") == true
+        waitUntil("The reference must scroll the whole later heading into view while typing", timeout: 20) {
+            self.referenceContainsUniqueText(reference, label: laterReferenceHeading) == true
         }
         XCTAssertTrue(app.keyboards.firstMatch.exists)
-        XCTAssertEqual(ghost.value as? String, "1")
+        XCTAssertEqual(ghost.value as? String, "0", "Theo chữ trong kinh mẫu được kiểm tra khi Chữ mờ tắt")
         XCTAssertTrue(insideViewport(header, app: app))
         let statusBar = app.statusBars.firstMatch
         if statusBar.exists && !statusBar.frame.isEmpty {
@@ -1446,14 +1507,29 @@ final class NativeExtendedGuestTests: NativeGuestUITestCase {
         followed.name = "copy-ghost-keyboard-reference-followed"
         followed.lifetime = .keepAlways
         add(followed)
+        let editorHeightWithReference = editor.frame.height
+        tap(ghost, app: app)
+        XCTAssertEqual(ghost.value as? String, "1")
+        assertCopyingReferencePanel(app, visible: false)
+        XCTAssertTrue(app.keyboards.firstMatch.exists, "Bật Chữ mờ phải giữ bàn phím đang gõ")
+        waitUntil("Ẩn toàn bộ kinh mẫu phải dành thêm chiều cao thực cho editor") {
+            editor.frame.height > editorHeightWithReference + 1 && editor.isHittable
+        }
+        evidence("copy-ghost-keyboard-reference-hidden", app: app)
+        tap(ghost, app: app)
+        XCTAssertEqual(ghost.value as? String, "0")
+        assertCopyingReferencePanel(app, visible: true)
+        XCTAssertTrue(app.keyboards.firstMatch.exists, "Tắt Chữ mờ phải giữ bàn phím đang gõ")
+        waitUntil("Kinh mẫu phải khôi phục đúng tiêu đề đang chép mà không cần gõ phím tiếp", timeout: 20) {
+            self.referenceContainsUniqueText(reference, label: laterReferenceHeading) == true
+                && reference.frame.maxY <= keyboardToolbar.frame.minY + 1
+        }
         // Đóng bàn phím bằng accessory thật trước khi đọc AX value của contenteditable trên iOS.
         let done = app.toolbars.buttons.matching(NSPredicate(format: "label IN %@", ["Done", "Xong", "Hoàn tất"] as NSArray)).firstMatch
         XCTAssertTrue(done.waitForExistence(timeout: 5) && done.isHittable)
         done.tap()
         waitUntil("The native Done action must dismiss the keyboard") { !app.keyboards.firstMatch.exists }
-        // AX của iOS có thể kẹt khi TextView còn chứa các span chữ mờ chưa gõ.
-        // Đổi chế độ bằng UI thật; phần chữ đã gõ phải được giữ nguyên khi bỏ lớp chữ mờ.
-        tap(ghost, app: app)
+        // Đã trở lại chế độ thường bằng công tắc thật; đọc lại bản chép sau khi đóng bàn phím.
         XCTAssertEqual(ghost.value as? String, "0")
         let plainEditor = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         plainEditor.name = "copy-typed-text-after-disabling-ghost"
@@ -1461,6 +1537,8 @@ final class NativeExtendedGuestTests: NativeGuestUITestCase {
         add(plainEditor)
         // Mobile mặc định cuộn liên tục; không chạm nút mode đã ẩn theo UI mới.
         guard assertNativeCopyingContinuousDefault(app, phase: "copy-ghost") else { return }
+        XCTAssertEqual(copyingEditorDisplaySelection(app), displaySelection,
+                       "Bật/tắt Chữ mờ phải giữ lựa chọn font và cỡ chữ")
         waitUntil("The editor must retain the corrected Vietnamese heading and follow the reference across lines", timeout: 20) {
             // Default continuous cho phép đọc đúng editor bằng một snapshot scope hẹp.
             guard let snapshot = try? editor.snapshot(), snapshot.elementType == .textView,
@@ -1474,20 +1552,20 @@ final class NativeExtendedGuestTests: NativeGuestUITestCase {
     }
 
     @MainActor
-    private func referenceContainsUniqueWord(_ reference: XCUIElement, label: String) -> Bool? {
+    private func referenceContainsUniqueText(_ reference: XCUIElement, label: String) -> Bool? {
         guard let snapshot = try? reference.snapshot() else { return nil }
         var pending = snapshot.children
-        var wordFrame: CGRect?
+        var textFrame: CGRect?
         while let node = pending.popLast() {
             if node.elementType == .staticText && node.label == label {
-                guard wordFrame == nil else { return nil }
-                wordFrame = node.frame
+                guard textFrame == nil else { return nil }
+                textFrame = node.frame
             }
             pending.append(contentsOf: node.children)
         }
-        guard let wordFrame = wordFrame else { return nil }
-        // Đo vùng tham chiếu và đúng một từ trong cùng snapshot AX.
-        return snapshot.frame.contains(wordFrame)
+        guard let textFrame = textFrame else { return nil }
+        // Đo vùng tham chiếu và toàn bộ StaticText duy nhất trong cùng snapshot AX.
+        return snapshot.frame.contains(textFrame)
     }
 
     @MainActor
@@ -4183,8 +4261,8 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
 
     @MainActor
     private func openTOC(_ fixture: Fixture, current: Int, app: XCUIApplication) -> (dialog: XCUIElement, snapshot: XCUIElementSnapshot, rows: [TOCRow], header: CGRect)? {
-        // Use the same app-root scope as the Extended test after the guide-to-writing transition.
-        let trigger = app.buttons.matching(NSPredicate(format: "label == %@", "Mục lục"))
+        // WebKit exposes this aria-haspopup="dialog" control as Other in the native AX tree.
+        let trigger = app.otherElements.matching(NSPredicate(format: "label == %@", "Mục lục"))
         waitUntil("Nút Mục lục phải sẵn sàng sau khi mở màn chép", timeout: 20) {
             trigger.count == 1 && trigger.element.isEnabled
         }
@@ -4387,21 +4465,40 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
         guard editorQuery.count == 1 else { XCTFail("Phải có đúng editor thực trong WebView"); return }
         let editor = editorQuery.element
         XCTAssertEqual(ghost.value as? String, "0")
+        guard let displaySelection = captureCopyingDisplayBeforeGhost(app, phase: "copying-" + fixture.id + "-before-ghost") else { return }
+        assertCopyingReferencePanel(app, visible: true)
+        let editorHeightWithReference = editor.frame.height
         tapVisible(ghost, app: app)
         XCTAssertEqual(ghost.value as? String, "1")
+        assertCopyingReferencePanel(app, visible: false)
+        waitUntil("Ẩn kinh mẫu phải dành thêm vùng viết thực cho " + fixture.id) {
+            editor.frame.height > editorHeightWithReference + 1 && editor.isHittable
+        }
         tapVisible(editor, app: app)
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
-        editor.typeText(fixture.input)
+        editor.typeText(String(fixture.input.dropLast()))
         XCTAssertTrue(app.keyboards.firstMatch.exists)
         XCTAssertTrue(ghost.isEnabled)
         tapVisible(ghost, app: app)
         XCTAssertEqual(ghost.value as? String, "0")
+        assertCopyingReferencePanel(app, visible: true)
+        waitUntil("Tắt Chữ mờ phải trả lại đúng mục tham chiếu mà không gõ phím tiếp") {
+            self.counterMatches(0, fixture: fixture, app: app)
+        }
+        assertReference(fixture.firstAnchor, app: app)
         XCTAssertTrue(app.keyboards.firstMatch.exists, "Tắt chữ mờ khi đang gõ phải giữ bàn phím")
+        let keyboardEditorHeightWithReference = editor.frame.height
         XCTAssertTrue(ghost.isEnabled)
         tapVisible(ghost, app: app)
         XCTAssertTrue(ghost.isEnabled)
         XCTAssertEqual(ghost.value as? String, "1")
+        assertCopyingReferencePanel(app, visible: false)
         XCTAssertTrue(app.keyboards.firstMatch.exists, "Bật lại chữ mờ khi đang gõ phải giữ bàn phím")
+        waitUntil("Ẩn lại kinh mẫu phải giải phóng vùng viết khi bàn phím đang mở") {
+            editor.frame.height > keyboardEditorHeightWithReference + 1 && editor.isHittable
+        }
+        // The final real key must still append at the pre-toggle caret, not replace or restart the draft.
+        editor.typeText(String(fixture.input.suffix(1)))
         evidence("copying-" + fixture.id + "-ghost-keyboard", app: app)
         let doneQuery = app.toolbars.buttons.matching(NSPredicate(format: "label IN %@", ["Done", "Xong", "Hoàn tất"] as NSArray))
         guard let done = unique(doneQuery, fixture.id + "-keyboard-done", app: app) else { return }
@@ -4410,7 +4507,14 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
         waitUntil("Done thực phải đóng bàn phím") { !app.keyboards.firstMatch.exists }
         tapVisible(ghost, app: app)
         XCTAssertEqual(ghost.value as? String, "0")
+        assertCopyingReferencePanel(app, visible: true)
+        waitUntil("Đóng bàn phím và tắt Chữ mờ phải giữ nguyên mục tham chiếu") {
+            self.counterMatches(0, fixture: fixture, app: app)
+        }
+        assertReference(fixture.firstAnchor, app: app)
         guard assertNativeCopyingContinuousDefault(app, phase: "copying-" + fixture.id) else { return }
+        XCTAssertEqual(copyingEditorDisplaySelection(app), displaySelection,
+                       "Bật/tắt Chữ mờ phải giữ lựa chọn font và cỡ chữ của " + fixture.id)
         assertTyped(fixture.typed, editor: editor)
 
         guard let previous = unique(app.webViews.firstMatch.buttons.matching(NSPredicate(format: "label == %@", "Đoạn trước")),
