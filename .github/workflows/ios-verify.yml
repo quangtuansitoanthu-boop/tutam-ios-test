@@ -4,7 +4,7 @@ name: Diagnose native iOS copying accessibility
 permissions:
   contents: read
 concurrency:
-  group: ios-copying-ax-diagnostic-${{ github.ref }}
+  group: ios-copying-ax-runtime270-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   ios:
@@ -13,6 +13,7 @@ jobs:
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
       TUTAM_QA_SIMULATOR_SDK_VERSION: '27.2'
+      TUTAM_QA_SIMULATOR_RUNTIME_VERSION: '27.0'
       TUTAM_BUNDLE_SYNCED: '1'
       IOS_TEST_SUITE: ${{ matrix.suite }}
     steps:
@@ -103,14 +104,18 @@ jobs:
         import json, os
         data=json.load(open('build/release-evidence/simulator-devices.json'))
         sdk=os.environ['TUTAM_QA_SIMULATOR_SDK_VERSION']
-        runtime='com.apple.CoreSimulator.SimRuntime.iOS-'+sdk.replace('.', '-')
-        for device in data['devices'].get(runtime, []):
-            if device.get('isAvailable') and device['name'].startswith('iPhone'):
-                with open('build/release-evidence/simulator-selection.json','w') as evidence:
-                    json.dump({'sdkVersion':sdk,'runtime':runtime,'device':device['name'],'udid':device['udid']},evidence)
-                print(device['udid'])
-                raise SystemExit(0)
-        raise SystemExit(f'No available iPhone simulator matching the selected SDK {sdk}')
+        runtime_version=os.environ['TUTAM_QA_SIMULATOR_RUNTIME_VERSION']
+        runtime='com.apple.CoreSimulator.SimRuntime.iOS-'+runtime_version.replace('.', '-')
+        devices=[device for device in data['devices'].get(runtime, [])
+                 if device.get('isAvailable') and device.get('name')=='iPhone 18 Pro Max']
+        assert len(devices)==1, 'Require exactly one existing available iPhone 18 Pro Max on the requested runtime; no fallback'
+        device=devices[0]
+        assert sdk=='27.2', 'The compiler SDK must remain 27.2 for this controlled comparison'
+        assert runtime_version=='27.0' and runtime=='com.apple.CoreSimulator.SimRuntime.iOS-27-0', 'Unexpected comparison runtime'
+        assert device['name']=='iPhone 18 Pro Max' and device.get('isAvailable') is True, 'Unexpected selected device'
+        with open('build/release-evidence/simulator-selection.json','w') as evidence:
+            json.dump({'sdkVersion':sdk,'runtimeVersion':runtime_version,'runtime':runtime,'device':device['name'],'udid':device['udid']},evidence)
+        print(device['udid'])
         PY
         )
         echo "TUTAM_QA_SIMULATOR=$simulator_id" >> "$GITHUB_ENV"
@@ -441,7 +446,7 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ios-copying-ax-diagnostic-suite-${{ github.run_id }}-${{ matrix.suite }}
+        name: ios-copying-ax-runtime270-suite-${{ github.run_id }}-${{ matrix.suite }}
         path: build/release-evidence/
         retention-days: 3
         if-no-files-found: error
