@@ -4386,9 +4386,9 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
         let dialog = opened.dialog
         recordTOC(opened.rows, fixture: fixture)
         tapVisible(dialog.buttons.matching(NSPredicate(format: "label == %@", "Đóng")).element, app: app)
-        waitUntil("Đóng TOC phải trả tương tác và giữ counter mục đầu") {
-            self.counterMatches(0, fixture: fixture, app: app)
-        }
+        // tap() already waits for app idleness. Do not cancel an in-flight remote AX read with a nested waiter.
+        XCTAssertTrue(counterMatches(0, fixture: fixture, app: app),
+                      "Đóng TOC phải trả tương tác và giữ counter mục đầu")
         XCTAssertFalse(dialog.exists, "Mục lục phải đóng sau thao tác")
     }
 
@@ -4447,9 +4447,8 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
                 let choice = dialog.buttons.matching(NSPredicate(format: "label == %@", target.label)).element
                 guard choice.isEnabled && choice.isHittable else { XCTFail("Mục TOC hiện tại phải có hit point thực"); return false }
                 choice.tap()
-                waitUntil("Chọn mục TOC phải đóng dialog và đổi đúng counter") {
-                    self.counterMatches(index, fixture: fixture, app: app)
-                }
+                XCTAssertTrue(counterMatches(index, fixture: fixture, app: app),
+                              "Chọn mục TOC phải đóng dialog và đổi đúng counter")
                 XCTAssertFalse(dialog.exists, "Mục lục phải đóng sau thao tác")
                 return true
             }

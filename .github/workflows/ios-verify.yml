@@ -1,10 +1,10 @@
-name: Diagnose native iOS copying Smoke snapshot
+name: Diagnose native iOS copying counter reads
 'on':
   workflow_dispatch: {}
 permissions:
   contents: read
 concurrency:
-  group: ios-copying-smoke-snapshot-${{ github.ref }}
+  group: ios-copying-counter-read-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   ios:
@@ -142,7 +142,7 @@ jobs:
         node --input-type=module <<'JS'
         import fs from 'node:fs'; import {createHash} from 'node:crypto';
         const sha=b=>createHash('sha256').update(b).digest('hex');
-        if(sha(fs.readFileSync('ios/App/AppUITests/NativeGuestSmokeTests.swift'))!=='f0a0284f6b4e7d7e81ed449a06c07304f22d0731c0173a488849e00c2ba6bcb1')throw Error('UI test source changed');
+        if(sha(fs.readFileSync('ios/App/AppUITests/NativeGuestSmokeTests.swift'))!=='de4cc5359d3e2d0bd4cee243bd1819b769cd76d5e29db4d423181f9dc1119838')throw Error('UI test source changed');
         JS
         # Compile before starting Simulator so its first boot cannot compete with the cold build.
         sysctl hw.ncpu hw.memsize
@@ -168,7 +168,7 @@ jobs:
         const raw=fs.readFileSync(path.join(root,'mobile-assets-manifest.json'));
         if(sha(raw)!=='d29bb5800243a494a54010a5a2ca58fe719496304171632523b158bf91d750fe')throw Error('Simulator bundle differs from frozen release');
         for(const file of JSON.parse(raw).files){const data=fs.readFileSync(path.join(root,file.path));if(data.length!==file.bytes||sha(data)!==file.sha256)throw Error(file.path);}
-        fs.writeFileSync('build/release-evidence/simulator-assets-proof.json',JSON.stringify({manifestSHA256:sha(raw),assets:JSON.parse(raw).files.length,testSourceSHA256:'f0a0284f6b4e7d7e81ed449a06c07304f22d0731c0173a488849e00c2ba6bcb1',commit:process.env.GITHUB_SHA,pass:true},null,2));
+        fs.writeFileSync('build/release-evidence/simulator-assets-proof.json',JSON.stringify({manifestSHA256:sha(raw),assets:JSON.parse(raw).files.length,testSourceSHA256:'de4cc5359d3e2d0bd4cee243bd1819b769cd76d5e29db4d423181f9dc1119838',commit:process.env.GITHUB_SHA,pass:true},null,2));
         JS
     - name: Boot the selected iPhone after native build
       timeout-minutes: 8
@@ -187,7 +187,10 @@ jobs:
         app='build/ios-simulator/Build/Products/Debug-iphonesimulator/App.app'
         suite="$IOS_TEST_SUITE"
         export IOS_TEST_SUITE="$suite"
-        test "$suite" = copying-smoke || exit 1
+        case "$suite" in
+          copying-phap-hoa|copying-lang-nghiem) ;;
+          *) exit 1 ;;
+        esac
         setup_status=0
         if xcrun simctl get_app_container "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam data >/dev/null 2>&1; then
           xcrun simctl uninstall "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam
@@ -328,7 +331,8 @@ jobs:
         suite=os.environ['IOS_TEST_SUITE']; out=pathlib.Path('build/release-evidence'); errors=[]
         try:
             row=json.loads((out/(suite+'-execution.json')).read_text())
-            if suite!='copying-smoke' or row.get('suite')!=suite or row.get('testSelector')!='-only-testing:AppUITests/NativeExtendedGuestTests/testNativeScriptureCopyingReferenceAndGhost': errors.append('Wrong diagnostic suite or test selector')
+            selectors={'copying-phap-hoa':'-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingPhapHoaReferenceTOCAndTypedGhost','copying-lang-nghiem':'-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingLangNghiemReferenceTOCAndTypedGhost'}
+            if suite not in selectors or row.get('suite')!=suite or row.get('testSelector')!=selectors.get(suite): errors.append('Wrong diagnostic suite or test selector')
             for key in ['setupExitCode','testExitCode','summaryExitCode','persistenceExitCode']:
                 if row.get(key)!=0: errors.append(key+'='+str(row.get(key)))
             data=json.loads((out/(suite+'-summary.json')).read_text()); expected=1
@@ -441,14 +445,15 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ios-copying-smoke-snapshot-suite-${{ github.run_id }}-${{ matrix.suite }}
+        name: ios-copying-counter-read-suite-${{ github.run_id }}-${{ matrix.suite }}
         path: build/release-evidence/
         retention-days: 3
         if-no-files-found: error
     name: iOS copying (${{ matrix.suite }})
     strategy:
       fail-fast: false
-      max-parallel: 1
+      max-parallel: 2
       matrix:
         suite:
-        - copying-smoke
+        - copying-phap-hoa
+        - copying-lang-nghiem
