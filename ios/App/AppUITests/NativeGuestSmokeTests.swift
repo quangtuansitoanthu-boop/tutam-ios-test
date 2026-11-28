@@ -4257,9 +4257,20 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
     @MainActor
     private func counterMatches(_ index: Int, fixture: Fixture, app: XCUIApplication) -> Bool {
         let expected = counter(index, fixture: fixture)
-        // output có thể có cả node cha/value và StaticText con. Chỉ đọc chuỗi chính xác, không dùng làm target chạm.
-        return app.webViews.firstMatch.descendants(matching: .any)
-            .matching(NSPredicate(format: "label == %@ OR value == %@", expected, expected)).count > 0
+        // Read modal absence and the exact counter from one AX snapshot, within one predicate deadline.
+        guard let snapshot = try? app.webViews.firstMatch.snapshot() else { return false }
+        var pending = [snapshot]
+        var foundCounter = false
+        var foundContentsDialog = false
+        while let node = pending.popLast() {
+            if node.label == expected || node.value as? String == expected { foundCounter = true }
+            if node.elementType == .other && node.label.hasPrefix("Mục lục kinh mẫu") &&
+                (node.label.hasSuffix("web dialog") || node.label.hasSuffix("hộp thoại web")) {
+                foundContentsDialog = true
+            }
+            pending.append(contentsOf: node.children)
+        }
+        return foundCounter && !foundContentsDialog
     }
 
     @MainActor
@@ -4370,7 +4381,7 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
         recordTOC(opened.rows, fixture: fixture)
         tapVisible(dialog.buttons.matching(NSPredicate(format: "label == %@", "Đóng")).element, app: app)
         waitUntil("Đóng TOC phải trả tương tác và giữ counter mục đầu") {
-            !dialog.exists && self.counterMatches(0, fixture: fixture, app: app)
+            self.counterMatches(0, fixture: fixture, app: app)
         }
     }
 
@@ -4430,7 +4441,7 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
                 guard choice.isEnabled && choice.isHittable else { XCTFail("Mục TOC hiện tại phải có hit point thực"); return false }
                 choice.tap()
                 waitUntil("Chọn mục TOC phải đóng dialog và đổi đúng counter") {
-                    !dialog.exists && self.counterMatches(index, fixture: fixture, app: app)
+                    self.counterMatches(index, fixture: fixture, app: app)
                 }
                 return true
             }
