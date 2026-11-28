@@ -1491,12 +1491,30 @@ final class NativeExtendedGuestTests: NativeGuestUITestCase {
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
         let keyboardToolbar = app.toolbars.firstMatch
         waitUntil("Keyboard panning must keep the header anchored and the writing/reference controls above its toolbar", timeout: 20) {
-            header.exists && self.insideViewport(header, app: app)
-                && header.frame.minY <= headerTopBeforeKeyboard + 2
-                && reference.exists && keyboardToolbar.exists
-                && reference.frame.maxY <= keyboardToolbar.frame.minY + 1
-                && editor.exists && editor.isHittable
+            // One native snapshot keeps the geometry checks within the same layout and waiter budget.
+            guard let snapshot = try? app.snapshot() else { return false }
+            var pending = snapshot.children
+            var headers: [XCUIElementSnapshot] = []
+            var references: [XCUIElementSnapshot] = []
+            var editors: [XCUIElementSnapshot] = []
+            var toolbars: [XCUIElementSnapshot] = []
+            while let node = pending.popLast() {
+                if node.elementType == .button && node.label == "Đổi kinh hoặc phẩm" { headers.append(node) }
+                if node.elementType == .other && node.label.hasPrefix("Nội dung kinh mẫu") { references.append(node) }
+                if node.elementType == .textView && node.label == "Tự gõ bản chép của bạn" { editors.append(node) }
+                if node.elementType == .toolbar { toolbars.append(node) }
+                pending.append(contentsOf: node.children)
+            }
+            guard headers.count == 1, references.count == 1, editors.count == 1, toolbars.count == 1 else { return false }
+            let headerFrame = headers[0].frame, editorFrame = editors[0].frame
+            return headers[0].isEnabled && headerFrame.width > 0 && headerFrame.height > 0
+                && snapshot.frame.contains(headerFrame) && headerFrame.minY <= headerTopBeforeKeyboard + 2
+                && references[0].frame.maxY <= toolbars[0].frame.minY + 1
+                && editors[0].isEnabled && editorFrame.width > 0 && editorFrame.height > 0
+                && snapshot.frame.intersects(editorFrame)
         }
+        XCTAssertTrue(header.isHittable && editor.isHittable,
+                      "The actual header and editor must remain hittable above the native keyboard")
         XCTAssertTrue(reference.exists)
         XCTAssertEqual(referenceContainsUniqueText(reference, label: laterReferenceHeading), false, "The later heading must start outside the reference viewport")
         evidence("copy-ghost-keyboard-before-typing", app: app)
