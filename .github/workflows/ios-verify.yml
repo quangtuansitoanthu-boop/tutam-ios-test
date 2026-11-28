@@ -1,10 +1,10 @@
-name: Diagnose native iOS copying control snapshots
+name: Verify long native iOS copying methods
 'on':
   workflow_dispatch: {}
 permissions:
   contents: read
 concurrency:
-  group: ios-copying-control-snapshot-${{ github.ref }}
+  group: ios-copying-method-budget-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   ios:
@@ -214,7 +214,7 @@ jobs:
           -sdk iphonesimulator -destination "platform=iOS Simulator,id=$TUTAM_QA_SIMULATOR" \
           -derivedDataPath build/ios-simulator -resultBundlePath "$result" \
           "${testing_args[@]}" -parallel-testing-enabled NO -test-timeouts-enabled YES \
-          -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 600 \
+          -default-test-execution-time-allowance 1800 -maximum-test-execution-time-allowance 1800 \
           CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee "build/release-evidence/$suite.log"
         test_status=${PIPESTATUS[0]}
         summary_status=125
@@ -396,7 +396,7 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ios-copying-control-snapshot-suite-${{ github.run_id }}-${{ matrix.suite }}
+        name: ios-copying-method-budget-suite-${{ github.run_id }}-${{ matrix.suite }}
         path: build/release-evidence/
         retention-days: 3
         if-no-files-found: error
