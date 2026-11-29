@@ -2710,8 +2710,105 @@ final class NativePersonalReminderTests: NativeGuestUITestCase {
 
 final class NativeCrystalDivinationTests: NativeGuestUITestCase {
     @MainActor
+    private func crystalReveal(_ element: XCUIElement, app: XCUIApplication) {
+        deferStartupNotificationPrompt(app)
+        // WKWebView có thể chưa đưa control ngoài màn hình vào AX; phải tìm bằng cuộn trước khi kết luận thiếu.
+        var viewport = app.frame
+        let dialog = app.otherElements.matching(NSPredicate(format: "label ENDSWITH %@ OR label ENDSWITH %@", "hộp thoại web", "web dialog")).firstMatch
+        if dialog.exists {
+            // aria-modal ẩn cây AX phía sau; chỉ dùng khung dialog, không truy vấn footer nền.
+            viewport = viewport.intersection(dialog.frame)
+        } else {
+            let navigation = app.otherElements.matching(NSPredicate(format: "label BEGINSWITH %@ OR label BEGINSWITH %@", "Điều hướng nhanh", "Quick navigation")).firstMatch
+            if navigation.exists {
+                let frame = navigation.frame
+                if frame.width > 0 && frame.minY > viewport.midY && frame.minY < viewport.maxY {
+                    // WebKit có thể báo hittable cho nội dung nằm dưới thanh điều hướng fixed.
+                    viewport.size.height = frame.minY - viewport.minY
+                }
+            }
+        }
+        let keyboard = app.keyboards.firstMatch
+        if keyboard.exists {
+            let frame = keyboard.frame
+            if frame.width > 0 && frame.minY > viewport.minY {
+                viewport.size.height = min(viewport.maxY, frame.minY) - viewport.minY
+                let toolbar = app.toolbars.firstMatch
+                if toolbar.exists {
+                    let bar = toolbar.frame
+                    if bar.height > 0 && bar.minY > viewport.minY && bar.maxY <= frame.minY {
+                        viewport.size.height = min(viewport.maxY, bar.minY) - viewport.minY
+                    }
+                }
+            }
+        }
+        var gestureTrace: [String] = []
+        defer {
+            if !gestureTrace.isEmpty {
+                let trace = XCTAttachment(string: gestureTrace.joined(separator: "\n"))
+                trace.name = "crystal-bounded-reveal-gesture-frames"
+                trace.lifetime = .keepAlways
+                add(trace)
+            }
+        }
+        func dragContent(up: Bool, attempt: Int) -> Bool {
+            let appFrame = app.frame
+            let webFrame = app.webViews.firstMatch.frame
+            var content = viewport.intersection(appFrame).intersection(webFrame)
+            var headerFrame = CGRect.zero
+            if dialog.exists {
+                content = content.intersection(dialog.frame)
+            } else {
+                // Tên app giữ nguyên ở VI/EN; hậu tố role do WebKit dịch.
+                let header = app.otherElements.matching(NSPredicate(format: "label BEGINSWITH %@", "Tu Tập Phật Pháp,")).firstMatch
+                if header.exists {
+                    headerFrame = header.frame
+                    if headerFrame.width > 0 && headerFrame.minY <= content.minY &&
+                        headerFrame.maxY > content.minY && headerFrame.maxY < content.maxY {
+                        let bottom = content.maxY
+                        content.origin.y = headerFrame.maxY
+                        content.size.height = bottom - content.minY
+                    }
+                }
+            }
+            guard !content.isNull && content.width > 0 && content.height > 0 else {
+                gestureTrace.append("attempt=\(attempt); direction=\(up ? "up" : "down"); app=\(appFrame); web=\(webFrame); viewport=\(viewport); content=\(content); no safe intersection")
+                XCTFail("The scroll gesture needs a visible WebView intersection")
+                return false
+            }
+            let safe = content.insetBy(dx: min(44, content.width / 4), dy: min(44, content.height / 4))
+            let upper = CGPoint(x: safe.midX, y: safe.minY + safe.height * 0.2)
+            let lower = CGPoint(x: safe.midX, y: safe.minY + safe.height * 0.8)
+            let from = up ? lower : upper
+            let to = up ? upper : lower
+            gestureTrace.append("attempt=\(attempt); direction=\(up ? "up" : "down"); app=\(appFrame); web=\(webFrame); viewport=\(viewport); header=\(headerFrame); content=\(content); safe=\(safe); from=\(from); to=\(to)")
+            XCTAssertTrue(content.contains(from) && content.contains(to), "Both drag endpoints must stay inside visible content")
+            let origin = app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0))
+            let start = origin.withOffset(CGVector(dx: from.x - appFrame.minX, dy: from.y - appFrame.minY))
+            let end = origin.withOffset(CGVector(dx: to.x - appFrame.minX, dy: to.y - appFrame.minY))
+            start.press(forDuration: 0.1, thenDragTo: end)
+            return true
+        }
+        for attempt in 0..<14 {
+            deferStartupNotificationPrompt(app)
+            if element.exists {
+                let frame = element.frame
+                if frame.width > 0 && frame.height > 0 {
+                    if viewport.contains(frame) && element.isHittable { return }
+                    if !dragContent(up: frame.midY >= viewport.midY, attempt: attempt) { break }
+                    continue
+                }
+            }
+            if !dragContent(up: attempt < 7, attempt: attempt) { break }
+        }
+        evidence("unreachable-control", app: app)
+        XCTAssertTrue(element.exists, "Expected actual native accessibility control after bounded scroll search")
+        XCTAssertTrue(insideViewport(element, viewport: viewport), "Control must be visible and reachable inside the native viewport")
+    }
+
+    @MainActor
     private func crystalControl(_ query: XCUIElementQuery, phase: String, app: XCUIApplication) -> XCUIElement? {
-        reveal(query.firstMatch, app: app)
+        crystalReveal(query.firstMatch, app: app)
         let controls = query.allElementsBoundByAccessibilityElement
         guard controls.count == 1, let snapshot = try? controls[0].snapshot() else {
             evidence("crystal-ambiguous-" + phase, app: app)
@@ -2741,7 +2838,9 @@ final class NativeCrystalDivinationTests: NativeGuestUITestCase {
     @MainActor
     func testNativeCrystalFirstCastingActionsAndBundledAudio() {
         let app = launchGuest(startupPromptTimeout: 45)
+        deferStartupNotificationPrompt(app)
         navigate("Tu tập", app: app, captureNavigationEvidence: false)
+        deferStartupNotificationPrompt(app)
         guard let quan = crystalControl(crystalLink("Quan Âm Linh Xăm", app: app), phase: "quan-link", app: app) else { return }
         quan.tap()
         let shake = app.buttons.matching(NSPredicate(format: "label == %@", "Thành tâm lắc ống tre"))
@@ -2769,22 +2868,32 @@ final class NativeCrystalDivinationTests: NativeGuestUITestCase {
 
         guard let moc = crystalControl(crystalLink("Mộc Luân Chiêm Sát", app: app), phase: "moc-link", app: app) else { return }
         moc.tap()
-        let confirmation = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Tôi xác nhận đã hành lễ, cúng dường, tác bạch"))
-        reveal(confirmation.firstMatch, app: app)
-        XCTAssertTrue(confirmation.firstMatch.exists)
-        // WebKit may expose an unnamed checkbox beside its full visible label, or a labelled Switch.
-        let checkable = (app.checkBoxes.allElementsBoundByAccessibilityElement + app.switches.allElementsBoundByAccessibilityElement)
-            .filter { self.checked($0) != nil }
-        guard checkable.count == 1 else {
+        deferStartupNotificationPrompt(app)
+        let confirmationLabel = "Tôi xác nhận đã hành lễ, cúng dường, tác bạch, xưng niệm 1.000 câu và đọc lời thỉnh nguyện."
+        let labels = app.staticTexts.matching(NSPredicate(format: "label == %@", confirmationLabel))
+        crystalReveal(labels.firstMatch, app: app)
+        let label = labels.allElementsBoundByAccessibilityElement
+        let switches = app.switches.matching(NSPredicate(format: "label == %@", confirmationLabel)).allElementsBoundByAccessibilityElement
+        guard label.count == 1, switches.count == 1,
+              let labelSnapshot = try? label[0].snapshot(), let switchSnapshot = try? switches[0].snapshot() else {
             evidence("crystal-moc-confirmation-ambiguous", app: app)
-            XCTFail("The ritual confirmation must expose one real checked-state control")
+            XCTFail("The actual ritual Switch and its associated visible StaticText must each be unique")
             return
         }
-        XCTAssertEqual(checked(checkable[0]), false)
-        XCTAssertTrue(checkable[0].isEnabled && checkable[0].isHittable)
-        checkable[0].tap()
-        XCTAssertEqual(checked(checkable[0]), true)
+        XCTAssertEqual(labelSnapshot.elementType, .staticText)
+        XCTAssertEqual(switchSnapshot.elementType, .switch)
+        XCTAssertEqual(labelSnapshot.label, switchSnapshot.label)
+        XCTAssertGreaterThanOrEqual(switchSnapshot.frame.width, 44)
+        XCTAssertGreaterThanOrEqual(switchSnapshot.frame.height, 44)
+        XCTAssertTrue(app.frame.contains(switchSnapshot.frame) && switchSnapshot.frame.contains(labelSnapshot.frame))
+        XCTAssertTrue(labelSnapshot.frame.width > 0 && labelSnapshot.frame.height > 0 && app.frame.contains(labelSnapshot.frame))
+        XCTAssertEqual(checked(switches[0]), false)
+        XCTAssertTrue(switchSnapshot.isEnabled && label[0].isHittable)
+        // Native AX reports an invalid activation point for this Switch; tap its observed, associated HTML label.
+        label[0].tap()
+        XCTAssertEqual(checked(switches[0]), true)
         let enter = app.buttons.matching(NSPredicate(format: "label == %@", "Xác nhận xong — Vào gieo Mộc Luân →"))
+        XCTAssertTrue(enter.firstMatch.isEnabled, "The real label tap must enable Enter before proceeding")
         guard let enterButton = crystalControl(enter, phase: "moc-enter-roll", app: app) else { return }
         enterButton.tap()
         let firstRoll = app.buttons.matching(NSPredicate(format: "label == %@", "Gieo 6 Mộc Luân (Lần 1 / 3)"))
@@ -2797,7 +2906,7 @@ final class NativeCrystalDivinationTests: NativeGuestUITestCase {
         guard crystalControl(secondRoll, phase: "moc-first-roll-settled", app: app) != nil else { return }
         for index in 1...6 {
             let row = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Luân \(index)"))
-            reveal(row.firstMatch, app: app)
+            crystalReveal(row.firstMatch, app: app)
             XCTAssertEqual(row.allElementsBoundByAccessibilityElement.count, 1, "Each actual crystal block needs its own visible label")
             XCTAssertTrue(app.frame.contains(row.firstMatch.frame))
         }
@@ -2814,11 +2923,16 @@ final class NativeCrystalDivinationTests: NativeGuestUITestCase {
     func testNativeCrystalCardsBioDreamLightDarkAndBack() {
         let app = launchGuest(startupPromptTimeout: 45)
         for (choice, theme) in [("Tối", "dark"), ("Trắng", "light")] {
+            deferStartupNotificationPrompt(app)
             openSettings(app, captureNavigationEvidence: false)
+            deferStartupNotificationPrompt(app)
             openAppearance(app)
+            deferStartupNotificationPrompt(app)
             tap(labelledToggle(choice, app: app), app: app)
             XCTAssertEqual(checked(labelledToggle(choice, app: app)), true)
+            deferStartupNotificationPrompt(app)
             navigate("Tu tập", app: app, captureNavigationEvidence: false)
+            deferStartupNotificationPrompt(app)
             for title in ["Quan Âm Linh Xăm", "Mộc Luân Chiêm Sát", "Nhịp Sinh Học", "Giải Mộng"] {
                 guard crystalControl(crystalLink(title, app: app), phase: "card-" + theme + "-" + title, app: app) != nil else { return }
             }
@@ -2828,7 +2942,7 @@ final class NativeCrystalDivinationTests: NativeGuestUITestCase {
             XCTAssertTrue(app.staticTexts["NHỊP SINH HỌC"].firstMatch.waitForExistence(timeout: 20))
             guard crystalControl(app.textFields.matching(NSPredicate(format: "label == %@", "Ngày sinh (Dương lịch)")), phase: "bio-birth-field-" + theme, app: app) != nil else { return }
             let empty = app.staticTexts["Chọn ngày sinh để xem các chu kỳ của bạn."].firstMatch
-            reveal(empty, app: app)
+            crystalReveal(empty, app: app)
             XCTAssertTrue(empty.exists && app.frame.contains(empty.frame))
             evidence("crystal-bio-empty-readonly-" + theme, app: app)
             crystalBack(until: crystalLink("Giải Mộng", app: app), phase: "bio-exit-" + theme, app: app)
