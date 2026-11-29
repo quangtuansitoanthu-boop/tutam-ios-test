@@ -493,6 +493,70 @@ class TuTapBridgeViewController: CAPBridgeViewController {
           window.addEventListener('focus', (event) => { if (event.target === window) logLifecycle('focus'); }, { passive: true });
           window.addEventListener('blur', (event) => { if (event.target === window) logLifecycle('blur'); }, { passive: true });
           const context = () => ({ path: location.pathname, readyState: document.readyState, time: performance.now(), activeTag: document.activeElement?.tagName || null, activeSelect: document.activeElement instanceof HTMLSelectElement });
+          const divinationAudioRoutes = new Set(['/tu-tap/quan-am-linh-xam', '/tu-tap/moc-luan-chiem-sat']);
+          let divinationAudioInstalled = false;
+          const installDivinationAudioObserver = (gesture) => {
+            if (divinationAudioInstalled || !gesture.isTrusted || document.readyState !== 'complete'
+              || !divinationAudioRoutes.has(location.pathname) || typeof HTMLMediaElement !== 'function') return;
+            const prototype = HTMLMediaElement.prototype;
+            const originalPlay = prototype.play;
+            if (typeof originalPlay !== 'function') return;
+            const files = new Map([
+              ['/assets/audio/divination/divination-shake.wav', ['shake', '/tu-tap/quan-am-linh-xam']],
+              ['/assets/audio/divination/divination-coins.wav', ['coins', '/tu-tap/quan-am-linh-xam']],
+              ['/assets/audio/divination/divination-moc.wav', ['moc', '/tu-tap/moc-luan-chiem-sat']],
+            ]);
+            const observed = new WeakSet();
+            let active = true, mediaCount = 0, samples = 0;
+            const finite = (value) => Number.isFinite(value) && value >= 0 ? value : null;
+            const observedPlay = function(...args) {
+              try {
+                const url = new URL(this.currentSrc || this.src, location.protocol + '//' + location.host + '/');
+                const owner = files.get(url.pathname);
+                if (active && mediaCount < 6 && !observed.has(this) && owner && owner[1] === location.pathname
+                  && ['capacitor:', 'https:', 'http:'].includes(url.protocol)
+                  && url.protocol === location.protocol && url.host === location.host
+                  && !url.username && !url.password && !url.search && !url.hash) {
+                  observed.add(this); mediaCount++;
+                  const media = this;
+                  let progressSamples = 0;
+                  const phases = new Set();
+                  const capture = (event) => {
+                    try {
+                      if (!active || !event.isTrusted || samples >= 48 || location.pathname !== owner[1]) return;
+                      if (event.type === 'timeupdate') {
+                        if (progressSamples >= 4) return;
+                        progressSamples++;
+                      } else {
+                        if (phases.has(event.type)) return;
+                        phases.add(event.type);
+                      }
+                      // Four progress samples plus four distinct phases reserve room for a later real error.
+                      samples++;
+                      // Only real media events and public numeric state; never URL, text, metadata or play-call counts.
+                      log({ type: 'divination-audio', cue: owner[0], phase: event.type, trusted: true,
+                        time: performance.now(), epochMilliseconds: Date.now(), mediaReadyState: media.readyState,
+                        paused: media.paused === true, muted: media.muted === true, volume: finite(media.volume),
+                        currentTime: finite(media.currentTime), duration: finite(media.duration),
+                        errorCode: media.error?.code || 0 });
+                    } catch {}
+                  };
+                  for (const type of ['playing', 'timeupdate', 'pause', 'ended', 'error']) media.addEventListener(type, capture, { passive: true });
+                }
+              } catch {}
+              // Delegate synchronously with the original receiver, arguments, return promise and thrown errors.
+              return Reflect.apply(originalPlay, this, args);
+            };
+            try { prototype.play = observedPlay; } catch { return; }
+            if (prototype.play !== observedPlay) return;
+            divinationAudioInstalled = true;
+            window.removeEventListener('click', installDivinationAudioObserver, true);
+            window.addEventListener('pagehide', () => {
+              active = false;
+              if (prototype.play === observedPlay) prototype.play = originalPlay;
+            }, { once: true, passive: true });
+          };
+          window.addEventListener('click', installDivinationAudioObserver, { capture: true, passive: true });
           const describe = (event) => {
             const origin = event.target instanceof Element ? event.target : event.target?.parentElement;
             const target = origin?.closest('a,button,select,input');

@@ -31,6 +31,114 @@ const start = source.indexOf('          const libraryInputTokens = new WeakMap()
 const end = source.indexOf("          for (const type of ['pointermove', 'touchmove']) {", start);
 const helper = start < 0 || end < 0 ? '' : source.slice(start, end);
 
+function divinationMediaHarness() {
+  const from = source.indexOf('          const divinationAudioRoutes = new Set(');
+  const to = source.indexOf('          const describe = (event) => {', from);
+  const script = from < 0 || to < 0 ? '' : source.slice(from, to);
+  const records: Array<Record<string, unknown>> = [];
+  const listeners = new Map<string, { callback: (event: { isTrusted: boolean }) => void; options: unknown }>();
+  const calls: Array<{ owner: unknown; args: unknown[] }> = [];
+  const promise = Promise.resolve('native result');
+  let nativeError: Error | undefined;
+  class Media {
+    src = 'capacitor://localhost/assets/audio/divination/divination-shake.wav';
+    currentSrc = '';
+    readyState = 4; paused = false; muted = false; volume = 0.65; currentTime = 0; duration = 2.225;
+    error: { code: number } | null = null;
+    events = new Map<string, { callback: (event: { type: string; isTrusted: boolean }) => void; options: unknown }>();
+    play(...args: unknown[]) { calls.push({ owner: this, args }); if (nativeError) throw nativeError; return promise; }
+    addEventListener(type: string, callback: (event: { type: string; isTrusted: boolean }) => void, options: unknown) { this.events.set(type, { callback, options }); }
+    emit(type: string, isTrusted = true) { this.events.get(type)?.callback({ type, isTrusted }); }
+  }
+  const originalPlay = Media.prototype.play;
+  const location = { pathname: '/tu-tap/quan-am-linh-xam', protocol: 'capacitor:', host: 'localhost' };
+  for (const field of ['href', 'search', 'hash']) Object.defineProperty(location, field, { get() { throw new Error('PRIVATE location read'); } });
+  const document = { readyState: 'complete' };
+  runInNewContext(script, {
+    HTMLMediaElement: Media, URL, location, document,
+    window: {
+      addEventListener: (type: string, callback: (event: { isTrusted: boolean }) => void, options: unknown) => listeners.set(type, { callback, options }),
+      removeEventListener: (type: string) => listeners.delete(type),
+    },
+    performance: { now: () => 1234 },
+    log: (detail: Record<string, unknown>) => records.push(JSON.parse(JSON.stringify(detail))),
+  });
+  return { records, listeners, calls, promise, Media, originalPlay, location, document, throwNative: (error: Error) => { nativeError = error; } };
+}
+
+it('observes divination only after a trusted ready route gesture and preserves the synchronous native play call and promise', () => {
+  const view = divinationMediaHarness();
+  const gesture = view.listeners.get('click');
+  expect(gesture).toBeDefined();
+  expect(gesture!.options).toEqual({ capture: true, passive: true });
+  gesture!.callback({ isTrusted: false });
+  expect(view.Media.prototype.play).toBe(view.originalPlay);
+  view.location.pathname = '/tu-tap/chep-kinh'; gesture!.callback({ isTrusted: true });
+  expect(view.Media.prototype.play).toBe(view.originalPlay);
+  view.location.pathname = '/tu-tap/quan-am-linh-xam'; view.document.readyState = 'loading'; gesture!.callback({ isTrusted: true });
+  expect(view.Media.prototype.play).toBe(view.originalPlay);
+  view.document.readyState = 'complete'; gesture!.callback({ isTrusted: true });
+  expect(view.calls).toEqual([]);
+  const media = new view.Media();
+  expect(media.play('same argument', 7)).toBe(view.promise);
+  expect(view.calls).toEqual([{ owner: media, args: ['same argument', 7] }]);
+  expect(view.records).toEqual([]); // Calling play is not playback evidence.
+  media.emit('playing', false);
+  expect(view.records).toEqual([]);
+  media.emit('playing'); media.currentTime = 0.25; media.emit('timeupdate');
+  expect(view.records[0]).toMatchObject({ type: 'divination-audio', cue: 'shake', phase: 'playing', trusted: true, mediaReadyState: 4, paused: false, muted: false, volume: 0.65, currentTime: 0, errorCode: 0 });
+  expect(view.records[1]).toMatchObject({ phase: 'timeupdate', currentTime: 0.25 });
+  expect([...media.events.values()].every(entry => JSON.stringify(entry.options) === JSON.stringify({ passive: true }))).toBe(true);
+  const originalError = new Error('PRIVATE native rejection'); view.throwNative(originalError);
+  let caught: unknown;
+  try { media.play('throws synchronously'); } catch (error) { caught = error; }
+  expect(caught).toBe(originalError);
+  expect(JSON.stringify(view.records)).not.toContain('PRIVATE');
+});
+
+it('allowlists local divination files and route ownership, bounds real event records and never serializes private fields or URLs', () => {
+  const view = divinationMediaHarness(); view.listeners.get('click')!.callback({ isTrusted: true });
+  for (const src of ['https://other.test/assets/audio/divination/divination-shake.wav',
+    'capacitor://other/assets/audio/divination/divination-shake.wav',
+    'capacitor://user:PRIVATE@localhost/assets/audio/divination/divination-shake.wav',
+    'capacitor://localhost/assets/audio/divination/divination-shake.wav?PRIVATE=secret',
+    'capacitor://localhost/assets/audio/divination/divination-shake.wav#PRIVATE',
+    'capacitor://localhost/assets/audio/PRIVATE.wav',
+    'capacitor://localhost/assets/audio/divination/divination-moc.wav']) {
+    const media = new view.Media(); media.src = src; media.play(); media.emit('playing');
+    expect(media.events.size).toBe(0);
+  }
+  for (const field of ['title', 'textContent', 'innerText', 'dataset']) Object.defineProperty(view.Media.prototype, field, { get() { throw new Error('PRIVATE media field read'); } });
+  for (let index = 0; index < 7; index++) {
+    const media = new view.Media(); media.currentTime = 0.5; media.play();
+    for (let count = 0; count < 20; count++) media.emit('timeupdate');
+    media.emit('playing'); media.emit('pause'); media.emit('ended'); media.error = { code: 3 }; media.emit('error');
+  }
+  expect(view.records).toHaveLength(48);
+  expect(view.records.filter(record => record.phase === 'error' && record.errorCode === 3)).toHaveLength(6);
+  expect(Object.keys(view.records[0]).sort()).toEqual(['type', 'cue', 'phase', 'trusted', 'time', 'epochMilliseconds', 'mediaReadyState', 'paused', 'muted', 'volume', 'currentTime', 'duration', 'errorCode'].sort());
+  for (const record of view.records) expect(Buffer.byteLength(JSON.stringify(record))).toBeLessThanOrEqual(4096);
+  expect(JSON.stringify(view.records)).not.toMatch(/PRIVATE|capacitor:|localhost|\/assets\//u);
+  expect(view.calls).toHaveLength(14); // The observer never suppresses a caller's native play.
+});
+
+it('records only actual owned media errors and stops observing on pagehide without changing later playback', () => {
+  const view = divinationMediaHarness(); view.location.pathname = '/tu-tap/moc-luan-chiem-sat';
+  view.listeners.get('click')!.callback({ isTrusted: true });
+  const media = new view.Media(); media.src = 'capacitor://localhost/assets/audio/divination/divination-moc.wav';
+  expect(media.play()).toBe(view.promise);
+  media.error = { code: 3 }; media.emit('error');
+  expect(view.records[0]).toMatchObject({ cue: 'moc', phase: 'error', trusted: true, errorCode: 3 });
+  view.location.pathname = '/ca-nhan'; media.emit('playing');
+  expect(view.records).toHaveLength(1);
+  view.listeners.get('pagehide')!.callback({ isTrusted: true });
+  expect(view.Media.prototype.play).toBe(view.originalPlay);
+  view.location.pathname = '/tu-tap/moc-luan-chiem-sat'; media.emit('playing');
+  expect(view.records).toHaveLength(1);
+  expect(media.play()).toBe(view.promise);
+  expect(view.calls).toHaveLength(2);
+});
+
 it('samples only the exact library search control, preserves node identity and never reads private fields', () => {
   expect(helper).not.toBe('');
   const records: Array<Record<string, unknown>> = [];

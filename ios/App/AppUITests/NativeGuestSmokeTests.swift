@@ -2708,6 +2708,141 @@ final class NativePersonalReminderTests: NativeGuestUITestCase {
     }
 }
 
+final class NativeCrystalDivinationTests: NativeGuestUITestCase {
+    @MainActor
+    private func crystalControl(_ query: XCUIElementQuery, phase: String, app: XCUIApplication) -> XCUIElement? {
+        reveal(query.firstMatch, app: app)
+        let controls = query.allElementsBoundByAccessibilityElement
+        guard controls.count == 1, let snapshot = try? controls[0].snapshot() else {
+            evidence("crystal-ambiguous-" + phase, app: app)
+            XCTFail("Crystal QA requires exactly one real named control: " + phase)
+            return nil
+        }
+        XCTAssertTrue(snapshot.isEnabled && controls[0].isHittable)
+        XCTAssertGreaterThanOrEqual(snapshot.frame.width, 44)
+        XCTAssertGreaterThanOrEqual(snapshot.frame.height, 44)
+        XCTAssertTrue(app.frame.contains(snapshot.frame))
+        return controls[0]
+    }
+
+    @MainActor
+    private func crystalLink(_ title: String, app: XCUIApplication) -> XCUIElementQuery {
+        app.links.matching(NSPredicate(format: "label BEGINSWITH[cd] %@", title))
+    }
+
+    @MainActor
+    private func crystalBack(until marker: XCUIElementQuery, phase: String, app: XCUIApplication) {
+        let back = app.buttons.matching(NSPredicate(format: "label IN %@", ["Quay lại", "Quay lại Tu Tập", "Quay lại Trang chủ"] as NSArray))
+        guard let button = crystalControl(back, phase: phase, app: app) else { return }
+        button.tap()
+        XCTAssertTrue(marker.firstMatch.waitForExistence(timeout: 20), "Back must reach its next actual state before another action: " + phase)
+    }
+
+    @MainActor
+    func testNativeCrystalFirstCastingActionsAndBundledAudio() {
+        let app = launchGuest(startupPromptTimeout: 45)
+        navigate("Tu tập", app: app, captureNavigationEvidence: false)
+        guard let quan = crystalControl(crystalLink("Quan Âm Linh Xăm", app: app), phase: "quan-link", app: app) else { return }
+        quan.tap()
+        let shake = app.buttons.matching(NSPredicate(format: "label == %@", "Thành tâm lắc ống tre"))
+        XCTAssertTrue(shake.firstMatch.waitForExistence(timeout: 20))
+        guard let shakeButton = crystalControl(shake, phase: "shake", app: app) else { return }
+        evidence("crystal-quan-tube-before-real-shake", app: app)
+        shakeButton.tap()
+        // The real animation plus its transition lasts over 2.7 seconds; never force a result or a timer.
+        let firstCoins = app.buttons.matching(NSPredicate(format: "label == %@", "Tung đồng tiền (Lần 1 / 3)"))
+        XCTAssertTrue(firstCoins.firstMatch.waitForExistence(timeout: 20))
+        let numbered = app.staticTexts.matching(NSPredicate(format: "label MATCHES %@", "^THẺ XĂM SỐ ([1-9]|[1-9][0-9]|100)$"))
+        XCTAssertEqual(numbered.allElementsBoundByAccessibilityElement.count, 1, "Xin keo must retain the actual landed stick number")
+        guard let toss = crystalControl(firstCoins, phase: "coins-first-toss", app: app) else { return }
+        evidence("crystal-quan-coins-before-first-toss", app: app)
+        toss.tap()
+        let secondCoins = app.buttons.matching(NSPredicate(format: "label == %@", "Tung đồng tiền (Lần 2 / 3)"))
+        XCTAssertTrue(secondCoins.firstMatch.waitForExistence(timeout: 20))
+        guard crystalControl(secondCoins, phase: "coins-first-toss-settled", app: app) != nil else { return }
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Kết quả Lần 1:")).firstMatch.exists)
+        let faces = app.staticTexts.matching(NSPredicate(format: "label IN %@", ["Mặt sấp", "Mặt ngửa"] as NSArray))
+        XCTAssertEqual(faces.allElementsBoundByAccessibilityElement.count, 2)
+        evidence("crystal-quan-first-coins-settled", app: app)
+        crystalBack(until: shake, phase: "quan-back-to-draw", app: app)
+        crystalBack(until: crystalLink("Mộc Luân Chiêm Sát", app: app), phase: "quan-exit", app: app)
+
+        guard let moc = crystalControl(crystalLink("Mộc Luân Chiêm Sát", app: app), phase: "moc-link", app: app) else { return }
+        moc.tap()
+        let confirmation = app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Tôi xác nhận đã hành lễ, cúng dường, tác bạch"))
+        reveal(confirmation.firstMatch, app: app)
+        XCTAssertTrue(confirmation.firstMatch.exists)
+        // WebKit may expose an unnamed checkbox beside its full visible label, or a labelled Switch.
+        let checkable = (app.checkBoxes.allElementsBoundByAccessibilityElement + app.switches.allElementsBoundByAccessibilityElement)
+            .filter { self.checked($0) != nil }
+        guard checkable.count == 1 else {
+            evidence("crystal-moc-confirmation-ambiguous", app: app)
+            XCTFail("The ritual confirmation must expose one real checked-state control")
+            return
+        }
+        XCTAssertEqual(checked(checkable[0]), false)
+        XCTAssertTrue(checkable[0].isEnabled && checkable[0].isHittable)
+        checkable[0].tap()
+        XCTAssertEqual(checked(checkable[0]), true)
+        let enter = app.buttons.matching(NSPredicate(format: "label == %@", "Xác nhận xong — Vào gieo Mộc Luân →"))
+        guard let enterButton = crystalControl(enter, phase: "moc-enter-roll", app: app) else { return }
+        enterButton.tap()
+        let firstRoll = app.buttons.matching(NSPredicate(format: "label == %@", "Gieo 6 Mộc Luân (Lần 1 / 3)"))
+        XCTAssertTrue(firstRoll.firstMatch.waitForExistence(timeout: 20))
+        guard let roll = crystalControl(firstRoll, phase: "moc-first-roll", app: app) else { return }
+        evidence("crystal-moc-six-blocks-before-first-roll", app: app)
+        roll.tap()
+        let secondRoll = app.buttons.matching(NSPredicate(format: "label == %@", "Gieo 6 Mộc Luân (Lần 2 / 3)"))
+        XCTAssertTrue(secondRoll.firstMatch.waitForExistence(timeout: 20))
+        guard crystalControl(secondRoll, phase: "moc-first-roll-settled", app: app) != nil else { return }
+        for index in 1...6 {
+            let row = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Luân \(index)"))
+            reveal(row.firstMatch, app: app)
+            XCTAssertEqual(row.allElementsBoundByAccessibilityElement.count, 1, "Each actual crystal block needs its own visible label")
+            XCTAssertTrue(app.frame.contains(row.firstMatch.frame))
+        }
+        XCTAssertFalse(app.buttons["Lưu lịch sử"].firstMatch.exists)
+        evidence("crystal-moc-six-blocks-first-roll-settled", app: app)
+        let ritual = app.staticTexts.matching(NSPredicate(format: "label == %@", "I. ĐẢNH LỄ TAM BẢO VÀ ĐỊA TẠNG BỒ TÁT"))
+        crystalBack(until: ritual, phase: "moc-back-to-ritual", app: app)
+        crystalBack(until: crystalLink("Quan Âm Linh Xăm", app: app), phase: "moc-exit", app: app)
+        // Three required cue playing/timeupdate events and unchanged history are checked by the host, never fake counters.
+        evidence("crystal-casting-finished-without-saving", app: app)
+    }
+
+    @MainActor
+    func testNativeCrystalCardsBioDreamLightDarkAndBack() {
+        let app = launchGuest(startupPromptTimeout: 45)
+        for (choice, theme) in [("Tối", "dark"), ("Trắng", "light")] {
+            openSettings(app, captureNavigationEvidence: false)
+            openAppearance(app)
+            tap(labelledToggle(choice, app: app), app: app)
+            XCTAssertEqual(checked(labelledToggle(choice, app: app)), true)
+            navigate("Tu tập", app: app, captureNavigationEvidence: false)
+            for title in ["Quan Âm Linh Xăm", "Mộc Luân Chiêm Sát", "Nhịp Sinh Học", "Giải Mộng"] {
+                guard crystalControl(crystalLink(title, app: app), phase: "card-" + theme + "-" + title, app: app) != nil else { return }
+            }
+            evidence("crystal-four-practice-cards-" + theme, app: app)
+            guard let bio = crystalControl(crystalLink("Nhịp Sinh Học", app: app), phase: "bio-link-" + theme, app: app) else { return }
+            bio.tap()
+            XCTAssertTrue(app.staticTexts["NHỊP SINH HỌC"].firstMatch.waitForExistence(timeout: 20))
+            guard crystalControl(app.textFields.matching(NSPredicate(format: "label == %@", "Ngày sinh (Dương lịch)")), phase: "bio-birth-field-" + theme, app: app) != nil else { return }
+            let empty = app.staticTexts["Chọn ngày sinh để xem các chu kỳ của bạn."].firstMatch
+            reveal(empty, app: app)
+            XCTAssertTrue(empty.exists && app.frame.contains(empty.frame))
+            evidence("crystal-bio-empty-readonly-" + theme, app: app)
+            crystalBack(until: crystalLink("Giải Mộng", app: app), phase: "bio-exit-" + theme, app: app)
+            guard let dream = crystalControl(crystalLink("Giải Mộng", app: app), phase: "dream-link-" + theme, app: app) else { return }
+            dream.tap()
+            XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label ==[cd] %@", "Giải Mộng")).firstMatch.waitForExistence(timeout: 20))
+            guard crystalControl(app.searchFields.matching(NSPredicate(format: "label == %@", "Tìm kiếm giấc mơ")), phase: "dream-search-" + theme, app: app) != nil else { return }
+            XCTAssertFalse(app.keyboards.firstMatch.exists, "Read-only crystal QA must never type into the dream search")
+            evidence("crystal-dream-list-readonly-" + theme, app: app)
+            crystalBack(until: crystalLink("Quan Âm Linh Xăm", app: app), phase: "dream-exit-" + theme, app: app)
+        }
+    }
+}
+
 final class NativeSimulatorSnapshotTests: NativeGuestUITestCase {
     @MainActor
     func testRosaryManualAndAutomaticAudioProgress() {
