@@ -32,7 +32,7 @@ class NativeGuestUITestCase: XCTestCase {
     }
 
     @MainActor
-    func launchGuest(retryBlankWebView: Bool = false) -> XCUIApplication {
+    func launchGuest(retryBlankWebView: Bool = false, startupPromptTimeout: TimeInterval = 15) -> XCUIApplication {
         continueAfterFailure = false
         var blankStartupRelaunchCount = 0
         XCUIDevice.shared.orientation = .portrait
@@ -59,7 +59,7 @@ class NativeGuestUITestCase: XCTestCase {
             }
         }
         waitForStartupCoverToClear(app)
-        deferStartupNotificationPrompt(app, timeout: 15)
+        deferStartupNotificationPrompt(app, timeout: startupPromptTimeout)
         let personalTab = app.links["Cá nhân"].firstMatch
         if !personalTab.waitForExistence(timeout: 20) { deferStartupNotificationPrompt(app) }
         XCTAssertTrue(personalTab.waitForExistence(timeout: 10), "Native app must finish rendering its navigation")
@@ -4236,7 +4236,8 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
 
     @MainActor
     func testNativeCopyingLockedModesArchiveAndResume() {
-        let app = launchGuest(retryBlankWebView: true)
+        // Simulator có thể trả trạng thái quyền sau ~35 giây; xử lý hộp thoại trước khi chọn kinh.
+        let app = launchGuest(retryBlankWebView: true, startupPromptTimeout: 45)
         openNativeLink(URL(string: "vn.quangtu.tutam:///tu-tap/chep-kinh")!, app: app)
         deferStartupNotificationPrompt(app, timeout: 7)
         func unique(_ query: XCUIElementQuery, _ phase: String, hittable: Bool = false) -> XCUIElement? {
