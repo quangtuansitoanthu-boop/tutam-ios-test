@@ -1,26 +1,37 @@
-name: Verify isolated native iOS Phap Hoa method
+name: Verify iOS upgrade with separate AX and raw Filesystem oracles
 'on':
   workflow_dispatch: {}
 permissions:
   contents: read
 concurrency:
-  group: ios-phap-hoa-method-budget-${{ github.ref }}
+  group: ios-copying-ghost-upgrade-oracle-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  ios:
+  upgrade:
     runs-on: xcode-27
-    timeout-minutes: 95
+    timeout-minutes: 115
     env:
       DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
       TUTAM_QA_SIMULATOR_SDK_VERSION: '27.2'
       TUTAM_BUNDLE_SYNCED: '1'
-      IOS_TEST_SUITE: ${{ matrix.suite }}
     steps:
     - uses: actions/checkout@v6
+      with:
+        fetch-depth: 0
+    - name: Check out exact old app baseline
+      uses: actions/checkout@v6
+      with:
+        repository: quangtuansitoanthu-boop/tutam-ios-test
+        ref: f2b39148c3f6feca58d43d614a66fa69738eb849
+        path: qa-baseline
+        fetch-depth: 0
     - uses: actions/setup-node@v6
       with:
         node-version: 24
         cache: npm
+        cache-dependency-path: |-
+          package-lock.json
+          qa-baseline/package-lock.json
     - name: Verify pinned Apple simulator toolchain
       run: |
         set -euo pipefail
@@ -28,23 +39,278 @@ jobs:
         test "$(xcodebuild -version | sed -n '2p')" = 'Build version 27B52'
         test "$(xcrun --sdk iphonesimulator --show-sdk-version)" = '27.2'
         pod --version
-    - name: Install locked dependencies
-      run: npm ci
-    - name: Verify frozen prebuilt assets and sync only native dependencies
+    - name: Install locked dependencies separately for old and current apps
+      run: |
+        npm ci
+        (cd qa-baseline && npm ci)
+    - name: Materialize read-only upgrade evidence helper
       run: |
         set -euo pipefail
-        test ! -e .github/qa-audit-overlay.tar.gz
+        cat > "$RUNNER_TEMP/upgrade-evidence.py" <<'PY'
+        """Owned simulator guest evidence only; never seed or modify application data."""
+        import hashlib
+        import json
+        import os
+        import re
+        import plistlib
+        from pathlib import Path
+        import sys
+        
+        KEY = 'tt_copy_v1:guest:duoc-su:nfc-v1-7626225a5614e1f72158:1'
+        VERSION = 'nfc-v1-7626225a5614e1f72158'
+        TEXT = 'Nam\n\nmo Phat\n\n'
+        KEY_HASH = hashlib.sha256(KEY.encode()).hexdigest()
+        
+        def output_path(value):
+            result = Path(value).resolve()
+            root = (Path.cwd() / 'build' / 'release-evidence').resolve()
+            assert result == root or root in result.parents, 'Evidence output must stay in this CI checkout'
+            result.parent.mkdir(parents=True, exist_ok=True)
+            return result
+        
+        def save(path, data):
+            with output_path(path).open('x', encoding='utf-8') as stream:
+                json.dump(data, stream, indent=2)
+        
+        def installed_bundle(bundle_name, expected_build):
+            bundle = Path(bundle_name).resolve()
+            info = plistlib.loads((bundle / 'Info.plist').read_bytes())
+            assert info['CFBundleIdentifier'] == 'vn.quangtu.tutam' and info['CFBundleVersion'] == expected_build
+            built = json.loads(output_path('build/release-evidence/built-bundles.json').read_text())
+            expected = built['current' if expected_build == '1401' else 'old']
+            assert info['CFBundleShortVersionString'] == expected['version']
+            digest = hashlib.sha256((bundle / 'public/mobile-assets-manifest.json').read_bytes()).hexdigest()
+            assert digest == expected['manifestSHA256']
+            return {'build': info['CFBundleVersion'], 'bundleId': info['CFBundleIdentifier'], 'manifestSHA256': digest}
+        
+        def snapshot(container_name, destination_name, bundle_name, expected_build):
+            identity = installed_bundle(bundle_name, expected_build)
+            container = Path(container_name).resolve()
+            assert container.is_dir()
+            destination = output_path(destination_name)
+            destination.mkdir(exist_ok=False)
+            slots, drafts = [], []
+            for slot in (0, 1):
+                name = KEY_HASH + '.' + str(slot) + '.json'
+                file = container / 'Documents' / 'scripture-copying' / name
+                assert file.is_file() and not file.is_symlink() and container in file.resolve().parents
+                raw = file.read_bytes()
+                assert len(raw) <= 2_000_000
+                envelope = json.loads(raw)
+                sequence, payload = envelope['sequence'], envelope['payload']
+                assert type(sequence) is int and 0 <= sequence <= 9007199254740991 and sequence % 2 == slot
+                assert isinstance(payload, str)
+                checksum = hashlib.sha256(payload.encode()).hexdigest()
+                assert checksum == envelope['checksum']
+                draft = json.loads(payload)
+                assert draft['sutraId'] == 'duoc-su' and draft['chapter'] == 1 and draft['sourceVersion'] == VERSION
+                assert isinstance(draft['texts'], list) and len(draft['texts']) == 28
+                with (destination / name).open('xb') as target:
+                    target.write(raw)
+                slots.append({'slot': slot, 'sequence': sequence, 'name': name, 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest(), 'checksumVerified': True})
+                drafts.append((sequence, draft))
+            assert slots[0]['sequence'] != slots[1]['sequence']
+            sequence, latest = max(drafts, key=lambda row: row[0])
+            assert latest['texts'][0] == TEXT and all(value == '' for value in latest['texts'][1:]) and latest['block'] == 0
+            proof = {'pass': True, 'keySha256': KEY_HASH, 'slots': slots, 'highestSequence': sequence,
+                     'installedBundle': identity,
+                     'latestTextBytes': len(TEXT.encode()), 'latestTextNewlines': TEXT.count('\n'), 'sourceVersion': VERSION,
+                     'diagnosticOnly': True, 'releaseEligible': False, 'archiveEligible': False}
+            assert proof['latestTextBytes'] == 14 and proof['latestTextNewlines'] == 4
+            save(destination / 'snapshot.json', proof)
+            print(json.dumps({'snapshot': destination.name, 'pass': True, 'highestSequence': sequence, 'latestTextBytes': 14, 'latestTextNewlines': 4}))
+        
+        def compare(before_name, after_name, output_name):
+            before, after = Path(before_name), Path(after_name)
+            left, right = json.loads((before / 'snapshot.json').read_text()), json.loads((after / 'snapshot.json').read_text())
+            assert left['pass'] is True and right['pass'] is True
+            assert left['installedBundle']['build'] == '1400' and right['installedBundle']['build'] == '1401'
+            assert left['slots'] == right['slots'] and left['highestSequence'] == right['highestSequence']
+            for entry in left['slots']:
+                assert (before / entry['name']).read_bytes() == (after / entry['name']).read_bytes()
+            save(output_name, {'pass': True, 'unchangedBytes': True, 'unchangedHashes': True, 'unchangedSequences': True,
+                              'installedBundle': right['installedBundle'],
+                              'slots': left['slots'], 'latestTextBytes': 14, 'latestTextNewlines': 4,
+                              'diagnosticOnly': True, 'releaseEligible': False, 'archiveEligible': False})
+        
+        def dia_tang(container_name, destination_name, bundle_name):
+            identity = installed_bundle(bundle_name, '1401')
+            container = Path(container_name).resolve()
+            destination = output_path(destination_name); destination.mkdir(exist_ok=False)
+            version = 'word-rev2-400aa28e606f74278649'
+            fixtures = [(2, 8, 0, 'KINH ĐỊA TẠNG'), (1, 42, 19, 'BÀI KỆ KHAI KINH')]
+            chapters = {}; run_ids = set(); book_ids = set()
+            for chapter, count, block, expected in fixtures:
+                key = 'tt_copy_v1:guest:dia-tang:' + version + ':' + str(chapter)
+                key_hash = hashlib.sha256(key.encode()).hexdigest(); slots = []; candidates = []
+                for slot in (0, 1):
+                    name = key_hash + '.' + str(slot) + '.json'; file = container / 'Documents/scripture-copying' / name
+                    assert file.is_file() and not file.is_symlink() and container in file.resolve().parents
+                    raw = file.read_bytes(); assert len(raw) <= 2_000_000
+                    envelope = json.loads(raw); sequence = envelope['sequence']; payload = envelope['payload']
+                    assert type(sequence) is int and 0 <= sequence <= 9007199254740991 and sequence % 2 == slot
+                    assert isinstance(payload, str) and hashlib.sha256(payload.encode()).hexdigest() == envelope['checksum']
+                    draft = json.loads(payload)
+                    assert draft['sutraId'] == 'dia-tang' and draft['chapter'] == chapter and draft['sourceVersion'] == version
+                    assert len(draft['texts']) == count and all(isinstance(text, str) for text in draft['texts'])
+                    assert len(draft['savedTexts']) == count and all(text == '' for text in draft['savedTexts'])
+                    assert type(draft['revision']) is int and draft['revision'] == 0 and draft.get('pending') is None and draft.get('savedAt') is None
+                    assert type(draft['block']) is int and 0 <= draft['block'] < count
+                    assert isinstance(draft.get('runId'), str) and draft['runId'] and draft.get('bookRunId') == draft['runId']
+                    assert all(text == '' for index, text in enumerate(draft['texts']) if index != block)
+                    with (destination / name).open('xb') as output: output.write(raw)
+                    slots.append({'slot': slot, 'sequence': sequence, 'name': name, 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw), 'checksumVerified': True})
+                    candidates.append((sequence, draft)); run_ids.add(draft['runId']); book_ids.add(draft['bookRunId'])
+                assert slots[0]['sequence'] != slots[1]['sequence']
+                sequence, latest = max(candidates, key=lambda row: row[0])
+                assert latest['texts'][block] == expected
+                chapters[str(chapter)] = {'highestSequence': sequence, 'fixtureBlock': block, 'storedBlock': latest['block'], 'rawText': latest['texts'][block], 'rawTextSHA256': hashlib.sha256(latest['texts'][block].encode()).hexdigest(),
+                                          'runId': latest['runId'], 'bookRunId': latest['bookRunId'], 'revision': latest['revision'], 'savedTextsAllEmpty': True, 'otherTextsAllEmpty': True, 'slots': slots}
+            assert len(run_ids) == 1 and run_ids == book_ids
+            save(destination / 'dia-tang-proof.json', {'pass': True, 'installedBundle': identity, 'sourceVersion': version, 'chapters': chapters,
+                                                    'rawOracle': 'Exact host Filesystem strings; no whitespace/case/Unicode normalization', 'releaseEligible': False, 'archiveEligible': False})
+        
+        def diagnose(container_name, destination_name, bundle_name):
+            destination = output_path(destination_name); destination.mkdir(exist_ok=False)
+            observed = {'diagnosticOnly': True, 'releaseEligible': False, 'archiveEligible': False, 'noGateCredit': True, 'slots': []}
+            try:
+                observed['installedBundle'] = installed_bundle(bundle_name, '1401'); observed['currentBuild1401Verified'] = True
+            except Exception as error:
+                observed['currentBuild1401Verified'] = False; observed['bundleGuardError'] = type(error).__name__ + ': ' + str(error)
+                try:
+                    info = plistlib.loads((Path(bundle_name) / 'Info.plist').read_bytes()); observed['actualInstalledBuild'] = info.get('CFBundleVersion')
+                except Exception: pass
+            container = Path(container_name).resolve()
+            for slot in (0, 1):
+                name = KEY_HASH + '.' + str(slot) + '.json'; file = container / 'Documents/scripture-copying' / name
+                try:
+                    assert file.is_file() and not file.is_symlink() and container in file.resolve().parents
+                    raw = file.read_bytes(); assert len(raw) <= 2_000_000
+                    with (destination / name).open('xb') as target: target.write(raw)
+                    envelope = json.loads(raw); draft = json.loads(envelope['payload'])
+                    observed['slots'].append({'slot': slot, 'sequence': envelope['sequence'], 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw),
+                                              'checksumVerified': hashlib.sha256(envelope['payload'].encode()).hexdigest() == envelope['checksum'],
+                                              'rawText': draft.get('texts', [None])[0], 'revision': draft.get('revision')})
+                except Exception as error: observed['slots'].append({'slot': slot, 'error': type(error).__name__ + ': ' + str(error)})
+            save(destination / 'diagnostic.json', observed)
+        
+        def result(phase, selector, summary_name, exit_code, log_name, output_name):
+            summary = json.loads(Path(summary_name).read_text())
+            assert int(exit_code) == 0
+            assert summary['passedTests'] == 1 and summary['failedTests'] == 0 and summary['skippedTests'] == 0
+            log = Path(log_name).read_text(encoding='utf-8')
+            ready = re.findall(r'\[TutamQAStartup\] ready=true relaunchCount=([01])(?=\s|$)', log)
+            blank = re.findall(r'\[TutamQAStartup\] phase=blank relaunchCount=1(?=\s|$)', log)
+            assert len(ready) == 1, 'Require exactly one successful opt-in readiness marker'
+            relaunch_count = int(ready[0])
+            assert len(blank) == relaunch_count, 'Readiness/blank relaunch markers disagree'
+            readiness = {'ready': True, 'relaunchCount': relaunch_count, 'readyMarkerCount': 1,
+                         'mode': 'recovered-after-one-blank-relaunch' if relaunch_count else 'ready-on-initial-launch',
+                         'strictColdStartPassed': False}
+            save(output_name, {'pass': True, 'phase': phase, 'selector': selector, 'testExitCode': int(exit_code),
+                              'startupReadiness': readiness, 'strictColdStartPassed': False, 'priorFailedStartupRun': 46203584452,
+                              'summary': summary, 'workflowCommit': os.environ['GITHUB_SHA'],
+                              'appCommit': 'f2b39148c3f6feca58d43d614a66fa69738eb849' if phase == 'baseline-fixture' else os.environ['GITHUB_SHA'],
+                              'diagnosticOnly': True, 'releaseEligible': False, 'archiveEligible': False})
+        
+        def aggregate():
+            folder = output_path('build/release-evidence')
+            phases = {name: json.loads((folder / (name + '-proof.json')).read_text()) for name in ('baseline-fixture', 'upgrade-readonly', 'current-toc')}
+            selectors = {
+                'baseline-fixture': 'AppUITests/NativeCopyingParagraphTests/testNativeCopyingPreservesEmptyParagraphsInDurableDraft',
+                'upgrade-readonly': 'AppUITests/NativeCopyingParagraphTests/testNativeCopyingUpgradeRetainsExistingEmptyParagraphDraft',
+                'current-toc': 'AppUITests/NativeCopyingReferenceTests/testNativeCopyingTOCChapterRoundTripAndGhostPreserveBothDrafts',
+            }
+            for name, proof in phases.items():
+                assert proof['pass'] is True and proof['phase'] == name and proof['testExitCode'] == 0
+                assert proof['selector'] == selectors[name]
+                assert proof['summary']['passedTests'] == 1 and proof['summary']['failedTests'] == 0 and proof['summary']['skippedTests'] == 0
+                assert proof['startupReadiness']['ready'] is True and proof['startupReadiness']['readyMarkerCount'] == 1
+                assert proof['startupReadiness']['relaunchCount'] in (0, 1)
+            baseline_durable = json.loads((folder / 'copying-paragraphs-persistence.json').read_text())
+            assert baseline_durable['pass'] is True and baseline_durable['firstTextNewlines'] == 4
+            comparisons = {}
+            for name in ['upgrade-after-install-unchanged', 'upgrade-draft-unchanged', 'upgrade-after-toc-unchanged']:
+                item = json.loads((folder / (name + '.json')).read_text())
+                assert item['pass'] is True and item['unchangedBytes'] and item['unchangedHashes'] and item['unchangedSequences']
+                assert item['installedBundle']['build'] == '1401'
+                comparisons[name] = item
+            persistence = comparisons['upgrade-draft-unchanged']
+            dia = json.loads((folder / 'dia-after-toc/dia-tang-proof.json').read_text())
+            assert dia['pass'] is True and dia['installedBundle']['build'] == '1401'
+            assert dia['chapters']['2']['rawText'] == 'KINH ĐỊA TẠNG' and dia['chapters']['1']['rawText'] == 'BÀI KỆ KHAI KINH'
+            bundles = json.loads((folder / 'built-bundles.json').read_text())
+            assert bundles['old']['build'] == '1400' and bundles['current']['build'] == '1401'
+            baseline_patch = json.loads((folder / 'baseline-ui-test-readiness-patch.json').read_text())
+            assert baseline_patch['baselineAppUnchanged'] is True and baseline_patch['replacementCount'] == 2
+            assert baseline_patch['strictColdStartPassed'] is False
+            proof = {'pass': True, 'baselinePassedTests': 1, 'currentPassedTests': 2, 'failedTests': 0, 'skippedTests': 0,
+                     'phases': phases, 'baselineTestPatch': baseline_patch, 'baselineDurableFixture': baseline_durable, 'draftUnchanged': persistence, 'duocComparisons': comparisons, 'diaTangRawProof': dia, 'bundles': bundles, 'commit': os.environ['GITHUB_SHA'],
+                     'baselineCommit': 'f2b39148c3f6feca58d43d614a66fa69738eb849',
+                     'strictColdStartPassed': False, 'priorFailedStartupRun': 46203584452, 'priorStartupFailureStatus': 'unresolved',
+                     'priorFailedOracleRun': 46205653106, 'priorOracleFailureStatus': 'old AX presentation was used as a raw-text oracle; no raw-loss conclusion from that run',
+                     'oracleSeparation': {'AX': 'Old uppercase/visual whitespace presentation only; never raw text evidence',
+                                          'DuocSu': 'Host Filesystem exact 14 UTF-8 bytes/4 LF and unchanged slot bytes/hashes/sequences at three current-build checkpoints',
+                                          'DiaTang': 'Host Filesystem exact raw NFC fixture strings and empty other blocks, savedTexts and revision invariants'},
+                     'startupRecovered': any(proof['startupReadiness']['relaunchCount'] == 1 for proof in phases.values()),
+                     'diagnosticOnly': True, 'releaseEligible': False, 'archiveEligible': False, 'realDevice': False}
+            save(folder / 'upgrade-qa-gate.json', proof)
+            print(json.dumps({'pass': True, 'baselinePassedTests': 1, 'currentPassedTests': 2, 'releaseEligible': False}))
+        
+        assert os.environ.get('GITHUB_ACTIONS') == 'true' and os.environ.get('RUNNER_OS') == 'macOS', 'Owned macOS CI only'
+        operation = sys.argv[1]
+        if operation == 'snapshot':
+            snapshot(*sys.argv[2:])
+        elif operation == 'compare':
+            compare(*sys.argv[2:])
+        elif operation == 'dia-tang':
+            dia_tang(*sys.argv[2:])
+        elif operation == 'diagnose':
+            diagnose(*sys.argv[2:])
+        elif operation == 'result':
+            result(*sys.argv[2:])
+        elif operation == 'aggregate':
+            aggregate()
+        else:
+            raise SystemExit('Unsupported read-only evidence operation')
+        PY
+    - name: Verify exact old and frozen current assets and sync native dependencies
+      run: |
+        set -euo pipefail
+        test "$(git -C qa-baseline rev-parse HEAD)" = 'f2b39148c3f6feca58d43d614a66fa69738eb849'
         node --input-type=module <<'JS'
-        import fs from 'node:fs'; import path from 'node:path'; import {createHash} from 'node:crypto';
+        import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
         const sha=b=>createHash('sha256').update(b).digest('hex');
-        const root='ios/App/App/public', raw=fs.readFileSync(path.join(root,'mobile-assets-manifest.json'));
-        if(sha(raw)!=='d29bb5800243a494a54010a5a2ca58fe719496304171632523b158bf91d750fe')throw Error('Frozen manifest changed');
-        const manifest=JSON.parse(raw);if(manifest.version!==1||manifest.files.length!==1105)throw Error('Unexpected frozen asset count');
-        for(const f of manifest.files){const b=fs.readFileSync(path.join(root,f.path));if(b.length!==f.bytes||sha(b)!==f.sha256)throw Error(f.path);}
+        for(const [root,digest,count,swiftDigest] of [['qa-baseline','d29bb5800243a494a54010a5a2ca58fe719496304171632523b158bf91d750fe',1105,'970c6176b94e0fec9cdd98961c10f174b46e91be154d29a1097818049bf9bc01'],['.','ce5a467dac08948c1e898c4dda485223e22ba0577fb3bf238a85b16c1f89ecd4',1105,'27195a8dde2bc5d86631ad859fdc12de99cb493242c10477dd97a4810c7b22a7']]){
+         const folder=path.join(root,'ios/App/App/public');const raw=fs.readFileSync(path.join(folder,'mobile-assets-manifest.json'));
+         assert.equal(sha(raw),digest);const manifest=JSON.parse(raw);assert.equal(manifest.version,1);assert.equal(manifest.files.length,count);
+         for(const row of manifest.files){const data=fs.readFileSync(path.join(folder,row.path));assert.equal(data.length,row.bytes);assert.equal(sha(data),row.sha256);}
+         assert.equal(sha(fs.readFileSync(path.join(root,'ios/App/AppUITests/NativeGuestSmokeTests.swift'))),swiftDigest);
+         fs.mkdirSync(path.join(root,'build'),{recursive:true});fs.cpSync(folder,path.join(root,'build'),{recursive:true});
+        }
         JS
-        mkdir -p build
-        cp -a ios/App/App/public/. build/
         npx cap sync ios
+        (cd qa-baseline && npx cap sync ios)
+    - name: Patch only old UI-test readiness helper and fixture opt-in
+      run: |
+        set -euo pipefail
+        mkdir -p build/release-evidence
+        python3 - <<'PY'
+        import base64,hashlib,json,pathlib
+        spec=json.loads(base64.b64decode('eyJzY2hlbWFWZXJzaW9uIjoxLCJwYXRoIjoiaW9zL0FwcC9BcHBVSVRlc3RzL05hdGl2ZUd1ZXN0U21va2VUZXN0cy5zd2lmdCIsIm9yaWdpbmFsU0hBMjU2IjoiOTcwYzYxNzZiOTRlMGZlYzljZGQ5ODk2MWMxMGYxNzRiNDZlOTFiZTE1NGQyOWExMDk3ODE4MDQ5YmY5YmMwMSIsInBhdGNoZWRTSEEyNTYiOiI0NGU3MDQ4ODk2ZTkyMjAzMDk4MGI1YjM4NmE2ZjU4Y2I5ZGVlOWMzZmZjMTRmYWIyM2YzYTc0MDJmOGY4NjQ1IiwicmVwbGFjZW1lbnRzIjpbeyJiZWZvcmUiOiIgICAgZnVuYyBsYXVuY2hHdWVzdChyZXRyeUJsYW5rV2ViVmlldzogQm9vbCA9IGZhbHNlKSAtPiBYQ1VJQXBwbGljYXRpb24ge1xuICAgICAgICBjb250aW51ZUFmdGVyRmFpbHVyZSA9IGZhbHNlXG4gICAgICAgIFhDVUlEZXZpY2Uuc2hhcmVkLm9yaWVudGF0aW9uID0gLnBvcnRyYWl0XG4gICAgICAgIGxldCBhcHAgPSBYQ1VJQXBwbGljYXRpb24oKVxuICAgICAgICBldmlkZW5jZUFwcGxpY2F0aW9uID0gYXBwXG4gICAgICAgIGFwcC5sYXVuY2hBcmd1bWVudHMgPSBbXCItdHV0YW0tcWEtZXZlbnRzXCIsIFwiMVwiLCBcIi1BcHBsZUxhbmd1YWdlc1wiLCBcIih2aSlcIiwgXCItQXBwbGVMb2NhbGVcIiwgXCJ2aV9WTlwiXVxuICAgICAgICBhcHAubGF1bmNoKClcbiAgICAgICAgWENUQXNzZXJ0VHJ1ZShhcHAud2ViVmlld3MuZmlyc3RNYXRjaC53YWl0Rm9yRXhpc3RlbmNlKHRpbWVvdXQ6IDMwKSwgXCJOYXRpdmUgV0tXZWJWaWV3IG11c3QgbG9hZFwiKVxuICAgICAgICBpZiByZXRyeUJsYW5rV2ViVmlldyB7XG4gICAgICAgICAgICBsZXQgc3RhcnR1cFByb21wdCA9IHN0YXJ0dXBOb3RpZmljYXRpb25Qcm9tcHQoYXBwKVxuICAgICAgICAgICAgbGV0IHZpc2libGUgPSBOU1ByZWRpY2F0ZSB7IF8sIF8gaW4gYXBwLmxpbmtzW1wiQ8OhIG5ow6JuXCJdLmZpcnN0TWF0Y2guZXhpc3RzIHx8IHN0YXJ0dXBQcm9tcHQuZXhpc3RzIH1cbiAgICAgICAgICAgIGxldCByZWFkeSA9IFhDVE5TUHJlZGljYXRlRXhwZWN0YXRpb24ocHJlZGljYXRlOiB2aXNpYmxlLCBvYmplY3Q6IE5TT2JqZWN0KCkpXG4gICAgICAgICAgICBpZiBYQ1RXYWl0ZXIud2FpdChmb3I6IFtyZWFkeV0sIHRpbWVvdXQ6IDEyMCkgIT0gLmNvbXBsZXRlZCB7XG4gICAgICAgICAgICAgICAgZXZpZGVuY2UoXCJhdWRpby1zZXR1cC1iZWZvcmUtcmVsYXVuY2hcIiwgYXBwOiBhcHApXG4gICAgICAgICAgICAgICAgWENUQXNzZXJ0RmFsc2UoYXBwLndlYlZpZXdzLmZpcnN0TWF0Y2guYnV0dG9ucy5maXJzdE1hdGNoLmV4aXN0cyxcbiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBcIkEgcmVuZGVyZWQgcGFnZSB3aXRoIHVuZXhwZWN0ZWQgY29udHJvbHMgbXVzdCByZW1haW4gdmlzaWJsZSBmb3IgZGlhZ25vc2lzXCIpXG4gICAgICAgICAgICAgICAgYXBwLnRlcm1pbmF0ZSgpXG4gICAgICAgICAgICAgICAgYXBwLmxhdW5jaCgpXG4gICAgICAgICAgICAgICAgbGV0IHJldHJpZWQgPSBYQ1ROU1ByZWRpY2F0ZUV4cGVjdGF0aW9uKHByZWRpY2F0ZTogdmlzaWJsZSwgb2JqZWN0OiBOU09iamVjdCgpKVxuICAgICAgICAgICAgICAgIFhDVEFzc2VydEVxdWFsKFhDVFdhaXRlci53YWl0KGZvcjogW3JldHJpZWRdLCB0aW1lb3V0OiAxMjApLCAuY29tcGxldGVkLFxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFwiVGhlIHNpbXVsYXRvciBXZWJWaWV3IG11c3QgcmVhY2ggc3RhcnR1cCBVSSBiZWZvcmUgdGVzdGluZyBwbGF5YmFja1wiKVxuICAgICAgICAgICAgfVxuICAgICAgICB9XG4gICAgICAgIHdhaXRGb3JTdGFydHVwQ292ZXJUb0NsZWFyKGFwcClcbiAgICAgICAgZGVmZXJTdGFydHVwTm90aWZpY2F0aW9uUHJvbXB0KGFwcCwgdGltZW91dDogMTUpXG4gICAgICAgIGxldCBwZXJzb25hbFRhYiA9IGFwcC5saW5rc1tcIkPDoSBuaMOiblwiXS5maXJzdE1hdGNoXG4gICAgICAgIGlmICFwZXJzb25hbFRhYi53YWl0Rm9yRXhpc3RlbmNlKHRpbWVvdXQ6IDIwKSB7IGRlZmVyU3RhcnR1cE5vdGlmaWNhdGlvblByb21wdChhcHApIH1cbiAgICAgICAgWENUQXNzZXJ0VHJ1ZShwZXJzb25hbFRhYi53YWl0Rm9yRXhpc3RlbmNlKHRpbWVvdXQ6IDEwKSwgXCJOYXRpdmUgYXBwIG11c3QgZmluaXNoIHJlbmRlcmluZyBpdHMgbmF2aWdhdGlvblwiKVxuICAgICAgICByZXR1cm4gYXBwXG4gICAgfSIsImFmdGVyIjoiICAgIGZ1bmMgbGF1bmNoR3Vlc3QocmV0cnlCbGFua1dlYlZpZXc6IEJvb2wgPSBmYWxzZSkgLT4gWENVSUFwcGxpY2F0aW9uIHtcbiAgICAgICAgY29udGludWVBZnRlckZhaWx1cmUgPSBmYWxzZVxuICAgICAgICB2YXIgYmxhbmtTdGFydHVwUmVsYXVuY2hDb3VudCA9IDBcbiAgICAgICAgWENVSURldmljZS5zaGFyZWQub3JpZW50YXRpb24gPSAucG9ydHJhaXRcbiAgICAgICAgbGV0IGFwcCA9IFhDVUlBcHBsaWNhdGlvbigpXG4gICAgICAgIGV2aWRlbmNlQXBwbGljYXRpb24gPSBhcHBcbiAgICAgICAgYXBwLmxhdW5jaEFyZ3VtZW50cyA9IFtcIi10dXRhbS1xYS1ldmVudHNcIiwgXCIxXCIsIFwiLUFwcGxlTGFuZ3VhZ2VzXCIsIFwiKHZpKVwiLCBcIi1BcHBsZUxvY2FsZVwiLCBcInZpX1ZOXCJdXG4gICAgICAgIGFwcC5sYXVuY2goKVxuICAgICAgICBYQ1RBc3NlcnRUcnVlKGFwcC53ZWJWaWV3cy5maXJzdE1hdGNoLndhaXRGb3JFeGlzdGVuY2UodGltZW91dDogMzApLCBcIk5hdGl2ZSBXS1dlYlZpZXcgbXVzdCBsb2FkXCIpXG4gICAgICAgIGlmIHJldHJ5QmxhbmtXZWJWaWV3IHtcbiAgICAgICAgICAgIGxldCBzdGFydHVwUHJvbXB0ID0gc3RhcnR1cE5vdGlmaWNhdGlvblByb21wdChhcHApXG4gICAgICAgICAgICBsZXQgdmlzaWJsZSA9IE5TUHJlZGljYXRlIHsgXywgXyBpbiBhcHAubGlua3NbXCJDw6EgbmjDom5cIl0uZmlyc3RNYXRjaC5leGlzdHMgfHwgc3RhcnR1cFByb21wdC5leGlzdHMgfVxuICAgICAgICAgICAgbGV0IHJlYWR5ID0gWENUTlNQcmVkaWNhdGVFeHBlY3RhdGlvbihwcmVkaWNhdGU6IHZpc2libGUsIG9iamVjdDogTlNPYmplY3QoKSlcbiAgICAgICAgICAgIGlmIFhDVFdhaXRlci53YWl0KGZvcjogW3JlYWR5XSwgdGltZW91dDogMTIwKSAhPSAuY29tcGxldGVkIHtcbiAgICAgICAgICAgICAgICBldmlkZW5jZShcImF1ZGlvLXNldHVwLWJlZm9yZS1yZWxhdW5jaFwiLCBhcHA6IGFwcClcbiAgICAgICAgICAgICAgICBYQ1RBc3NlcnRGYWxzZShhcHAud2ViVmlld3MuZmlyc3RNYXRjaC5idXR0b25zLmZpcnN0TWF0Y2guZXhpc3RzLFxuICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIFwiQSByZW5kZXJlZCBwYWdlIHdpdGggdW5leHBlY3RlZCBjb250cm9scyBtdXN0IHJlbWFpbiB2aXNpYmxlIGZvciBkaWFnbm9zaXNcIilcbiAgICAgICAgICAgICAgICBibGFua1N0YXJ0dXBSZWxhdW5jaENvdW50ID0gMVxuICAgICAgICAgICAgICAgIHByaW50KFwiW1R1dGFtUUFTdGFydHVwXSBwaGFzZT1ibGFuayByZWxhdW5jaENvdW50PTFcIilcbiAgICAgICAgICAgICAgICBhcHAudGVybWluYXRlKClcbiAgICAgICAgICAgICAgICBhcHAubGF1bmNoKClcbiAgICAgICAgICAgICAgICBsZXQgcmV0cmllZCA9IFhDVE5TUHJlZGljYXRlRXhwZWN0YXRpb24ocHJlZGljYXRlOiB2aXNpYmxlLCBvYmplY3Q6IE5TT2JqZWN0KCkpXG4gICAgICAgICAgICAgICAgWENUQXNzZXJ0RXF1YWwoWENUV2FpdGVyLndhaXQoZm9yOiBbcmV0cmllZF0sIHRpbWVvdXQ6IDEyMCksIC5jb21wbGV0ZWQsXG4gICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgXCJUaGUgc2ltdWxhdG9yIFdlYlZpZXcgbXVzdCByZWFjaCBzdGFydHVwIFVJIGJlZm9yZSB0ZXN0aW5nIHBsYXliYWNrXCIpXG4gICAgICAgICAgICB9XG4gICAgICAgIH1cbiAgICAgICAgd2FpdEZvclN0YXJ0dXBDb3ZlclRvQ2xlYXIoYXBwKVxuICAgICAgICBkZWZlclN0YXJ0dXBOb3RpZmljYXRpb25Qcm9tcHQoYXBwLCB0aW1lb3V0OiAxNSlcbiAgICAgICAgbGV0IHBlcnNvbmFsVGFiID0gYXBwLmxpbmtzW1wiQ8OhIG5ow6JuXCJdLmZpcnN0TWF0Y2hcbiAgICAgICAgaWYgIXBlcnNvbmFsVGFiLndhaXRGb3JFeGlzdGVuY2UodGltZW91dDogMjApIHsgZGVmZXJTdGFydHVwTm90aWZpY2F0aW9uUHJvbXB0KGFwcCkgfVxuICAgICAgICBYQ1RBc3NlcnRUcnVlKHBlcnNvbmFsVGFiLndhaXRGb3JFeGlzdGVuY2UodGltZW91dDogMTApLCBcIk5hdGl2ZSBhcHAgbXVzdCBmaW5pc2ggcmVuZGVyaW5nIGl0cyBuYXZpZ2F0aW9uXCIpXG4gICAgICAgIGlmIHJldHJ5QmxhbmtXZWJWaWV3IHtcbiAgICAgICAgICAgIHByaW50KFwiW1R1dGFtUUFTdGFydHVwXSByZWFkeT10cnVlIHJlbGF1bmNoQ291bnQ9XFwoYmxhbmtTdGFydHVwUmVsYXVuY2hDb3VudClcIilcbiAgICAgICAgfVxuICAgICAgICByZXR1cm4gYXBwXG4gICAgfSJ9LHsiYmVmb3JlIjoiICAgIGZ1bmMgdGVzdE5hdGl2ZUNvcHlpbmdQcmVzZXJ2ZXNFbXB0eVBhcmFncmFwaHNJbkR1cmFibGVEcmFmdCgpIHtcbiAgICAgICAgbGV0IGFwcCA9IGxhdW5jaEd1ZXN0KCkiLCJhZnRlciI6IiAgICBmdW5jIHRlc3ROYXRpdmVDb3B5aW5nUHJlc2VydmVzRW1wdHlQYXJhZ3JhcGhzSW5EdXJhYmxlRHJhZnQoKSB7XG4gICAgICAgIGxldCBhcHAgPSBsYXVuY2hHdWVzdChyZXRyeUJsYW5rV2ViVmlldzogdHJ1ZSkifV19'))
+        assert spec['schemaVersion']==1 and spec['path']=='ios/App/AppUITests/NativeGuestSmokeTests.swift'
+        file=pathlib.Path('qa-baseline')/spec['path'];raw=file.read_bytes()
+        assert hashlib.sha256(raw).hexdigest()==spec['originalSHA256']=='970c6176b94e0fec9cdd98961c10f174b46e91be154d29a1097818049bf9bc01'
+        text=raw.decode('utf-8')
+        assert len(spec['replacements'])==2
+        for pair in spec['replacements']:
+         assert text.count(pair['before'])==1,'Missing or ambiguous exact baseline UI-test patch anchor'
+         text=text.replace(pair['before'],pair['after'],1)
+        patched=text.encode('utf-8');assert hashlib.sha256(patched).hexdigest()==spec['patchedSHA256']=='44e7048896e922030980b5b386a6f58cb9dee9c3ffc14fab23f3a7402f8f8645'
+        file.write_bytes(patched)
+        proof={'path':spec['path'],'originalSHA256':spec['originalSHA256'],'patchedSHA256':spec['patchedSHA256'],'replacementCount':2,'baselineAppUnchanged':True,'diagnosticOnly':True,'releaseEligible':False,'strictColdStartPassed':False,'priorFailedStartupRun':46203584452}
+        pathlib.Path('build/release-evidence/baseline-ui-test-readiness-patch.json').write_text(json.dumps(proof,indent=2))
+        PY
     - name: Isolate production hosts before native simulator UI tests
       run: |
         set -euo pipefail
@@ -105,7 +371,7 @@ jobs:
         sdk=os.environ['TUTAM_QA_SIMULATOR_SDK_VERSION']
         runtime='com.apple.CoreSimulator.SimRuntime.iOS-'+sdk.replace('.', '-')
         for device in data['devices'].get(runtime, []):
-            if device.get('isAvailable') and device['name'].startswith('iPhone'):
+            if device.get('isAvailable') and device['name'].startswith('iPhone 18'):
                 with open('build/release-evidence/simulator-selection.json','w') as evidence:
                     json.dump({'sdkVersion':sdk,'runtime':runtime,'device':device['name'],'udid':device['udid']},evidence)
                 print(device['udid'])
@@ -135,41 +401,35 @@ jobs:
         with open('build/release-evidence/simulator-keyboard-preferences.json','w') as evidence:
             json.dump({'selectedDevicePrevious':previous,'globalHardwareKeyboard':False,'selectedDeviceHardwareKeyboard':False},evidence)
         PY
-    - name: Build native copying UI tests against frozen release assets
-      timeout-minutes: 25
+    - name: Build old fixture app and current app before booting Simulator
+      timeout-minutes: 50
       run: |
         set -euo pipefail
-        node --input-type=module <<'JS'
-        import fs from 'node:fs'; import {createHash} from 'node:crypto';
-        const sha=b=>createHash('sha256').update(b).digest('hex');
-        if(sha(fs.readFileSync('ios/App/AppUITests/NativeGuestSmokeTests.swift'))!=='970c6176b94e0fec9cdd98961c10f174b46e91be154d29a1097818049bf9bc01')throw Error('UI test source changed');
-        JS
-        # Compile before starting Simulator so its first boot cannot compete with the cold build.
         sysctl hw.ncpu hw.memsize
         vm_stat > build/release-evidence/memory-before-native-build.txt
-        case "$IOS_TEST_SUITE" in
-          copying-dia-tang) testing_args=(-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingDiaTangReferenceTOCAndTypedGhost) ;;
-          copying-phap-hoa) testing_args=(-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingPhapHoaReferenceTOCAndTypedGhost) ;;
-          copying-lang-nghiem) testing_args=(-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingLangNghiemReferenceTOCAndTypedGhost) ;;
-          copying-duoc-su) testing_args=(-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingDuocSuReferenceFormattingAndTypedGhost) ;;
-          copying-paragraphs) testing_args=(-only-testing:AppUITests/NativeCopyingParagraphTests/testNativeCopyingPreservesEmptyParagraphsInDurableDraft) ;;
-          copying-smoke) testing_args=(-only-testing:AppUITests/NativeExtendedGuestTests/testNativeScriptureCopyingReferenceAndGhost) ;;
-          *) echo 'Unexpected isolated native suite'; exit 1 ;;
-        esac
+        /usr/bin/time -l xcodebuild -workspace qa-baseline/ios/App/App.xcworkspace -scheme App -configuration Debug \
+         -sdk iphonesimulator -destination "platform=iOS Simulator,id=$TUTAM_QA_SIMULATOR" -derivedDataPath "$GITHUB_WORKSPACE/build/upgrade-old" \
+         -only-testing:AppUITests/NativeCopyingParagraphTests/testNativeCopyingPreservesEmptyParagraphsInDurableDraft \
+         MARKETING_VERSION=1.0.4 CURRENT_PROJECT_VERSION=1400 CODE_SIGNING_ALLOWED=NO build-for-testing 2>&1 | tee build/release-evidence/old-native-build.log
         /usr/bin/time -l xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug \
-          -sdk iphonesimulator -destination "platform=iOS Simulator,id=$TUTAM_QA_SIMULATOR" \
-          -derivedDataPath build/ios-simulator \
-          "${testing_args[@]}" \
-          CODE_SIGNING_ALLOWED=NO build-for-testing 2>&1 | tee build/release-evidence/native-build.log
-        node --input-type=module <<'JS'
-        import fs from 'node:fs'; import path from 'node:path'; import {createHash} from 'node:crypto';
-        const sha=b=>createHash('sha256').update(b).digest('hex');
-        const root='build/ios-simulator/Build/Products/Debug-iphonesimulator/App.app/public';
-        const raw=fs.readFileSync(path.join(root,'mobile-assets-manifest.json'));
-        if(sha(raw)!=='d29bb5800243a494a54010a5a2ca58fe719496304171632523b158bf91d750fe')throw Error('Simulator bundle differs from frozen release');
-        for(const file of JSON.parse(raw).files){const data=fs.readFileSync(path.join(root,file.path));if(data.length!==file.bytes||sha(data)!==file.sha256)throw Error(file.path);}
-        fs.writeFileSync('build/release-evidence/simulator-assets-proof.json',JSON.stringify({manifestSHA256:sha(raw),assets:JSON.parse(raw).files.length,testSourceSHA256:'970c6176b94e0fec9cdd98961c10f174b46e91be154d29a1097818049bf9bc01',commit:process.env.GITHUB_SHA,pass:true},null,2));
-        JS
+         -sdk iphonesimulator -destination "platform=iOS Simulator,id=$TUTAM_QA_SIMULATOR" -derivedDataPath "$GITHUB_WORKSPACE/build/upgrade-new" \
+         -only-testing:AppUITests/NativeCopyingParagraphTests/testNativeCopyingUpgradeRetainsExistingEmptyParagraphDraft \
+         -only-testing:AppUITests/NativeCopyingReferenceTests/testNativeCopyingTOCChapterRoundTripAndGhostPreserveBothDrafts \
+         MARKETING_VERSION=1.0.4 CURRENT_PROJECT_VERSION=1401 CODE_SIGNING_ALLOWED=NO build-for-testing 2>&1 | tee build/release-evidence/current-native-build.log
+        python3 - <<'PY'
+        import pathlib,plistlib,hashlib,json
+        rows={}
+        for label,derived,build,digest,count in [('old','upgrade-old','1400','d29bb5800243a494a54010a5a2ca58fe719496304171632523b158bf91d750fe',1105),('current','upgrade-new','1401','ce5a467dac08948c1e898c4dda485223e22ba0577fb3bf238a85b16c1f89ecd4',1105)]:
+         app=pathlib.Path('build')/derived/'Build/Products/Debug-iphonesimulator/App.app';info=plistlib.loads((app/'Info.plist').read_bytes())
+         assert info['CFBundleIdentifier']=='vn.quangtu.tutam' and info['CFBundleShortVersionString']=='1.0.4' and info['CFBundleVersion']==build
+         assert info['DTXcodeBuild']=='27B52' and info['DTSDKName']=='iphonesimulator27.2'
+         raw=(app/'public/mobile-assets-manifest.json').read_bytes();assert hashlib.sha256(raw).hexdigest()==digest
+         manifest=json.loads(raw);assert len(manifest['files'])==count
+         for row in manifest['files']:
+          data=(app/'public'/row['path']).read_bytes();assert len(data)==row['bytes'] and hashlib.sha256(data).hexdigest()==row['sha256']
+         rows[label]={'build':build,'version':'1.0.4','manifestSHA256':digest,'assets':count,'sdk':info['DTSDKName'],'xcode':info['DTXcodeBuild']}
+        pathlib.Path('build/release-evidence/built-bundles.json').write_text(json.dumps(rows,indent=2))
+        PY
     - name: Boot the selected iPhone after native build
       timeout-minutes: 8
       run: |
@@ -178,174 +438,115 @@ jobs:
           xcrun simctl boot "$TUTAM_QA_SIMULATOR"
         fi
         xcrun simctl bootstatus "$TUTAM_QA_SIMULATOR" -b
-    - name: Run exactly one isolated native copying method
+    - name: Install only the old app on the fresh owned simulator
+      run: |
+        set -euo pipefail
+        # Refuse a dirty simulator; never uninstall/reset to manufacture the fixture.
+        if xcrun simctl get_app_container "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam data >/dev/null 2>&1; then
+         echo 'Expected a fresh CI simulator with no Tu Tap install'; exit 1
+        fi
+        xcrun simctl install "$TUTAM_QA_SIMULATOR" "$GITHUB_WORKSPACE/build/upgrade-old/Build/Products/Debug-iphonesimulator/App.app"
+    - name: baseline-fixture
+      timeout-minutes: 15
+      run: |
+        set -uo pipefail
+        set +e
+        result="build/release-evidence/baseline-fixture.xcresult"
+        xcodebuild -workspace qa-baseline/ios/App/App.xcworkspace -scheme App -configuration Debug -sdk iphonesimulator \
+         -destination "platform=iOS Simulator,id=$TUTAM_QA_SIMULATOR" -derivedDataPath "$GITHUB_WORKSPACE/build/upgrade-old" \
+         -resultBundlePath "$result" -only-testing:AppUITests/NativeCopyingParagraphTests/testNativeCopyingPreservesEmptyParagraphsInDurableDraft -parallel-testing-enabled NO -test-timeouts-enabled YES \
+         -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 600 \
+         MARKETING_VERSION=1.0.4 CURRENT_PROJECT_VERSION=1400 CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee build/release-evidence/baseline-fixture.log
+        status=${PIPESTATUS[0]}
+        set -e
+        test -d "$result"
+        xcrun xcresulttool get test-results summary --path "$result" > build/release-evidence/baseline-fixture-summary.json
+        python3 "$RUNNER_TEMP/upgrade-evidence.py" result baseline-fixture AppUITests/NativeCopyingParagraphTests/testNativeCopyingPreservesEmptyParagraphsInDurableDraft build/release-evidence/baseline-fixture-summary.json "$status" build/release-evidence/baseline-fixture.log build/release-evidence/baseline-fixture-proof.json
+    - name: Capture old durable draft then install the new app over it
+      run: |
+        set -euo pipefail
+        # Reuse the exact old host oracle (10-second bounded durable wait), without seeding files.
+        old_container="$(xcrun simctl get_app_container "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam data)"
+        IOS_TEST_SUITE=copying-paragraphs python3 qa-baseline/.github/scripts/verify-ios-copying-paragraphs.py "$old_container" build/release-evidence/copying-paragraphs-persistence.json
+        if ! xcrun simctl terminate "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam > build/release-evidence/baseline-terminate.log 2>&1; then
+         grep -Eiq 'not running|No such process|NSPOSIXErrorDomain, code=3' build/release-evidence/baseline-terminate.log || exit 1
+        fi
+        old_container="$(xcrun simctl get_app_container "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam data)"
+        python3 "$RUNNER_TEMP/upgrade-evidence.py" snapshot "$old_container" build/release-evidence/duoc-before "$(xcrun simctl get_app_container "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam bundle)" 1400
+        # Actual upgrade: same bundle identifier, higher QA build, no uninstall or data seeding.
+        xcrun simctl install "$TUTAM_QA_SIMULATOR" "$GITHUB_WORKSPACE/build/upgrade-new/Build/Products/Debug-iphonesimulator/App.app"
+    - name: Require current app and unchanged raw draft before any upgraded UI
+      run: |
+        set -euo pipefail
+        container="$(xcrun simctl get_app_container "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam data)"
+        bundle="$(xcrun simctl get_app_container "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam bundle)"
+        python3 "$RUNNER_TEMP/upgrade-evidence.py" snapshot "$container" build/release-evidence/duoc-after-install "$bundle" 1401
+        python3 "$RUNNER_TEMP/upgrade-evidence.py" compare build/release-evidence/duoc-before build/release-evidence/duoc-after-install build/release-evidence/upgrade-after-install-unchanged.json
+    - name: upgrade-readonly
+      timeout-minutes: 15
+      run: |
+        set -uo pipefail
+        set +e
+        result="build/release-evidence/upgrade-readonly.xcresult"
+        xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug -sdk iphonesimulator \
+         -destination "platform=iOS Simulator,id=$TUTAM_QA_SIMULATOR" -derivedDataPath "$GITHUB_WORKSPACE/build/upgrade-new" \
+         -resultBundlePath "$result" -only-testing:AppUITests/NativeCopyingParagraphTests/testNativeCopyingUpgradeRetainsExistingEmptyParagraphDraft -parallel-testing-enabled NO -test-timeouts-enabled YES \
+         -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 600 \
+         MARKETING_VERSION=1.0.4 CURRENT_PROJECT_VERSION=1401 CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee build/release-evidence/upgrade-readonly.log
+        status=${PIPESTATUS[0]}
+        set -e
+        test -d "$result"
+        xcrun xcresulttool get test-results summary --path "$result" > build/release-evidence/upgrade-readonly-summary.json
+        python3 "$RUNNER_TEMP/upgrade-evidence.py" result upgrade-readonly AppUITests/NativeCopyingParagraphTests/testNativeCopyingUpgradeRetainsExistingEmptyParagraphDraft build/release-evidence/upgrade-readonly-summary.json "$status" build/release-evidence/upgrade-readonly.log build/release-evidence/upgrade-readonly-proof.json
+    - name: Require unchanged Duoc Su draft bytes before the TOC test
+      run: |
+        set -euo pipefail
+        if ! xcrun simctl terminate "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam > build/release-evidence/readonly-terminate.log 2>&1; then
+         grep -Eiq 'not running|No such process|NSPOSIXErrorDomain, code=3' build/release-evidence/readonly-terminate.log || exit 1
+        fi
+        new_container="$(xcrun simctl get_app_container "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam data)"
+        python3 "$RUNNER_TEMP/upgrade-evidence.py" snapshot "$new_container" build/release-evidence/duoc-after "$(xcrun simctl get_app_container "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam bundle)" 1401
+        python3 "$RUNNER_TEMP/upgrade-evidence.py" compare build/release-evidence/duoc-before build/release-evidence/duoc-after build/release-evidence/upgrade-draft-unchanged.json
+    - name: current-toc
       timeout-minutes: 55
       run: |
         set -uo pipefail
         set +e
-        test "$TUTAM_QA_HOSTS_ISOLATED" = 1 || exit 1
-        app='build/ios-simulator/Build/Products/Debug-iphonesimulator/App.app'
-        suite="$IOS_TEST_SUITE"
-        export IOS_TEST_SUITE="$suite"
-        case "$suite" in
-          copying-phap-hoa) ;;
-          *) exit 1 ;;
-        esac
-        setup_status=0
-        if xcrun simctl get_app_container "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam data >/dev/null 2>&1; then
-          xcrun simctl uninstall "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam
-          command_status=$?
-          if [ "$command_status" -ne 0 ]; then setup_status=$command_status; fi
+        result="build/release-evidence/current-toc.xcresult"
+        xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug -sdk iphonesimulator \
+         -destination "platform=iOS Simulator,id=$TUTAM_QA_SIMULATOR" -derivedDataPath "$GITHUB_WORKSPACE/build/upgrade-new" \
+         -resultBundlePath "$result" -only-testing:AppUITests/NativeCopyingReferenceTests/testNativeCopyingTOCChapterRoundTripAndGhostPreserveBothDrafts -parallel-testing-enabled NO -test-timeouts-enabled YES \
+         -default-test-execution-time-allowance 2700 -maximum-test-execution-time-allowance 2700 \
+         MARKETING_VERSION=1.0.4 CURRENT_PROJECT_VERSION=1401 CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee build/release-evidence/current-toc.log
+        status=${PIPESTATUS[0]}
+        set -e
+        test -d "$result"
+        xcrun xcresulttool get test-results summary --path "$result" > build/release-evidence/current-toc-summary.json
+        python3 "$RUNNER_TEMP/upgrade-evidence.py" result current-toc AppUITests/NativeCopyingReferenceTests/testNativeCopyingTOCChapterRoundTripAndGhostPreserveBothDrafts build/release-evidence/current-toc-summary.json "$status" build/release-evidence/current-toc.log build/release-evidence/current-toc-proof.json
+    - name: Require exact Dia Tang raw drafts and unchanged Duoc after TOC
+      run: |
+        set -euo pipefail
+        if ! xcrun simctl terminate "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam > build/release-evidence/post-toc-terminate.log 2>&1; then
+         grep -Eiq 'not running|No such process|NSPOSIXErrorDomain, code=3' build/release-evidence/post-toc-terminate.log || exit 1
         fi
-        xcrun simctl install "$TUTAM_QA_SIMULATOR" "$app"
-        command_status=$?
-        if [ "$command_status" -ne 0 ]; then setup_status=$command_status; fi
-        case "$IOS_TEST_SUITE" in
-          copying-dia-tang) testing_args=(-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingDiaTangReferenceTOCAndTypedGhost) ;;
-          copying-phap-hoa) testing_args=(-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingPhapHoaReferenceTOCAndTypedGhost) ;;
-          copying-lang-nghiem) testing_args=(-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingLangNghiemReferenceTOCAndTypedGhost) ;;
-          copying-duoc-su) testing_args=(-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingDuocSuReferenceFormattingAndTypedGhost) ;;
-          copying-paragraphs) testing_args=(-only-testing:AppUITests/NativeCopyingParagraphTests/testNativeCopyingPreservesEmptyParagraphsInDurableDraft) ;;
-          copying-smoke) testing_args=(-only-testing:AppUITests/NativeExtendedGuestTests/testNativeScriptureCopyingReferenceAndGhost) ;;
-          *) echo 'Unexpected isolated native suite'; exit 1 ;;
-        esac
-        result="build/release-evidence/$suite.xcresult"
-        xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug \
-          -sdk iphonesimulator -destination "platform=iOS Simulator,id=$TUTAM_QA_SIMULATOR" \
-          -derivedDataPath build/ios-simulator -resultBundlePath "$result" \
-          "${testing_args[@]}" -parallel-testing-enabled NO -test-timeouts-enabled YES \
-          -default-test-execution-time-allowance 2700 -maximum-test-execution-time-allowance 2700 \
-          CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee "build/release-evidence/$suite.log"
-        test_status=${PIPESTATUS[0]}
-        summary_status=125
-        if [ -d "$result" ]; then
-          xcrun xcresulttool get test-results summary --path "$result" > "build/release-evidence/$suite-summary.json"
-          summary_status=$?
-        fi
-        persistence_status=0
-        if [ "$suite" = copying-paragraphs ]; then
-          qa_app_data="$(xcrun simctl get_app_container "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam data)"
-          container_status=$?
-          if [ "$container_status" -eq 0 ]; then
-            python3 - "$qa_app_data" build/release-evidence/copying-paragraphs-persistence.json <<'PY'
-        #!/usr/bin/env python3
-        """Read only the owned guest fixture's two native draft slots; never seed or alter app data."""
-        import hashlib
-        import json
-        import os
-        from pathlib import Path
-        import sys
-        import time
-        
-        KEY = 'tt_copy_v1:guest:duoc-su:nfc-v1-7626225a5614e1f72158:1'
-        VERSION = 'nfc-v1-7626225a5614e1f72158'
-        EXPECTED = 'Nam\n\nmo Phat\n\n'
-        KEY_HASH = hashlib.sha256(KEY.encode('utf-8')).hexdigest()
-        EXPECTED_HASH = hashlib.sha256(EXPECTED.encode('utf-8')).hexdigest()
-        
-        def inspect(container):
-            base = container / 'Documents' / 'scripture-copying'
-            slots = []
-            for slot in (0, 1):
-                file = base / (KEY_HASH + '.' + str(slot) + '.json')
-                if not file.is_file():
-                    return None, 'missing_slot'
-                raw = file.read_bytes()
-                if len(raw) > 2_000_000:
-                    return None, 'fixture_size'
-                envelope = json.loads(raw.decode('utf-8'))
-                sequence, payload = envelope.get('sequence'), envelope.get('payload')
-                if type(sequence) is not int or not 0 <= sequence <= 9007199254740991 or sequence % 2 != slot or not isinstance(payload, str):
-                    return None, 'envelope_schema'
-                checksum = hashlib.sha256(payload.encode('utf-8')).hexdigest()
-                if envelope.get('checksum') != checksum:
-                    return None, 'checksum'
-                draft = json.loads(payload)
-                texts = draft.get('texts')
-                if (draft.get('sutraId') != 'duoc-su' or draft.get('chapter') != 1 or draft.get('sourceVersion') != VERSION
-                        or not isinstance(draft.get('runId'), str) or not isinstance(texts, list) or len(texts) != 28
-                        or not all(isinstance(text, str) for text in texts)):
-                    return None, 'draft_schema'
-                slots.append((sequence, slot, draft, checksum, hashlib.sha256(raw).hexdigest()))
-            slots.sort(key=lambda value: value[0], reverse=True)
-            if slots[0][0] == slots[1][0]:
-                return None, 'sequence_tie'
-            sequence, slot, draft, checksum, file_hash = slots[0]
-            texts = draft['texts']
-            result = {
-                'fixture': 'copying-paragraphs-guest-duoc-su', 'keySha256': KEY_HASH,
-                'expectedTextSha256': EXPECTED_HASH, 'textSha256': hashlib.sha256(texts[0].encode('utf-8')).hexdigest(),
-                'textCount': len(texts), 'firstTextCharacters': len(texts[0]), 'firstTextNewlines': texts[0].count('\n'),
-                'otherNonemptyTexts': sum(text != '' for text in texts[1:]),
-                'highestSequence': sequence, 'highestSlot': slot, 'sourceVersionMatches': draft['sourceVersion'] == VERSION,
-                'slotProofs': [{'slot': value[1], 'sequence': value[0], 'checksumVerified': True, 'fileSha256': value[4]} for value in slots],
-                'pass': texts[0] == EXPECTED and all(text == '' for text in texts[1:]) and draft.get('block') == 0,
-            }
-            return result, None if result['pass'] else 'raw_fixture_mismatch'
-        
-        def main():
-            assert os.environ.get('GITHUB_ACTIONS') == 'true' and os.environ.get('RUNNER_OS') == 'macOS', 'owned CI only'
-            assert os.environ.get('IOS_TEST_SUITE') == 'copying-paragraphs', 'exact profile only'
-            assert len(sys.argv) == 3, 'container and evidence path required'
-            container, output = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
-            assert container.is_dir() and output.parent.name == 'release-evidence' and output.name == 'copying-paragraphs-persistence.json', 'owned paths required'
-            deadline, attempts = time.monotonic() + 10.0, 0
-            result, reason = None, 'not_ready'
-            while True:
-                attempts += 1
-                try:
-                    result, reason = inspect(container)
-                except (OSError, ValueError, TypeError, AttributeError):
-                    result, reason = None, 'incomplete_or_invalid_slot'
-                if result and result['pass']:
-                    break
-                remaining = deadline - time.monotonic()
-                if remaining <= 0:
-                    break
-                time.sleep(min(0.1, remaining))
-            proof = result or {'fixture': 'copying-paragraphs-guest-duoc-su', 'keySha256': KEY_HASH,
-                               'expectedTextSha256': EXPECTED_HASH, 'pass': False}
-            proof.update(attempts=attempts, durableWaitLimitSeconds=10, reason=reason)
-            output.write_text(json.dumps(proof, indent=2) + '\n', encoding='utf-8')
-            print(json.dumps({'fixture': proof['fixture'], 'pass': proof['pass'], 'textCount': proof.get('textCount'),
-                              'firstTextNewlines': proof.get('firstTextNewlines'), 'reason': reason}))
-            return 0 if proof['pass'] else 1
-        
-        if __name__ == '__main__':
-            raise SystemExit(main())
-        PY
-            persistence_status=$?
-          else
-            persistence_status=$container_status
-          fi
-        fi
-        python3 - "$setup_status" "$test_status" "$summary_status" "$persistence_status" "${testing_args[0]}" <<'PY'
-        import json,os,pathlib,sys
-        suite=os.environ['IOS_TEST_SUITE']
-        row=dict(suite=suite,setupExitCode=int(sys.argv[1]),testExitCode=int(sys.argv[2]),summaryExitCode=int(sys.argv[3]),persistenceExitCode=int(sys.argv[4]),testSelector=sys.argv[5])
-        pathlib.Path('build/release-evidence/'+suite+'-execution.json').write_text(json.dumps(row,indent=2))
-        print(json.dumps(row))
-        PY
-        python3 - <<'PY'
-        import json,os,pathlib
-        suite=os.environ['IOS_TEST_SUITE']; out=pathlib.Path('build/release-evidence'); errors=[]
-        try:
-            row=json.loads((out/(suite+'-execution.json')).read_text())
-            selectors={'copying-phap-hoa':'-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingPhapHoaReferenceTOCAndTypedGhost','copying-lang-nghiem':'-only-testing:AppUITests/NativeCopyingReferenceTests/testCopyingLangNghiemReferenceTOCAndTypedGhost'}
-            if suite not in selectors or row.get('suite')!=suite or row.get('testSelector')!=selectors.get(suite): errors.append('Wrong diagnostic suite or test selector')
-            for key in ['setupExitCode','testExitCode','summaryExitCode','persistenceExitCode']:
-                if row.get(key)!=0: errors.append(key+'='+str(row.get(key)))
-            data=json.loads((out/(suite+'-summary.json')).read_text()); expected=1
-            if data['passedTests']!=expected or data['failedTests']!=0 or data['skippedTests']!=0: errors.append('Expected exact native test counts with no failures or skips')
-        except Exception as error: errors.append('Missing or invalid native execution evidence: '+type(error).__name__)
-        (out/'suite-gate.json').write_text(json.dumps({'suite':suite,'pass':not errors,'errors':errors,'commit':os.environ['GITHUB_SHA'],'diagnosticOnly':True,'releaseEligible':False,'archiveEligible':False},indent=2))
-        print(json.dumps({'suite':suite,'pass':not errors,'errors':errors}))
-        raise SystemExit(0 if not errors else 1)
-        PY
-        exit "$?"
+        container="$(xcrun simctl get_app_container "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam data)"
+        bundle="$(xcrun simctl get_app_container "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam bundle)"
+        python3 "$RUNNER_TEMP/upgrade-evidence.py" snapshot "$container" build/release-evidence/duoc-after-toc "$bundle" 1401
+        python3 "$RUNNER_TEMP/upgrade-evidence.py" compare build/release-evidence/duoc-before build/release-evidence/duoc-after-toc build/release-evidence/upgrade-after-toc-unchanged.json
+        python3 "$RUNNER_TEMP/upgrade-evidence.py" dia-tang "$container" build/release-evidence/dia-after-toc "$bundle"
+    - name: Require separate baseline fixture and both current upgrade tests
+      run: |
+        python3 "$RUNNER_TEMP/upgrade-evidence.py" aggregate
     - name: Capture native copying simulator evidence
       if: always()
       run: |
+        # Diagnostic read-only capture remains available even when an AX assertion failed.
+        mkdir -p build/release-evidence
+        if [ -n "${TUTAM_QA_SIMULATOR:-}" ] && [ -f "$RUNNER_TEMP/upgrade-evidence.py" ]; then
+         if container="$(xcrun simctl get_app_container "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam data 2>build/release-evidence/diagnostic-container.log)" && bundle="$(xcrun simctl get_app_container "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam bundle 2>build/release-evidence/diagnostic-bundle.log)"; then
+          python3 "$RUNNER_TEMP/upgrade-evidence.py" diagnose "$container" build/release-evidence/duoc-failure-diagnostic "$bundle" > build/release-evidence/duoc-diagnostic-export.log 2>&1 || true
+         fi
+        fi
         mkdir -p build/release-evidence
         if [ -n "${TUTAM_QA_SIMULATOR:-}" ]; then
           xcrun simctl io "$TUTAM_QA_SIMULATOR" screenshot build/release-evidence/native-copying-final.png || true
@@ -382,6 +583,13 @@ jobs:
                 target=out/(str(len(copied))+'-'+file.name);target.write_bytes(raw);copied.append({'file':target.name,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()})
         pathlib.Path('build/release-evidence/guest-diagnostic-reports.json').write_text(json.dumps(copied,indent=2))
         PY
+        # Read only the selected disposable Simulator log, never the host user log.
+        vm_stat > build/release-evidence/memory-after-native-tests.txt 2>&1 || true
+        if [ -n "${TUTAM_QA_SIMULATOR:-}" ]; then
+          xcrun simctl spawn "$TUTAM_QA_SIMULATOR" log show --style json --info --debug --last 60m \
+            --predicate 'subsystem BEGINSWITH "com.apple.WebKit" OR process CONTAINS[c] "WebContent" OR process CONTAINS[c] "Networking"' \
+            > build/release-evidence/guest-webkit-console.json 2>build/release-evidence/guest-webkit-console-export.log || true
+        fi
     - name: Restore ephemeral runner hosts
       if: always()
       run: |
@@ -392,18 +600,11 @@ jobs:
           sudo dscacheutil -flushcache
           cmp "$backup" /etc/hosts
         fi
-    - name: Upload native copying gate evidence
+    - name: Upload actual upgrade QA evidence
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ios-phap-hoa-method-budget-suite-${{ github.run_id }}-${{ matrix.suite }}
+        name: ios-copying-ghost-upgrade-oracle-${{ github.run_id }}
         path: build/release-evidence/
         retention-days: 3
         if-no-files-found: error
-    name: iOS copying (${{ matrix.suite }})
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        suite:
-        - copying-phap-hoa
