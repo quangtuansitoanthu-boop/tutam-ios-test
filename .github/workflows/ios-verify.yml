@@ -4,7 +4,7 @@ name: Verify current iOS Release copying and crystal audio
 permissions:
   contents: read
 concurrency:
-  group: ios-current-crystal-debug-v2-${{ github.ref }}
+  group: ios-current-crystal-debug-v3-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   crystalDebug:
@@ -153,8 +153,8 @@ jobs:
         raw=(app/'public/mobile-assets-manifest.json').read_bytes();assert hashlib.sha256(raw).hexdigest()=='eb34c3b909f633b8ff1f1a2e747add20a336bed5a8bc401c6f2c3be7e59978ca';manifest=json.loads(raw);assert len(manifest['files'])==1111
         for row in manifest['files']:
          data=(app/'public'/row['path']).read_bytes();assert len(data)==row['bytes'] and hashlib.sha256(data).hexdigest()==row['sha256']
-        assert hashlib.sha256(pathlib.Path('ios/App/App/TuTapBridgeViewController.swift').read_bytes()).hexdigest()=='610ceb26cc1b8561646dc1752ee40ecf48059b5b788a5b6b616afaecd29130e0'
-        pathlib.Path('build/release-evidence/current-built-bundle.json').write_text(json.dumps({'build':'1402','configuration':'Debug','temporaryProbesAbsent':False,'bridgeSHA256':'610ceb26cc1b8561646dc1752ee40ecf48059b5b788a5b6b616afaecd29130e0','manifestSHA256':hashlib.sha256(raw).hexdigest(),'assets':len(manifest['files']),'swiftSHA256':'08973ed2d53ad93367317cae1ab78575475289c8df306531428002768d978764','commit':__import__('os').environ['GITHUB_SHA']},indent=2))
+        assert hashlib.sha256(pathlib.Path('ios/App/App/TuTapBridgeViewController.swift').read_bytes()).hexdigest()=='7557e81da057ebf493b11552bfff40f0c98e2f237415289cead0009d23079cc0'
+        pathlib.Path('build/release-evidence/current-built-bundle.json').write_text(json.dumps({'build':'1402','configuration':'Debug','temporaryProbesAbsent':False,'bridgeSHA256':'7557e81da057ebf493b11552bfff40f0c98e2f237415289cead0009d23079cc0','manifestSHA256':hashlib.sha256(raw).hexdigest(),'assets':len(manifest['files']),'swiftSHA256':'08973ed2d53ad93367317cae1ab78575475289c8df306531428002768d978764','commit':__import__('os').environ['GITHUB_SHA']},indent=2))
         sdk=pathlib.Path('node_modules/@capacitor/ios/Capacitor/Capacitor')
         expected={'CapacitorBridge.swift':'db3fe160fcc7b3339229cdd770a663b82b5192154a32e62b7dfda375d562d0c0','JSExport.swift':'ed51bb361ee7164a44384147bee5e50f772a6f71222b3da763b76f37e5c1c414','assets/native-bridge.js':'eb681d6f5a1891fc0d4be88940b9cf2d46876470c7b26eefcb4e1bc1236f9179'}
         for file,digest in expected.items(): assert hashlib.sha256((sdk/file).read_bytes()).hexdigest()==digest, 'SDK backport identity: '+file
@@ -234,7 +234,7 @@ jobs:
         assert not historyFiles, 'Read-only first casting must not save any history'
         copying=container/'Documents/scripture-copying'; journals=list(copying.glob('*')) if copying.exists() else []
         assert not journals, 'Crystal-only tests must not create scripture drafts'
-        result={'pass':True,'configuration':'Debug','passedTests':2,'failedTests':0,'skippedTests':0,'selectors':["AppUITests/NativeCrystalDivinationTests/testNativeCrystalFirstCastingActionsAndBundledAudio","AppUITests/NativeCrystalDivinationTests/testNativeCrystalCardsBioDreamLightDarkAndBack"],'cues':proof,'records':len(records),'historyFiles':0,'copyingJournalFiles':0,'manifestSHA256':'eb34c3b909f633b8ff1f1a2e747add20a336bed5a8bc401c6f2c3be7e59978ca','swiftSHA256':'08973ed2d53ad93367317cae1ab78575475289c8df306531428002768d978764','bridgeSHA256':'610ceb26cc1b8561646dc1752ee40ecf48059b5b788a5b6b616afaecd29130e0','commit':os.environ['GITHUB_SHA'],'build':'1402','physicalSpeakerListening':False,'releaseEligible':False,'archiveEligible':False}
+        result={'pass':True,'configuration':'Debug','passedTests':2,'failedTests':0,'skippedTests':0,'selectors':["AppUITests/NativeCrystalDivinationTests/testNativeCrystalFirstCastingActionsAndBundledAudio","AppUITests/NativeCrystalDivinationTests/testNativeCrystalCardsBioDreamLightDarkAndBack"],'cues':proof,'records':len(records),'historyFiles':0,'copyingJournalFiles':0,'manifestSHA256':'eb34c3b909f633b8ff1f1a2e747add20a336bed5a8bc401c6f2c3be7e59978ca','swiftSHA256':'08973ed2d53ad93367317cae1ab78575475289c8df306531428002768d978764','bridgeSHA256':'7557e81da057ebf493b11552bfff40f0c98e2f237415289cead0009d23079cc0','commit':os.environ['GITHUB_SHA'],'build':'1402','physicalSpeakerListening':False,'releaseEligible':False,'archiveEligible':False}
         (root/'native-crystal-qa-gate.json').write_text(json.dumps(result,indent=2))
         PY
     - name: Capture native copying simulator evidence
@@ -304,7 +304,7 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ios-current-crystal-debug-v2-${{ github.run_id }}
+        name: ios-current-crystal-debug-v3-${{ github.run_id }}
         path: build/release-evidence/
         retention-days: 3
         if-no-files-found: error

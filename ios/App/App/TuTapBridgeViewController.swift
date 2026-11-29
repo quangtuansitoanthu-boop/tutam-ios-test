@@ -325,6 +325,9 @@ private final class TuTapQAEventsHandler: NSObject, WKScriptMessageHandler {
         var line = serialized
         line.append(0x0A)
         let limit: UInt64 = 256 * 1024
+        let ordinaryLimit: UInt64 = 192 * 1024
+        let critical = ["divination-audio", "error", "unhandledrejection"].contains(event["type"] as? String ?? "")
+            || (event["type"] as? String == "click" && event["phase"] as? String == "capture")
         do {
             try FileManager.default.createDirectory(at: caches, withIntermediateDirectories: true)
             if !FileManager.default.fileExists(atPath: url.path) {
@@ -335,6 +338,8 @@ private final class TuTapQAEventsHandler: NSObject, WKScriptMessageHandler {
             let size = try handle.seekToEnd()
             // Preserve earlier evidence across relaunches; never truncate or rotate at the cap.
             guard size <= limit, UInt64(line.count) <= limit - size else { return }
+            // Reserve the final 64KB for actual media/error evidence and capture-phase user gestures.
+            guard critical || (size <= ordinaryLimit && UInt64(line.count) <= ordinaryLimit - size) else { return }
             try handle.write(contentsOf: line)
         } catch {
             // Diagnostic storage failures must not affect app interaction or auth.
