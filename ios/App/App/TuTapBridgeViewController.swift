@@ -69,6 +69,33 @@ private struct TuTapQANavigationEvent: Encodable, Sendable {
     let errorCode: Int
 }
 
+private struct TuTapQABootstrapPromptEvent: Encodable, Sendable {
+    let type = "native-bootstrap-prompt"
+    let phase: String
+    let kind: String
+    let pid: Int
+    let uptime: TimeInterval
+    let mainThread: Bool
+    let bridgePresent: Bool
+    let presenterPresent: Bool
+    let bridgeOwnsWebView: Bool
+    let domain = "none"
+    let errorCode = 0
+}
+
+private struct TuTapQABootstrapAssetEvent: Encodable, Sendable {
+    let type = "native-bootstrap-asset"
+    let phase: String
+    let resource: String
+    let pid: Int
+    let uptime: TimeInterval
+    let mainThread: Bool
+    let bytes: Int
+    let mimeClass: String
+    let domain: String
+    let errorCode: Int
+}
+
 fileprivate enum TuTapQAImageExportPhase: String, Encodable, Sendable {
     case begin, presenterUnavailable, fileWritten, writeFailed, presentBefore, presentCompletion
     case delegatePick, delegateCancel, delegateDismiss, finishSaved, finishCancelled, finishFailed
@@ -114,6 +141,12 @@ private final class TuTapQAEventsHandler: NSObject, WKScriptMessageHandler {
         return number.doubleValue
     }
 
+    private func diagnosticBoolean(_ value: Any?) -> Bool? {
+        guard let number = value as? NSNumber,
+              CFGetTypeID(number) == CFBooleanGetTypeID() else { return nil }
+        return number.boolValue
+    }
+
     func recordNativeDiagnostic(_ payload: [AnyHashable: Any]?) {
         guard ProcessInfo.processInfo.arguments.contains("-tutam-qa-events"), let payload,
               let type = payload["type"] as? String, let phase = payload["phase"] as? String,
@@ -146,6 +179,33 @@ private final class TuTapQAEventsHandler: NSObject, WKScriptMessageHandler {
                   ["root", "copy", "other", "none"].contains(path) else { return }
             queueNativeDiagnostic(TuTapQANavigationEvent(phase: phase, pid: pid, uptime: uptime,
                                                        schemeClass: scheme, pathClass: path, domain: domain, errorCode: code))
+        } else if type == "native-bootstrap-prompt" {
+            guard keys == Set(["type", "phase", "kind", "pid", "uptime", "mainThread", "bridgePresent",
+                               "presenterPresent", "bridgeOwnsWebView", "domain", "errorCode"]),
+                  let kind = payload["kind"] as? String,
+                  ((["cookiesEnabled", "httpEnabled"].contains(kind) && ["entry", "completionReturned"].contains(phase))
+                   || (kind == "other" && ["fallback", "noPresenter"].contains(phase))),
+                  domain == "none", code == 0,
+                  let mainThread = diagnosticBoolean(payload["mainThread"]),
+                  let bridgePresent = diagnosticBoolean(payload["bridgePresent"]),
+                  let presenterPresent = diagnosticBoolean(payload["presenterPresent"]),
+                  let bridgeOwnsWebView = diagnosticBoolean(payload["bridgeOwnsWebView"]) else { return }
+            queueNativeDiagnostic(TuTapQABootstrapPromptEvent(phase: phase, kind: kind, pid: pid, uptime: uptime,
+                mainThread: mainThread, bridgePresent: bridgePresent, presenterPresent: presenterPresent,
+                bridgeOwnsWebView: bridgeOwnsWebView))
+        } else if type == "native-bootstrap-asset" {
+            guard keys == Set(["type", "phase", "resource", "pid", "uptime", "mainThread", "bytes",
+                               "mimeClass", "domain", "errorCode"]),
+                  ["entry", "readReturned", "responseReturned", "dataReturned", "finishReturned",
+                   "failureReturned", "stopped"].contains(phase),
+                  let resource = payload["resource"] as? String, ["root", "index"].contains(resource),
+                  let mimeClass = payload["mimeClass"] as? String, ["html", "other", "unknown"].contains(mimeClass),
+                  ["none", "NSCocoaErrorDomain", "NSPOSIXErrorDomain", "NSURLErrorDomain", "WKErrorDomain", "other"].contains(domain),
+                  phase == "failureReturned" || (domain == "none" && code == 0),
+                  let bytes = diagnosticInteger(payload["bytes"]), (-1...67_108_864).contains(bytes),
+                  let mainThread = diagnosticBoolean(payload["mainThread"]) else { return }
+            queueNativeDiagnostic(TuTapQABootstrapAssetEvent(phase: phase, resource: resource, pid: pid, uptime: uptime,
+                mainThread: mainThread, bytes: bytes, mimeClass: mimeClass, domain: domain, errorCode: code))
         }
     }
 
