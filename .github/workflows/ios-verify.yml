@@ -42,6 +42,11 @@ jobs:
         fs.mkdirSync('build',{recursive:true});fs.cpSync(root,'build',{recursive:true});
         JS
         npx cap sync ios
+    - name: Verify guarded iOS config backport before native compilation
+      run: |
+        set -euo pipefail
+        npx svelte-kit sync
+        npx vitest run --config tests/deployment/vitest.config.ts tests/deployment/ios-native-config-patch.test.ts tests/deployment/native-http-patch.test.ts tests/deployment/ios-webview-diagnostics-patch.test.ts
     - name: Materialize current-only raw oracle helper
       run: |
         set -euo pipefail
@@ -265,6 +270,14 @@ jobs:
          data=(app/'public'/row['path']).read_bytes();assert len(data)==row['bytes'] and hashlib.sha256(data).hexdigest()==row['sha256']
         assert hashlib.sha256(pathlib.Path('ios/App/App/TuTapBridgeViewController.swift').read_bytes()).hexdigest()=='1dbc784097b454e672b3cf6ba72be0ec5e28a9fac2fa8d26972b6519cb84d3f6'
         pathlib.Path('build/release-evidence/current-built-bundle.json').write_text(json.dumps({'build':'1401','configuration':'Release','temporaryProbesAbsent':True,'bridgeSHA256':'1dbc784097b454e672b3cf6ba72be0ec5e28a9fac2fa8d26972b6519cb84d3f6','manifestSHA256':hashlib.sha256(raw).hexdigest(),'assets':len(manifest['files']),'swiftSHA256':'87d4b95056fe47ff9fddd5202509f462de63ea9f312b6e125b1b07ac99ad04f6','commit':__import__('os').environ['GITHUB_SHA']},indent=2))
+        sdk=pathlib.Path('node_modules/@capacitor/ios/Capacitor/Capacitor')
+        expected={'CapacitorBridge.swift':'db3fe160fcc7b3339229cdd770a663b82b5192154a32e62b7dfda375d562d0c0','JSExport.swift':'ed51bb361ee7164a44384147bee5e50f772a6f71222b3da763b76f37e5c1c414','assets/native-bridge.js':'eb681d6f5a1891fc0d4be88940b9cf2d46876470c7b26eefcb4e1bc1236f9179'}
+        for file,digest in expected.items(): assert hashlib.sha256((sdk/file).read_bytes()).hexdigest()==digest, 'SDK backport identity: '+file
+        resources=list((app/'Frameworks/Capacitor.framework').rglob('native-bridge.js'))
+        assert len(resources)==1, 'Exactly one built Capacitor framework JS resource required'
+        resource=resources[0].read_bytes(); assert hashlib.sha256(resource).hexdigest()==expected['assets/native-bridge.js']
+        assert b'CapacitorNativeConfig' in resource and b'CapacitorCookies.isEnabled' not in resource
+        pathlib.Path('build/release-evidence/native-config-framework-proof.json').write_text(json.dumps({'pass':True,'configuration':'Release','frameworkResource':str(resources[0].relative_to(app)),'resourceSHA256':hashlib.sha256(resource).hexdigest(),'sdkSHA256':expected,'upstreamPR':'https://github.com/ionic-team/capacitor/pull/8688','currentCrystalUIIncluded':False,'storeUpload':False},indent=2))
         plans=list(pathlib.Path('build/format-current/Build/Products').glob('*.xctestrun'))
         assert len(plans)==1, 'Require exactly one newly built test plan'
         plan=plistlib.loads(plans[0].read_bytes())
@@ -391,7 +404,7 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ios-copying-strict-final-${{ github.run_id }}
+        name: ios-native-config-release-${{ github.run_id }}
         path: build/release-evidence/
         retention-days: 3
         if-no-files-found: error
