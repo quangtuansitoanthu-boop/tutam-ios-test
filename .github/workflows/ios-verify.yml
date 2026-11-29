@@ -4,7 +4,7 @@ name: Verify native iOS copying modes and chapter drafts
 permissions:
   contents: read
 concurrency:
-  group: ios-copying-modes-${{ github.ref }}
+  group: ios-copying-fixed-sessions-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   format:
@@ -36,9 +36,9 @@ jobs:
         set -euo pipefail
         node --input-type=module <<'JS'
         import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
-        const sha=b=>createHash('sha256').update(b).digest('hex');const root='ios/App/App/public';const raw=fs.readFileSync(root+'/mobile-assets-manifest.json');assert.equal(sha(raw),'5ea8cbb6cbe9d282312f4367617e27e55481a8f09419736a074694f0cd4ba410');const manifest=JSON.parse(raw);assert.equal(manifest.version,1);assert.equal(manifest.files.length,1105);
+        const sha=b=>createHash('sha256').update(b).digest('hex');const root='ios/App/App/public';const raw=fs.readFileSync(root+'/mobile-assets-manifest.json');assert.equal(sha(raw),'12339b0bf0b05b938e14ba0668d05ea98fb871f56f030641a2c36b0987977106');const manifest=JSON.parse(raw);assert.equal(manifest.version,1);assert.equal(manifest.files.length,1105);
         for(const row of manifest.files){const b=fs.readFileSync(path.join(root,row.path));assert.equal(b.length,row.bytes);assert.equal(sha(b),row.sha256);}
-        assert.equal(sha(fs.readFileSync('ios/App/AppUITests/NativeGuestSmokeTests.swift')),'b6c09e70e509847c4d345f44a634b802b44880396ea630caae890b778ff20a32');
+        assert.equal(sha(fs.readFileSync('ios/App/AppUITests/NativeGuestSmokeTests.swift')),'b928a70aad75a7cb36c9bf3bfd2f70de465dd906a21610886b2786853313054e');
         fs.mkdirSync('build',{recursive:true});fs.cpSync(root,'build',{recursive:true});
         JS
         npx cap sync ios
@@ -46,128 +46,82 @@ jobs:
       run: |
         set -euo pipefail
         cat > "$RUNNER_TEMP/format-evidence.py" <<'PY'
-        """Read-only owned guest raw draft oracle; expected fixture is never written to the app."""
-        import base64
-        import hashlib
-        import json
-        import os
+        """Read-only native Filesystem oracle for the tester-owned fixed-mode copying run."""
+        import base64, hashlib, json, os, plistlib, re, sys
         from pathlib import Path
-        import plistlib
-        import re
-        import sys
-        import unicodedata
+        SPEC = json.loads(base64.b64decode('eyJraW5kIjoiZXhwZWN0ZWQtdGVzdGVyLW93bmVkLW5hdGl2ZS1maXh0dXJlLW5vdC1hcHAtZGF0YSIsInN1dHJhSWQiOiJkaWEtdGFuZyIsInNvdXJjZVZlcnNpb24iOiJ3b3JkLXJldjItNDAwYWEyOGU2MDZmNzQyNzg2NDkiLCJjaGFwdGVyIjoxLCJibG9jayI6MCwiYmxvY2tDb3VudCI6NDIsImJsb2NrQ291bnRzIjpbNDIsOCwxMCwyMSw4LDIxLDExLDE4LDgsMTEsNiwyMywyM10sInJhd0V4cGVjdGVkIjoiVOG7ik5IIEtI4bqoVSBOR0hJ4buGUCIsInR5cGVkQmVmb3JlIjoiVOG7ik5IIEtI4bqoVSIsImV4cGVjdGVkQWZ0ZXIiOiJU4buKTkggS0jhuqhVIE5HSEnhu4ZQIiwidHlwZWRCZWZvcmVTSEEyNTYiOiJhMzZjNjcwOGVkZGNjMjE2YjhkOTAwY2M0NDUwNmU1MmIyM2FlZmI4MTA5YzFhZGY4NWE1ZTZmM2QyYzFhOTUzIiwiZXhwZWN0ZWRBZnRlclNIQTI1NiI6IjY1NzI5MzQ0ZTcwNjJhOTY0ZDczMDczZWE4OTA2NjU5MjI2NDE5ZDJlMTEzNTk5MjBiZDEzNDJkMzBhODhhZjEiLCJhcmNoaXZlZE5vcm1hbFJhdyI6Ik5hbSBtb1xuR2hpIGNodSB0dSBkb1xuXG4iLCJzZWxlY3RvciI6IkFwcFVJVGVzdHMvTmF0aXZlQ29weWluZ1JlZmVyZW5jZVRlc3RzL3Rlc3ROYXRpdmVDb3B5aW5nTG9ja2VkTW9kZXNBcmNoaXZlQW5kUmVzdW1lIiwiYWdyZWVtZW50U3RhdHVzIjoiY29uZmlybWVkLXdpdGgtZmluYWwtU3dpZnQtc291cmNlIiwiYWdyZWVkV2l0aFN3aWZ0U291cmNlU0hBMjU2IjoiYjkyOGE3MGFhZDc1YTdjYjM2YzliZjNiZmQyZjcwZGU0NjVkZDkwNmEyMTYxMDg4NmIyNzg2ODUzMzEzMDU0ZSIsImdob3N0Q29udHJhY3QiOiJPbmUgbW9kZSBmaXhlZCBwZXIgcnVuOyBFbmQgYXJjaGl2ZXMgZXZlcnkgb2xkIGNoYXB0ZXIgdW5jaGFuZ2VkIGFuZCBjbGVhcnMgdGhlIG5ldyBydW47IGZyZXNoIEdob3N0IGlnbm9yZXMgbWFudWFsIHNwYWNpbmcgYW5kIHBlcnNpc3RzIG5hdGl2ZSB0eXBpbmcgdGhyb3VnaCBIb21lL3Jlc3VtZSBhbmQgY29sZCByZW9wZW4ifQ=='))
         
-        SPEC = json.loads(base64.b64decode('eyJraW5kIjoiZXhwZWN0ZWQtbmF0aXZlLXRlc3QtZml4dHVyZS1ub3QtYXBwLWRhdGEiLCJzdXRyYUlkIjoiZGlhLXRhbmciLCJzb3VyY2VWZXJzaW9uIjoid29yZC1yZXYyLTQwMGFhMjhlNjA2Zjc0Mjc4NjQ5IiwiY2hhcHRlciI6MSwiYmxvY2siOjAsImJsb2NrQ291bnQiOjQyLCJyYXdFeHBlY3RlZCI6IlThu4pOSCBLSOG6qFUgTkdISeG7hlAgQ0jGoE4gTkfDlE5cblR1IHLhu4sgdHUgcuG7iywgbWEgaGEgdHUgcuG7iyB0dSB0dSBy4buLLCB0YSBiw6AgaGEuXG5U4buKTkggVEFNIE5HSEnhu4ZQIENIw4JOIE5Hw5ROXG7DgW4gdGEgcGjhuqEgYsOgIHBo4bqhLCB0cnXhuq10IMSRw6AgdGEgcGjhuqEsIMSR4bqhdCBt4bqhIHRhIHBo4bqhLCBiw6AgcGjhuqEgdHJ14bqtdCDEkeG7mSBow6FtLlxuVGluaCBQSEFQIEdJT0kgQ0hBTiBORyBuZ29uXG5BTiBsYW0sIHRvYSBoYVxuXG5cbmFuIHRobyDEkOG7ikEiLCJ0eXBlZEJlZm9yZSI6IlThu4pOSCBLSOG6qFUgTkdISeG7hlAgQ0jGoE4gTkfDlE5cblR1IHLhu4sgdHUgcuG7iywgbWEgaGEgdHUgcuG7iyB0dSB0dSBy4buLLCB0YSBiw6AgaGEuXG5U4buKTkggVEFNIE5HSEnhu4ZQIENIw4JOIE5Hw5ROXG7DgW4gdGEgcGjhuqEgYsOgIHBo4bqhLCB0cnXhuq10IMSRw6AgdGEgcGjhuqEsIMSR4bqhdCBt4bqhIHRhIHBo4bqhLCBiw6AgcGjhuqEgdHJ14bqtdCDEkeG7mSBow6FtLlxuVGluaCBQSEFQIEdJT0kgQ0hBTiBORyBuZ29uXG5BTiBsYW0sIHRvYSBoYVxuXG5cbmFuIHRobyIsImV4cGVjdGVkQWZ0ZXIiOiJU4buKTkggS0jhuqhVIE5HSEnhu4ZQIENIxqBOIE5Hw5ROXG5UdSBy4buLIHR1IHLhu4ssIG1hIGhhIHR1IHLhu4sgdHUgdHUgcuG7iywgdGEgYsOgIGhhLlxuVOG7ik5IIFRBTSBOR0hJ4buGUCBDSMOCTiBOR8OUTlxuw4FuIHRhIHBo4bqhIGLDoCBwaOG6oSwgdHJ14bqtdCDEkcOgIHRhIHBo4bqhLCDEkeG6oXQgbeG6oSB0YSBwaOG6oSwgYsOgIHBo4bqhIHRydeG6rXQgxJHhu5kgaMOhbS5cblRpbmggUEhBUCBHSU9JIENIQU4gTkcgbmdvblxuQU4gbGFtLCB0b2EgaGFcblxuXG5hbiB0aG8gxJDhu4pBIiwidHlwZWRCZWZvcmVTSEEyNTYiOiI0NGExNmUwZTc3ZmU2MDE0ZDcyMTU5OTM5ZGMxZjA3ODUwYjI1ZDk5YTAzOWU3NDY0YThlZjhjNjI5NWUzMzJhIiwiZXhwZWN0ZWRBZnRlclNIQTI1NiI6IjRkMTdjYWI0MjMxOGZmNDQyNThiZjdlNGViZGM0ZjViMzQyYTk0NTYwODI5MTc1MzAyNDgwNDRhM2VjZmUyOGIiLCJzZWxlY3RvciI6IkFwcFVJVGVzdHMvTmF0aXZlQ29weWluZ1JlZmVyZW5jZVRlc3RzL3Rlc3ROYXRpdmVDb3B5aW5nR2hvc3RPZmZLZWVwc1VuYWNjZW50ZWRDaGFudE9uSXRzU291cmNlTGluZSIsImFncmVlbWVudFN0YXR1cyI6ImNvbmZpcm1lZC13aXRoLWZpbmFsLVN3aWZ0LXNvdXJjZSIsImFncmVlZFdpdGhTd2lmdFNvdXJjZVNIQTI1NiI6ImI2YzA5ZTcwZTUwOTg0N2M0ZDM0NWY0NGE2MzRiODAyYjQ0ODgwMzk2ZWE2MzBjYWFlODkwYjc3OGZmMjBhMzIiLCJnaG9zdENvbnRyYWN0IjoiTW9kZSB0b2dnbGVzIHByZXNlcnZlIHJhdyBieXRlczsgbWFudWFsIFNwYWNlL0VudGVyIGlnbm9yZWQ7IG5hdGl2ZSBkaWEgYXBwZW5kcyBzb3VyY2UgxJDhu4pBOyBub3JtYWwgZnJlZWZvcm0gY2FzZS9uZXdsaW5lcyBwcmVzZXJ2ZWQiLCJleHRyYURyYWZ0Ijp7ImNoYXB0ZXIiOjIsImJsb2NrIjowLCJibG9ja0NvdW50Ijo4LCJyYXdFeHBlY3RlZCI6IktJTkggxJDhu4pBIFThuqBORyJ9fQ=='))
+        def output_path(name):
+            value = Path(name).resolve(); root = (Path.cwd() / 'build/release-evidence').resolve()
+            assert value == root or root in value.parents
+            value.parent.mkdir(parents=True, exist_ok=True)
+            return value
         
-        def folded_words(value):
-            decomposed = unicodedata.normalize('NFD', value)
-            folded = ''.join(char for char in decomposed if not unicodedata.category(char).startswith('M'))
-            return folded.replace('đ', 'd').replace('Đ', 'd').lower().split()
+        def save(name, value):
+            with output_path(name).open('x', encoding='utf-8') as file: json.dump(value, file, indent=2, ensure_ascii=False)
         
-        assert SPEC['rawExpected'] == SPEC['expectedAfter']
-        assert hashlib.sha256(SPEC['typedBefore'].encode()).hexdigest() == SPEC['typedBeforeSHA256']
-        assert hashlib.sha256(SPEC['expectedAfter'].encode()).hexdigest() == SPEC['expectedAfterSHA256']
-        assert SPEC['expectedAfter'].startswith(SPEC['typedBefore']), 'Existing bytes must remain exact when typing the next model word'
-        
-        def output_path(value):
-            path = Path(value).resolve(); root = (Path.cwd() / 'build/release-evidence').resolve()
-            assert path == root or root in path.parents
-            path.parent.mkdir(parents=True, exist_ok=True)
-            return path
-        
-        def save(path, value):
-            with output_path(path).open('x', encoding='utf-8') as file: json.dump(value, file, indent=2, ensure_ascii=False)
-        
-        def installed(bundle_name):
-            supplied = Path(bundle_name); assert supplied.is_dir() and not supplied.is_symlink()
-            root = supplied.resolve(); bundle = root; subdirectory = '.'
+        def identity(name):
+            bundle = Path(name).resolve()
             if not (bundle / 'Info.plist').is_file():
-                apps = list(root.glob('*.app')); assert len(apps) == 1
-                assert apps[0].is_dir() and not apps[0].is_symlink()
-                bundle = apps[0].resolve(); assert bundle.parent == root; subdirectory = apps[0].name
-            info_file = bundle / 'Info.plist'; assert info_file.is_file() and not info_file.is_symlink()
-            info = plistlib.loads(info_file.read_bytes())
-            assert info['CFBundleIdentifier'] == 'vn.quangtu.tutam' and info['CFBundleVersion'] == '1401' and info['CFBundleShortVersionString'] == '1.0.4'
+                children = list(bundle.glob('*.app')); assert len(children) == 1
+                assert not children[0].is_symlink() and children[0].resolve().parent == bundle
+                bundle = children[0]
+            info = plistlib.loads((bundle / 'Info.plist').read_bytes())
+            assert info['CFBundleIdentifier'] == 'vn.quangtu.tutam' and info['CFBundleVersion'] == '1401'
+            assert info['CFBundleShortVersionString'] == '1.0.4'
+            manifest = hashlib.sha256((bundle / 'public/mobile-assets-manifest.json').read_bytes()).hexdigest()
             built = json.loads(output_path('build/release-evidence/current-built-bundle.json').read_text())
-            digest = hashlib.sha256((bundle / 'public/mobile-assets-manifest.json').read_bytes()).hexdigest()
-            assert digest == built['manifestSHA256']
-            return {'build': '1401', 'version': '1.0.4', 'manifestSHA256': digest, 'appSubdirectory': subdirectory}
+            assert manifest == built['manifestSHA256']
+            return {'build': '1401', 'manifestSHA256': manifest}
         
         def raw_capture(container_name, bundle_name, destination_name, strict):
             container = Path(container_name).resolve(); assert container.is_dir()
             destination = output_path(destination_name); destination.mkdir(exist_ok=False)
-            proof = {'diagnosticOnly': True, 'releaseEligible': False, 'archiveEligible': False, 'strictColdStartPassed': False, 'slots': [], 'noGateCredit': not strict}
+            observed = []
+            def read(key):
+                digest = hashlib.sha256(key.encode()).hexdigest(); slots = []
+                for slot in (0, 1):
+                    file = container / 'Documents/scripture-copying' / (digest + '.' + str(slot) + '.json')
+                    if not file.exists(): continue
+                    assert file.is_file() and not file.is_symlink() and container in file.resolve().parents
+                    data = file.read_bytes(); assert len(data) <= 2_000_000
+                    envelope = json.loads(data); payload = envelope['payload']; sequence = envelope['sequence']
+                    assert type(sequence) is int and 0 <= sequence <= 9007199254740991 and sequence % 2 == slot
+                    assert hashlib.sha256(payload.encode()).hexdigest() == envelope['checksum']
+                    with (destination / file.name).open('xb') as target: target.write(data)
+                    value = json.loads(payload); slots.append((sequence, value))
+                    observed.append({'key': key, 'slot': slot, 'sequence': sequence, 'checksumVerified': True, 'sha256': hashlib.sha256(data).hexdigest(), 'value': value})
+                assert slots, 'Missing native journal: ' + key
+                return max(slots, key=lambda row: row[0])[1]
+            proof = {'pass': False, 'releaseEligible': False, 'archiveEligible': False, 'strictColdStartPassed': False, 'observed': observed}
             try:
-                proof['installedBundle'] = installed(bundle_name); proof['currentBuild1401Verified'] = True
+                proof['installedBundle'] = identity(bundle_name)
+                prefix = 'tt_copy_v1:guest:' + SPEC['sutraId'] + ':' + SPEC['sourceVersion'] + ':'
+                manifest = read('tt_copy_book_v1:guest:' + SPEC['sutraId'] + ':' + SPEC['sourceVersion'])
+                if strict:
+                    assert manifest['mode'] == 'ghost' and len(manifest['previousRuns']) == 1
+                    old = manifest['previousRuns'][0]
+                    assert old['runId'] != manifest['runId'] and len(old['chapterRunIds']) == len(SPEC['blockCounts'])
+                    for index, count in enumerate(SPEC['blockCounts']):
+                        chapter = index + 1
+                        current = read(prefix + str(chapter))
+                        previous = read(prefix + str(chapter) + ':run:' + old['chapterRunIds'][index])
+                        for draft, run in [(current, manifest['runId']), (previous, old['runId'])]:
+                            assert draft['sutraId'] == SPEC['sutraId'] and draft['sourceVersion'] == SPEC['sourceVersion'] and draft['chapter'] == chapter
+                            assert draft['bookRunId'] == run and draft['runId'] == run
+                            assert len(draft['texts']) == count and len(draft['savedTexts']) == count
+                            assert all(text == '' for text in draft['savedTexts']) and draft['revision'] == 0
+                            assert draft.get('pending') is None and draft.get('savedAt') is None
+                        assert current['texts'] == ([SPEC['rawExpected']] + [''] * (count - 1) if chapter == 1 else [''] * count)
+                        assert previous['texts'] == ([SPEC['archivedNormalRaw']] + [''] * (count - 1) if chapter == 1 else [''] * count)
+                    proof.update({'pass': True, 'currentBuild1401Verified': True, 'currentMode': 'ghost', 'archivedNormalExact': True,
+                                  'allChaptersArchived': len(SPEC['blockCounts']), 'currentRaw': SPEC['rawExpected'], 'archivedRaw': SPEC['archivedNormalRaw'],
+                                  'noCloudSave': True, 'savedTextsAllEmpty': True, 'otherTextsAllEmpty': True})
+                else:
+                    proof['activeFirstChapter'] = read(prefix + '1')
             except Exception as error:
                 if strict: raise
-                proof['currentBuild1401Verified'] = False; proof['bundleError'] = type(error).__name__ + ': ' + str(error)
-            key = 'tt_copy_v1:guest:' + SPEC['sutraId'] + ':' + SPEC['sourceVersion'] + ':' + str(SPEC['chapter'])
-            key_hash = hashlib.sha256(key.encode()).hexdigest(); candidates = []
-            for slot in (0, 1):
-                try:
-                    name = key_hash + '.' + str(slot) + '.json'; source = container / 'Documents/scripture-copying' / name
-                    assert source.is_file() and not source.is_symlink() and container in source.resolve().parents
-                    raw = source.read_bytes(); assert len(raw) <= 2_000_000
-                    with (destination / name).open('xb') as file: file.write(raw)
-                    envelope = json.loads(raw); sequence = envelope['sequence']; payload = envelope['payload']
-                    assert type(sequence) is int and 0 <= sequence <= 9007199254740991 and sequence % 2 == slot
-                    assert isinstance(payload, str) and hashlib.sha256(payload.encode()).hexdigest() == envelope['checksum']
-                    draft = json.loads(payload)
-                    if strict:
-                        assert draft['sutraId'] == SPEC['sutraId'] and draft['chapter'] == SPEC['chapter'] and draft['sourceVersion'] == SPEC['sourceVersion']
-                        assert len(draft['texts']) == SPEC['blockCount'] and all(isinstance(text, str) for text in draft['texts'])
-                        assert all(text == '' for index, text in enumerate(draft['texts']) if index != SPEC['block'])
-                        assert (SPEC['typedBefore'].startswith(draft['texts'][SPEC['block']])
-                                or SPEC['expectedAfter'].startswith(draft['texts'][SPEC['block']])), 'Journal text is neither an exact typed-input prefix nor an exact expected final prefix'
-                        assert len(draft['savedTexts']) == SPEC['blockCount'] and all(text == '' for text in draft['savedTexts'])
-                        assert type(draft['revision']) is int and draft['revision'] == 0 and draft.get('savedAt') is None and draft.get('pending') is None
-                        assert isinstance(draft.get('runId'), str) and draft['runId'] and draft.get('bookRunId') == draft['runId']
-                        assert draft['block'] == SPEC['block']
-                    proof['slots'].append({'slot': slot, 'sequence': sequence, 'name': name, 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw), 'checksumVerified': True,
-                                           'exactTypedPrefix': SPEC['typedBefore'].startswith(draft.get('texts', [''])[SPEC['block']]),
-                                           'exactCanonicalPrefix': SPEC['expectedAfter'].startswith(draft.get('texts', [''])[SPEC['block']]),
-                                           'rawText': draft.get('texts', [None])[SPEC['block']], 'runId': draft.get('runId'), 'bookRunId': draft.get('bookRunId'), 'revision': draft.get('revision')})
-                    candidates.append((sequence, draft))
-                except Exception as error:
-                    if strict: raise
-                    proof['slots'].append({'slot': slot, 'error': type(error).__name__ + ': ' + str(error)})
-            if strict:
-                assert len(candidates) == 2 and candidates[0][0] != candidates[1][0]
-                sequence, latest = max(candidates, key=lambda row: row[0])
-                assert latest['texts'][SPEC['block']] == SPEC['rawExpected']
-                assert latest['texts'][SPEC['block']].startswith(SPEC['typedBefore'])
-                assert len({draft['runId'] for _, draft in candidates}) == 1
-                proof.update({'pass': True, 'highestSequence': sequence, 'sourceVersion': SPEC['sourceVersion'], 'chapter': SPEC['chapter'], 'block': SPEC['block'],
-                              'rawTextSHA256': hashlib.sha256(SPEC['rawExpected'].encode()).hexdigest(), 'rawTextUTF8Bytes': len(SPEC['rawExpected'].encode()),
-                              'rawTextNewlines': SPEC['rawExpected'].count('\n'), 'rawTextWords': len(SPEC['rawExpected'].split()), 'rawTextUnicodeScalars': len(SPEC['rawExpected']),
-                              'typedBeforeSHA256': SPEC['typedBeforeSHA256'], 'expectedAfterSHA256': SPEC['expectedAfterSHA256'],
-                              'foldedWordSequencePreserved': True, 'intentionalGhostCanonicalization': False, 'existingRawPrefixPreserved': True,
-                              'savedTextsAllEmpty': True, 'otherTextsAllEmpty': True,
-                              'oracle': 'Highest host Filesystem payload must equal the exact agreed post-Ghost bytes; lower slot may be an exact typed or canonical prefix; folding is comparison only, never applied to app data'})
-            if strict:
-                extra = SPEC['extraDraft']
-                extra_key = 'tt_copy_v1:guest:' + SPEC['sutraId'] + ':' + SPEC['sourceVersion'] + ':' + str(extra['chapter'])
-                extra_hash = hashlib.sha256(extra_key.encode()).hexdigest()
-                extra_slots = []
-                for slot in (0, 1):
-                    file = container / 'Documents/scripture-copying' / (extra_hash + '.' + str(slot) + '.json')
-                    assert file.is_file() and not file.is_symlink() and container in file.resolve().parents
-                    data = file.read_bytes(); envelope = json.loads(data); payload = envelope['payload']; draft = json.loads(payload)
-                    assert hashlib.sha256(payload.encode()).hexdigest() == envelope['checksum']
-                    assert envelope['sequence'] % 2 == slot
-                    assert draft['sutraId'] == SPEC['sutraId'] and draft['chapter'] == extra['chapter'] and draft['sourceVersion'] == SPEC['sourceVersion']
-                    assert len(draft['texts']) == extra['blockCount'] and len(draft['savedTexts']) == extra['blockCount']
-                    assert all(text == '' for text in draft['savedTexts']) and draft['revision'] == 0
-                    assert draft.get('pending') is None and draft.get('savedAt') is None
-                    assert all(text == '' for index, text in enumerate(draft['texts']) if index != extra['block'])
-                    assert extra['rawExpected'].startswith(draft['texts'][extra['block']])
-                    assert draft['runId'] == latest['runId'] and draft['bookRunId'] == latest['bookRunId']
-                    with (destination / file.name).open('xb') as target: target.write(data)
-                    extra_slots.append((envelope['sequence'], draft))
-                assert extra_slots[0][0] != extra_slots[1][0]
-                assert max(extra_slots, key=lambda row: row[0])[1]['texts'][extra['block']] == extra['rawExpected']
-                proof['extraDraft'] = {'pass': True, 'chapter': extra['chapter'], 'block': extra['block'], 'rawText': extra['rawExpected'], 'savedTextsAllEmpty': True}
+                proof['diagnosticError'] = type(error).__name__ + ': ' + str(error)
             save(destination / ('raw-proof.json' if strict else 'diagnostic.json'), proof)
         
         def result(summary_name, code, log_name):
@@ -177,26 +131,29 @@ jobs:
             ready = re.findall(r'\[TutamQAStartup\] ready=true relaunchCount=([01])(?=\s|$)', log)
             blank = re.findall(r'\[TutamQAStartup\] phase=blank relaunchCount=1(?=\s|$)', log)
             assert len(ready) == 1 and len(blank) == int(ready[0])
-            save('build/release-evidence/native-format-ui-proof.json', {'pass': True, 'summary': summary, 'testExitCode': int(code), 'selector': SPEC['selector'],
-                 'startupReadiness': {'ready': True, 'readyMarkerCount': 1, 'relaunchCount': int(ready[0])}, 'strictColdStartPassed': False,
-                 'priorFailedStartupRun': 46203584452, 'priorStartupFailureStatus': 'unresolved', 'releaseEligible': False, 'archiveEligible': False})
+            save('build/release-evidence/native-format-ui-proof.json', {'pass': True, 'summary': summary, 'selector': SPEC['selector'],
+                 'startupReadiness': {'ready': True, 'relaunchCount': int(ready[0])}, 'releaseEligible': False, 'archiveEligible': False})
         
         def aggregate():
             root = output_path('build/release-evidence')
             ui = json.loads((root / 'native-format-ui-proof.json').read_text()); raw = json.loads((root / 'raw-current/raw-proof.json').read_text())
-            assert ui['pass'] is True and ui['summary']['passedTests'] == 1 and ui['summary']['failedTests'] == 0 and ui['summary']['skippedTests'] == 0
-            assert raw['pass'] is True and raw['currentBuild1401Verified'] and raw['savedTextsAllEmpty'] and raw['otherTextsAllEmpty']
-            assert raw['foldedWordSequencePreserved'] is True and raw['expectedAfterSHA256'] == SPEC['expectedAfterSHA256']
+            assert ui['pass'] and raw['pass'] and raw['archivedNormalExact'] and raw['currentMode'] == 'ghost'
+            after = json.loads((root / 'raw-after-install/raw-proof.json').read_text())
+            fingerprint = lambda proof: sorted((row['key'], row['slot'], row['sequence'], row['sha256']) for row in proof['observed'])
+            assert after['pass'] and fingerprint(after) == fingerprint(raw), 'In-place QA reinstall changed native journal bytes or sequences'
+            save(root / 'same-build-reinstall-proof.json', {'pass': True, 'sameBuildReinstallOnly': True, 'unchangedBytesAndSequences': True,
+                 'journalFiles': len(raw['observed']), 'bothModesRetained': True, 'releaseEligible': False})
+        
             save(root / 'native-format-qa-gate.json', {'pass': True, 'currentPassedTests': 1, 'failedTests': 0, 'skippedTests': 0, 'ui': ui, 'raw': raw,
-                 'commit': os.environ['GITHUB_SHA'], 'strictColdStartPassed': False, 'priorFailedStartupRun': 46203584452, 'priorStartupFailureStatus': 'unresolved',
-                 'startupRecovered': ui['startupReadiness']['relaunchCount'] == 1, 'diagnosticOnly': True, 'releaseEligible': False, 'archiveEligible': False, 'realDevice': False})
+                 'commit': os.environ['GITHUB_SHA'], 'strictColdStartPassed': False, 'priorFailedStartupRun': 46203584452,
+                 'priorStartupFailureStatus': 'unresolved', 'diagnosticOnly': True, 'releaseEligible': False, 'archiveEligible': False, 'realDevice': False})
         
         assert os.environ.get('GITHUB_ACTIONS') == 'true' and os.environ.get('RUNNER_OS') == 'macOS'
         if sys.argv[1] == 'result': result(*sys.argv[2:])
         elif sys.argv[1] == 'snapshot': raw_capture(*sys.argv[2:], True)
         elif sys.argv[1] == 'diagnose': raw_capture(*sys.argv[2:], False)
         elif sys.argv[1] == 'aggregate': aggregate()
-        else: raise SystemExit('Unknown read-only QA operation')
+        else: raise SystemExit('Unknown read-only operation')
         PY
     - name: Isolate production hosts before native simulator UI tests
       run: |
@@ -296,15 +253,15 @@ jobs:
         vm_stat > build/release-evidence/memory-before-native-build.txt
         /usr/bin/time -l xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug -sdk iphonesimulator \
          -destination "platform=iOS Simulator,id=$TUTAM_QA_SIMULATOR" -derivedDataPath "$GITHUB_WORKSPACE/build/format-current" \
-         -only-testing:AppUITests/NativeCopyingReferenceTests/testNativeCopyingGhostOffKeepsUnaccentedChantOnItsSourceLine \
+         -only-testing:AppUITests/NativeCopyingReferenceTests/testNativeCopyingLockedModesArchiveAndResume \
          MARKETING_VERSION=1.0.4 CURRENT_PROJECT_VERSION=1401 CODE_SIGNING_ALLOWED=NO build-for-testing 2>&1 | tee build/release-evidence/current-native-build.log
         python3 - <<'PY'
         import pathlib,plistlib,hashlib,json
         app=pathlib.Path('build/format-current/Build/Products/Debug-iphonesimulator/App.app');info=plistlib.loads((app/'Info.plist').read_bytes());assert info['CFBundleIdentifier']=='vn.quangtu.tutam' and info['CFBundleShortVersionString']=='1.0.4' and info['CFBundleVersion']=='1401';assert info['DTXcodeBuild']=='27B52' and info['DTSDKName']=='iphonesimulator27.2'
-        raw=(app/'public/mobile-assets-manifest.json').read_bytes();assert hashlib.sha256(raw).hexdigest()=='5ea8cbb6cbe9d282312f4367617e27e55481a8f09419736a074694f0cd4ba410';manifest=json.loads(raw);assert len(manifest['files'])==1105
+        raw=(app/'public/mobile-assets-manifest.json').read_bytes();assert hashlib.sha256(raw).hexdigest()=='12339b0bf0b05b938e14ba0668d05ea98fb871f56f030641a2c36b0987977106';manifest=json.loads(raw);assert len(manifest['files'])==1105
         for row in manifest['files']:
          data=(app/'public'/row['path']).read_bytes();assert len(data)==row['bytes'] and hashlib.sha256(data).hexdigest()==row['sha256']
-        pathlib.Path('build/release-evidence/current-built-bundle.json').write_text(json.dumps({'build':'1401','manifestSHA256':hashlib.sha256(raw).hexdigest(),'assets':len(manifest['files']),'swiftSHA256':'b6c09e70e509847c4d345f44a634b802b44880396ea630caae890b778ff20a32','commit':__import__('os').environ['GITHUB_SHA']},indent=2))
+        pathlib.Path('build/release-evidence/current-built-bundle.json').write_text(json.dumps({'build':'1401','manifestSHA256':hashlib.sha256(raw).hexdigest(),'assets':len(manifest['files']),'swiftSHA256':'b928a70aad75a7cb36c9bf3bfd2f70de465dd906a21610886b2786853313054e','commit':__import__('os').environ['GITHUB_SHA']},indent=2))
         PY
     - name: Boot the selected iPhone after native build
       timeout-minutes: 8
@@ -329,7 +286,7 @@ jobs:
         result=build/release-evidence/native-format.xcresult
         xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug -sdk iphonesimulator \
          -destination "platform=iOS Simulator,id=$TUTAM_QA_SIMULATOR" -derivedDataPath "$GITHUB_WORKSPACE/build/format-current" \
-         -resultBundlePath "$result" -only-testing:AppUITests/NativeCopyingReferenceTests/testNativeCopyingGhostOffKeepsUnaccentedChantOnItsSourceLine \
+         -resultBundlePath "$result" -only-testing:AppUITests/NativeCopyingReferenceTests/testNativeCopyingLockedModesArchiveAndResume \
          -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 1000 -maximum-test-execution-time-allowance 1000 \
          MARKETING_VERSION=1.0.4 CURRENT_PROJECT_VERSION=1401 CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee build/release-evidence/native-format.log
         status=${PIPESTATUS[0]}
@@ -346,6 +303,11 @@ jobs:
         container="$(xcrun simctl get_app_container "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam data)"
         bundle="$(xcrun simctl get_app_container "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam bundle)"
         python3 "$RUNNER_TEMP/format-evidence.py" snapshot "$container" "$bundle" build/release-evidence/raw-current
+        # In-place reinstall of the same tested QA build; never uninstall/reset the app container.
+        xcrun simctl install "$TUTAM_QA_SIMULATOR" "$GITHUB_WORKSPACE/build/format-current/Build/Products/Debug-iphonesimulator/App.app"
+        container="$(xcrun simctl get_app_container "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam data)"
+        bundle="$(xcrun simctl get_app_container "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam bundle)"
+        python3 "$RUNNER_TEMP/format-evidence.py" snapshot "$container" "$bundle" build/release-evidence/raw-after-install
         python3 "$RUNNER_TEMP/format-evidence.py" aggregate
     - name: Capture native copying simulator evidence
       if: always()
@@ -413,7 +375,7 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ios-copying-modes-${{ github.run_id }}
+        name: ios-copying-fixed-sessions-${{ github.run_id }}
         path: build/release-evidence/
         retention-days: 3
         if-no-files-found: error
