@@ -5323,10 +5323,10 @@ final class NativeCopyingThreePageTests: NativeGuestUITestCase {
     }
 
     @MainActor
-    private func text(_ editor: XCUIElement) -> String? {
+    private func text(_ editor: XCUIElement, strict: Bool = true) -> String? {
         guard let snapshot = try? editor.snapshot(), snapshot.elementType == .textView,
               snapshot.label == "Tự gõ bản chép của bạn", let value = snapshot.value as? String else {
-            XCTFail("Require the value of the actual native WKWebView editor")
+            if strict { XCTFail("Require the value of the actual native WKWebView editor") }
             return nil
         }
         // AX có thể dùng NBSP cho dấu cách HTML; oracle host kiểm byte raw riêng.
@@ -5334,16 +5334,36 @@ final class NativeCopyingThreePageTests: NativeGuestUITestCase {
     }
 
     @MainActor
+    private func currentText(_ previous: XCUIElement, app: XCUIApplication) -> String? {
+        guard app.state == .runningForeground else { return nil }
+        if let value = text(previous, strict: false) { return value }
+        // WebKit có thể thay AX element khi cập nhật bố cục; đọc lại đúng ô thật.
+        let matches = app.textViews.matching(NSPredicate(format: "label == %@", "Tự gõ bản chép của bạn")).allElementsBoundByAccessibilityElement
+        guard matches.count == 1 else { return nil }
+        return text(matches[0], strict: false)
+    }
+
+    @MainActor
     private func assertCommittedText(_ editor: XCUIElement, _ expected: String, _ message: String = "Native editor must match the exact committed input") {
         // typeText có thể trả về trước các phím cuối hoặc snapshot AX cập nhật.
         // Giữ nguyên chuỗi kỳ vọng; oracle host vẫn kiểm toàn bộ dữ liệu đã lưu.
-        var actual = text(editor)
+        let app = XCUIApplication(bundleIdentifier: "vn.quangtu.tutam")
+        var actual = currentText(editor, app: app)
         if actual != expected {
-            waitUntil(message, timeout: 5) {
-                actual = self.text(editor)
+            let ready = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+                actual = self.currentText(editor, app: app)
                 return actual == expected
+            }, object: NSObject())
+            let result = XCTWaiter.wait(for: [ready], timeout: 5)
+            if result != .completed {
+                let editorCount = app.textViews.matching(NSPredicate(format: "label == %@", "Tự gõ bản chép của bạn")).count
+                let note = XCTAttachment(string: "appState=\(app.state.rawValue)\nwebViews=\(app.webViews.count)\nmatchingEditors=\(editorCount)\nactualLength=\(actual?.count ?? -1)\nexpectedLength=\(expected.count)")
+                note.name = "copying-three-pages-native-read-timeout"; note.lifetime = .keepAlways; add(note)
+                evidence("copying-three-pages-native-read-timeout", app: app)
             }
+            XCTAssertEqual(result, .completed, message)
         }
+        XCTAssertEqual(app.state, .runningForeground, "The tested app must remain foreground; do not relaunch to satisfy an input assertion")
         XCTAssertEqual(actual, expected, message)
     }
 
