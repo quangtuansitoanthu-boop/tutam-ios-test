@@ -4249,7 +4249,9 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
             return matches[0]
         }
         func editor() -> XCUIElement? {
-            unique(app.textViews.matching(NSPredicate(format: "label == %@", "Tự gõ bản chép của bạn")), "editor")
+            let editors = app.textViews.matching(NSPredicate(format: "label == %@", "Tự gõ bản chép của bạn"))
+            XCTAssertTrue(editors.firstMatch.waitForExistence(timeout: 15))
+            return unique(editors, "editor")
         }
         func value(_ editor: XCUIElement) -> String? {
             guard let snapshot = try? editor.snapshot(), snapshot.elementType == .textView,
@@ -4264,10 +4266,16 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
             tapVisible(button, app: app)
         }
         func chooseMode(_ label: String) {
-            let modes = app.radioButtons.matching(NSPredicate(format: "label == %@", label))
+            // Cây AX của iOS 27.2 báo input radio HTML là Other với value 0/1.
+            let modes = app.otherElements.matching(NSPredicate(format: "label == %@", label))
             XCTAssertTrue(modes.firstMatch.waitForExistence(timeout: 15))
             guard let mode = unique(modes, "mode") else { return }
+            XCTAssertEqual(String(describing: mode.value ?? ""), "0")
             tapVisible(mode, app: app)
+            XCTAssertEqual(String(describing: mode.value ?? ""), "1")
+            let otherLabel = label == "Chép chữ thường" ? "Chép chữ mờ" : "Chép chữ thường"
+            guard let other = unique(app.otherElements.matching(NSPredicate(format: "label == %@", otherLabel)), "other-mode") else { return }
+            XCTAssertEqual(String(describing: other.value ?? ""), "0", "Mỗi lượt chỉ chọn một chế độ")
             guard let start = unique(app.buttons.matching(NSPredicate(format: "label == %@", "Bắt đầu chép")), "start") else { return }
             XCTAssertTrue(start.isEnabled)
             tapVisible(start, app: app)
@@ -4357,7 +4365,7 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
         guard let reopenedEditor = editor() else { return }
         XCTAssertEqual(words(value(reopenedEditor) ?? ""), "TỊNH KHẨU NGHIỆP")
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", "Chữ mờ · Đã chọn cho lượt này")).firstMatch.exists)
-        XCTAssertFalse(app.radioButtons.matching(NSPredicate(format: "label == %@", "Chép chữ thường")).firstMatch.exists)
+        XCTAssertFalse(app.otherElements.matching(NSPredicate(format: "label == %@", "Chép chữ thường")).firstMatch.exists)
         evidence("copying-locked-ghost-cold-reopen", app: app)
         // The host independently checks current Ghost bytes, locked manifest mode and exact archived Normal bytes.
     }
