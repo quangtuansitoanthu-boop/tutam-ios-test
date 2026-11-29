@@ -36,7 +36,7 @@ jobs:
         set -euo pipefail
         node --input-type=module <<'JS'
         import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
-        const sha=b=>createHash('sha256').update(b).digest('hex');const root='ios/App/App/public';const raw=fs.readFileSync(root+'/mobile-assets-manifest.json');assert.equal(sha(raw),'12339b0bf0b05b938e14ba0668d05ea98fb871f56f030641a2c36b0987977106');const manifest=JSON.parse(raw);assert.equal(manifest.version,1);assert.equal(manifest.files.length,1105);
+        const sha=b=>createHash('sha256').update(b).digest('hex');const root='ios/App/App/public';const raw=fs.readFileSync(root+'/mobile-assets-manifest.json');assert.equal(sha(raw),'cc13e21cbe909b66442d560922d0f3205dc882c3b15aad530a16f071a84bad05');const manifest=JSON.parse(raw);assert.equal(manifest.version,1);assert.equal(manifest.files.length,1105);
         for(const row of manifest.files){const b=fs.readFileSync(path.join(root,row.path));assert.equal(b.length,row.bytes);assert.equal(sha(b),row.sha256);}
         assert.equal(sha(fs.readFileSync('ios/App/AppUITests/NativeGuestSmokeTests.swift')),'57e994fb07675d2216a3d596b83e25aba531fea51028a193335e9d2d60543d8c');
         fs.mkdirSync('build',{recursive:true});fs.cpSync(root,'build',{recursive:true});
@@ -258,7 +258,7 @@ jobs:
         python3 - <<'PY'
         import pathlib,plistlib,hashlib,json
         app=pathlib.Path('build/format-current/Build/Products/Debug-iphonesimulator/App.app');info=plistlib.loads((app/'Info.plist').read_bytes());assert info['CFBundleIdentifier']=='vn.quangtu.tutam' and info['CFBundleShortVersionString']=='1.0.4' and info['CFBundleVersion']=='1401';assert info['DTXcodeBuild']=='27B52' and info['DTSDKName']=='iphonesimulator27.2'
-        raw=(app/'public/mobile-assets-manifest.json').read_bytes();assert hashlib.sha256(raw).hexdigest()=='12339b0bf0b05b938e14ba0668d05ea98fb871f56f030641a2c36b0987977106';manifest=json.loads(raw);assert len(manifest['files'])==1105
+        raw=(app/'public/mobile-assets-manifest.json').read_bytes();assert hashlib.sha256(raw).hexdigest()=='cc13e21cbe909b66442d560922d0f3205dc882c3b15aad530a16f071a84bad05';manifest=json.loads(raw);assert len(manifest['files'])==1105
         for row in manifest['files']:
          data=(app/'public'/row['path']).read_bytes();assert len(data)==row['bytes'] and hashlib.sha256(data).hexdigest()==row['sha256']
         pathlib.Path('build/release-evidence/current-built-bundle.json').write_text(json.dumps({'build':'1401','manifestSHA256':hashlib.sha256(raw).hexdigest(),'assets':len(manifest['files']),'swiftSHA256':'57e994fb07675d2216a3d596b83e25aba531fea51028a193335e9d2d60543d8c','commit':__import__('os').environ['GITHUB_SHA']},indent=2))
@@ -375,7 +375,7 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ios-copying-fixed-sessions-v2-${{ github.run_id }}
+        name: ios-copying-caret-${{ github.run_id }}
         path: build/release-evidence/
         retention-days: 3
         if-no-files-found: error
