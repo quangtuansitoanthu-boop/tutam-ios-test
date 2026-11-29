@@ -5334,6 +5334,20 @@ final class NativeCopyingThreePageTests: NativeGuestUITestCase {
     }
 
     @MainActor
+    private func assertCommittedText(_ editor: XCUIElement, _ expected: String, _ message: String = "Native editor must match the exact committed input") {
+        // typeText có thể trả về trước các phím cuối hoặc snapshot AX cập nhật.
+        // Giữ nguyên chuỗi kỳ vọng; oracle host vẫn kiểm toàn bộ dữ liệu đã lưu.
+        var actual = text(editor)
+        if actual != expected {
+            waitUntil(message, timeout: 5) {
+                actual = self.text(editor)
+                return actual == expected
+            }
+        }
+        XCTAssertEqual(actual, expected, message)
+    }
+
+    @MainActor
     private func done(_ app: XCUIApplication) {
         guard app.keyboards.firstMatch.exists else { return }
         guard let done = one(app.toolbars.buttons.matching(NSPredicate(format: "label IN %@",
@@ -5472,21 +5486,21 @@ final class NativeCopyingThreePageTests: NativeGuestUITestCase {
             for (index, word) in fixture.words.enumerated() {
                 editor.typeText(word.input)
                 let expected = (fixture.canonical as NSString).substring(to: word.end)
-                XCTAssertEqual(text(editor), expected, "After word \(index + 1), canonical accents/case and its following source separator must already be present")
+                assertCommittedText(editor, expected, "After word \(index + 1), canonical accents/case and its following source separator must already be present")
                 if fixture.block == 0 && index == 4 { assertTitleGeometry(editor, app: app) }
                 if fixture.block == 0 && index == 1 {
                     editor.typeText(" \n \n")
-                    XCTAssertEqual(text(editor), expected, "Manual Ghost separators must not add whitespace or move to another source word")
+                    assertCommittedText(editor, expected, "Manual Ghost separators must not add whitespace or move to another source word")
                 }
                 if index == fixture.words.count / 2 { evidence("copying-three-pages-ghost-block-\(fixture.block)-mid-scroll", app: app) }
             }
-            XCTAssertEqual(text(editor), fixture.typedGhost)
+            assertCommittedText(editor, fixture.typedGhost)
         } else {
             var expected = ""
             for (index, line) in fixture.normalLines.enumerated() {
                 editor.typeText(line)
                 expected += line
-                XCTAssertEqual(text(editor), expected, "Normal must retain manual case, unaccented words and every explicit Return")
+                assertCommittedText(editor, expected, "Normal must retain manual case, unaccented words and every explicit Return")
                 XCTAssertTrue(app.keyboards.firstMatch.exists)
                 if index == 1 {
                     let viewport = editor.frame.intersection(app.frame)
@@ -5495,13 +5509,13 @@ final class NativeCopyingThreePageTests: NativeGuestUITestCase {
                     evidence("copying-three-pages-normal-compact-keyboard-and-source-follow-block-\(fixture.block)", app: app)
                 }
             }
-            XCTAssertEqual(text(editor), fixture.normal)
+            assertCommittedText(editor, fixture.normal)
             // Giữ nguyên focus/caret sau Return thật: WebKit có thể thêm BR khi xóa Q.
             XCTAssertTrue(app.keyboards.firstMatch.exists)
             editor.typeText("Q")
-            XCTAssertEqual(text(editor), fixture.normal + "Q", "Normal append must continue at the untouched native caret after the manual trailing Returns")
+            assertCommittedText(editor, fixture.normal + "Q", "Normal append must continue at the untouched native caret after the manual trailing Returns")
             editor.typeText(XCUIKeyboardKey.delete.rawValue)
-            XCTAssertEqual(text(editor), fixture.normal, "Native Delete must restore the exact original Normal draft without adding another newline")
+            assertCommittedText(editor, fixture.normal, "Native Delete must restore the exact original Normal draft without adding another newline")
             XCTAssertTrue(app.keyboards.firstMatch.exists)
         }
         return paperUnits(editor, mode: ghost ? "ghost" : "normal", block: fixture.block, app: app)
@@ -5528,7 +5542,7 @@ final class NativeCopyingThreePageTests: NativeGuestUITestCase {
         tapVisible(end, app: app)
         guard let keep = button("Chép tiếp", app: app) else { return }
         tapVisible(keep, app: app)
-        XCTAssertEqual(text(normal), beforeEnd, "Cancel End must retain the complete Normal draft")
+        assertCommittedText(normal, beforeEnd, "Cancel End must retain the complete Normal draft")
         tapVisible(end, app: app)
         let confirmations = app.buttons.matching(NSPredicate(format: "label == %@", "Kết thúc chép")).allElementsBoundByAccessibilityElement.filter { $0.isHittable }
         XCTAssertEqual(confirmations.count, 1)
@@ -5548,7 +5562,7 @@ final class NativeCopyingThreePageTests: NativeGuestUITestCase {
         XCUIDevice.shared.press(.home)
         app.activate()
         guard let resumed = editor(app) else { return }
-        XCTAssertEqual(text(resumed), fixture.blocks[1].typedGhost, "Foreground resume must retain the exact long canonical Ghost draft")
+        assertCommittedText(resumed, fixture.blocks[1].typedGhost, "Foreground resume must retain the exact long canonical Ghost draft")
         // Điểm chạm nằm trên mực thật cuối cùng, tránh center của textbox có caret về đầu.
         let ink = resumed.staticTexts.allElementsBoundByAccessibilityElement.filter { !$0.label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         guard let last = ink.filter({ $0.frame.intersects(resumed.frame) }).max(by: { $0.frame.maxY < $1.frame.maxY }) else {
@@ -5563,10 +5577,10 @@ final class NativeCopyingThreePageTests: NativeGuestUITestCase {
         app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0)).withOffset(CGVector(dx: point.x - app.frame.minX, dy: point.y - app.frame.minY)).tap()
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
         resumed.typeText(" ")
-        XCTAssertEqual(text(resumed), fixture.blocks[1].typedGhost, "Refocus plus ignored separator must retain text and the end boundary")
+        assertCommittedText(resumed, fixture.blocks[1].typedGhost, "Refocus plus ignored separator must retain text and the end boundary")
         let resumeWord = try XCTUnwrap(fixture.blocks[1].resumeWord)
         resumed.typeText(resumeWord.input)
-        XCTAssertEqual(text(resumed), fixture.blocks[1].ghost, "Native refocus must continue at the final canonical word boundary without prepending or duplicating text")
+        assertCommittedText(resumed, fixture.blocks[1].ghost, "Native refocus must continue at the final canonical word boundary without prepending or duplicating text")
         done(app)
         for iteration in 1...2 {
             app.terminate()
@@ -5578,7 +5592,7 @@ final class NativeCopyingThreePageTests: NativeGuestUITestCase {
             for block in fixture.blocks {
                 selectBlock(block.block, app: app)
                 guard let reopened = editor(app) else { return }
-                XCTAssertEqual(text(reopened), block.ghost, "Cold reopen must preserve both long Ghost blocks")
+                assertCommittedText(reopened, block.ghost, "Cold reopen must preserve both long Ghost blocks")
             }
             XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", "Chữ mờ · Đã chọn cho lượt này")).firstMatch.exists)
             XCTAssertFalse(app.otherElements.matching(NSPredicate(format: "label == %@", "Chép chữ thường")).firstMatch.exists)
