@@ -4249,6 +4249,14 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
             }
             return matches[0]
         }
+        @MainActor func tapReady(_ element: XCUIElement) {
+            // Sau End, native Filesystem còn đang mở lượt mới dù tiêu đề đã hiện.
+            // Chờ control thực sẵn sàng rồi chạm đúng một lần, không thử chạm cứu hộ.
+            waitUntil("Copying control must finish its pending state before the single tap", timeout: 15) {
+                app.state == .runningForeground && element.exists && element.isEnabled && element.isHittable
+            }
+            tapVisible(element, app: app)
+        }
         func editor() -> XCUIElement? {
             let editors = app.textViews.matching(NSPredicate(format: "label == %@", "Tự gõ bản chép của bạn"))
             XCTAssertTrue(editors.firstMatch.waitForExistence(timeout: 15))
@@ -4264,7 +4272,7 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
         func done() {
             guard let button = unique(app.toolbars.buttons.matching(NSPredicate(format: "label IN %@",
                 ["Done", "Xong", "Hoàn tất"] as NSArray)), "done") else { return }
-            tapVisible(button, app: app)
+            tapReady(button)
         }
         func chooseMode(_ label: String) {
             // Cây AX của iOS 27.2 báo input radio HTML là Other với value 0/1.
@@ -4272,23 +4280,23 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
             XCTAssertTrue(modes.firstMatch.waitForExistence(timeout: 15))
             guard let mode = unique(modes, "mode") else { return }
             XCTAssertEqual(String(describing: mode.value ?? ""), "0")
-            tapVisible(mode, app: app)
+            tapReady(mode)
             XCTAssertEqual(String(describing: mode.value ?? ""), "1")
             let otherLabel = label == "Chép chữ thường" ? "Chép chữ mờ" : "Chép chữ thường"
             guard let other = unique(app.otherElements.matching(NSPredicate(format: "label == %@", otherLabel)), "other-mode") else { return }
             XCTAssertEqual(String(describing: other.value ?? ""), "0", "Mỗi lượt chỉ chọn một chế độ")
             guard let start = unique(app.buttons.matching(NSPredicate(format: "label == %@", "Bắt đầu chép")), "start") else { return }
             XCTAssertTrue(start.isEnabled)
-            tapVisible(start, app: app)
+            tapReady(start)
         }
         let books = app.switches.matching(NSPredicate(format: "label == %@", "01 KINH ĐỊA TẠNG BỒ TÁT BỔN NGUYỆN 13 phẩm"))
         XCTAssertTrue(books.firstMatch.waitForExistence(timeout: 45))
         guard let book = unique(books, "book") else { return }
-        tapVisible(book, app: app)
+        tapReady(book)
         let guides = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Tôi đã đọc, tiếp tục chép"))
         XCTAssertTrue(guides.firstMatch.waitForExistence(timeout: 30))
         guard let guide = unique(guides, "guide") else { return }
-        tapVisible(guide, app: app)
+        tapReady(guide)
         let start = app.buttons.matching(NSPredicate(format: "label == %@", "Bắt đầu chép"))
         XCTAssertTrue(start.firstMatch.waitForExistence(timeout: 15))
         XCTAssertFalse(start.firstMatch.isEnabled, "A fresh run must require an explicit single mode choice")
@@ -4299,7 +4307,7 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", "Chữ thường · Đã chọn cho lượt này")).firstMatch.exists)
         XCTAssertFalse(app.switches.matching(NSPredicate(format: "label == %@", "Chữ mờ")).firstMatch.exists)
         let raw = "Nam mo\nGhi chu tu do\n\n"
-        tapVisible(normal, app: app)
+        tapReady(normal)
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
         normal.typeText(raw)
         done()
@@ -4308,23 +4316,23 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
         XCTAssertEqual(lines, ["Nam mo", "Ghi chu tu do"], "Normal case, arbitrary words and manual lines must remain freeform")
         evidence("copying-locked-normal-freeform", app: app)
         guard let end = unique(app.buttons.matching(NSPredicate(format: "label == %@", "Kết thúc chép")), "end") else { return }
-        tapVisible(end, app: app)
+        tapReady(end)
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "bạn sẽ phải chép lại từ đầu")).firstMatch.exists)
         guard let keep = unique(app.buttons.matching(NSPredicate(format: "label == %@", "Chép tiếp")), "cancel-end") else { return }
-        tapVisible(keep, app: app)
+        tapReady(keep)
         XCTAssertEqual(value(normal), normalValue)
-        tapVisible(end, app: app)
+        tapReady(end)
         guard let confirm = unique(app.buttons.matching(NSPredicate(format: "label == %@", "Kết thúc chép")), "confirm-end", hittable: true) else { return }
-        tapVisible(confirm, app: app)
+        tapReady(confirm)
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", "Đã kết thúc lượt chép")).firstMatch.waitForExistence(timeout: 15))
         guard let next = unique(app.buttons.matching(NSPredicate(format: "label == %@", "Bắt đầu lượt mới")), "new-run") else { return }
-        tapVisible(next, app: app)
+        tapReady(next)
         chooseMode("Chép chữ mờ")
         guard let traced = editor(), let fresh = value(traced) else { return }
         XCTAssertTrue(fresh.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
         guard fresh.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
         assertCopyingReferencePanel(app, visible: false)
-        tapVisible(traced, app: app)
+        tapReady(traced)
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
         traced.typeText("tinh")
         XCTAssertEqual(words(value(traced) ?? ""), "TỊNH")
@@ -4359,10 +4367,10 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
         openNativeLink(URL(string: "vn.quangtu.tutam:///tu-tap/chep-kinh")!, app: app)
         XCTAssertTrue(books.firstMatch.waitForExistence(timeout: 45))
         guard let reopenedBook = unique(books, "reopened-book") else { return }
-        tapVisible(reopenedBook, app: app)
+        tapReady(reopenedBook)
         XCTAssertTrue(guides.firstMatch.waitForExistence(timeout: 30))
         guard let reopenedGuide = unique(guides, "reopened-guide") else { return }
-        tapVisible(reopenedGuide, app: app)
+        tapReady(reopenedGuide)
         guard let reopenedEditor = editor() else { return }
         XCTAssertEqual(words(value(reopenedEditor) ?? ""), "TỊNH KHẨU NGHIỆP")
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", "Chữ mờ · Đã chọn cho lượt này")).firstMatch.exists)
