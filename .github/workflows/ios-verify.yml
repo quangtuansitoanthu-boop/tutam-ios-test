@@ -45,6 +45,7 @@ jobs:
     - name: Validate and enable explicit passive bootstrap tracing
       run: |
         set -euo pipefail
+        npx svelte-kit sync
         npx vitest run --config tests/deployment/vitest.config.ts tests/deployment/ios-webview-diagnostics-patch.test.ts
         node --input-type=module <<'JS'
         import {patchIosBootstrapDiagnostics} from './scripts/lib/ios-webview-diagnostics-patch.mjs';
@@ -410,7 +411,7 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ios-bootstrap-trace-${{ github.run_id }}
+        name: ios-bootstrap-trace-v2-${{ github.run_id }}
         path: build/release-evidence/
         retention-days: 3
         if-no-files-found: error
