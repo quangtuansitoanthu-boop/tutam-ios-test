@@ -5272,3 +5272,321 @@ final class NativeCopyingParagraphTests: NativeGuestUITestCase {
         // Oracle raw nằm ở host verifier:2 slot Filesystem/checksum/highest sequence.
     }
 }
+
+// QA riêng của bản sửa tự cách từ/dòng và bố cục Chữ thường đã duyệt.
+// Mỗi trang dưới đây là chiều cao giấy thật khi bàn phím mở, không phải block nguồn.
+final class NativeCopyingThreePageTests: NativeGuestUITestCase {
+    private struct Word: Decodable { let input: String; let end: Int }
+    private struct Block: Decodable {
+        let block: Int
+        let words: [Word]
+        let canonical: String
+        let ghost: String
+        let typedGhost: String
+        let resumeWord: Word?
+        let normalLines: [String]
+        let normal: String
+    }
+    private struct Fixture: Decodable { let sourceVersion: String; let blocks: [Block] }
+    private let fixtureBase64 = "eyJraW5kIjoiZXhwZWN0ZWQtdGVzdGVyLW93bmVkLWZpeHR1cmUtbm90LWFwcC1kYXRhIiwic3V0cmFJZCI6ImRpYS10YW5nIiwic291cmNlVmVyc2lvbiI6IndvcmQtcmV2Mi00MDBhYTI4ZTYwNmY3NDI3ODY0OSIsImNoYXB0ZXIiOjEsImJsb2NrQ291bnRzIjpbNDIsOCwxMCwyMSw4LDIxLDExLDE4LDgsMTEsNiwyMywyM10sInNvdXJjZVNIQTI1NiI6IjY1ZTFkMWViNDdlMDVjYmQ4YTkzYjZkZmY0YzkyY2U5ZWI2YTMyNDAyYjRlYTM4ZTg5OWZkZmZkZTE0YjU2MzYiLCJibG9ja3MiOlt7ImJsb2NrIjowLCJ3b3JkcyI6W3siaW5wdXQiOiJ0aW5oIiwiZW5kIjo1fSx7ImlucHV0Ijoia2hhdSIsImVuZCI6MTB9LHsiaW5wdXQiOiJuZ2hpZXAiLCJlbmQiOjE3fSx7ImlucHV0IjoiY2hvbiIsImVuZCI6MjJ9LHsiaW5wdXQiOiJuZ29uIiwiZW5kIjoyOH0seyJpbnB1dCI6InR1IiwiZW5kIjozMX0seyJpbnB1dCI6InJpIiwiZW5kIjozNH0seyJpbnB1dCI6InR1IiwiZW5kIjozN30seyJpbnB1dCI6InJpIiwiZW5kIjo0MX0seyJpbnB1dCI6Im1hIiwiZW5kIjo0NH0seyJpbnB1dCI6ImhhIiwiZW5kIjo0N30seyJpbnB1dCI6InR1IiwiZW5kIjo1MH0seyJpbnB1dCI6InJpIiwiZW5kIjo1M30seyJpbnB1dCI6InR1IiwiZW5kIjo1Nn0seyJpbnB1dCI6InR1IiwiZW5kIjo1OX0seyJpbnB1dCI6InJpIiwiZW5kIjo2M30seyJpbnB1dCI6InRhIiwiZW5kIjo2Nn0seyJpbnB1dCI6ImJhIiwiZW5kIjo2OX0seyJpbnB1dCI6ImhhIiwiZW5kIjo3NH0seyJpbnB1dCI6InRpbmgiLCJlbmQiOjc5fSx7ImlucHV0IjoidGFtIiwiZW5kIjo4M30seyJpbnB1dCI6Im5naGllcCIsImVuZCI6OTB9LHsiaW5wdXQiOiJjaGFuIiwiZW5kIjo5NX0seyJpbnB1dCI6Im5nb24iLCJlbmQiOjEwMX0seyJpbnB1dCI6ImFuIiwiZW5kIjoxMDR9LHsiaW5wdXQiOiJ0YSIsImVuZCI6MTA3fSx7ImlucHV0IjoicGhhIiwiZW5kIjoxMTF9LHsiaW5wdXQiOiJiYSIsImVuZCI6MTE0fSx7ImlucHV0IjoicGhhIiwiZW5kIjoxMTl9LHsiaW5wdXQiOiJ0cnVhdCIsImVuZCI6MTI1fSx7ImlucHV0IjoiZGEiLCJlbmQiOjEyOH0seyJpbnB1dCI6InRhIiwiZW5kIjoxMzF9LHsiaW5wdXQiOiJwaGEiLCJlbmQiOjEzNn0seyJpbnB1dCI6ImRhdCIsImVuZCI6MTQwfSx7ImlucHV0IjoibWEiLCJlbmQiOjE0M30seyJpbnB1dCI6InRhIiwiZW5kIjoxNDZ9LHsiaW5wdXQiOiJwaGEiLCJlbmQiOjE1MX0seyJpbnB1dCI6ImJhIiwiZW5kIjoxNTR9LHsiaW5wdXQiOiJwaGEiLCJlbmQiOjE1OH0seyJpbnB1dCI6InRydWF0IiwiZW5kIjoxNjR9LHsiaW5wdXQiOiJkbyIsImVuZCI6MTY3fSx7ImlucHV0IjoiaGFtIiwiZW5kIjoxNzN9LHsiaW5wdXQiOiJ0aW5oIiwiZW5kIjoxNzh9LHsiaW5wdXQiOiJwaGFwIiwiZW5kIjoxODN9LHsiaW5wdXQiOiJnaW9pIiwiZW5kIjoxODh9LHsiaW5wdXQiOiJjaGFuIiwiZW5kIjoxOTN9LHsiaW5wdXQiOiJuZ29uIiwiZW5kIjoxOTl9LHsiaW5wdXQiOiJhbiIsImVuZCI6MjAyfSx7ImlucHV0IjoibGFtIiwiZW5kIjoyMDd9LHsiaW5wdXQiOiJ0b2EiLCJlbmQiOjIxMX0seyJpbnB1dCI6ImhhIiwiZW5kIjoyMTV9LHsiaW5wdXQiOiJhbiIsImVuZCI6MjE4fSx7ImlucHV0IjoidGhvIiwiZW5kIjoyMjJ9LHsiaW5wdXQiOiJkaWEiLCJlbmQiOjIyNn0seyJpbnB1dCI6ImNoYW4iLCJlbmQiOjIzMX0seyJpbnB1dCI6Im5nb24iLCJlbmQiOjIzN30seyJpbnB1dCI6Im5hbSIsImVuZCI6MjQxfSx7ImlucHV0IjoibW8iLCJlbmQiOjI0NH0seyJpbnB1dCI6InRhbSIsImVuZCI6MjQ4fSx7ImlucHV0IjoibWFuIiwiZW5kIjoyNTJ9LHsiaW5wdXQiOiJkYSIsImVuZCI6MjU1fSx7ImlucHV0IjoibW90IiwiZW5kIjoyNTl9LHsiaW5wdXQiOiJkYSIsImVuZCI6MjYyfSx7ImlucHV0IjoibmFtIiwiZW5kIjoyNjh9LHsiaW5wdXQiOiJhbiIsImVuZCI6MjcxfSx7ImlucHV0IjoiZG8iLCJlbmQiOjI3NH0seyJpbnB1dCI6InJvIiwiZW5kIjoyNzd9LHsiaW5wdXQiOiJkbyIsImVuZCI6MjgwfSx7ImlucHV0Ijoicm8iLCJlbmQiOjI4NH0seyJpbnB1dCI6ImRpYSIsImVuZCI6Mjg4fSx7ImlucHV0IjoidnkiLCJlbmQiOjI5Mn0seyJpbnB1dCI6InRhIiwiZW5kIjoyOTV9LHsiaW5wdXQiOiJiYSIsImVuZCI6Mjk4fSx7ImlucHV0IjoiaGEiLCJlbmQiOjMwM30seyJpbnB1dCI6InBobyIsImVuZCI6MzA3fSx7ImlucHV0IjoiY3VuZyIsImVuZCI6MzEyfSx7ImlucHV0IjoiZHVvbmciLCJlbmQiOjMxOH0seyJpbnB1dCI6ImNoYW4iLCJlbmQiOjMyM30seyJpbnB1dCI6Im5nb24iLCJlbmQiOjMyOX0seyJpbnB1dCI6ImFuIiwiZW5kIjozMzN9LHsiaW5wdXQiOiJuZ2EiLCJlbmQiOjMzN30seyJpbnB1dCI6Im5nYSIsImVuZCI6MzQxfSx7ImlucHV0IjoibmFuZyIsImVuZCI6MzQ2fSx7ImlucHV0IjoidGFtIiwiZW5kIjozNTB9LHsiaW5wdXQiOiJiYSIsImVuZCI6MzUzfSx7ImlucHV0IjoicGhhIiwiZW5kIjozNTd9LHsiaW5wdXQiOiJwaGlldCIsImVuZCI6MzYzfSx7ImlucHV0IjoibmhhdCIsImVuZCI6MzY4fSx7ImlucHV0IjoicmEiLCJlbmQiOjM3MX0seyJpbnB1dCI6ImhvbmciLCJlbmQiOjM3N30seyJpbnB1dCI6ImNodSIsImVuZCI6MzgxfSx7ImlucHV0IjoiZGFpIiwiZW5kIjozODV9LHsiaW5wdXQiOiJiaSIsImVuZCI6Mzg5fSx7ImlucHV0IjoibmFtIiwiZW5kIjozOTN9LHsiaW5wdXQiOiJtbyIsImVuZCI6Mzk2fSx7ImlucHV0IjoiZGFpIiwiZW5kIjo0MDB9LHsiaW5wdXQiOiJiaSIsImVuZCI6NDAzfSx7ImlucHV0IjoiaG9pIiwiZW5kIjo0MDd9LHsiaW5wdXQiOiJ0aHVvbmciLCJlbmQiOjQxNH0seyJpbnB1dCI6InBoYXQiLCJlbmQiOjQxOX0seyJpbnB1dCI6ImJvIiwiZW5kIjo0MjJ9LHsiaW5wdXQiOiJ0YXQiLCJlbmQiOjQyN30seyJpbnB1dCI6InRoaWVuIiwiZW5kIjo0MzN9LHsiaW5wdXQiOiJ0aHUiLCJlbmQiOjQzN30seyJpbnB1dCI6InRoaWVuIiwiZW5kIjo0NDN9LHsiaW5wdXQiOiJuaGFuIiwiZW5kIjo0NDh9LHsiaW5wdXQiOiJ2byIsImVuZCI6NDUxfSx7ImlucHV0IjoibmdhaSIsImVuZCI6NDU2fSx7ImlucHV0IjoiZGFpIiwiZW5kIjo0NjB9LHsiaW5wdXQiOiJiaSIsImVuZCI6NDYzfSx7ImlucHV0IjoidGFtIiwiZW5kIjo0Njd9LHsiaW5wdXQiOiJkYSIsImVuZCI6NDcwfSx7ImlucHV0IjoibGEiLCJlbmQiOjQ3M31dLCJjYW5vbmljYWwiOiJU4buKTkggS0jhuqhVIE5HSEnhu4ZQIENIxqBOIE5Hw5ROXG4gVHUgcuG7iyB0dSBy4buLLCBtYSBoYSB0dSBy4buLIHR1IHR1IHLhu4ssIHRhIGLDoCBoYS5cbiBU4buKTkggVEFNIE5HSEnhu4ZQIENIw4JOIE5Hw5ROXG4gw4FuIHRhIHBo4bqhIGLDoCBwaOG6oSwgdHJ14bqtdCDEkcOgIHRhIHBo4bqhLCDEkeG6oXQgbeG6oSB0YSBwaOG6oSwgYsOgIHBo4bqhIHRydeG6rXQgxJHhu5kgaMOhbS5cbiBU4buKTkggUEjDgVAgR0nhu5pJIENIw4JOIE5Hw5ROXG4gw4FuIGxhbSwgdMOzYSBoYVxuIEFOIFRI4buUIMSQ4buKQSBDSMOCTiBOR8OUTlxuIE5hbSBtw7QgdGFtIG3Do24gxJFhIG3hu5l0IMSRw6AgbuG6q20sXG4gw6FuIMSR4buZIHLDtCDEkeG7mSByw7QsIMSR4buLYSB24bu3LCB0YSBiw6AgaGEuXG4gUEjhu5QgQ8OaTkcgRMav4bucTkcgQ0jDgk4gTkfDlE5cbiDDgW4sIG5nYSBuZ2EgbuG6tW5nIHRhbSBiw6AgcGjhuqEgcGhp4buHdCBuaOG6rXQgcmEgaOG7k25nXG4gQ0jDmiDEkOG6oEkgQklcbiBOQU0gTcOUIMSQ4bqgSSBCSSBI4buYSSBUSMav4buiTkcgUEjhuqxUIELhu5IgVMOBVFxuIFRoacOqbiBUaOG7pyBUaGnDqm4gTmjDo24gVsO0IE5n4bqhaSDEkOG6oWkgQmkgVMOibSDEkMOgIExhIE5pIiwiZ2hvc3QiOiJU4buKTkggS0jhuqhVIE5HSEnhu4ZQIENIxqBOIE5Hw5ROXG4gVHUgcuG7iyB0dSBy4buLLCBtYSBoYSB0dSBy4buLIHR1IHR1IHLhu4ssIHRhIGLDoCBoYS5cbiBU4buKTkggVEFNIE5HSEnhu4ZQIENIw4JOIE5Hw5ROXG4gw4FuIHRhIHBo4bqhIGLDoCBwaOG6oSwgdHJ14bqtdCDEkcOgIHRhIHBo4bqhLCDEkeG6oXQgbeG6oSB0YSBwaOG6oSwgYsOgIHBo4bqhIHRydeG6rXQgxJHhu5kgaMOhbS5cbiBU4buKTkggUEjDgVAgR0nhu5pJIENIw4JOIE5Hw5ROXG4gw4FuIGxhbSwgdMOzYSBoYVxuIEFOIFRI4buUIMSQ4buKQSBDSMOCTiBOR8OUTlxuIE5hbSBtw7QgdGFtIG3Do24gxJFhIG3hu5l0IMSRw6AgbuG6q20sXG4gw6FuIMSR4buZIHLDtCDEkeG7mSByw7QsIMSR4buLYSB24bu3LCB0YSBiw6AgaGEuXG4gUEjhu5QgQ8OaTkcgRMav4bucTkcgQ0jDgk4gTkfDlE5cbiDDgW4sIG5nYSBuZ2EgbuG6tW5nIHRhbSBiw6AgcGjhuqEgcGhp4buHdCBuaOG6rXQgcmEgaOG7k25nXG4gQ0jDmiDEkOG6oEkgQklcbiBOQU0gTcOUIMSQ4bqgSSBCSSBI4buYSSBUSMav4buiTkcgUEjhuqxUIELhu5IgVMOBVFxuIFRoacOqbiBUaOG7pyBUaGnDqm4gTmjDo24gVsO0IE5n4bqhaSDEkOG6oWkgQmkgVMOibSDEkMOgIExhICIsInR5cGVkR2hvc3QiOiJU4buKTkggS0jhuqhVIE5HSEnhu4ZQIENIxqBOIE5Hw5ROXG4gVHUgcuG7iyB0dSBy4buLLCBtYSBoYSB0dSBy4buLIHR1IHR1IHLhu4ssIHRhIGLDoCBoYS5cbiBU4buKTkggVEFNIE5HSEnhu4ZQIENIw4JOIE5Hw5ROXG4gw4FuIHRhIHBo4bqhIGLDoCBwaOG6oSwgdHJ14bqtdCDEkcOgIHRhIHBo4bqhLCDEkeG6oXQgbeG6oSB0YSBwaOG6oSwgYsOgIHBo4bqhIHRydeG6rXQgxJHhu5kgaMOhbS5cbiBU4buKTkggUEjDgVAgR0nhu5pJIENIw4JOIE5Hw5ROXG4gw4FuIGxhbSwgdMOzYSBoYVxuIEFOIFRI4buUIMSQ4buKQSBDSMOCTiBOR8OUTlxuIE5hbSBtw7QgdGFtIG3Do24gxJFhIG3hu5l0IMSRw6AgbuG6q20sXG4gw6FuIMSR4buZIHLDtCDEkeG7mSByw7QsIMSR4buLYSB24bu3LCB0YSBiw6AgaGEuXG4gUEjhu5QgQ8OaTkcgRMav4bucTkcgQ0jDgk4gTkfDlE5cbiDDgW4sIG5nYSBuZ2EgbuG6tW5nIHRhbSBiw6AgcGjhuqEgcGhp4buHdCBuaOG6rXQgcmEgaOG7k25nXG4gQ0jDmiDEkOG6oEkgQklcbiBOQU0gTcOUIMSQ4bqgSSBCSSBI4buYSSBUSMav4buiTkcgUEjhuqxUIELhu5IgVMOBVFxuIFRoacOqbiBUaOG7pyBUaGnDqm4gTmjDo24gVsO0IE5n4bqhaSDEkOG6oWkgQmkgVMOibSDEkMOgIExhICIsIm5vcm1hbExpbmVzIjpbInRpbmgga2hhdSBuZ2hpZXAgY2hvbiBuZ29uXG4iLCJ0dSByaSB0dSByaSwgbWEgaGEgdHUgcmkgdHUgdHUgcmksIHRhIGJhIGhhLlxuIiwidGluaCB0YW0gbmdoaWVwIGNoYW4gbmdvblxuIiwiYW4gdGEgcGhhIGJhIHBoYSwgdHJ1YXQgZGEgdGEgcGhhLCBkYXQgbWEgdGEgcGhhLCBiYSBwaGEgdHJ1YXQgZG8gaGFtLlxuIiwidGluaCBwaGFwIGdpb2kgY2hhbiBuZ29uXG4iLCJhbiBsYW0sIHRvYSBoYVxuIiwiYW4gdGhvIGRpYSBjaGFuIG5nb25cbiIsIm5hbSBtbyB0YW0gbWFuIGRhIG1vdCBkYSBuYW0sXG4iLCJhbiBkbyBybyBkbyBybywgZGlhIHZ5LCB0YSBiYSBoYS5cbiIsInBobyBjdW5nIGR1b25nIGNoYW4gbmdvblxuIiwiYW4sIG5nYSBuZ2EgbmFuZyB0YW0gYmEgcGhhIHBoaWV0IG5oYXQgcmEgaG9uZ1xuIiwiY2h1IGRhaSBiaVxuIiwibmFtIG1vIGRhaSBiaSBob2kgdGh1b25nIHBoYXQgYm8gdGF0XG4iLCJ0aGllbiB0aHUgdGhpZW4gbmhhbiB2byBuZ2FpIGRhaSBiaSB0YW0gZGEgbGFcbiIsIlxuR2hpIENIVSB0dSBEb1xuXG4iXSwibm9ybWFsIjoidGluaCBraGF1IG5naGllcCBjaG9uIG5nb25cbnR1IHJpIHR1IHJpLCBtYSBoYSB0dSByaSB0dSB0dSByaSwgdGEgYmEgaGEuXG50aW5oIHRhbSBuZ2hpZXAgY2hhbiBuZ29uXG5hbiB0YSBwaGEgYmEgcGhhLCB0cnVhdCBkYSB0YSBwaGEsIGRhdCBtYSB0YSBwaGEsIGJhIHBoYSB0cnVhdCBkbyBoYW0uXG50aW5oIHBoYXAgZ2lvaSBjaGFuIG5nb25cbmFuIGxhbSwgdG9hIGhhXG5hbiB0aG8gZGlhIGNoYW4gbmdvblxubmFtIG1vIHRhbSBtYW4gZGEgbW90IGRhIG5hbSxcbmFuIGRvIHJvIGRvIHJvLCBkaWEgdnksIHRhIGJhIGhhLlxucGhvIGN1bmcgZHVvbmcgY2hhbiBuZ29uXG5hbiwgbmdhIG5nYSBuYW5nIHRhbSBiYSBwaGEgcGhpZXQgbmhhdCByYSBob25nXG5jaHUgZGFpIGJpXG5uYW0gbW8gZGFpIGJpIGhvaSB0aHVvbmcgcGhhdCBibyB0YXRcbnRoaWVuIHRodSB0aGllbiBuaGFuIHZvIG5nYWkgZGFpIGJpIHRhbSBkYSBsYVxuXG5HaGkgQ0hVIHR1IERvXG5cbiIsInNvdXJjZUxpbmVzIjpbeyJ0ZXh0IjoiVOG7ik5IIEtI4bqoVSBOR0hJ4buGUCBDSMagTiBOR8OUTiIsImJvbGQiOnRydWUsImFsaWduIjoiY2VudGVyIiwibGluZSI6MH0seyJ0ZXh0IjoiVHUgcuG7iyB0dSBy4buLLCBtYSBoYSB0dSBy4buLIHR1IHR1IHLhu4ssIHRhIGLDoCBoYS4iLCJib2xkIjp0cnVlLCJhbGlnbiI6ImNlbnRlciIsImxpbmUiOjF9LHsidGV4dCI6IlThu4pOSCBUQU0gTkdISeG7hlAgQ0jDgk4gTkfDlE4iLCJib2xkIjp0cnVlLCJhbGlnbiI6ImNlbnRlciIsImxpbmUiOjJ9LHsidGV4dCI6IsOBbiB0YSBwaOG6oSBiw6AgcGjhuqEsIHRydeG6rXQgxJHDoCB0YSBwaOG6oSwgxJHhuqF0IG3huqEgdGEgcGjhuqEsIGLDoCBwaOG6oSB0cnXhuq10IMSR4buZIGjDoW0uIiwiYm9sZCI6dHJ1ZSwiYWxpZ24iOiJjZW50ZXIiLCJsaW5lIjozfSx7InRleHQiOiJU4buKTkggUEjDgVAgR0nhu5pJIENIw4JOIE5Hw5ROIiwiYm9sZCI6dHJ1ZSwiYWxpZ24iOiJjZW50ZXIiLCJsaW5lIjo0fSx7InRleHQiOiLDgW4gbGFtLCB0w7NhIGhhIiwiYm9sZCI6dHJ1ZSwiYWxpZ24iOiJjZW50ZXIiLCJsaW5lIjo1fSx7InRleHQiOiJBTiBUSOG7lCDEkOG7ikEgQ0jDgk4gTkfDlE4iLCJib2xkIjp0cnVlLCJhbGlnbiI6ImNlbnRlciIsImxpbmUiOjZ9LHsidGV4dCI6Ik5hbSBtw7QgdGFtIG3Do24gxJFhIG3hu5l0IMSRw6AgbuG6q20sIiwiYm9sZCI6dHJ1ZSwiYWxpZ24iOiJjZW50ZXIiLCJsaW5lIjo3fSx7InRleHQiOiLDoW4gxJHhu5kgcsO0IMSR4buZIHLDtCwgxJHhu4thIHbhu7csIHRhIGLDoCBoYS4iLCJib2xkIjp0cnVlLCJhbGlnbiI6ImNlbnRlciIsImxpbmUiOjh9LHsidGV4dCI6IlBI4buUIEPDmk5HIETGr+G7nE5HIENIw4JOIE5Hw5ROIiwiYm9sZCI6dHJ1ZSwiYWxpZ24iOiJjZW50ZXIiLCJsaW5lIjo5fSx7InRleHQiOiLDgW4sIG5nYSBuZ2EgbuG6tW5nIHRhbSBiw6AgcGjhuqEgcGhp4buHdCBuaOG6rXQgcmEgaOG7k25nIiwiYm9sZCI6dHJ1ZSwiYWxpZ24iOiJjZW50ZXIiLCJsaW5lIjoxMH0seyJ0ZXh0IjoiQ0jDmiDEkOG6oEkgQkkiLCJib2xkIjp0cnVlLCJhbGlnbiI6ImNlbnRlciIsImxpbmUiOjExfSx7InRleHQiOiJOQU0gTcOUIMSQ4bqgSSBCSSBI4buYSSBUSMav4buiTkcgUEjhuqxUIELhu5IgVMOBVCIsImJvbGQiOnRydWUsImFsaWduIjoiY2VudGVyIiwibGluZSI6MTN9LHsidGV4dCI6IlRoacOqbiBUaOG7pyBUaGnDqm4gTmjDo24gVsO0IE5n4bqhaSDEkOG6oWkgQmkgVMOibSDEkMOgIExhIE5pIiwiYm9sZCI6dHJ1ZSwiYWxpZ24iOiJjZW50ZXIiLCJsaW5lIjoxNH1dfSx7ImJsb2NrIjoyLCJ3b3JkcyI6W3siaW5wdXQiOiJuYW0iLCJlbmQiOjR9LHsiaW5wdXQiOiJtbyIsImVuZCI6N30seyJpbnB1dCI6ImhhYyIsImVuZCI6MTF9LHsiaW5wdXQiOiJyYSIsImVuZCI6MTR9LHsiaW5wdXQiOiJkYXQiLCJlbmQiOjE4fSx7ImlucHV0IjoibmEiLCJlbmQiOjIxfSx7ImlucHV0IjoiZGEiLCJlbmQiOjI0fSx7ImlucHV0IjoicmEiLCJlbmQiOjI3fSx7ImlucHV0IjoiZGEiLCJlbmQiOjMwfSx7ImlucHV0IjoiZGEiLCJlbmQiOjM0fSx7ImlucHV0IjoibmFtIiwiZW5kIjozOH0seyJpbnB1dCI6Im1vIiwiZW5kIjo0MX0seyJpbnB1dCI6ImEiLCJlbmQiOjQzfSx7ImlucHV0IjoicmkiLCJlbmQiOjQ2fSx7ImlucHV0IjoiZGEiLCJlbmQiOjUwfSx7ImlucHV0IjoiYmEiLCJlbmQiOjUzfSx7ImlucHV0IjoibG8iLCJlbmQiOjU2fSx7ImlucHV0IjoieWV0IiwiZW5kIjo2MH0seyJpbnB1dCI6ImRlIiwiZW5kIjo2NH0seyJpbnB1dCI6InRodW9jIiwiZW5kIjo3MH0seyJpbnB1dCI6ImJhdCIsImVuZCI6NzR9LHsiaW5wdXQiOiJyYSIsImVuZCI6Nzd9LHsiaW5wdXQiOiJkYSIsImVuZCI6ODF9LHsiaW5wdXQiOiJibyIsImVuZCI6ODR9LHsiaW5wdXQiOiJkZSIsImVuZCI6ODd9LHsiaW5wdXQiOiJ0YXQiLCJlbmQiOjkxfSx7ImlucHV0IjoiZG9hIiwiZW5kIjo5NX0seyJpbnB1dCI6ImJhIiwiZW5kIjo5OH0seyJpbnB1dCI6ImRhIiwiZW5kIjoxMDJ9LHsiaW5wdXQiOiJtYSIsImVuZCI6MTA1fSx7ImlucHV0IjoiaGEiLCJlbmQiOjEwOH0seyJpbnB1dCI6InRhdCIsImVuZCI6MTEyfSx7ImlucHV0IjoiZG9hIiwiZW5kIjoxMTZ9LHsiaW5wdXQiOiJiYSIsImVuZCI6MTE5fSx7ImlucHV0IjoiZGEiLCJlbmQiOjEyM30seyJpbnB1dCI6Im1hIiwiZW5kIjoxMjZ9LHsiaW5wdXQiOiJoYSIsImVuZCI6MTI5fSx7ImlucHV0IjoiY2EiLCJlbmQiOjEzMn0seyJpbnB1dCI6ImxvIiwiZW5kIjoxMzV9LHsiaW5wdXQiOiJuaSIsImVuZCI6MTM4fSx7ImlucHV0IjoiY2EiLCJlbmQiOjE0MX0seyJpbnB1dCI6ImRhIiwiZW5kIjoxNDV9LHsiaW5wdXQiOiJhbiIsImVuZCI6MTQ4fSx7ImlucHV0IjoidGF0IiwiZW5kIjoxNTJ9LHsiaW5wdXQiOiJiYW4iLCJlbmQiOjE1Nn0seyJpbnB1dCI6InJhIiwiZW5kIjoxNTl9LHsiaW5wdXQiOiJwaGF0IiwiZW5kIjoxNjR9LHsiaW5wdXQiOiJkdWUiLCJlbmQiOjE2OX0seyJpbnB1dCI6InNvIiwiZW5kIjoxNzJ9LHsiaW5wdXQiOiJkYXQiLCJlbmQiOjE3Nn0seyJpbnB1dCI6Im5hIiwiZW5kIjoxNzl9LHsiaW5wdXQiOiJkYSIsImVuZCI6MTgyfSx7ImlucHV0IjoidG9hIiwiZW5kIjoxODd9LHsiaW5wdXQiOiJuYW0iLCJlbmQiOjE5MX0seyJpbnB1dCI6Im1vIiwiZW5kIjoxOTR9LHsiaW5wdXQiOiJ0YXQiLCJlbmQiOjE5OH0seyJpbnB1dCI6ImtpZXQiLCJlbmQiOjIwM30seyJpbnB1dCI6ImxhdCIsImVuZCI6MjA3fSx7ImlucHV0IjoiZG9hIiwiZW5kIjoyMTJ9LHsiaW5wdXQiOiJ5IiwiZW5kIjoyMTR9LHsiaW5wdXQiOiJtb25nIiwiZW5kIjoyMTl9LHsiaW5wdXQiOiJhIiwiZW5kIjoyMjF9LHsiaW5wdXQiOiJyaSIsImVuZCI6MjI0fSx7ImlucHV0IjoiZGEiLCJlbmQiOjIyOH0seyJpbnB1dCI6ImJhIiwiZW5kIjoyMzF9LHsiaW5wdXQiOiJsbyIsImVuZCI6MjM0fSx7ImlucHV0Ijoia2lldCIsImVuZCI6MjM5fSx7ImlucHV0IjoiZGUiLCJlbmQiOjI0M30seyJpbnB1dCI6InRoYXQiLCJlbmQiOjI0OH0seyJpbnB1dCI6InBoYXQiLCJlbmQiOjI1M30seyJpbnB1dCI6InJhIiwiZW5kIjoyNTZ9LHsiaW5wdXQiOiJsYW5nIiwiZW5kIjoyNjF9LHsiaW5wdXQiOiJkYSIsImVuZCI6MjY0fSx7ImlucHV0IjoiYmEiLCJlbmQiOjI2OH0seyJpbnB1dCI6Im5hbSIsImVuZCI6MjcyfSx7ImlucHV0IjoibW8iLCJlbmQiOjI3NX0seyJpbnB1dCI6Im5hIiwiZW5kIjoyNzh9LHsiaW5wdXQiOiJyYSIsImVuZCI6MjgxfSx7ImlucHV0IjoiY2FuIiwiZW5kIjoyODV9LHsiaW5wdXQiOiJ0cmkiLCJlbmQiOjI4OX0seyJpbnB1dCI6ImhlIiwiZW5kIjoyOTJ9LHsiaW5wdXQiOiJyaSIsImVuZCI6Mjk2fSx7ImlucHV0IjoibWEiLCJlbmQiOjI5OX0seyJpbnB1dCI6ImhhIiwiZW5kIjozMDJ9LHsiaW5wdXQiOiJiYW4iLCJlbmQiOjMwNn0seyJpbnB1dCI6ImRhIiwiZW5kIjozMDl9LHsiaW5wdXQiOiJzYSIsImVuZCI6MzEyfSx7ImlucHV0IjoibWUiLCJlbmQiOjMxNn0seyJpbnB1dCI6InRhdCIsImVuZCI6MzIwfSx7ImlucHV0IjoiYmEiLCJlbmQiOjMyM30seyJpbnB1dCI6ImEiLCJlbmQiOjMyNX0seyJpbnB1dCI6InRoYSIsImVuZCI6MzI5fSx7ImlucHV0IjoiZGF1IiwiZW5kIjozMzN9LHsiaW5wdXQiOiJkdSIsImVuZCI6MzM2fSx7ImlucHV0IjoiYmFuZyIsImVuZCI6MzQyfSx7ImlucHV0IjoiYSIsImVuZCI6MzQ0fSx7ImlucHV0IjoidGhlIiwiZW5kIjozNDh9LHsiaW5wdXQiOiJkdW5nIiwiZW5kIjozNTR9LHsiaW5wdXQiOiJ0YXQiLCJlbmQiOjM1OH0seyJpbnB1dCI6ImJhIiwiZW5kIjozNjF9LHsiaW5wdXQiOiJ0YXQiLCJlbmQiOjM2NX0seyJpbnB1dCI6ImRhIiwiZW5kIjozNjl9LHsiaW5wdXQiOiJuYSIsImVuZCI6MzcyfSx7ImlucHV0IjoibWEiLCJlbmQiOjM3NX0seyJpbnB1dCI6ImJhIiwiZW5kIjozNzh9LHsiaW5wdXQiOiJ0YXQiLCJlbmQiOjM4Mn0seyJpbnB1dCI6ImRhIiwiZW5kIjozODZ9LHsiaW5wdXQiOiJuYSIsImVuZCI6Mzg5fSx7ImlucHV0IjoibWEiLCJlbmQiOjM5Mn0seyJpbnB1dCI6ImJhIiwiZW5kIjozOTV9LHsiaW5wdXQiOiJkYSIsImVuZCI6Mzk5fSx7ImlucHV0IjoibWEiLCJlbmQiOjQwMn0seyJpbnB1dCI6InBoYXQiLCJlbmQiOjQwN30seyJpbnB1dCI6ImRhdCIsImVuZCI6NDExfSx7ImlucHV0IjoiZGF1IiwiZW5kIjo0MTZ9LHsiaW5wdXQiOiJkYXQiLCJlbmQiOjQyMH0seyJpbnB1dCI6InRoaWV0IiwiZW5kIjo0MjZ9LHsiaW5wdXQiOiJ0aGEiLCJlbmQiOjQzMX0seyJpbnB1dCI6ImFuIiwiZW5kIjo0MzV9LHsiaW5wdXQiOiJhIiwiZW5kIjo0Mzd9LHsiaW5wdXQiOiJiYSIsImVuZCI6NDQwfSx7ImlucHV0IjoibG8iLCJlbmQiOjQ0M30seyJpbnB1dCI6ImhlIiwiZW5kIjo0NDd9LHsiaW5wdXQiOiJsbyIsImVuZCI6NDUwfSx7ImlucHV0IjoiY2EiLCJlbmQiOjQ1M30seyJpbnB1dCI6ImRlIiwiZW5kIjo0NTd9LHsiaW5wdXQiOiJjYSIsImVuZCI6NDYwfSx7ImlucHV0IjoicmEiLCJlbmQiOjQ2M30seyJpbnB1dCI6ImRlIiwiZW5kIjo0Njd9LHsiaW5wdXQiOiJkaSIsImVuZCI6NDcwfSx7ImlucHV0IjoiaGUiLCJlbmQiOjQ3M30seyJpbnB1dCI6InJpIiwiZW5kIjo0Nzd9LHsiaW5wdXQiOiJtYSIsImVuZCI6NDgwfSx7ImlucHV0IjoiaGEiLCJlbmQiOjQ4M30seyJpbnB1dCI6ImJvIiwiZW5kIjo0ODZ9LHsiaW5wdXQiOiJkZSIsImVuZCI6NDg5fSx7ImlucHV0IjoidGF0IiwiZW5kIjo0OTN9LHsiaW5wdXQiOiJkb2EiLCJlbmQiOjQ5OH0seyJpbnB1dCI6InRhdCIsImVuZCI6NTAyfSx7ImlucHV0IjoiYmEiLCJlbmQiOjUwNX0seyJpbnB1dCI6InRhdCIsImVuZCI6NTA5fSx7ImlucHV0IjoiYmEiLCJlbmQiOjUxM30seyJpbnB1dCI6Im1hIiwiZW5kIjo1MTZ9LHsiaW5wdXQiOiJyYSIsImVuZCI6NTE5fSx7ImlucHV0IjoibWEiLCJlbmQiOjUyMn0seyJpbnB1dCI6InJhIiwiZW5kIjo1MjZ9LHsiaW5wdXQiOiJtYSIsImVuZCI6NTI5fSx7ImlucHV0IjoiaGUiLCJlbmQiOjUzMn0seyJpbnB1dCI6Im1hIiwiZW5kIjo1MzV9LHsiaW5wdXQiOiJoZSIsImVuZCI6NTM5fSx7ImlucHV0IjoicmkiLCJlbmQiOjU0Mn0seyJpbnB1dCI6ImRhIiwiZW5kIjo1NDV9LHsiaW5wdXQiOiJkdW5nIiwiZW5kIjo1NTB9LHsiaW5wdXQiOiJjdSIsImVuZCI6NTUzfSx7ImlucHV0IjoibG8iLCJlbmQiOjU1Nn0seyJpbnB1dCI6ImN1IiwiZW5kIjo1NTl9LHsiaW5wdXQiOiJsbyIsImVuZCI6NTYyfSx7ImlucHV0IjoieWV0IiwiZW5kIjo1NjZ9XSwiY2Fub25pY2FsIjoiTmFtIG3DtCBo4bqvYyByYSDEkcOhdCBuYSDEkWEgcmEgZOG6oSBkYS4gTmFtIG3DtCBhIHLhu4sgZGEsIGLDoCBsw7QgeeG6v3QgxJHhur8sIHRoxrDhu5tjIGLDoXQgcmEgZGEsIGLhu5MgxJHhu4EgdMOhdCDEkeG7j2EgYsOgIGRhLCBtYSBoYSB0w6F0IMSR4buPYSBiw6AgZGEsIG1hIGhhIGNhIGzDtCBuaSBjYSBkYS4gw4FuIHTDoXQgYsOgbiByYSBwaOG6oXQgZHXhu4csIHPhu5EgxJHDoXQgbmEgxJHDoSB04buPYS4gTmFtIG3DtCB04bqldCBraeG6v3QgbOG6rXQgxJHhu49hLCB5IG3DtG5nIGEgcuG7iyBkYSwgYsOgIGzDtCBraeG6v3QgxJHhur8sIHRo4bqldCBwaOG6rXQgcmEgbMSDbmcgxJHDoCBiw6AuIE5hbSBtw7QgbmEgcmEgY+G6qW4gdHLDrCBo4bq/IHLhu4ssIG1hIGhhIGLDoG4gxJHDoSBzYSBt4bq/LCB0w6F0IGLDoCBhIHRoYSDEkeG6rXUgZHUgYuG6sW5nLCBhIHRo4buHIGThu7FuZywgdMOhdCBiw6AgdMOhdCDEkWEuIE5hIG1hIGLDoCB0w6F0IMSRYSwgbmEgbWEgYsOgIGTDoCwgbWEgcGjhuqF0IMSR4bqhdCDEkeG6rXUsIMSRw6F0IHRoaeG7h3QgdGhhLiDDgW4sIGEgYsOgIGzDtCBow6osIGzDtCBjYSDEkeG6vywgY2EgcmEgxJHhur8sIGRpIGjDqiBy4buLLCBtYSBoYSBi4buTIMSR4buBIHTDoXQgxJHhu49hLCB0w6F0IGLDoCB0w6F0IGLDoCwgbWEgcmEgbWEgcmEsIG1hIGjDqiBtYSBow6osIHLhu4sgxJHDoCBk4buxbmcgY3UgbMO0IGN1IGzDtCB54bq/dCBtw7RuZywgxJHhu5kiLCJnaG9zdCI6Ik5hbSBtw7QgaOG6r2MgcmEgxJHDoXQgbmEgxJFhIHJhIGThuqEgZGEuIE5hbSBtw7QgYSBy4buLIGRhLCBiw6AgbMO0IHnhur90IMSR4bq/LCB0aMaw4bubYyBiw6F0IHJhIGRhLCBi4buTIMSR4buBIHTDoXQgxJHhu49hIGLDoCBkYSwgbWEgaGEgdMOhdCDEkeG7j2EgYsOgIGRhLCBtYSBoYSBjYSBsw7QgbmkgY2EgZGEuIMOBbiB0w6F0IGLDoG4gcmEgcGjhuqF0IGR14buHLCBz4buRIMSRw6F0IG5hIMSRw6EgdOG7j2EuIE5hbSBtw7QgdOG6pXQga2nhur90IGzhuq10IMSR4buPYSwgeSBtw7RuZyBhIHLhu4sgZGEsIGLDoCBsw7Qga2nhur90IMSR4bq/LCB0aOG6pXQgcGjhuq10IHJhIGzEg25nIMSRw6AgYsOgLiBOYW0gbcO0IG5hIHJhIGPhuqluIHRyw6wgaOG6vyBy4buLLCBtYSBoYSBiw6BuIMSRw6Egc2EgbeG6vywgdMOhdCBiw6AgYSB0aGEgxJHhuq11IGR1IGLhurFuZywgYSB0aOG7hyBk4buxbmcsIHTDoXQgYsOgIHTDoXQgxJFhLiBOYSBtYSBiw6AgdMOhdCDEkWEsIG5hIG1hIGLDoCBkw6AsIG1hIHBo4bqhdCDEkeG6oXQgxJHhuq11LCDEkcOhdCB0aGnhu4d0IHRoYS4gw4FuLCBhIGLDoCBsw7QgaMOqLCBsw7QgY2EgxJHhur8sIGNhIHJhIMSR4bq/LCBkaSBow6ogcuG7iywgbWEgaGEgYuG7kyDEkeG7gSB0w6F0IMSR4buPYSwgdMOhdCBiw6AgdMOhdCBiw6AsIG1hIHJhIG1hIHJhLCBtYSBow6ogbWEgaMOqLCBy4buLIMSRw6AgZOG7sW5nIGN1IGzDtCBjdSBsw7QgeeG6v3QgbcO0bmcsICIsInR5cGVkR2hvc3QiOiJOYW0gbcO0IGjhuq9jIHJhIMSRw6F0IG5hIMSRYSByYSBk4bqhIGRhLiBOYW0gbcO0IGEgcuG7iyBkYSwgYsOgIGzDtCB54bq/dCDEkeG6vywgdGjGsOG7m2MgYsOhdCByYSBkYSwgYuG7kyDEkeG7gSB0w6F0IMSR4buPYSBiw6AgZGEsIG1hIGhhIHTDoXQgxJHhu49hIGLDoCBkYSwgbWEgaGEgY2EgbMO0IG5pIGNhIGRhLiDDgW4gdMOhdCBiw6BuIHJhIHBo4bqhdCBkdeG7hywgc+G7kSDEkcOhdCBuYSDEkcOhIHThu49hLiBOYW0gbcO0IHThuqV0IGtp4bq/dCBs4bqtdCDEkeG7j2EsIHkgbcO0bmcgYSBy4buLIGRhLCBiw6AgbMO0IGtp4bq/dCDEkeG6vywgdGjhuqV0IHBo4bqtdCByYSBsxINuZyDEkcOgIGLDoC4gTmFtIG3DtCBuYSByYSBj4bqpbiB0csOsIGjhur8gcuG7iywgbWEgaGEgYsOgbiDEkcOhIHNhIG3hur8sIHTDoXQgYsOgIGEgdGhhIMSR4bqtdSBkdSBi4bqxbmcsIGEgdGjhu4cgZOG7sW5nLCB0w6F0IGLDoCB0w6F0IMSRYS4gTmEgbWEgYsOgIHTDoXQgxJFhLCBuYSBtYSBiw6AgZMOgLCBtYSBwaOG6oXQgxJHhuqF0IMSR4bqtdSwgxJHDoXQgdGhp4buHdCB0aGEuIMOBbiwgYSBiw6AgbMO0IGjDqiwgbMO0IGNhIMSR4bq/LCBjYSByYSDEkeG6vywgZGkgaMOqIHLhu4ssIG1hIGhhIGLhu5MgxJHhu4EgdMOhdCDEkeG7j2EsIHTDoXQgYsOgIHTDoXQgYsOgLCBtYSByYSBtYSByYSwgbWEgaMOqIG1hIGjDqiwgcuG7iyDEkcOgIGThu7FuZyBjdSBsw7QgY3UgbMO0IHnhur90ICIsInJlc3VtZVdvcmQiOnsiaW5wdXQiOiJtb25nIiwiZW5kIjo1NzJ9LCJub3JtYWxMaW5lcyI6WyJuYW0gbW8gaGFjIHJhIGRhdCBuYSBkYSByYSBkYSBkYS4gbmFtIG1vIGEgcmkgZGEsIGJhIGxvIHlldCBkZSwgdGh1b2MgYmF0IHJhIGRhLCBibyBkZSB0YXQgZG9hIGJhIGRhLCBtYSBoYSB0YXQgZG9hIGJhIGRhLCBtYSBoYSBjYSBsbyBuaSBjYSBkYS4gYW4gdGF0IGJhbiByYSBwaGF0IGR1ZSwgc28gZGF0IG5hIGRhIHRvYS4gbmFtIG1vIHRhdCBraWV0IGxhdCBkb2EsIHkgbW9uZyBhIHJpIGRhLCBiYSBsbyBraWV0IGRlLCB0aGF0IHBoYXQgcmEgbGFuZyBkYSBiYS4gbmFtIG1vIG5hIHJhIGNhbiB0cmkgaGUgcmksIG1hIGhhIGJhbiBkYSBzYSBtZSwgdGF0IGJhIGEgdGhhIGRhdSBkdSBiYW5nLCBhIHRoZSBkdW5nLCB0YXQgYmEgdGF0IGRhLiBuYSBtYSBiYSB0YXQgZGEsIG5hIG1hIGJhIGRhLCBtYSBwaGF0IGRhdCBkYXUsIGRhdCB0aGlldCB0aGEuIGFuLCBhIGJhIGxvIGhlLCBsbyBjYSBkZSwgY2EgcmEgZGUsIGRpIGhlIHJpLCBtYSBoYSBibyBkZSB0YXQgZG9hLCB0YXQgYmEgdGF0IGJhLCBtYSByYSBtYSByYSwgbWEgaGUgbWEgaGUsIHJpIGRhIGR1bmcgY3UgbG8gY3UgbG8geWV0IG1vbmcsXG4iXSwibm9ybWFsIjoibmFtIG1vIGhhYyByYSBkYXQgbmEgZGEgcmEgZGEgZGEuIG5hbSBtbyBhIHJpIGRhLCBiYSBsbyB5ZXQgZGUsIHRodW9jIGJhdCByYSBkYSwgYm8gZGUgdGF0IGRvYSBiYSBkYSwgbWEgaGEgdGF0IGRvYSBiYSBkYSwgbWEgaGEgY2EgbG8gbmkgY2EgZGEuIGFuIHRhdCBiYW4gcmEgcGhhdCBkdWUsIHNvIGRhdCBuYSBkYSB0b2EuIG5hbSBtbyB0YXQga2lldCBsYXQgZG9hLCB5IG1vbmcgYSByaSBkYSwgYmEgbG8ga2lldCBkZSwgdGhhdCBwaGF0IHJhIGxhbmcgZGEgYmEuIG5hbSBtbyBuYSByYSBjYW4gdHJpIGhlIHJpLCBtYSBoYSBiYW4gZGEgc2EgbWUsIHRhdCBiYSBhIHRoYSBkYXUgZHUgYmFuZywgYSB0aGUgZHVuZywgdGF0IGJhIHRhdCBkYS4gbmEgbWEgYmEgdGF0IGRhLCBuYSBtYSBiYSBkYSwgbWEgcGhhdCBkYXQgZGF1LCBkYXQgdGhpZXQgdGhhLiBhbiwgYSBiYSBsbyBoZSwgbG8gY2EgZGUsIGNhIHJhIGRlLCBkaSBoZSByaSwgbWEgaGEgYm8gZGUgdGF0IGRvYSwgdGF0IGJhIHRhdCBiYSwgbWEgcmEgbWEgcmEsIG1hIGhlIG1hIGhlLCByaSBkYSBkdW5nIGN1IGxvIGN1IGxvIHlldCBtb25nLFxuIiwic291cmNlTGluZXMiOlt7InRleHQiOiJOYW0gbcO0IGjhuq9jIHJhIMSRw6F0IG5hIMSRYSByYSBk4bqhIGRhLiBOYW0gbcO0IGEgcuG7iyBkYSwgYsOgIGzDtCB54bq/dCDEkeG6vywgdGjGsOG7m2MgYsOhdCByYSBkYSwgYuG7kyDEkeG7gSB0w6F0IMSR4buPYSBiw6AgZGEsIG1hIGhhIHTDoXQgxJHhu49hIGLDoCBkYSwgbWEgaGEgY2EgbMO0IG5pIGNhIGRhLiDDgW4gdMOhdCBiw6BuIHJhIHBo4bqhdCBkdeG7hywgc+G7kSDEkcOhdCBuYSDEkcOhIHThu49hLiBOYW0gbcO0IHThuqV0IGtp4bq/dCBs4bqtdCDEkeG7j2EsIHkgbcO0bmcgYSBy4buLIGRhLCBiw6AgbMO0IGtp4bq/dCDEkeG6vywgdGjhuqV0IHBo4bqtdCByYSBsxINuZyDEkcOgIGLDoC4gTmFtIG3DtCBuYSByYSBj4bqpbiB0csOsIGjhur8gcuG7iywgbWEgaGEgYsOgbiDEkcOhIHNhIG3hur8sIHTDoXQgYsOgIGEgdGhhIMSR4bqtdSBkdSBi4bqxbmcsIGEgdGjhu4cgZOG7sW5nLCB0w6F0IGLDoCB0w6F0IMSRYS4gTmEgbWEgYsOgIHTDoXQgxJFhLCBuYSBtYSBiw6AgZMOgLCBtYSBwaOG6oXQgxJHhuqF0IMSR4bqtdSwgxJHDoXQgdGhp4buHdCB0aGEuIMOBbiwgYSBiw6AgbMO0IGjDqiwgbMO0IGNhIMSR4bq/LCBjYSByYSDEkeG6vywgZGkgaMOqIHLhu4ssIG1hIGhhIGLhu5MgxJHhu4EgdMOhdCDEkeG7j2EsIHTDoXQgYsOgIHTDoXQgYsOgLCBtYSByYSBtYSByYSwgbWEgaMOqIG1hIGjDqiwgcuG7iyDEkcOgIGThu7FuZyBjdSBsw7QgY3UgbMO0IHnhur90IG3DtG5nLCDEkeG7mSIsImJvbGQiOnRydWUsImFsaWduIjoianVzdGlmeSIsImxpbmUiOjB9XX1dLCJwYWdlRGVmaW5pdGlvbiI6IkF0IGxlYXN0IHRocmVlIHJlYWwga2V5Ym9hcmQtb3BlbiBwYXBlciB2aWV3cG9ydCBoZWlnaHRzIG9mIHR5cGVkIG5hdGl2ZSBBWCBpbmssIHN1bW1lZCBvdmVyIGRpc3RpbmN0IGJsb2Nrczsgbm90IHRocmVlIGFyYml0cmFyeSBibG9ja3MsIGNoYXB0ZXJzLCBzb3VyY2Ugc2VjdGlvbnMgb3Igc2NyZWVuc2hvdHMuIiwic2VsZWN0b3IiOiJBcHBVSVRlc3RzL05hdGl2ZUNvcHlpbmdUaHJlZVBhZ2VUZXN0cy90ZXN0RGlhVGFuZ1RocmVlUGFwZXJWaWV3cG9ydHNOb3JtYWxUaGVuR2hvc3RBcmNoaXZlQW5kQ29sZFJlc3VtZSJ9"
+
+    @MainActor
+    private func one(_ query: XCUIElementQuery, _ phase: String, app: XCUIApplication) -> XCUIElement? {
+        let matches = query.allElementsBoundByAccessibilityElement
+        guard matches.count == 1 else {
+            evidence("copying-three-pages-ambiguous-" + phase, app: app)
+            XCTFail("Require exactly one real AX control for \(phase), received \(matches.count)")
+            return nil
+        }
+        return matches[0]
+    }
+
+    @MainActor
+    private func tapVisible(_ element: XCUIElement, app: XCUIApplication) {
+        waitUntil("The actual copying control must finish its pending operation") {
+            app.state == .runningForeground && element.exists && element.isEnabled && element.isHittable
+        }
+        XCTAssertTrue(element.isEnabled && element.isHittable)
+        element.tap()
+    }
+
+    @MainActor
+    private func button(_ label: String, app: XCUIApplication) -> XCUIElement? {
+        one(app.buttons.matching(NSPredicate(format: "label == %@", label)), label, app: app)
+    }
+
+    @MainActor
+    private func editor(_ app: XCUIApplication) -> XCUIElement? {
+        let query = app.textViews.matching(NSPredicate(format: "label == %@", "Tự gõ bản chép của bạn"))
+        XCTAssertTrue(query.firstMatch.waitForExistence(timeout: 20))
+        return one(query, "editor", app: app)
+    }
+
+    @MainActor
+    private func text(_ editor: XCUIElement) -> String? {
+        guard let snapshot = try? editor.snapshot(), snapshot.elementType == .textView,
+              snapshot.label == "Tự gõ bản chép của bạn", let value = snapshot.value as? String else {
+            XCTFail("Require the value of the actual native WKWebView editor")
+            return nil
+        }
+        // AX có thể dùng NBSP cho dấu cách HTML; oracle host kiểm byte raw riêng.
+        return value.replacingOccurrences(of: "\u{00a0}", with: " ").replacingOccurrences(of: "\r\n", with: "\n")
+    }
+
+    @MainActor
+    private func done(_ app: XCUIApplication) {
+        guard app.keyboards.firstMatch.exists else { return }
+        guard let done = one(app.toolbars.buttons.matching(NSPredicate(format: "label IN %@",
+            ["Done", "Xong", "Hoàn tất"] as NSArray)), "keyboard-done", app: app) else { return }
+        tapVisible(done, app: app)
+        waitUntil("Native Done must dismiss the real software keyboard") { !app.keyboards.firstMatch.exists }
+    }
+
+    @MainActor
+    private func chooseMode(_ label: String, app: XCUIApplication) {
+        let query = app.otherElements.matching(NSPredicate(format: "label == %@", label))
+        XCTAssertTrue(query.firstMatch.waitForExistence(timeout: 20))
+        guard let mode = one(query, label, app: app), let start = button("Bắt đầu chép", app: app) else { return }
+        XCTAssertEqual(String(describing: mode.value ?? ""), "0")
+        XCTAssertFalse(start.isEnabled, "Every new run must explicitly choose one fixed mode")
+        tapVisible(mode, app: app)
+        XCTAssertEqual(String(describing: mode.value ?? ""), "1")
+        tapVisible(start, app: app)
+    }
+
+    @MainActor
+    private func openBook(_ app: XCUIApplication) {
+        openNativeLink(URL(string: "vn.quangtu.tutam:///tu-tap/chep-kinh")!, app: app)
+        let query = app.switches.matching(NSPredicate(format: "label == %@", "01 KINH ĐỊA TẠNG BỒ TÁT BỔN NGUYỆN 13 phẩm"))
+        XCTAssertTrue(query.firstMatch.waitForExistence(timeout: 45))
+        guard let book = one(query, "dia-tang", app: app) else { return }
+        tapVisible(book, app: app)
+        let guides = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Tôi đã đọc, tiếp tục chép"))
+        XCTAssertTrue(guides.firstMatch.waitForExistence(timeout: 30))
+        guard let guide = one(guides, "guide", app: app) else { return }
+        tapVisible(guide, app: app)
+    }
+
+    @MainActor
+    private func selectBlock(_ index: Int, app: XCUIApplication) {
+        done(app)
+        guard let options = button("Tùy chọn và bản đã lưu", app: app) else { return }
+        tapVisible(options, app: app)
+        // WebKit xuất select HTML là Other có value; caption Other không có value.
+        let query = app.otherElements.matching(NSPredicate(format: "label BEGINSWITH %@", "Đoạn"))
+        let findControls = { () -> [XCUIElement] in
+            query.allElementsBoundByAccessibilityElement.filter { candidate in
+                guard let snapshot = try? candidate.snapshot(), let value = snapshot.value as? String else { return false }
+                return !value.isEmpty && snapshot.frame.width > 0 && snapshot.frame.height > 0
+            }
+        }
+        var controls = findControls()
+        if controls.isEmpty {
+            // Select ngoài màn hình có thể chưa vào AX; reveal caption rồi resolve lại.
+            reveal(query.firstMatch, app: app)
+            controls = findControls()
+        }
+        guard controls.count == 1 else {
+            evidence("copying-three-pages-missing-block-select", app: app)
+            XCTFail("Require the one existing native HTML block select")
+            return
+        }
+        let control = controls[0], wanted = "\(index + 1) / 42"
+        reveal(control, app: app)
+        tapVisible(control, app: app)
+        let wheel = app.pickerWheels.firstMatch
+        if wheel.waitForExistence(timeout: 2) {
+            let wheels = app.pickerWheels.allElementsBoundByAccessibilityElement
+            XCTAssertEqual(wheels.count, 1, "The native block picker must expose exactly one wheel")
+            guard wheels.count == 1 else { return }
+            wheels[0].adjust(toPickerWheelValue: wanted)
+            guard let finish = one(app.buttons.matching(NSPredicate(format: "label IN %@",
+                ["Done", "Xong", "Hoàn tất"] as NSArray)), "picker-done", app: app) else { return }
+            tapVisible(finish, app: app)
+        } else {
+            let choices = app.buttons.matching(NSPredicate(format: "label == %@", wanted))
+            XCTAssertTrue(choices.firstMatch.waitForExistence(timeout: 10), "Native select popover must expose the requested real option")
+            guard let choice = one(choices, "block-option", app: app) else { return }
+            tapVisible(choice, app: app)
+        }
+        waitUntil("The actual block select must retain its requested value") { (control.value as? String) == wanted }
+        guard let close = button("Đóng tùy chọn", app: app) else { return }
+        tapVisible(close, app: app)
+        _ = editor(app)
+    }
+
+    private func inkFrames(_ snapshot: XCUIElementSnapshot) -> [CGRect] {
+        let own = snapshot.elementType == .staticText && !snapshot.label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            && snapshot.frame.width > 0 && snapshot.frame.height > 0 ? [snapshot.frame] : []
+        return own + snapshot.children.flatMap(inkFrames)
+    }
+
+    @MainActor
+    private func paperUnits(_ editor: XCUIElement, mode: String, block: Int, app: XCUIApplication) -> CGFloat {
+        guard app.keyboards.firstMatch.exists, let snapshot = try? editor.snapshot() else {
+            XCTFail("Page calibration requires the real open keyboard and typed editor snapshot")
+            return 0
+        }
+        let frame = snapshot.frame.intersection(app.frame), keyboard = app.keyboards.firstMatch.frame
+        let visibleHeight = min(frame.maxY, keyboard.minY) - frame.minY
+        let frames = inkFrames(snapshot)
+        guard visibleHeight > 44, let top = frames.map(\.minY).min(), let bottom = frames.map(\.maxY).max() else {
+            evidence("copying-three-pages-no-ink-calibration-" + mode, app: app)
+            XCTFail("Must measure actual typed glyph bounds and visible paper, never use character counts as pages")
+            return 0
+        }
+        let inkHeight = bottom - top, units = inkHeight / visibleHeight
+        let note = XCTAttachment(string: "mode=\(mode)\nblock=\(block)\neditor=\(frame)\nkeyboard=\(keyboard)\npaperViewportHeight=\(visibleHeight)\ntypedInkTop=\(top)\ntypedInkBottom=\(bottom)\ntypedInkHeight=\(inkHeight)\npaperViewportUnits=\(units)\nAXStaticTextFrames=\(frames)\nCounted only typed AX descendants; future Ghost DOM spans are aria-hidden. One unit is one current paper viewport with keyboard open; it is not an A4 page or source block.")
+        note.name = "copying-three-pages-calibration-\(mode)-block-\(block)"
+        note.lifetime = .keepAlways
+        add(note)
+        evidence("copying-three-pages-\(mode)-block-\(block)-keyboard", app: app)
+        print("[TutamQAThreePages] mode=\(mode) block=\(block) inkHeight=\(inkHeight) paperHeight=\(visibleHeight) units=\(units)")
+        return units
+    }
+
+    @MainActor
+    private func assertTitleGeometry(_ editor: XCUIElement, app: XCUIApplication) {
+        let matches = editor.staticTexts.matching(NSPredicate(format: "label == %@", "TỊNH KHẨU NGHIỆP CHƠN NGÔN")).allElementsBoundByAccessibilityElement
+        guard let title = matches.first else {
+            evidence("copying-three-pages-title-missing", app: app)
+            XCTFail("The entire automatically restored uppercase title must be native accessible ink")
+            return
+        }
+        let frame = title.frame, paper = editor.frame
+        XCTAssertTrue(frame.width > 0 && frame.height > 0 && matches.allSatisfy { $0.frame == frame })
+        XCTAssertLessThanOrEqual(abs(frame.midX - paper.midX), 8, "The full source title must stay centered on native paper")
+        XCTAssertGreaterThanOrEqual(frame.minX, paper.minX)
+        XCTAssertLessThanOrEqual(frame.maxX, paper.maxX)
+        evidence("copying-three-pages-full-canonical-title-centered-review-bold-in-screenshot", app: app)
+        // AX không công bố font-weight của span HTML; ảnh thật là bằng chứng để duyệt chữ đậm.
+    }
+
+    @MainActor
+    private func typeBlock(_ fixture: Block, ghost: Bool, app: XCUIApplication) -> CGFloat {
+        guard let editor = editor(app), let initial = text(editor) else { return 0 }
+        XCTAssertTrue(initial.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+        tapVisible(editor, app: app)
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
+        if ghost {
+            for (index, word) in fixture.words.enumerated() {
+                editor.typeText(word.input)
+                let expected = (fixture.canonical as NSString).substring(to: word.end)
+                XCTAssertEqual(text(editor), expected, "After word \(index + 1), canonical accents/case and its following source separator must already be present")
+                if fixture.block == 0 && index == 4 { assertTitleGeometry(editor, app: app) }
+                if fixture.block == 0 && index == 1 {
+                    editor.typeText(" \n \n")
+                    XCTAssertEqual(text(editor), expected, "Manual Ghost separators must not add whitespace or move to another source word")
+                }
+                if index == fixture.words.count / 2 { evidence("copying-three-pages-ghost-block-\(fixture.block)-mid-scroll", app: app) }
+            }
+            XCTAssertEqual(text(editor), fixture.typedGhost)
+        } else {
+            var expected = ""
+            for (index, line) in fixture.normalLines.enumerated() {
+                editor.typeText(line)
+                expected += line
+                XCTAssertEqual(text(editor), expected, "Normal must retain manual case, unaccented words and every explicit Return")
+                XCTAssertTrue(app.keyboards.firstMatch.exists)
+                if index == 1 {
+                    let viewport = editor.frame.intersection(app.frame)
+                    XCTAssertGreaterThan(min(viewport.maxY, app.keyboards.firstMatch.frame.minY) - viewport.minY, 95,
+                                         "Approved compact Normal layout must leave useful native paper above the keyboard")
+                    evidence("copying-three-pages-normal-compact-keyboard-and-source-follow-block-\(fixture.block)", app: app)
+                }
+            }
+            XCTAssertEqual(text(editor), fixture.normal)
+            // Giữ nguyên focus/caret sau Return thật: WebKit có thể thêm BR khi xóa Q.
+            XCTAssertTrue(app.keyboards.firstMatch.exists)
+            editor.typeText("Q")
+            XCTAssertEqual(text(editor), fixture.normal + "Q", "Normal append must continue at the untouched native caret after the manual trailing Returns")
+            editor.typeText(XCUIKeyboardKey.delete.rawValue)
+            XCTAssertEqual(text(editor), fixture.normal, "Native Delete must restore the exact original Normal draft without adding another newline")
+            XCTAssertTrue(app.keyboards.firstMatch.exists)
+        }
+        return paperUnits(editor, mode: ghost ? "ghost" : "normal", block: fixture.block, app: app)
+    }
+
+    @MainActor
+    func testDiaTangThreePaperViewportsNormalThenGhostArchiveAndColdResume() throws {
+        let data = try XCTUnwrap(Data(base64Encoded: fixtureBase64))
+        let fixture = try JSONDecoder().decode(Fixture.self, from: data)
+        XCTAssertEqual(fixture.sourceVersion, "word-rev2-400aa28e606f74278649")
+        XCTAssertEqual(fixture.blocks.map(\.block), [0, 2])
+        let app = launchGuest(retryBlankWebView: false, startupPromptTimeout: 45)
+        print("[TutamQAStartup] ready=true relaunchCount=0")
+        openBook(app)
+        chooseMode("Chép chữ thường", app: app)
+        var normalPages: CGFloat = 0
+        for block in fixture.blocks {
+            if block.block != 0 { selectBlock(block.block, app: app) }
+            normalPages += typeBlock(block, ghost: false, app: app)
+        }
+        XCTAssertGreaterThanOrEqual(normalPages, 3, "Normal must cover at least three measured native paper viewports")
+        done(app)
+        guard let normal = editor(app), let beforeEnd = text(normal), let end = button("Kết thúc chép", app: app) else { return }
+        tapVisible(end, app: app)
+        guard let keep = button("Chép tiếp", app: app) else { return }
+        tapVisible(keep, app: app)
+        XCTAssertEqual(text(normal), beforeEnd, "Cancel End must retain the complete Normal draft")
+        tapVisible(end, app: app)
+        let confirmations = app.buttons.matching(NSPredicate(format: "label == %@", "Kết thúc chép")).allElementsBoundByAccessibilityElement.filter { $0.isHittable }
+        XCTAssertEqual(confirmations.count, 1)
+        guard confirmations.count == 1 else { return }
+        tapVisible(confirmations[0], app: app)
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", "Đã kết thúc lượt chép")).firstMatch.waitForExistence(timeout: 20))
+        guard let next = button("Bắt đầu lượt mới", app: app) else { return }
+        tapVisible(next, app: app)
+        chooseMode("Chép chữ mờ", app: app)
+        var ghostPages: CGFloat = 0
+        for block in fixture.blocks {
+            if block.block != 0 { selectBlock(block.block, app: app) }
+            ghostPages += typeBlock(block, ghost: true, app: app)
+        }
+        XCTAssertGreaterThanOrEqual(ghostPages, 3, "Ghost must cover at least three measured native paper viewports")
+        done(app)
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        guard let resumed = editor(app) else { return }
+        XCTAssertEqual(text(resumed), fixture.blocks[1].typedGhost, "Foreground resume must retain the exact long canonical Ghost draft")
+        // Điểm chạm nằm trên mực thật cuối cùng, tránh center của textbox có caret về đầu.
+        let ink = resumed.staticTexts.allElementsBoundByAccessibilityElement.filter { !$0.label.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+        guard let last = ink.filter({ $0.frame.intersects(resumed.frame) }).max(by: { $0.frame.maxY < $1.frame.maxY }) else {
+            XCTFail("Must resolve real visible trailing ink before the native caret continuation check")
+            return
+        }
+        let tail = last.frame, viewport = resumed.frame.intersection(app.frame)
+        XCTAssertTrue(tail.maxY > viewport.minY && tail.maxY <= viewport.maxY,
+                      "The actual trailing ink must be scrolled into the native paper before refocusing")
+        let point = CGPoint(x: min(tail.maxX - 2, viewport.maxX - 4), y: tail.maxY - min(8, tail.height / 4))
+        XCTAssertTrue(viewport.contains(point))
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0)).withOffset(CGVector(dx: point.x - app.frame.minX, dy: point.y - app.frame.minY)).tap()
+        XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
+        resumed.typeText(" ")
+        XCTAssertEqual(text(resumed), fixture.blocks[1].typedGhost, "Refocus plus ignored separator must retain text and the end boundary")
+        let resumeWord = try XCTUnwrap(fixture.blocks[1].resumeWord)
+        resumed.typeText(resumeWord.input)
+        XCTAssertEqual(text(resumed), fixture.blocks[1].ghost, "Native refocus must continue at the final canonical word boundary without prepending or duplicating text")
+        done(app)
+        for iteration in 1...2 {
+            app.terminate()
+            app.launch()
+            XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout: 30))
+            waitForStartupCoverToClear(app)
+            deferStartupNotificationPrompt(app, timeout: 15)
+            openBook(app)
+            for block in fixture.blocks {
+                selectBlock(block.block, app: app)
+                guard let reopened = editor(app) else { return }
+                XCTAssertEqual(text(reopened), block.ghost, "Cold reopen must preserve both long Ghost blocks")
+            }
+            XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", "Chữ mờ · Đã chọn cho lượt này")).firstMatch.exists)
+            XCTAssertFalse(app.otherElements.matching(NSPredicate(format: "label == %@", "Chép chữ thường")).firstMatch.exists)
+            evidence("copying-three-pages-cold-reopen-\(iteration)", app: app)
+            print("[TutamQAThreePagesColdReopen] passed=\(iteration)")
+        }
+        print("[TutamQAThreePagesPassed] normal=\(normalPages) ghost=\(ghostPages)")
+        // Host oracle đọc Filesystem journal/checksum/sequence: cả hai Ghost block, cả hai
+        // Normal block đã archive, 13 chapter và savedTexts; không sửa app data hoặc gọi D1.
+    }
+}

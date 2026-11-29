@@ -1,6 +1,6 @@
 import { hasOpenCopyNote, withoutCopyNotes } from './scripture-copying';
 import type { CopySourceLine } from './copying-formatting';
-import { copyingUppercaseParagraphs, type TypedRun } from './copying-typed-format';
+import { copyingUppercaseParagraphs, formatTypedCopy, type TypedRun } from './copying-typed-format';
 
 /** Convert canonical scripture sentences into styled runs for the ghost tracing underlay. */
 export function formatGhostRuns(source: CopySourceLine[]): TypedRun[] {
@@ -174,8 +174,6 @@ function alignCanonicalWordEnd(canonical: string, typed: string): number | null 
 export function alignGhostRuns(runs: TypedRun[], typed: string): TypedRun[] | null {
   const key = (text: string) => text.normalize('NFC').toLocaleLowerCase('vi');
   const canonical = runs.map(run => run.text).join('');
-  const masked = withoutCopyNotes(typed, '\0');
-  const hasNotes = masked !== typed;
   const prefix = key(typed);
   if (!canonical) return typed ? null : runs;
   const sourceEnd = (text: string, normalizedLength: number) => {
@@ -190,47 +188,19 @@ export function alignGhostRuns(runs: TypedRun[], typed: string): TypedRun[] | nu
     }
     return text.length;
   };
-  let canonicalEnd = canonical.startsWith(typed)
+  const canonicalEnd = canonical.startsWith(typed)
     ? typed.length
     : (alignCanonicalWordEnd(canonical, typed) ?? sourceEnd(canonical, prefix.length));
-
-  if (hasNotes && !canonical.startsWith(typed)) {
-    const lineGroups = new Map<number, TypedRun[]>();
-    let offset = 0;
-    for (const run of runs) {
-      if (offset >= canonicalEnd) break;
-      const list = lineGroups.get(run.line) ?? [];
-      list.push(run);
-      lineGroups.set(run.line, list);
-      offset += run.text.length;
-    }
-    const typedLines = typed.match(/[^\n]*\n|[^\n]+/gu) ?? [typed];
-    const groups = [...lineGroups.values()];
-    if (groups.length > 1 && typedLines.length === groups.length) {
-      const remaining = clipGhostRuns(runs, canonicalEnd);
-      const prefixRuns: TypedRun[] = typedLines.map((lineText, idx) => ({
-        ...groups[idx][0],
-        text: lineText,
-      }));
-      return [...prefixRuns, ...remaining];
-    }
-  }
-
-  let offset = 0, consumed = 0;
-  const aligned = runs.map(run => {
-    const count = Math.max(0, Math.min(run.text.length, canonicalEnd - offset));
-    const next = offset + count >= canonicalEnd
-      ? typed.length
-      : sourceEnd(typed, key(canonical.slice(0, offset + count)).length);
-    const text = count ? typed.slice(consumed, next) + run.text.slice(count) : run.text;
-    offset += run.text.length;
-    if (count) consumed = next;
-    return { ...run, text };
-  });
-  // A restored draft may extend beyond the reference. Its extra text remains
-  // visible and selectable rather than being truncated by display formatting.
-  if (consumed < typed.length) aligned[aligned.length - 1].text += typed.slice(consumed);
-  return aligned;
+  const source: CopySourceLine[] = runs.map(run => ({
+    paragraph: run.line, align: run.align, parts: [{ text: run.text, bold: run.bold }],
+  }));
+  const uppercase = new Set(runs.filter(run => run.uppercase === true).map(run => run.line));
+  // Raw Telex, notes and extra words have different lengths from the reference.
+  // Assign whole words to source paragraphs; never split raw glyphs by source offsets.
+  const ink = formatTypedCopy(source, typed).map(({ uppercase: _computed, ...run }) => ({
+    ...run, ...(uppercase.has(run.line) ? { uppercase: true as const } : {}),
+  }));
+  return [...ink, ...clipGhostRuns(runs, canonicalEnd)];
 }
 
 /** Clip ghost runs to an active page range without altering line groupings or alignments. */
@@ -297,7 +267,7 @@ export function nextGhostTraceText(
   // If user typed space or punctuation, advance cleanly
   const isPunctOrSpace = /^[\s\p{P}]/u;
   if (isPunctOrSpace.test(typedKey)) {
-    if (typedKey === ' ' || typedKey === '\t') {
+    if (typedKey === ' ' || typedKey === '\u00a0' || typedKey === '\t') {
       // Pressing Space at punctuation + whitespace/newline (e.g. ", " or ".\n") advances
       // past both so the next word starts cleanly without sticking to punctuation.
       const spaceAdvance = remaining.match(/^([\p{P}]+[ \t]*\r?\n+[ \t]*|[\p{P}]+[ \t]+|[ \t]*\r?\n+[ \t]*|[ \t]+)/u);
@@ -339,6 +309,7 @@ export interface ReconcileGhostInputOptions {
   inputType?: string;
   isBackspace?: boolean;
   preserveDraft?: boolean;
+  autoAdvance?: boolean;
 }
 
 export interface ReconcileGhostResult {
@@ -351,6 +322,14 @@ export interface GhostTypingState {
   text: string;
   previousKey: string;
   modifiers: string[];
+  completedWord?: string;
+}
+
+/** Advance only live typing over the reference's separators; never rewrite a saved prefix. */
+export function advanceGhostWord(canonical: string, current: string): string {
+  if (!current || !canonical.startsWith(current) || !/[\p{L}\p{M}\p{N}]$/u.test(current)) return current;
+  const separator = canonical.slice(current.length).match(/^[\s\p{P}]+/u)?.[0] ?? '';
+  return current + separator;
 }
 
 /** Trạng thái bàn phím chỉ tồn tại trong lượt gõ, không áp vào bản chép đã lưu. */
@@ -363,43 +342,52 @@ export function reconcileGhostTyping(
   const incoming = options.incoming ?? '';
   const state: GhostTypingState = previous?.text === current
     ? previous : { text: current, previousKey: '', modifiers: [] };
-  const word = current.match(/[\p{L}\p{M}]+$/u)?.[0] ?? '';
+  const word = current.match(/[\p{L}\p{M}]+$/u)?.[0] ?? state.completedWord ?? '';
   const key = incoming.toLowerCase();
   let modifier = '';
   // Chữ hợp lệ kế tiếp trong cùng từ phải được chép, kể cả khi trùng phím dấu.
   const nextCharacterMatches = canonical.startsWith(current) && incoming.length === 1
     && normalizeChar(canonical[current.length] ?? '') === normalizeChar(incoming);
+  const decomposed = word.normalize('NFD');
+  const lowerDecomposed = decomposed.toLowerCase();
   if (state.previousKey && incoming.length === 1 && word && !nextCharacterMatches) {
-    const decomposed = word.normalize('NFD');
-    const last = Array.from(word.normalize('NFC')).at(-1) ?? '';
     const tones: Record<string, string> = { s: '\u0301', '1': '\u0301', f: '\u0300', '2': '\u0300', r: '\u0309', '3': '\u0309', x: '\u0303', '4': '\u0303', j: '\u0323', '5': '\u0323' };
     if (tones[key] && decomposed.includes(tones[key])) modifier = 'tone';
-    else if ((key === 'd' && state.previousKey === 'd' && last.toLowerCase() === 'đ') || (key === '9' && /đ/iu.test(word))) modifier = 'stroke';
-    else if ((/^[aeo]$/u.test(key) && state.previousKey === key && last.normalize('NFD').toLowerCase().startsWith(key) && last.normalize('NFD').includes('\u0302')) || (key === '6' && decomposed.includes('\u0302'))) modifier = 'circumflex';
+    else if ((key === 'd' || key === '9') && /đ/iu.test(word)) modifier = 'stroke';
+    else if ((/^[aeo]$/u.test(key) && new RegExp(`${key}\\p{M}*\\u0302`, 'u').test(lowerDecomposed)) || (key === '6' && decomposed.includes('\u0302'))) modifier = 'circumflex';
     else if ((key === 'w' || key === '7') && decomposed.includes('\u031b')) modifier = 'horn';
     else if ((key === 'w' || key === '8') && decomposed.includes('\u0306')) modifier = 'breve';
   }
   if (modifier) {
-    if (state.modifiers.includes(modifier)) return { text: current, mismatch: true, expectedWord: nextExpectedGhostWord(canonical, current.length), state };
+    const maxCount = modifier === 'horn' ? (decomposed.match(/\u031b/gu)?.length ?? 1) : 1;
+    const usedCount = state.modifiers.filter(item => item === modifier).length;
+    if (usedCount >= maxCount) return { text: current, mismatch: true, expectedWord: nextExpectedGhostWord(canonical, current.length), state };
     return { text: current, mismatch: false, state: { ...state, modifiers: [...state.modifiers, modifier] } };
   }
   if (current === canonical && incoming.trim()) return { text: current, mismatch: true, expectedWord: '', state };
   const result = reconcileGhostInput(canonical, current, options);
   if (result.mismatch) return { ...result, state };
-  // Dán/IME nhiều ký tự, xóa, dấu câu và ranh giới từ đều kết thúc lượt phím bổ trợ.
-  if (incoming.length !== 1 || !/^\p{L}$/u.test(incoming) || result.text === current) {
+  // Xóa, dấu câu và ranh giới khoảng trắng đều kết thúc lượt phím bổ trợ.
+  const nextWord = result.text.match(/[\p{L}\p{M}]+$/u)?.[0] ?? '';
+  if (!nextWord || /[\s\p{P}]$/u.test(incoming) || result.text === current) {
     return { ...result, state: { text: result.text, previousKey: '', modifiers: [] } };
   }
-  const nextWord = result.text.match(/[\p{L}\p{M}]+$/u)?.[0] ?? '';
-  const continued = word && nextWord.startsWith(word) && !/[\s\p{P}]/u.test(result.text.slice(current.length));
+  const continued = incoming.length === 1 && word && nextWord.startsWith(word) && !/[\s\p{P}]/u.test(result.text.slice(current.length));
   const modifiers = continued ? [...state.modifiers] : [];
-  const marks = incoming.normalize('NFD');
+  const incomingLastWord = incoming.match(/[\p{L}\p{M}]+$/u)?.[0] ?? '';
+  const marks = incomingLastWord.normalize('NFD');
   if (/[\u0300\u0301\u0303\u0309\u0323]/u.test(marks)) modifiers.push('tone');
+  for (const _ of marks.matchAll(/\u031b/gu)) modifiers.push('horn');
   if (marks.includes('\u0302')) modifiers.push('circumflex');
-  if (marks.includes('\u031b')) modifiers.push('horn');
   if (marks.includes('\u0306')) modifiers.push('breve');
-  if (/đ/iu.test(incoming)) modifiers.push('stroke');
-  return { ...result, state: { text: result.text, previousKey: key, modifiers } };
+  if (/đ/iu.test(incomingLastWord)) modifiers.push('stroke');
+  const advanced = options.autoAdvance ? advanceGhostWord(canonical, result.text) : result.text;
+  return { ...result, text: advanced, state: {
+    text: advanced,
+    previousKey: incoming.length === 1 ? key : Array.from(incomingLastWord).at(-1)?.toLowerCase() ?? '',
+    modifiers,
+    ...(advanced !== result.text ? { completedWord: nextWord } : {}),
+  } };
 }
 
 export function nextExpectedGhostWord(canonical: string, currentLength: number): string {

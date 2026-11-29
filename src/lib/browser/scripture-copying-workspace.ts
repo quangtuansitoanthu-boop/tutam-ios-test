@@ -28,25 +28,39 @@ export function createCopyWorkspace(store: CopyStore, send: (input: CopySaveInpu
   let durable: CopyDraft | null = null;
   let key = '', scope = '', generation = 0;
   let writes: Promise<void> = Promise.resolve();
+  let pendingEdit: { captured: CopyDraft; target: string; generation: number; operation: Promise<void> } | undefined;
   let controller: AbortController | null = null;
   let saving = false;
   let restoring = false;
-  const persist = () => {
+  const sealEdits = () => { pendingEdit = undefined; };
+  const persist = (coalesceEdit = false) => {
     const captured = cloneCopy(draft), target = key;
+    if (coalesceEdit && pendingEdit?.target === target && pendingEdit.generation === generation) {
+      // Every caller waits for the latest snapshot in this unstarted edit group.
+      // An already-started write and its durable receipt are never replaced.
+      pendingEdit.captured = captured;
+      return pendingEdit.operation;
+    }
+    sealEdits();
+    const entry = { captured, target, generation, operation: Promise.resolve() };
     const operation = writes.catch(() => undefined).then(async () => {
-      await store.write(target, captured, durable);
-      durable = cloneCopy(captured);
+      if (pendingEdit === entry) sealEdits();
+      await store.write(entry.target, entry.captured, durable);
+      durable = cloneCopy(entry.captured);
     });
+    entry.operation = operation;
+    if (coalesceEdit) pendingEdit = entry;
     writes = operation;
     return operation;
   };
   // Lưu lại bản đang giữ trong bộ nhớ trước khi mở bản khác nếu lần ghi trước lỗi.
-  const flushLocal = () => writes.catch(() => persist());
+  const flushLocal = () => { sealEdits(); return writes.catch(() => persist()); };
   async function replaceWithBackup(value: CopyDraft, recovering = false) {
     if (saving || restoring) throw new Error('copy_restore_in_progress');
     if (value.sutraId !== draft.sutraId || value.chapter !== draft.chapter || value.sourceVersion !== draft.sourceVersion
       || value.texts.length !== draft.texts.length || !value.texts.every(text => typeof text === 'string')
       || (value.bookRunId !== undefined && value.bookRunId !== draft.bookRunId)) throw new Error('invalid_restore');
+    sealEdits();
     const current = generation, target = key, previous = cloneCopy(draft), next = cloneCopy(value);
     const checkCurrent = () => { if (current !== generation) throw new Error('principal_changed'); };
     if (previous.bookRunId !== undefined) next.bookRunId = previous.bookRunId;
@@ -97,11 +111,12 @@ export function createCopyWorkspace(store: CopyStore, send: (input: CopySaveInpu
       durable = stored ? cloneCopy(stored) : null;
     },
     snapshot() { return { ...cloneCopy(draft), dirty: !!draft.pending || JSON.stringify(draft.texts) !== JSON.stringify(draft.savedTexts), saving }; },
-    edit(block: number, text: string) { if (restoring) return Promise.reject(new Error('copy_restore_in_progress')); draft.texts[block] = text; draft.block = block; return persist(); },
+    edit(block: number, text: string) { if (restoring) return Promise.reject(new Error('copy_restore_in_progress')); draft.texts[block] = text; draft.block = block; return persist(true); },
     selectBlock(block: number) { if (restoring) return Promise.reject(new Error('copy_restore_in_progress')); draft.block = block; return persist(); },
     flushLocal,
     replaceFromCloud: (value: CopyDraft) => replaceWithBackup(value),
     async readUnsentBackup() {
+      sealEdits();
       const current = generation, target = key, backupId = draft.unsentBackupRunId;
       if (!backupId) return null;
       const backup = await store.read(`${target}:run:${backupId}`);
@@ -110,6 +125,7 @@ export function createCopyWorkspace(store: CopyStore, send: (input: CopySaveInpu
     },
     async restoreUnsentBackup() {
       if (saving || restoring) throw new Error('copy_restore_in_progress');
+      sealEdits();
       const current = generation, target = key, backupId = draft.unsentBackupRunId;
       if (!backupId) return;
       const backup = await store.read(`${target}:run:${backupId}`);
@@ -135,6 +151,7 @@ export function createCopyWorkspace(store: CopyStore, send: (input: CopySaveInpu
       draft = next;
     },
     async readPreviousRun(runId: string) {
+      sealEdits();
       if (!draft.previousRuns?.includes(runId)) return null;
       return store.read(`${key}:run:${runId}`);
     },
@@ -142,6 +159,7 @@ export function createCopyWorkspace(store: CopyStore, send: (input: CopySaveInpu
       if (restoring) throw new Error('copy_restore_in_progress');
       if (value.sutraId !== draft.sutraId || value.chapter !== draft.chapter || value.sourceVersion !== draft.sourceVersion || value.texts.length !== draft.texts.length) throw new Error('invalid_restore');
       if (value.bookRunId !== undefined && value.bookRunId !== draft.bookRunId) throw new Error('invalid_restore');
+      sealEdits();
       const next = cloneCopy(value), current = generation, target = key;
       if (draft.bookRunId !== undefined) next.bookRunId = draft.bookRunId;
       const operation = writes.catch(() => undefined).then(async () => {
@@ -153,7 +171,7 @@ export function createCopyWorkspace(store: CopyStore, send: (input: CopySaveInpu
       if (current !== generation) throw new Error('principal_changed');
       draft = next;
     },
-    cancel() { generation++; controller?.abort(); saving = false; restoring = false; },
+    cancel() { sealEdits(); generation++; controller?.abort(); saving = false; restoring = false; },
     async save(auth: CopyAuth | null): Promise<CopyAck | null> {
       if (restoring) throw new Error('copy_restore_in_progress');
       if (!auth || !auth.csrfToken) throw new Error('login_required');

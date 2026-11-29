@@ -52,6 +52,46 @@ export function renderTracedCopyRuns(target: HTMLElement, runs: TypedRun[], type
   renderReferenceRuns(target, runs, typedLength, true);
 }
 
+/** Update only non-editable [data-copy-future] placeholders during IME composition so
+ *  centered/justified line widths match the ghost underlay without touching live IME ranges. */
+export function syncComposingFutureRuns(target: HTMLElement, runs: TypedRun[], typedLength: number): void {
+  const futureByLine = new Map<number, Array<{ text: string; bold: boolean; uppercase?: true }>>();
+  let offset = 0;
+  for (const run of runs) {
+    if (!run.text) continue;
+    const length = Math.max(0, Math.min(run.text.length, typedLength - offset));
+    if (length < run.text.length) {
+      const list = futureByLine.get(run.line) ?? [];
+      list.push({ text: run.text.slice(length), bold: run.bold, uppercase: run.uppercase });
+      futureByLine.set(run.line, list);
+    }
+    offset += run.text.length;
+  }
+  for (const lineEl of target.querySelectorAll<HTMLElement>('[data-copy-line]')) {
+    const lineNum = Number(lineEl.dataset.copyLine);
+    const desired = futureByLine.get(lineNum) ?? [];
+    const existing = Array.from(lineEl.querySelectorAll<HTMLElement>(':scope > [data-copy-future]'));
+    for (let i = 0; i < Math.max(desired.length, existing.length); i++) {
+      const spec = desired[i];
+      const node = existing[i];
+      if (!spec) {
+        node?.remove();
+      } else if (node && node.tagName === (spec.bold ? 'STRONG' : 'SPAN')) {
+        if (node.dataset.copyFuture !== spec.text) node.dataset.copyFuture = spec.text;
+        node.style.textTransform = spec.uppercase ? 'uppercase' : '';
+      } else {
+        const replacement = document.createElement(spec.bold ? 'strong' : 'span');
+        if (spec.uppercase) replacement.style.textTransform = 'uppercase';
+        replacement.dataset.copyFuture = spec.text;
+        replacement.setAttribute('contenteditable', 'false');
+        replacement.setAttribute('aria-hidden', 'true');
+        if (node) node.replaceWith(replacement);
+        else lineEl.append(replacement);
+      }
+    }
+  }
+}
+
 function renderReferenceRuns(target: HTMLElement, runs: TypedRun[], typedLength: number, ink: boolean): void {
   const fragment = document.createDocumentFragment();
   const manuscript = typedLength ? runs.map(run => run.text).join('').slice(0, typedLength) : '';
@@ -65,7 +105,7 @@ function renderReferenceRuns(target: HTMLElement, runs: TypedRun[], typedLength:
     }
     const length = Math.max(0, Math.min(run.text.length, typedLength - offset));
     const nextParagraph = ink && typedLength > 0 && offset === typedLength
-      && manuscript.endsWith('\n') && !group.hasChildNodes();
+      && /\n[ \t]*$/u.test(manuscript) && !group.hasChildNodes();
     if (length || (ink && offset === 0) || nextParagraph) {
       const typed = document.createElement(run.bold ? 'strong' : 'span');
       if (run.uppercase) typed.style.textTransform = 'uppercase';
