@@ -1,10 +1,10 @@
-name: Verify one current native unaccented chant formatting case
+name: Verify native iOS copying modes and chapter drafts
 'on':
   workflow_dispatch: {}
 permissions:
   contents: read
 concurrency:
-  group: ios-copying-native-incremental-${{ github.ref }}
+  group: ios-copying-modes-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   format:
@@ -36,9 +36,9 @@ jobs:
         set -euo pipefail
         node --input-type=module <<'JS'
         import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
-        const sha=b=>createHash('sha256').update(b).digest('hex');const root='ios/App/App/public';const raw=fs.readFileSync(root+'/mobile-assets-manifest.json');assert.equal(sha(raw),'8b87bb5213df10100222257a72fa96e178d5877e635b096e353cc9716c6ed3dc');const manifest=JSON.parse(raw);assert.equal(manifest.version,1);assert.equal(manifest.files.length,1105);
+        const sha=b=>createHash('sha256').update(b).digest('hex');const root='ios/App/App/public';const raw=fs.readFileSync(root+'/mobile-assets-manifest.json');assert.equal(sha(raw),'5ea8cbb6cbe9d282312f4367617e27e55481a8f09419736a074694f0cd4ba410');const manifest=JSON.parse(raw);assert.equal(manifest.version,1);assert.equal(manifest.files.length,1105);
         for(const row of manifest.files){const b=fs.readFileSync(path.join(root,row.path));assert.equal(b.length,row.bytes);assert.equal(sha(b),row.sha256);}
-        assert.equal(sha(fs.readFileSync('ios/App/AppUITests/NativeGuestSmokeTests.swift')),'ca4d984315b3eb271f397664872d02c617c75a9670c3a602b83aacb404c3ba2f');
+        assert.equal(sha(fs.readFileSync('ios/App/AppUITests/NativeGuestSmokeTests.swift')),'b6c09e70e509847c4d345f44a634b802b44880396ea630caae890b778ff20a32');
         fs.mkdirSync('build',{recursive:true});fs.cpSync(root,'build',{recursive:true});
         JS
         npx cap sync ios
@@ -57,7 +57,7 @@ jobs:
         import sys
         import unicodedata
         
-        SPEC = json.loads(base64.b64decode('eyJraW5kIjoiZXhwZWN0ZWQtbmF0aXZlLXRlc3QtZml4dHVyZS1ub3QtYXBwLWRhdGEiLCJzdXRyYUlkIjoiZGlhLXRhbmciLCJzb3VyY2VWZXJzaW9uIjoid29yZC1yZXYyLTQwMGFhMjhlNjA2Zjc0Mjc4NjQ5IiwiY2hhcHRlciI6MSwiYmxvY2siOjAsImJsb2NrQ291bnQiOjQyLCJyYXdFeHBlY3RlZCI6IlThu4pOSCBLSOG6qFUgTkdISeG7hlAgQ0jGoE4gTkfDlE5cbiBUdSBy4buLIHR1IHLhu4ssIG1hIGhhIHR1IHLhu4sgdHUgdHUgcuG7iywgdGEgYsOgIGhhLlxuIFThu4pOSCBUQU0gTkdISeG7hlAgQ0jDgk4gTkfDlE5cbiDDgW4gdGEgcGjhuqEgYsOgIHBo4bqhLCB0cnXhuq10IMSRw6AgdGEgcGjhuqEsIMSR4bqhdCBt4bqhIHRhIHBo4bqhLCBiw6AgcGjhuqEgdHJ14bqtdCDEkeG7mSBow6FtLlxuIFThu4pOSCBQSMOBUCBHSeG7mkkgQ0jDgk4gTkfDlE5cbiDDgW4gbGFtLCB0w7NhIGhhXG4gQU4gVEjhu5QiLCJzYXZlZFRleHRzRXhwZWN0ZWQiOiJhbGwtZW1wdHkiLCJyZXZpc2lvbiI6MCwic2VsZWN0b3IiOiJBcHBVSVRlc3RzL05hdGl2ZUNvcHlpbmdSZWZlcmVuY2VUZXN0cy90ZXN0TmF0aXZlQ29weWluZ0dob3N0T2ZmS2VlcHNVbmFjY2VudGVkQ2hhbnRPbkl0c1NvdXJjZUxpbmUiLCJhZ3JlZW1lbnRTdGF0dXMiOiJjb25maXJtZWQtd2l0aC1maW5hbC1Td2lmdC1zb3VyY2UiLCJhZ3JlZWRXaXRoU3dpZnRTb3VyY2VTSEEyNTYiOiJjYTRkOTg0MzE1YjNlYjI3MWYzOTc2NjQ4NzJkMDJjNjE3Yzc1YTk2NzBjM2E2MDJiODNhYWNiNDA0YzNiYTJmIiwidHlwZWRCZWZvcmUiOiJU4buKTkggS0jhuqhVIE5HSEnhu4ZQIENIxqBOIE5Hw5ROXG5UdSBy4buLIHR1IHLhu4ssIG1hIGhhIHR1IHLhu4sgdHUgdHUgcuG7iywgdGEgYsOgIGhhLlxuVOG7ik5IIFRBTSBOR0hJ4buGUCBDSMOCTiBOR8OUTlxuw4FuIHRhIHBo4bqhIGLDoCBwaOG6oSwgdHJ14bqtdCDEkcOgIHRhIHBo4bqhLCDEkeG6oXQgbeG6oSB0YSBwaOG6oSwgYsOgIHBo4bqhIHRydeG6rXQgxJHhu5kgaMOhbS5cblRpbmggUEhBUCBHSU9JIENIQU4gTkdPTlxuQU4gbGFtLCB0b2EgaGFcbmFuIHRobyIsImV4cGVjdGVkQWZ0ZXIiOiJU4buKTkggS0jhuqhVIE5HSEnhu4ZQIENIxqBOIE5Hw5ROXG4gVHUgcuG7iyB0dSBy4buLLCBtYSBoYSB0dSBy4buLIHR1IHR1IHLhu4ssIHRhIGLDoCBoYS5cbiBU4buKTkggVEFNIE5HSEnhu4ZQIENIw4JOIE5Hw5ROXG4gw4FuIHRhIHBo4bqhIGLDoCBwaOG6oSwgdHJ14bqtdCDEkcOgIHRhIHBo4bqhLCDEkeG6oXQgbeG6oSB0YSBwaOG6oSwgYsOgIHBo4bqhIHRydeG6rXQgxJHhu5kgaMOhbS5cbiBU4buKTkggUEjDgVAgR0nhu5pJIENIw4JOIE5Hw5ROXG4gw4FuIGxhbSwgdMOzYSBoYVxuIEFOIFRI4buUIiwidHlwZWRCZWZvcmVTSEEyNTYiOiI1N2MzMmE4YjFmNWE5NjY5YThhYTBmNzJkM2Y4ZDM3ZjUyYzc5NmIxM2E3ZjhiZWVhZGYxYmVjNDUyMGQ5ZDczIiwiZXhwZWN0ZWRBZnRlclNIQTI1NiI6IjQ0NGVkNWE5ZWQ1ZGRmYzc0MDQ3NWJhNjcwZjFlZWZjZTQ1ZTdiZjRkMGE1MmZkNjk5NjE2Y2M3ZDQ2Y2QwYWUiLCJnaG9zdENvbnRyYWN0IjoiRW5hYmxpbmcgR2hvc3QgaW50ZW50aW9uYWxseSBjYW5vbmljYWxpemVzIGEgbWF0Y2hlZCBwcmVmaXg7IGV4YWN0IGV4cGVjdGVkIHBvc3QtdG9nZ2xlIGJ5dGVzIHJlcXVpcmVkIiwiZXhpc3RpbmdDb250cmFjdEV2aWRlbmNlIjp7InBhdGgiOiIuY2FjaGUvYW5kcm9pZC1taW5kZnVsLWFkbWluLW5vdGlmaWNhdGlvbi0yMDI2MTEyOS9uYXRpdmUtaW5jcmVtZW50YWwtY2Fub25pY2FsLWNvbnRyYWN0Lmpzb24iLCJzaGEyNTYiOiI0MWMzMTc2NzMzYzQ4MTM1YTMxMzNkNDk5ZmY5ZjFhZmI4ZmI5MmUwODEyZmRmNjIwYmZjZTE5YTFjMGQ4ZDBlIiwidGVzdCI6InRlc3RzL3VuaXQvcHJhY3RpY2UvY29weWluZy1naG9zdC10cmFjZS50ZXN0LnRzIGNhbm9uaWNhbGl6ZXMgZXhpc3RpbmcgbG93ZXJjYXNlL3VuYWNjZW50ZWQgZHJhZnQgb24gZW5hYmxpbmcgZ2hvc3QifX0='))
+        SPEC = json.loads(base64.b64decode('eyJraW5kIjoiZXhwZWN0ZWQtbmF0aXZlLXRlc3QtZml4dHVyZS1ub3QtYXBwLWRhdGEiLCJzdXRyYUlkIjoiZGlhLXRhbmciLCJzb3VyY2VWZXJzaW9uIjoid29yZC1yZXYyLTQwMGFhMjhlNjA2Zjc0Mjc4NjQ5IiwiY2hhcHRlciI6MSwiYmxvY2siOjAsImJsb2NrQ291bnQiOjQyLCJyYXdFeHBlY3RlZCI6IlThu4pOSCBLSOG6qFUgTkdISeG7hlAgQ0jGoE4gTkfDlE5cblR1IHLhu4sgdHUgcuG7iywgbWEgaGEgdHUgcuG7iyB0dSB0dSBy4buLLCB0YSBiw6AgaGEuXG5U4buKTkggVEFNIE5HSEnhu4ZQIENIw4JOIE5Hw5ROXG7DgW4gdGEgcGjhuqEgYsOgIHBo4bqhLCB0cnXhuq10IMSRw6AgdGEgcGjhuqEsIMSR4bqhdCBt4bqhIHRhIHBo4bqhLCBiw6AgcGjhuqEgdHJ14bqtdCDEkeG7mSBow6FtLlxuVGluaCBQSEFQIEdJT0kgQ0hBTiBORyBuZ29uXG5BTiBsYW0sIHRvYSBoYVxuXG5cbmFuIHRobyDEkOG7ikEiLCJ0eXBlZEJlZm9yZSI6IlThu4pOSCBLSOG6qFUgTkdISeG7hlAgQ0jGoE4gTkfDlE5cblR1IHLhu4sgdHUgcuG7iywgbWEgaGEgdHUgcuG7iyB0dSB0dSBy4buLLCB0YSBiw6AgaGEuXG5U4buKTkggVEFNIE5HSEnhu4ZQIENIw4JOIE5Hw5ROXG7DgW4gdGEgcGjhuqEgYsOgIHBo4bqhLCB0cnXhuq10IMSRw6AgdGEgcGjhuqEsIMSR4bqhdCBt4bqhIHRhIHBo4bqhLCBiw6AgcGjhuqEgdHJ14bqtdCDEkeG7mSBow6FtLlxuVGluaCBQSEFQIEdJT0kgQ0hBTiBORyBuZ29uXG5BTiBsYW0sIHRvYSBoYVxuXG5cbmFuIHRobyIsImV4cGVjdGVkQWZ0ZXIiOiJU4buKTkggS0jhuqhVIE5HSEnhu4ZQIENIxqBOIE5Hw5ROXG5UdSBy4buLIHR1IHLhu4ssIG1hIGhhIHR1IHLhu4sgdHUgdHUgcuG7iywgdGEgYsOgIGhhLlxuVOG7ik5IIFRBTSBOR0hJ4buGUCBDSMOCTiBOR8OUTlxuw4FuIHRhIHBo4bqhIGLDoCBwaOG6oSwgdHJ14bqtdCDEkcOgIHRhIHBo4bqhLCDEkeG6oXQgbeG6oSB0YSBwaOG6oSwgYsOgIHBo4bqhIHRydeG6rXQgxJHhu5kgaMOhbS5cblRpbmggUEhBUCBHSU9JIENIQU4gTkcgbmdvblxuQU4gbGFtLCB0b2EgaGFcblxuXG5hbiB0aG8gxJDhu4pBIiwidHlwZWRCZWZvcmVTSEEyNTYiOiI0NGExNmUwZTc3ZmU2MDE0ZDcyMTU5OTM5ZGMxZjA3ODUwYjI1ZDk5YTAzOWU3NDY0YThlZjhjNjI5NWUzMzJhIiwiZXhwZWN0ZWRBZnRlclNIQTI1NiI6IjRkMTdjYWI0MjMxOGZmNDQyNThiZjdlNGViZGM0ZjViMzQyYTk0NTYwODI5MTc1MzAyNDgwNDRhM2VjZmUyOGIiLCJzZWxlY3RvciI6IkFwcFVJVGVzdHMvTmF0aXZlQ29weWluZ1JlZmVyZW5jZVRlc3RzL3Rlc3ROYXRpdmVDb3B5aW5nR2hvc3RPZmZLZWVwc1VuYWNjZW50ZWRDaGFudE9uSXRzU291cmNlTGluZSIsImFncmVlbWVudFN0YXR1cyI6ImNvbmZpcm1lZC13aXRoLWZpbmFsLVN3aWZ0LXNvdXJjZSIsImFncmVlZFdpdGhTd2lmdFNvdXJjZVNIQTI1NiI6ImI2YzA5ZTcwZTUwOTg0N2M0ZDM0NWY0NGE2MzRiODAyYjQ0ODgwMzk2ZWE2MzBjYWFlODkwYjc3OGZmMjBhMzIiLCJnaG9zdENvbnRyYWN0IjoiTW9kZSB0b2dnbGVzIHByZXNlcnZlIHJhdyBieXRlczsgbWFudWFsIFNwYWNlL0VudGVyIGlnbm9yZWQ7IG5hdGl2ZSBkaWEgYXBwZW5kcyBzb3VyY2UgxJDhu4pBOyBub3JtYWwgZnJlZWZvcm0gY2FzZS9uZXdsaW5lcyBwcmVzZXJ2ZWQiLCJleHRyYURyYWZ0Ijp7ImNoYXB0ZXIiOjIsImJsb2NrIjowLCJibG9ja0NvdW50Ijo4LCJyYXdFeHBlY3RlZCI6IktJTkggxJDhu4pBIFThuqBORyJ9fQ=='))
         
         def folded_words(value):
             decomposed = unicodedata.normalize('NFD', value)
@@ -67,7 +67,7 @@ jobs:
         assert SPEC['rawExpected'] == SPEC['expectedAfter']
         assert hashlib.sha256(SPEC['typedBefore'].encode()).hexdigest() == SPEC['typedBeforeSHA256']
         assert hashlib.sha256(SPEC['expectedAfter'].encode()).hexdigest() == SPEC['expectedAfterSHA256']
-        assert folded_words(SPEC['typedBefore']) == folded_words(SPEC['expectedAfter']), 'Canonicalization must not lose/add/reorder folded words'
+        assert SPEC['expectedAfter'].startswith(SPEC['typedBefore']), 'Existing bytes must remain exact when typing the next model word'
         
         def output_path(value):
             path = Path(value).resolve(); root = (Path.cwd() / 'build/release-evidence').resolve()
@@ -119,7 +119,7 @@ jobs:
                         assert len(draft['texts']) == SPEC['blockCount'] and all(isinstance(text, str) for text in draft['texts'])
                         assert all(text == '' for index, text in enumerate(draft['texts']) if index != SPEC['block'])
                         assert (SPEC['typedBefore'].startswith(draft['texts'][SPEC['block']])
-                                or SPEC['expectedAfter'].startswith(draft['texts'][SPEC['block']])), 'Journal text is neither an exact typed-input prefix nor an exact expected canonical prefix'
+                                or SPEC['expectedAfter'].startswith(draft['texts'][SPEC['block']])), 'Journal text is neither an exact typed-input prefix nor an exact expected final prefix'
                         assert len(draft['savedTexts']) == SPEC['blockCount'] and all(text == '' for text in draft['savedTexts'])
                         assert type(draft['revision']) is int and draft['revision'] == 0 and draft.get('savedAt') is None and draft.get('pending') is None
                         assert isinstance(draft.get('runId'), str) and draft['runId'] and draft.get('bookRunId') == draft['runId']
@@ -136,15 +136,38 @@ jobs:
                 assert len(candidates) == 2 and candidates[0][0] != candidates[1][0]
                 sequence, latest = max(candidates, key=lambda row: row[0])
                 assert latest['texts'][SPEC['block']] == SPEC['rawExpected']
-                assert folded_words(latest['texts'][SPEC['block']]) == folded_words(SPEC['typedBefore'])
+                assert latest['texts'][SPEC['block']].startswith(SPEC['typedBefore'])
                 assert len({draft['runId'] for _, draft in candidates}) == 1
                 proof.update({'pass': True, 'highestSequence': sequence, 'sourceVersion': SPEC['sourceVersion'], 'chapter': SPEC['chapter'], 'block': SPEC['block'],
                               'rawTextSHA256': hashlib.sha256(SPEC['rawExpected'].encode()).hexdigest(), 'rawTextUTF8Bytes': len(SPEC['rawExpected'].encode()),
                               'rawTextNewlines': SPEC['rawExpected'].count('\n'), 'rawTextWords': len(SPEC['rawExpected'].split()), 'rawTextUnicodeScalars': len(SPEC['rawExpected']),
                               'typedBeforeSHA256': SPEC['typedBeforeSHA256'], 'expectedAfterSHA256': SPEC['expectedAfterSHA256'],
-                              'foldedWordSequencePreserved': True, 'intentionalGhostCanonicalization': True,
+                              'foldedWordSequencePreserved': True, 'intentionalGhostCanonicalization': False, 'existingRawPrefixPreserved': True,
                               'savedTextsAllEmpty': True, 'otherTextsAllEmpty': True,
                               'oracle': 'Highest host Filesystem payload must equal the exact agreed post-Ghost bytes; lower slot may be an exact typed or canonical prefix; folding is comparison only, never applied to app data'})
+            if strict:
+                extra = SPEC['extraDraft']
+                extra_key = 'tt_copy_v1:guest:' + SPEC['sutraId'] + ':' + SPEC['sourceVersion'] + ':' + str(extra['chapter'])
+                extra_hash = hashlib.sha256(extra_key.encode()).hexdigest()
+                extra_slots = []
+                for slot in (0, 1):
+                    file = container / 'Documents/scripture-copying' / (extra_hash + '.' + str(slot) + '.json')
+                    assert file.is_file() and not file.is_symlink() and container in file.resolve().parents
+                    data = file.read_bytes(); envelope = json.loads(data); payload = envelope['payload']; draft = json.loads(payload)
+                    assert hashlib.sha256(payload.encode()).hexdigest() == envelope['checksum']
+                    assert envelope['sequence'] % 2 == slot
+                    assert draft['sutraId'] == SPEC['sutraId'] and draft['chapter'] == extra['chapter'] and draft['sourceVersion'] == SPEC['sourceVersion']
+                    assert len(draft['texts']) == extra['blockCount'] and len(draft['savedTexts']) == extra['blockCount']
+                    assert all(text == '' for text in draft['savedTexts']) and draft['revision'] == 0
+                    assert draft.get('pending') is None and draft.get('savedAt') is None
+                    assert all(text == '' for index, text in enumerate(draft['texts']) if index != extra['block'])
+                    assert extra['rawExpected'].startswith(draft['texts'][extra['block']])
+                    assert draft['runId'] == latest['runId'] and draft['bookRunId'] == latest['bookRunId']
+                    with (destination / file.name).open('xb') as target: target.write(data)
+                    extra_slots.append((envelope['sequence'], draft))
+                assert extra_slots[0][0] != extra_slots[1][0]
+                assert max(extra_slots, key=lambda row: row[0])[1]['texts'][extra['block']] == extra['rawExpected']
+                proof['extraDraft'] = {'pass': True, 'chapter': extra['chapter'], 'block': extra['block'], 'rawText': extra['rawExpected'], 'savedTextsAllEmpty': True}
             save(destination / ('raw-proof.json' if strict else 'diagnostic.json'), proof)
         
         def result(summary_name, code, log_name):
@@ -278,10 +301,10 @@ jobs:
         python3 - <<'PY'
         import pathlib,plistlib,hashlib,json
         app=pathlib.Path('build/format-current/Build/Products/Debug-iphonesimulator/App.app');info=plistlib.loads((app/'Info.plist').read_bytes());assert info['CFBundleIdentifier']=='vn.quangtu.tutam' and info['CFBundleShortVersionString']=='1.0.4' and info['CFBundleVersion']=='1401';assert info['DTXcodeBuild']=='27B52' and info['DTSDKName']=='iphonesimulator27.2'
-        raw=(app/'public/mobile-assets-manifest.json').read_bytes();assert hashlib.sha256(raw).hexdigest()=='8b87bb5213df10100222257a72fa96e178d5877e635b096e353cc9716c6ed3dc';manifest=json.loads(raw);assert len(manifest['files'])==1105
+        raw=(app/'public/mobile-assets-manifest.json').read_bytes();assert hashlib.sha256(raw).hexdigest()=='5ea8cbb6cbe9d282312f4367617e27e55481a8f09419736a074694f0cd4ba410';manifest=json.loads(raw);assert len(manifest['files'])==1105
         for row in manifest['files']:
          data=(app/'public'/row['path']).read_bytes();assert len(data)==row['bytes'] and hashlib.sha256(data).hexdigest()==row['sha256']
-        pathlib.Path('build/release-evidence/current-built-bundle.json').write_text(json.dumps({'build':'1401','manifestSHA256':hashlib.sha256(raw).hexdigest(),'assets':len(manifest['files']),'swiftSHA256':'ca4d984315b3eb271f397664872d02c617c75a9670c3a602b83aacb404c3ba2f','commit':__import__('os').environ['GITHUB_SHA']},indent=2))
+        pathlib.Path('build/release-evidence/current-built-bundle.json').write_text(json.dumps({'build':'1401','manifestSHA256':hashlib.sha256(raw).hexdigest(),'assets':len(manifest['files']),'swiftSHA256':'b6c09e70e509847c4d345f44a634b802b44880396ea630caae890b778ff20a32','commit':__import__('os').environ['GITHUB_SHA']},indent=2))
         PY
     - name: Boot the selected iPhone after native build
       timeout-minutes: 8
@@ -299,7 +322,7 @@ jobs:
         fi
         xcrun simctl install "$TUTAM_QA_SIMULATOR" "$GITHUB_WORKSPACE/build/format-current/Build/Products/Debug-iphonesimulator/App.app"
     - name: Run exactly the new native formatting case
-      timeout-minutes: 15
+      timeout-minutes: 22
       run: |
         set -uo pipefail
         set +e
@@ -307,7 +330,7 @@ jobs:
         xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug -sdk iphonesimulator \
          -destination "platform=iOS Simulator,id=$TUTAM_QA_SIMULATOR" -derivedDataPath "$GITHUB_WORKSPACE/build/format-current" \
          -resultBundlePath "$result" -only-testing:AppUITests/NativeCopyingReferenceTests/testNativeCopyingGhostOffKeepsUnaccentedChantOnItsSourceLine \
-         -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 600 -maximum-test-execution-time-allowance 600 \
+         -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 1000 -maximum-test-execution-time-allowance 1000 \
          MARKETING_VERSION=1.0.4 CURRENT_PROJECT_VERSION=1401 CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee build/release-evidence/native-format.log
         status=${PIPESTATUS[0]}
         set -e
@@ -390,7 +413,7 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ios-copying-native-incremental-${{ github.run_id }}
+        name: ios-copying-modes-${{ github.run_id }}
         path: build/release-evidence/
         retention-days: 3
         if-no-files-found: error

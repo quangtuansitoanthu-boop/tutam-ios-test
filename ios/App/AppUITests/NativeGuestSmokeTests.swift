@@ -4260,13 +4260,13 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
                 XCTFail("Phải đọc được các dòng hiển thị của editor thực")
                 return
             }
-            // AX is a display oracle: preserve line boundaries and case, allowing only whitespace within each line.
+            // AX checks visible user lines/case; host Filesystem independently checks every raw byte.
             let lines = value.components(separatedBy: CharacterSet.newlines).map { words($0) }.filter { !$0.isEmpty }
             let ending = Array(lines.suffix(expected.count))
             if ending != expected || lines.contains("AN LAM, TOA HA") {
                 evidence("copying-unaccented-line-or-case-" + phase, app: app)
             }
-            XCTAssertEqual(ending, expected, "Giữ nguyên dòng và kiểu chữ của tiêu đề, câu chú trong từng bước gõ")
+            XCTAssertEqual(ending, expected, "Chữ thường giữ nguyên kiểu chữ và dòng do người dùng tự gõ")
             XCTAssertFalse(lines.contains("AN LAM, TOA HA"), "Không đổi toàn bộ câu chú thân bài thành chữ hoa")
             XCTAssertTrue(snapshot.isEnabled && editor.isHittable)
         }
@@ -4304,22 +4304,22 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
         XCTAssertEqual(ghost.value as? String, "0")
         XCTAssertTrue(counterMatches(0, fixture: Self.diaTang, app: app))
         let emptyValue = emptySnapshot.value as? String, placeholder = emptySnapshot.placeholderValue
-        let empty = emptySnapshot.value == nil || emptyValue == ""
+        let empty = emptySnapshot.value == nil || emptyValue?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == true
             || (placeholder?.isEmpty == false && emptyValue == placeholder)
         if !empty { evidence("copying-unaccented-existing-draft-not-empty", app: app) }
         XCTAssertTrue(empty, "Ca này chỉ được gõ vào nháp mới; không xóa hoặc gõ đè dữ liệu có sẵn")
         guard empty else { return }
         let prefix = "TỊNH KHẨU NGHIỆP CHƠN NGÔN\nTu rị tu rị, ma ha tu rị tu tu rị, ta bà ha.\nTỊNH TAM NGHIỆP CHÂN NGÔN\nÁn ta phạ bà phạ, truật đà ta phạ, đạt mạ ta phạ, bà phạ truật độ hám.\n"
-        let heading = "TINH PHAP GIOI CHAN NGON"
+        let heading = "Tinh PHAP GIOI CHAN NG ngon"
         let body = "AN lam, toa ha"
-        let finalEnding = [heading, body, "AN THO"]
+        let finalEnding = [heading, body, "an tho"]
         tapVisible(editor, app: app)
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
         editor.typeText(prefix)
         // Read each actual edit before the next key: these user-entered words intentionally have no accents.
         for (chunk, rendered) in [
-            ("Tinh", "TINH"), (" PHAP", "TINH PHAP"), (" GIOI", "TINH PHAP GIOI"),
-            (" CHAN", "TINH PHAP GIOI CHAN"), (" NGON", heading)
+            ("Tinh", "Tinh"), (" PHAP", "Tinh PHAP"), (" GIOI", "Tinh PHAP GIOI"),
+            (" CHAN", "Tinh PHAP GIOI CHAN"), (" NG", "Tinh PHAP GIOI CHAN NG"), (" ngon", heading)
         ] {
             editor.typeText(chunk)
             assertRenderedEnding(editor, [rendered], "heading-" + rendered)
@@ -4330,8 +4330,8 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
             editor.typeText(chunk)
             assertRenderedEnding(editor, [heading, rendered], "body-" + rendered)
         }
-        editor.typeText("\nan th")
-        assertRenderedEnding(editor, [heading, body, "AN TH"], "next-heading-before-final-key")
+        editor.typeText("\n\n\nan th")
+        assertRenderedEnding(editor, [heading, body, "an th"], "next-heading-before-final-key")
         editor.typeText("o")
         assertRenderedEnding(editor, finalEnding, "next-heading-after-final-key")
         guard let done = bound(app.toolbars.buttons.matching(NSPredicate(
@@ -4351,14 +4351,65 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
             }
             XCTAssertEqual(snapshot.value as? String, state)
             assertCopyingReferencePanel(app, visible: state == "0")
+            if state == "1" {
+                guard let traced = actualEditor(), let before = traced.value as? String else { return }
+                tapVisible(traced, app: app)
+                XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
+                traced.typeText(" \n \n")
+                XCTAssertEqual(traced.value as? String, before, "Chữ mờ phải bỏ qua Space/Enter, giữ chữ mờ sát phần đã gõ")
+                traced.typeText("dia")
+                guard let done = bound(app.toolbars.buttons.matching(NSPredicate(
+                    format: "label IN %@", ["Done", "Xong", "Hoàn tất"] as NSArray
+                )), "ghost-keyboard-done") else { return }
+                tapVisible(done, app: app)
+                evidence("copying-modes-ghost-fixed-layout", app: app)
+            }
         }
         guard let restoredEditor = actualEditor() else { return }
-        // Enabling Ghost intentionally canonicalizes matching draft words; disabling it keeps that canonical text.
-        assertRenderedEnding(restoredEditor, ["TỊNH PHÁP GIỚI CHÂN NGÔN", "Án lam, tóa ha", "AN THỔ"], "ghost-off-after-toggle")
+        let afterGhost = [heading, body, "an tho ĐỊA"]
+        assertRenderedEnding(restoredEditor, afterGhost, "ghost-off-after-toggle")
+        tapVisible(restoredEditor, app: app)
+        restoredEditor.typeText("\nghi chu tu do")
+        assertRenderedEnding(restoredEditor, afterGhost + ["ghi chu tu do"], "normal-free-note")
+        restoredEditor.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: "\nghi chu tu do".count))
+        guard let noteDone = bound(app.toolbars.buttons.matching(NSPredicate(
+            format: "label IN %@", ["Done", "Xong", "Hoàn tất"] as NSArray
+        )), "note-done") else { return }
+        tapVisible(noteDone, app: app)
+        assertRenderedEnding(restoredEditor, afterGhost, "normal-note-removed")
         assertSourceTitleVisible("after-toggle")
         XCTAssertTrue(counterMatches(0, fixture: Self.diaTang, app: app))
-        // The host checks exact canonical raw text after Ghost, plus savedTexts/revision, in the Filesystem journal.
-        evidence("copying-unaccented-chant-ghost-off-rendering", app: app)
+        evidence("copying-modes-normal-freeform-and-model-follow", app: app)
+        guard selectReference(2, from: 0, fixture: Self.diaTang, app: app), let chapterTwoEditor = actualEditor(),
+              let initialTwo = chapterTwoEditor.value as? String else { return }
+        XCTAssertTrue(initialTwo.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, "Không gõ đè nháp phẩm có sẵn")
+        guard initialTwo.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+        tapVisible(chapterTwoEditor, app: app)
+        chapterTwoEditor.typeText("KINH ĐỊA TẠNG")
+        guard let chapterDone = bound(app.toolbars.buttons.matching(NSPredicate(
+            format: "label IN %@", ["Done", "Xong", "Hoàn tất"] as NSArray
+        )), "chapter-done") else { return }
+        tapVisible(chapterDone, app: app)
+        for state in ["1", "0"] {
+            guard let toggle = bound(app.switches.matching(NSPredicate(format: "label == %@", "Chữ mờ")), "chapter-ghost") else { return }
+            tapVisible(toggle, app: app)
+            XCTAssertEqual(toggle.value as? String, state)
+            assertCopyingReferencePanel(app, visible: state == "0")
+        }
+        guard let second = actualEditor() else { return }
+        assertRenderedEnding(second, ["KINH ĐỊA TẠNG"], "chapter-two-after-toggles")
+        assertReference("PHÂN THÂN TẬP HỘI", app: app)
+        guard selectReference(0, from: 2, fixture: Self.diaTang, app: app), let firstAgain = actualEditor() else { return }
+        assertRenderedEnding(firstAgain, afterGhost, "return-original-draft")
+        assertSourceTitleVisible("return-original-draft")
+        guard selectReference(2, from: 0, fixture: Self.diaTang, app: app), let secondAgain = actualEditor() else { return }
+        assertRenderedEnding(secondAgain, ["KINH ĐỊA TẠNG"], "return-chapter-two")
+        XCUIDevice.shared.press(.home)
+        app.activate()
+        guard let resumed = actualEditor() else { return }
+        assertRenderedEnding(resumed, ["KINH ĐỊA TẠNG"], "native-resume")
+        evidence("copying-modes-both-drafts-after-native-resume", app: app)
+        // Host checks BOTH complete raw drafts, savedTexts/revision and installed asset identity independently.
     }
 
     @MainActor
@@ -4706,8 +4757,9 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
                 let choice = dialog.buttons.matching(NSPredicate(format: "label == %@", target.label)).element
                 guard choice.isEnabled && choice.isHittable else { XCTFail("Mục TOC hiện tại phải có hit point thực"); return false }
                 choice.tap()
-                XCTAssertTrue(counterMatches(expectedIndex ?? index, fixture: fixture, app: app),
-                              "Chọn mục TOC phải đóng dialog và đổi đúng counter")
+                let expectedCounter = counter(expectedIndex ?? index, fixture: fixture)
+                XCTAssertTrue(app.webViews.firstMatch.staticTexts.matching(identifier: expectedCounter).firstMatch.waitForExistence(timeout: 10),
+                              "Chọn mục TOC phải hoàn tất đổi nháp và hiện đúng counter")
                 XCTAssertFalse(dialog.exists, "Mục lục phải đóng sau thao tác")
                 return true
             }
