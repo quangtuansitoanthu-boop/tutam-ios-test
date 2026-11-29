@@ -34,21 +34,6 @@ private struct TuTapQANativeStartupEvent: Encodable, Sendable {
     let hasURL: Bool
 }
 
-private struct TuTapQAStartupProbe: Encodable, Sendable {
-    let type = "native-startup-probe"
-    let pid: Int
-    let uptime: TimeInterval
-    let delaySeconds: Int
-    let phase: String
-    let isLoading: Bool
-    let progress: Double
-    let readyState: String?
-    let hasBody: Bool?
-    let bodyChildren: Int?
-    let errorDomain: String
-    let errorCode: Int
-}
-
 private enum TuTapQANativeLifecyclePhase: String, Encodable, Sendable {
     case didBecomeActive, willResignActive
 }
@@ -172,10 +157,6 @@ private final class TuTapQAEventsHandler: NSObject, WKScriptMessageHandler {
                   let serialized = String(data: data, encoding: .utf8) else { return }
             self.appendEvent(serialized)
         }
-    }
-
-    func recordStartupProbe(_ event: TuTapQAStartupProbe) {
-        queueNativeDiagnostic(event)
     }
 
     func recordNativeStartup(_ event: TuTapQANativeStartupEvent) {
@@ -379,36 +360,6 @@ class TuTapBridgeViewController: CAPBridgeViewController {
         recordNativeStartup(.viewDidLoadBeforeSuper)
         super.viewDidLoad()
         recordNativeStartup(.viewDidLoadAfterSuper)
-        scheduleQAStartupProbes()
-    }
-
-    private func scheduleQAStartupProbes() {
-        guard let handler = qaEventsHandlerIfRequested() else { return }
-        // Chỉ đọc tình trạng DOM trong bản Debug có cờ QA; không reload, sửa storage hoặc đọc nội dung.
-        for delay in [5, 20, 45] {
-            DispatchQueue.main.asyncAfter(deadline: .now() + .seconds(delay)) { [weak self] in
-                guard let webView = self?.webView else { return }
-                @MainActor func record(_ phase: String, result: Any? = nil, error: Error? = nil) {
-                    let snapshot = result as? [String: Any]
-                    let state = snapshot?["readyState"] as? String
-                    let count = (snapshot?["bodyChildren"] as? NSNumber)?.intValue
-                    let failure = error as NSError?
-                    let domain = failure.map { ["WKErrorDomain", "NSURLErrorDomain"].contains($0.domain) ? $0.domain : "other" } ?? "none"
-                    handler.recordStartupProbe(TuTapQAStartupProbe(
-                        pid: Int(ProcessInfo.processInfo.processIdentifier), uptime: ProcessInfo.processInfo.systemUptime,
-                        delaySeconds: delay, phase: phase, isLoading: webView.isLoading,
-                        progress: min(1, max(0, webView.estimatedProgress)),
-                        readyState: state.flatMap { ["loading", "interactive", "complete"].contains($0) ? $0 : nil },
-                        hasBody: snapshot?["hasBody"] as? Bool,
-                        bodyChildren: count.flatMap { (0...1_000_000).contains($0) ? $0 : nil },
-                        errorDomain: domain, errorCode: failure?.code ?? 0))
-                }
-                record("dispatched")
-                webView.evaluateJavaScript("({readyState:document.readyState,hasBody:!!document.body,bodyChildren:document.body?.children.length??0})") { result, error in
-                    record("returned", result: result, error: error)
-                }
-            }
-        }
     }
 
     private func qaEventsHandlerIfRequested() -> TuTapQAEventsHandler? {

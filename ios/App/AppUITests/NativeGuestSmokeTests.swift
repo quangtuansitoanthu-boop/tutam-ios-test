@@ -4237,7 +4237,8 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
     @MainActor
     func testNativeCopyingLockedModesArchiveAndResume() {
         // Simulator có thể trả trạng thái quyền sau ~35 giây; xử lý hộp thoại trước khi chọn kinh.
-        let app = launchGuest(retryBlankWebView: true, startupPromptTimeout: 45)
+        let app = launchGuest(retryBlankWebView: false, startupPromptTimeout: 45)
+        print("[TutamQAStartup] ready=true relaunchCount=0")
         openNativeLink(URL(string: "vn.quangtu.tutam:///tu-tap/chep-kinh")!, app: app)
         deferStartupNotificationPrompt(app, timeout: 7)
         func unique(_ query: XCUIElementQuery, _ phase: String, hittable: Bool = false) -> XCUIElement? {
@@ -4359,23 +4360,26 @@ final class NativeCopyingReferenceTests: NativeGuestUITestCase {
         XCTAssertEqual(words(value(resumed) ?? ""), "TỊNH KHẨU NGHIỆP")
         done()
         evidence("copying-locked-ghost-native-resume", app: app)
-        app.terminate()
-        app.launch()
-        XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout: 30))
-        waitForStartupCoverToClear(app)
-        deferStartupNotificationPrompt(app, timeout: 15)
-        openNativeLink(URL(string: "vn.quangtu.tutam:///tu-tap/chep-kinh")!, app: app)
-        XCTAssertTrue(books.firstMatch.waitForExistence(timeout: 45))
-        guard let reopenedBook = unique(books, "reopened-book") else { return }
-        tapReady(reopenedBook)
-        XCTAssertTrue(guides.firstMatch.waitForExistence(timeout: 30))
-        guard let reopenedGuide = unique(guides, "reopened-guide") else { return }
-        tapReady(reopenedGuide)
-        guard let reopenedEditor = editor() else { return }
-        XCTAssertEqual(words(value(reopenedEditor) ?? ""), "TỊNH KHẨU NGHIỆP")
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", "Chữ mờ · Đã chọn cho lượt này")).firstMatch.exists)
-        XCTAssertFalse(app.otherElements.matching(NSPredicate(format: "label == %@", "Chép chữ thường")).firstMatch.exists)
-        evidence("copying-locked-ghost-cold-reopen", app: app)
+        for iteration in 1...4 {
+            app.terminate()
+            app.launch()
+            XCTAssertTrue(app.webViews.firstMatch.waitForExistence(timeout: 30))
+            waitForStartupCoverToClear(app)
+            deferStartupNotificationPrompt(app, timeout: 15)
+            openNativeLink(URL(string: "vn.quangtu.tutam:///tu-tap/chep-kinh")!, app: app)
+            XCTAssertTrue(books.firstMatch.waitForExistence(timeout: 45))
+            guard let reopenedBook = unique(books, "reopened-book") else { return }
+            tapReady(reopenedBook)
+            XCTAssertTrue(guides.firstMatch.waitForExistence(timeout: 30))
+            guard let reopenedGuide = unique(guides, "reopened-guide") else { return }
+            tapReady(reopenedGuide)
+            guard let reopenedEditor = editor() else { return }
+            XCTAssertEqual(words(value(reopenedEditor) ?? ""), "TỊNH KHẨU NGHIỆP")
+            XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", "Chữ mờ · Đã chọn cho lượt này")).firstMatch.exists)
+            XCTAssertFalse(app.otherElements.matching(NSPredicate(format: "label == %@", "Chép chữ thường")).firstMatch.exists)
+            evidence("copying-locked-ghost-cold-reopen-\(iteration)", app: app)
+            print("[TutamQAColdReopen] passed=\(iteration)")
+        }
         // The host independently checks current Ghost bytes, locked manifest mode and exact archived Normal bytes.
     }
 

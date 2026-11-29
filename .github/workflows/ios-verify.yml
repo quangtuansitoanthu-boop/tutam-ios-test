@@ -38,7 +38,7 @@ jobs:
         import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
         const sha=b=>createHash('sha256').update(b).digest('hex');const root='ios/App/App/public';const raw=fs.readFileSync(root+'/mobile-assets-manifest.json');assert.equal(sha(raw),'cc13e21cbe909b66442d560922d0f3205dc882c3b15aad530a16f071a84bad05');const manifest=JSON.parse(raw);assert.equal(manifest.version,1);assert.equal(manifest.files.length,1105);
         for(const row of manifest.files){const b=fs.readFileSync(path.join(root,row.path));assert.equal(b.length,row.bytes);assert.equal(sha(b),row.sha256);}
-        assert.equal(sha(fs.readFileSync('ios/App/AppUITests/NativeGuestSmokeTests.swift')),'04c349d65438aaf00ed99ace3f80970f9876b937df7c4f45b2db3061b3c1befe');
+        assert.equal(sha(fs.readFileSync('ios/App/AppUITests/NativeGuestSmokeTests.swift')),'87d4b95056fe47ff9fddd5202509f462de63ea9f312b6e125b1b07ac99ad04f6');
         fs.mkdirSync('build',{recursive:true});fs.cpSync(root,'build',{recursive:true});
         JS
         npx cap sync ios
@@ -49,7 +49,7 @@ jobs:
         """Read-only native Filesystem oracle for the tester-owned fixed-mode copying run."""
         import base64, hashlib, json, os, plistlib, re, sys
         from pathlib import Path
-        SPEC = json.loads(base64.b64decode('eyJraW5kIjoiZXhwZWN0ZWQtdGVzdGVyLW93bmVkLW5hdGl2ZS1maXh0dXJlLW5vdC1hcHAtZGF0YSIsInN1dHJhSWQiOiJkaWEtdGFuZyIsInNvdXJjZVZlcnNpb24iOiJ3b3JkLXJldjItNDAwYWEyOGU2MDZmNzQyNzg2NDkiLCJjaGFwdGVyIjoxLCJibG9jayI6MCwiYmxvY2tDb3VudCI6NDIsImJsb2NrQ291bnRzIjpbNDIsOCwxMCwyMSw4LDIxLDExLDE4LDgsMTEsNiwyMywyM10sInJhd0V4cGVjdGVkIjoiVOG7ik5IIEtI4bqoVSBOR0hJ4buGUCIsInR5cGVkQmVmb3JlIjoiVOG7ik5IIEtI4bqoVSIsImV4cGVjdGVkQWZ0ZXIiOiJU4buKTkggS0jhuqhVIE5HSEnhu4ZQIiwidHlwZWRCZWZvcmVTSEEyNTYiOiJhMzZjNjcwOGVkZGNjMjE2YjhkOTAwY2M0NDUwNmU1MmIyM2FlZmI4MTA5YzFhZGY4NWE1ZTZmM2QyYzFhOTUzIiwiZXhwZWN0ZWRBZnRlclNIQTI1NiI6IjY1NzI5MzQ0ZTcwNjJhOTY0ZDczMDczZWE4OTA2NjU5MjI2NDE5ZDJlMTEzNTk5MjBiZDEzNDJkMzBhODhhZjEiLCJhcmNoaXZlZE5vcm1hbFJhdyI6Ik5hbSBtb1xuR2hpIGNodSB0dSBkb1xuXG4iLCJzZWxlY3RvciI6IkFwcFVJVGVzdHMvTmF0aXZlQ29weWluZ1JlZmVyZW5jZVRlc3RzL3Rlc3ROYXRpdmVDb3B5aW5nTG9ja2VkTW9kZXNBcmNoaXZlQW5kUmVzdW1lIiwiYWdyZWVtZW50U3RhdHVzIjoiY29uZmlybWVkLXdpdGgtZmluYWwtU3dpZnQtc291cmNlIiwiYWdyZWVkV2l0aFN3aWZ0U291cmNlU0hBMjU2IjoiMDRjMzQ5ZDY1NDM4YWFmMDBlZDk5YWNlM2Y4MDk3MGY5ODc2YjkzN2RmN2M0ZjQ1YjJkYjMwNjFiM2MxYmVmZSIsImdob3N0Q29udHJhY3QiOiJPbmUgbW9kZSBmaXhlZCBwZXIgcnVuOyBFbmQgYXJjaGl2ZXMgZXZlcnkgb2xkIGNoYXB0ZXIgdW5jaGFuZ2VkIGFuZCBjbGVhcnMgdGhlIG5ldyBydW47IGZyZXNoIEdob3N0IGlnbm9yZXMgbWFudWFsIHNwYWNpbmcgYW5kIHBlcnNpc3RzIG5hdGl2ZSB0eXBpbmcgdGhyb3VnaCBIb21lL3Jlc3VtZSBhbmQgY29sZCByZW9wZW4ifQ=='))
+        SPEC = json.loads(base64.b64decode('eyJraW5kIjoiZXhwZWN0ZWQtdGVzdGVyLW93bmVkLW5hdGl2ZS1maXh0dXJlLW5vdC1hcHAtZGF0YSIsInN1dHJhSWQiOiJkaWEtdGFuZyIsInNvdXJjZVZlcnNpb24iOiJ3b3JkLXJldjItNDAwYWEyOGU2MDZmNzQyNzg2NDkiLCJjaGFwdGVyIjoxLCJibG9jayI6MCwiYmxvY2tDb3VudCI6NDIsImJsb2NrQ291bnRzIjpbNDIsOCwxMCwyMSw4LDIxLDExLDE4LDgsMTEsNiwyMywyM10sInJhd0V4cGVjdGVkIjoiVOG7ik5IIEtI4bqoVSBOR0hJ4buGUCIsInR5cGVkQmVmb3JlIjoiVOG7ik5IIEtI4bqoVSIsImV4cGVjdGVkQWZ0ZXIiOiJU4buKTkggS0jhuqhVIE5HSEnhu4ZQIiwidHlwZWRCZWZvcmVTSEEyNTYiOiJhMzZjNjcwOGVkZGNjMjE2YjhkOTAwY2M0NDUwNmU1MmIyM2FlZmI4MTA5YzFhZGY4NWE1ZTZmM2QyYzFhOTUzIiwiZXhwZWN0ZWRBZnRlclNIQTI1NiI6IjY1NzI5MzQ0ZTcwNjJhOTY0ZDczMDczZWE4OTA2NjU5MjI2NDE5ZDJlMTEzNTk5MjBiZDEzNDJkMzBhODhhZjEiLCJhcmNoaXZlZE5vcm1hbFJhdyI6Ik5hbSBtb1xuR2hpIGNodSB0dSBkb1xuXG4iLCJzZWxlY3RvciI6IkFwcFVJVGVzdHMvTmF0aXZlQ29weWluZ1JlZmVyZW5jZVRlc3RzL3Rlc3ROYXRpdmVDb3B5aW5nTG9ja2VkTW9kZXNBcmNoaXZlQW5kUmVzdW1lIiwiYWdyZWVtZW50U3RhdHVzIjoiY29uZmlybWVkLXdpdGgtZmluYWwtU3dpZnQtc291cmNlIiwiYWdyZWVkV2l0aFN3aWZ0U291cmNlU0hBMjU2IjoiODdkNGI5NTA1NmZlNDdmZjlmZGRkNTIwMjUwOWY0NjJkZTYzZWE5ZjMxMmI2ZTEyNWIxYjA3YWM5OWFkMDRmNiIsImdob3N0Q29udHJhY3QiOiJPbmUgbW9kZSBmaXhlZCBwZXIgcnVuOyBFbmQgYXJjaGl2ZXMgZXZlcnkgb2xkIGNoYXB0ZXIgdW5jaGFuZ2VkIGFuZCBjbGVhcnMgdGhlIG5ldyBydW47IGZyZXNoIEdob3N0IGlnbm9yZXMgbWFudWFsIHNwYWNpbmcgYW5kIHBlcnNpc3RzIG5hdGl2ZSB0eXBpbmcgdGhyb3VnaCBIb21lL3Jlc3VtZSBhbmQgY29sZCByZW9wZW47IFJlbGVhc2UgU2ltdWxhdG9yLCBpbml0aWFsIGxhdW5jaCBhbmQgZm91ciBjb2xkIHJlb3BlbnMgd2l0aG91dCBzdGFydHVwIHJlY292ZXJ5IG9yIHRlbXBvcmFyeSBwcm9iZXMiLCJleHBlY3RlZENvbGRSZW9wZW5zIjo0fQ=='))
         
         def output_path(name):
             value = Path(name).resolve(); root = (Path.cwd() / 'build/release-evidence').resolve()
@@ -130,9 +130,11 @@ jobs:
             log = Path(log_name).read_text(encoding='utf-8')
             ready = re.findall(r'\[TutamQAStartup\] ready=true relaunchCount=([01])(?=\s|$)', log)
             blank = re.findall(r'\[TutamQAStartup\] phase=blank relaunchCount=1(?=\s|$)', log)
-            assert len(ready) == 1 and len(blank) == int(ready[0])
+            assert ready == ['0'] and not blank, 'Initial launch must pass without recovery'
+            cold = re.findall(r'\[TutamQAColdReopen\] passed=([1-4])(?=\s|$)', log)
+            assert SPEC['expectedColdReopens'] == 4 and cold == ['1','2','3','4'], 'Every strict cold reopen must pass'
             save('build/release-evidence/native-format-ui-proof.json', {'pass': True, 'summary': summary, 'selector': SPEC['selector'],
-                 'startupReadiness': {'ready': True, 'relaunchCount': int(ready[0])}, 'releaseEligible': False, 'archiveEligible': False})
+                 'startupReadiness': {'ready': True, 'relaunchCount': 0, 'coldReopensPassed': 4, 'totalLaunches': 5, 'configuration': 'Release', 'temporaryProbes': False}, 'releaseEligible': False, 'archiveEligible': False})
         
         def aggregate():
             root = output_path('build/release-evidence')
@@ -245,23 +247,35 @@ jobs:
         with open('build/release-evidence/simulator-keyboard-preferences.json','w') as evidence:
             json.dump({'selectedDevicePrevious':previous,'globalHardwareKeyboard':False,'selectedDeviceHardwareKeyboard':False},evidence)
         PY
-    - name: Build only the current app and new format test before simulator boot
+    - name: Build the Release Simulator app and strict copying test before boot
       timeout-minutes: 25
       run: |
         set -euo pipefail
         sysctl hw.ncpu hw.memsize
         vm_stat > build/release-evidence/memory-before-native-build.txt
-        /usr/bin/time -l xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug -sdk iphonesimulator \
+        /usr/bin/time -l xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release -sdk iphonesimulator \
          -destination "platform=iOS Simulator,id=$TUTAM_QA_SIMULATOR" -derivedDataPath "$GITHUB_WORKSPACE/build/format-current" \
          -only-testing:AppUITests/NativeCopyingReferenceTests/testNativeCopyingLockedModesArchiveAndResume \
          MARKETING_VERSION=1.0.4 CURRENT_PROJECT_VERSION=1401 CODE_SIGNING_ALLOWED=NO build-for-testing 2>&1 | tee build/release-evidence/current-native-build.log
         python3 - <<'PY'
         import pathlib,plistlib,hashlib,json
-        app=pathlib.Path('build/format-current/Build/Products/Debug-iphonesimulator/App.app');info=plistlib.loads((app/'Info.plist').read_bytes());assert info['CFBundleIdentifier']=='vn.quangtu.tutam' and info['CFBundleShortVersionString']=='1.0.4' and info['CFBundleVersion']=='1401';assert info['DTXcodeBuild']=='27B52' and info['DTSDKName']=='iphonesimulator27.2'
+        app=pathlib.Path('build/format-current/Build/Products/Release-iphonesimulator/App.app');info=plistlib.loads((app/'Info.plist').read_bytes());assert info['CFBundleIdentifier']=='vn.quangtu.tutam' and info['CFBundleShortVersionString']=='1.0.4' and info['CFBundleVersion']=='1401';assert info['DTXcodeBuild']=='27B52' and info['DTSDKName']=='iphonesimulator27.2'
         raw=(app/'public/mobile-assets-manifest.json').read_bytes();assert hashlib.sha256(raw).hexdigest()=='cc13e21cbe909b66442d560922d0f3205dc882c3b15aad530a16f071a84bad05';manifest=json.loads(raw);assert len(manifest['files'])==1105
         for row in manifest['files']:
          data=(app/'public'/row['path']).read_bytes();assert len(data)==row['bytes'] and hashlib.sha256(data).hexdigest()==row['sha256']
-        pathlib.Path('build/release-evidence/current-built-bundle.json').write_text(json.dumps({'build':'1401','manifestSHA256':hashlib.sha256(raw).hexdigest(),'assets':len(manifest['files']),'swiftSHA256':'04c349d65438aaf00ed99ace3f80970f9876b937df7c4f45b2db3061b3c1befe','commit':__import__('os').environ['GITHUB_SHA']},indent=2))
+        assert hashlib.sha256(pathlib.Path('ios/App/App/TuTapBridgeViewController.swift').read_bytes()).hexdigest()=='1dbc784097b454e672b3cf6ba72be0ec5e28a9fac2fa8d26972b6519cb84d3f6'
+        pathlib.Path('build/release-evidence/current-built-bundle.json').write_text(json.dumps({'build':'1401','configuration':'Release','temporaryProbesAbsent':True,'bridgeSHA256':'1dbc784097b454e672b3cf6ba72be0ec5e28a9fac2fa8d26972b6519cb84d3f6','manifestSHA256':hashlib.sha256(raw).hexdigest(),'assets':len(manifest['files']),'swiftSHA256':'87d4b95056fe47ff9fddd5202509f462de63ea9f312b6e125b1b07ac99ad04f6','commit':__import__('os').environ['GITHUB_SHA']},indent=2))
+        plans=list(pathlib.Path('build/format-current/Build/Products').glob('*.xctestrun'))
+        assert len(plans)==1, 'Require exactly one newly built test plan'
+        plan=plistlib.loads(plans[0].read_bytes())
+        def strings(value):
+         if isinstance(value,str): yield value
+         elif isinstance(value,dict):
+          for item in value.values(): yield from strings(item)
+         elif isinstance(value,list):
+          for item in value: yield from strings(item)
+        paths=list(strings(plan));assert any('Release-iphonesimulator/App.app' in item for item in paths) and not any('Debug-iphonesimulator' in item for item in paths)
+        with open(__import__('os').environ['GITHUB_ENV'],'a') as env: env.write('TUTAM_QA_XCTESTRUN='+str(plans[0].resolve())+'\n')
         PY
     - name: Boot the selected iPhone after native build
       timeout-minutes: 8
@@ -284,8 +298,8 @@ jobs:
         set -uo pipefail
         set +e
         result=build/release-evidence/native-format.xcresult
-        xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug -sdk iphonesimulator \
-         -destination "platform=iOS Simulator,id=$TUTAM_QA_SIMULATOR" -derivedDataPath "$GITHUB_WORKSPACE/build/format-current" \
+        xcodebuild -xctestrun "$TUTAM_QA_XCTESTRUN" \
+         -destination "platform=iOS Simulator,id=$TUTAM_QA_SIMULATOR" \
          -resultBundlePath "$result" -only-testing:AppUITests/NativeCopyingReferenceTests/testNativeCopyingLockedModesArchiveAndResume \
          -parallel-testing-enabled NO -test-timeouts-enabled YES -default-test-execution-time-allowance 1000 -maximum-test-execution-time-allowance 1000 \
          MARKETING_VERSION=1.0.4 CURRENT_PROJECT_VERSION=1401 CODE_SIGNING_ALLOWED=NO test-without-building 2>&1 | tee build/release-evidence/native-format.log
@@ -302,9 +316,10 @@ jobs:
         fi
         container="$(xcrun simctl get_app_container "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam data)"
         bundle="$(xcrun simctl get_app_container "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam bundle)"
+        test ! -e "$container/Library/Caches/tutam-qa-events.jsonl"
         python3 "$RUNNER_TEMP/format-evidence.py" snapshot "$container" "$bundle" build/release-evidence/raw-current
         # In-place reinstall of the same tested QA build; never uninstall/reset the app container.
-        xcrun simctl install "$TUTAM_QA_SIMULATOR" "$GITHUB_WORKSPACE/build/format-current/Build/Products/Debug-iphonesimulator/App.app"
+        xcrun simctl install "$TUTAM_QA_SIMULATOR" "$GITHUB_WORKSPACE/build/format-current/Build/Products/Release-iphonesimulator/App.app"
         container="$(xcrun simctl get_app_container "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam data)"
         bundle="$(xcrun simctl get_app_container "$TUTAM_QA_SIMULATOR" vn.quangtu.tutam bundle)"
         python3 "$RUNNER_TEMP/format-evidence.py" snapshot "$container" "$bundle" build/release-evidence/raw-after-install
@@ -376,7 +391,7 @@ jobs:
       if: always()
       uses: actions/upload-artifact@v4
       with:
-        name: ios-copying-startup-probe-v3-${{ github.run_id }}
+        name: ios-copying-strict-final-${{ github.run_id }}
         path: build/release-evidence/
         retention-days: 3
         if-no-files-found: error
