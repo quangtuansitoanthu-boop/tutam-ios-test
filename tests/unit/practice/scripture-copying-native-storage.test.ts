@@ -37,6 +37,22 @@ async function seed(key: string, value: unknown, sequence = 1) {
 const load = () => import('../../../src/lib/browser/scripture-copying-storage');
 beforeEach(() => { vi.resetModules(); disk.files.clear(); disk.fail = () => undefined; disk.readFailure = () => false; });
 
+it('reopens both pre-update chapter files byte-for-byte after a fresh app module load', async () => {
+  const first = { ...draft('old-first', 'Nam mô\n\nA Di Đà (3 lần)\n'.normalize('NFD')), revision: 7 };
+  const second = { ...draft('old-second', 'Phẩm thứ hai\n\nBản đang chép dở'), chapter: 2, revision: 3 };
+  await seed(keyA, first, 5);
+  await seed(keyB, second, 8);
+  const originalFiles = [...disk.files.entries()];
+  const beforeUpdate = (await load()).createCopyStore();
+  expect(await beforeUpdate.read(keyA)).toEqual(first);
+  expect(await beforeUpdate.read(keyB)).toEqual(second);
+  vi.resetModules();
+  const afterUpdate = (await load()).createCopyStore();
+  expect(await afterUpdate.read(keyB)).toEqual(second);
+  expect(await afterUpdate.read(keyA)).toEqual(first);
+  expect([...disk.files.entries()]).toEqual(originalFiles);
+});
+
 it('reads existing native files and falls back from a torn newer slot without changing old paths', async () => {
   await seed(keyA, draft());
   disk.files.set(`scripture-copying/${await digest(keyA)}.0.json`, '{torn');

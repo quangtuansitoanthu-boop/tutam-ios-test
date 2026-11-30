@@ -41,6 +41,8 @@ it('keeps the writing header above a locked, previously scrolled background and 
           const before = back.getBoundingClientRect().top;
           document.getElementById('copy-text')!.focus({ preventScroll: true });
           Object.assign(viewport, { height: 480, offsetTop: 24, pageTop: window.scrollY + 24 });
+          // WKWebView phản ánh cùng độ dịch bàn phím trong tọa độ body.
+          if (platform === 'ios') document.body.style.top = `${-savedScroll - 24}px`;
           update();
           const keyboard = { top: back.getBoundingClientRect().top, bottom: back.getBoundingClientRect().bottom,
             workspaceHeight: document.querySelector('.copy-writing')!.getBoundingClientRect().height };
@@ -51,7 +53,8 @@ it('keeps the writing header above a locked, previously scrolled background and 
         expect(result.lockedTop).toBeCloseTo(-scroll);
         const safeTop = platform === 'web' ? 0 : 32;
         expect(result.before).toBeGreaterThanOrEqual(safeTop);
-        expect(result.keyboard.top).toBeGreaterThanOrEqual(safeTop + 24);
+        if (platform === 'ios') expect(result.keyboard.top).toBeCloseTo(result.before);
+        else expect(result.keyboard.top).toBeGreaterThanOrEqual(safeTop + 24);
         expect(result.keyboard.bottom).toBeLessThan(24 + 480);
         expect(result.keyboard.workspaceHeight).toBe(480);
         expect(result.restoredScroll).toBe(scroll);
@@ -91,7 +94,7 @@ const traceRuns = [{ text: 'ABCDEF', bold: false, align: 'left' as const, line: 
 it.each(['ddaf phaatj', 'd9a2 pha6t5'])('accepts contextual raw Telex/VNI keys without composing or false mismatch: %s', keys => {
   const view = setup({ showGhost: true, ghostRuns: [{ text: 'Đà Phật. Tâm.', bold: false, align: 'left', line: 0 }] });
   for (const key of keys) edit(view.editor, 'insertText', key);
-  expect(view.text()).toBe('Đà Phật');
+  expect(view.text()).toBe('Đà Phật. ');
   expect(richCopyText(view.editor)).toBe(view.text());
   expect(instance!.mismatchWords()).toEqual([]);
   const before = view.text();
@@ -119,8 +122,8 @@ it('rolls a rejected IME DOM back before the next composition starts in the same
   view.editor.dispatchEvent(new InputEvent('input', { inputType: 'insertCompositionText', data: 'a', bubbles: true }));
   view.editor.dispatchEvent(new CompositionEvent('compositionend', { data: 'a', bubbles: true }));
   await new Promise(resolve => setTimeout(resolve, 0)); flushSync();
-  expect(view.text()).toBe(initial + 'A');
-  expect(richCopyText(view.editor)).toBe(initial + 'A');
+  expect(view.text()).toBe(initial + 'A ');
+  expect(richCopyText(view.editor)).toBe(initial + 'A ');
   view.editor.dispatchEvent(new KeyboardEvent('keydown', { key: 'z', ctrlKey: true, bubbles: true, cancelable: true })); flushSync();
   expect(view.text()).toBe(initial);
 });
@@ -136,7 +139,7 @@ it('reconciles non-cancelable raw Telex keys and keeps modifier no-ops out of un
     flushSync();
     expect(richCopyText(view.editor)).toBe(view.text());
   }
-  expect(view.text()).toBe('Đà Phật');
+  expect(view.text()).toBe('Đà Phật.');
   expect(instance!.mismatchWords()).toEqual([]);
   view.editor.dispatchEvent(new KeyboardEvent('keydown', { key: 'z', ctrlKey: true, bubbles: true, cancelable: true })); flushSync();
   expect(view.text()).toBe('Đà Phậ');
@@ -187,13 +190,16 @@ it.each(['X', 'LỜI NGUYỆN TRƯỚC KHI TỤNG KINH\n' + 'Con thàmh tâm đ�
       }
     };
     await check(initial);
-    setRichCopySelection(view.editor, 1, 1);
+    // Correct within the existing raw prefix; even the one-letter draft has an internal caret at zero.
+    setRichCopySelection(view.editor, 0, 0);
     edit(view.editor, 'insertText', '?');
-    expect(richCopySelection(view.editor)).toEqual([2, 2]);
-    await check(initial.slice(0, 1) + '?' + initial.slice(1));
+    expect(richCopySelection(view.editor)).toEqual([1, 1]);
+    await check('?' + initial);
     setRichCopySelection(view.editor, view.text().length, view.text().length);
     edit(view.editor, 'insertText', '!');
-    await check(initial.slice(0, 1) + '?' + initial.slice(1) + '!');
+    await check('?' + initial);
+    expect(richCopySelection(view.editor)).toEqual([initial.length + 1, initial.length + 1]);
+    expect(instance!.mismatchWords()).toHaveLength(1);
   } finally { await browser.close(); }
 });
 it('continues the ghost on the same line as the draft when there is room', async () => {
@@ -236,9 +242,9 @@ it.each(['lời', 'lời'.normalize('NFD')])('snaps committed Vietnamese IME tex
   view.editor.dispatchEvent(new InputEvent('input', { inputType: 'insertCompositionText', data: committed, bubbles: true }));
   view.editor.dispatchEvent(new CompositionEvent('compositionend', { data: committed, bubbles: true }));
   await new Promise(resolve => setTimeout(resolve, 0)); flushSync();
-  expect(view.text()).toBe('LỜI');
-  expect(richCopyText(view.editor)).toBe('LỜI');
-  expect(richCopySelection(view.editor)).toEqual([3, 3]);
+  expect(view.text()).toBe('LỜI ');
+  expect(richCopyText(view.editor)).toBe('LỜI ');
+  expect(richCopySelection(view.editor)).toEqual([4, 4]);
 
   // Use the mounted component's actual DOM, not an independent renderer model.
   const markup = document.querySelector('.rich-copy-container')!.outerHTML;
@@ -281,10 +287,10 @@ it('places the caret inside the next paragraph when tracing ends on its separato
   anchor.appendData('Con');
   view.editor.dispatchEvent(new InputEvent('input', { inputType: 'insertCompositionText', data: 'Con', bubbles: true }));
   flushSync();
-  expect(view.text()).toBe(heading + 'Con');
+  expect(view.text()).toBe(heading + 'Con ');
 });
 
-it.each([['C', 'on', 'Con thành tâm.', 'Con'], ['Con da b', 'iet', 'Con da biết rồi.', 'Con da biết']])('keeps a composed word together after %s when the keyboard inserts a block wrapper', async (initial, inserted, reference, expected) => {
+it.each([['C', 'on', 'Con thành tâm.', 'Con '], ['Con da b', 'iet', 'Con da biết rồi.', 'Con da biết ']])('keeps a composed word together after %s when the keyboard inserts a block wrapper', async (initial, inserted, reference, expected) => {
   const view = setup({ initial, showGhost: true, ghostRuns: [{ text: reference, bold: false, align: 'left', line: 0 }] });
   setRichCopySelection(view.editor, initial.length, initial.length);
   view.editor.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }));
@@ -437,7 +443,7 @@ it('deletes at the caret rather than the end of a ghost draft', () => {
   edit(view.editor, 'deleteContentBackward');
   expect(view.text()).toBe('ACDEF');
 });
-it('retains an existing noncanonical draft when typing with ghost mode enabled', () => {
+it('retains and corrects an existing noncanonical draft but rejects nonmodel appending in fixed Ghost mode', () => {
   const view = setup({ initial: 'My own draft', showGhost: true, ghostRuns: traceRuns });
   expect(view.text()).toBe('My own draft');
   setRichCopySelection(view.editor, 2, 2);
@@ -445,7 +451,10 @@ it('retains an existing noncanonical draft when typing with ghost mode enabled',
   expect(view.text()).toBe('My! own draft');
   setRichCopySelection(view.editor, view.text().length, view.text().length);
   edit(view.editor, 'insertText', '?');
-  expect(view.text()).toBe('My! own draft?');
+  expect(view.text()).toBe('My! own draft');
+  expect(richCopyText(view.editor)).toBe('My! own draft');
+  expect(richCopySelection(view.editor)).toEqual([13, 13]);
+  expect(instance!.mismatchWords()).toHaveLength(1);
 });
 
 const noteReference = [{ text: 'Nam mô A Di Đà Phật.', bold: false, align: 'left' as const, line: 0 }];
@@ -454,16 +463,22 @@ it('renders the actual saved optional note and resumes tracing after it', () => 
   const view = setup({ initial, showGhost: true, ghostRuns: noteReference });
   expect(richCopyText(view.editor)).toBe(initial);
   edit(view.editor, 'insertText', 'a');
-  expect(view.text()).toBe(initial + 'A');
+  expect(view.text()).toBe(initial + 'A ');
   expect(richCopyText(view.editor)).toBe(view.text());
 });
 
-it('accepts an optional note typed manually in ghost mode, then resumes tracing', () => {
-  const view = setup({ initial: 'Nam mô ', showGhost: true, ghostRuns: noteReference });
-  for (const letter of '(3 lần) ') edit(view.editor, 'insertText', letter);
-  expect(richCopyText(view.editor)).toBe('Nam mô (3 lần) ');
+it.each(['Nam mô', 'Nam mô '])('rejects a fresh manual note after %j outside the fixed Ghost model, then accepts its next expected letter', initial => {
+  const view = setup({ initial, showGhost: true, ghostRuns: noteReference });
+  for (const incoming of ['(', '（', '(3 lần) ']) {
+    edit(view.editor, 'insertText', incoming);
+    expect(view.text()).toBe(initial);
+    expect(richCopyText(view.editor)).toBe(initial);
+    expect(richCopySelection(view.editor)).toEqual([initial.length, initial.length]);
+  }
+  expect(instance!.mismatchWords()).toHaveLength(3);
   edit(view.editor, 'insertText', 'a');
-  expect(view.text()).toBe('Nam mô (3 lần) A');
+  expect(view.text()).toBe('Nam mô A ');
+  expect(richCopyText(view.editor)).toBe('Nam mô A ');
 });
 
 it('rejects a mismatching IME commit even after its provisional spelling changes page tracing eligibility', async () => {
@@ -478,7 +493,7 @@ it('rejects a mismatching IME commit even after its provisional spelling changes
   expect(view.text()).toBe(initial);
   expect(richCopyText(view.editor)).toBe(initial);
   edit(view.editor, 'insertText', 'a');
-  expect(view.text()).toBe(initial + 'A');
+  expect(view.text()).toBe(initial + 'A ');
 });
 
 it.each(['insertReplacementText', 'insertText'])('restores ink and caret after non-cancelable keyboard input %s', inputType => {
@@ -490,7 +505,7 @@ it.each(['insertReplacementText', 'insertText'])('restores ink and caret after n
     setRichCopySelection(view.editor, initial.length + word.length, initial.length + word.length);
     view.editor.dispatchEvent(new InputEvent('input', { inputType, data: word, bubbles: true }));
     flushSync();
-    const expected = word === 'sai' ? initial : initial + 'A';
+    const expected = word === 'sai' ? initial : initial + 'A ';
     expect(view.text()).toBe(expected);
     expect(richCopyText(view.editor)).toBe(expected);
     expect(richCopySelection(view.editor)).toEqual([expected.length, expected.length]);
@@ -767,13 +782,13 @@ it('preserves the native Vietnamese replacement range and one undo while ghost m
   commitRange.deleteContents(); commitRange.insertNode(document.createTextNode('thiền'));
   view.editor.dispatchEvent(new InputEvent('input', { inputType: 'insertText', data: 'thiền', bubbles: true })); flushSync();
   await new Promise(resolve => setTimeout(resolve, 0)); flushSync();
-  expect(view.text()).toBe('Nam thiền');
-  expect(richCopyText(view.editor)).toBe('Nam thiền');
+  expect(view.text()).toBe('Nam thiền ');
+  expect(richCopyText(view.editor)).toBe('Nam thiền ');
   view.editor.dispatchEvent(new KeyboardEvent('keydown', { key: 'z', ctrlKey: true, bubbles: true, cancelable: true })); flushSync();
   expect(view.text()).toBe('Nam ');
 });
 
-it('handles Enter immediately after Vietnamese IME compositionend on a punctuated line without sticking words together', async () => {
+it('commits Vietnamese IME before ignoring Enter, then inserts source punctuation and line break on the next letter', async () => {
   const ghostRuns = [
     { text: 'Nam Mô A Di Đà Phật.\n', bold: true, align: 'center' as const, line: 0 },
     { text: 'Con thành tâm đảnh lễ.', bold: false, align: 'justify' as const, line: 1 },
@@ -791,6 +806,11 @@ it('handles Enter immediately after Vietnamese IME compositionend on a punctuate
   flushSync();
   expect(enterEvent.defaultPrevented).toBe(true);
   expect(view.text()).toBe('Nam Mô A Di Đà Phật.\n');
+  expect(richCopyText(view.editor)).toBe('Nam Mô A Di Đà Phật.\n');
+  expect(richCopySelection(view.editor)).toEqual([view.text().length, view.text().length]);
+  edit(view.editor, 'insertText', 'c');
+  expect(view.text()).toBe('Nam Mô A Di Đà Phật.\nC');
+  expect(richCopyText(view.editor)).toBe(view.text());
   const anchor = window.getSelection()!.anchorNode as Text;
   expect(anchor.parentElement?.closest('[data-copy-line]')?.getAttribute('data-copy-line')).toBe('1');
 });
@@ -816,11 +836,11 @@ it('reconciles rapid consecutive Vietnamese IME words without losing sync when c
   view.editor.dispatchEvent(new InputEvent('input', { inputType: 'insertCompositionText', data: 'khẩu'.normalize('NFD'), bubbles: true }));
   view.editor.dispatchEvent(new CompositionEvent('compositionend', { data: 'khẩu'.normalize('NFD'), bubbles: true }));
   await new Promise(resolve => setTimeout(resolve, 0)); flushSync();
-  expect(view.text()).toBe('TỊNH KHẨU');
-  expect(richCopyText(view.editor)).toBe('TỊNH KHẨU');
+  expect(view.text()).toBe('TỊNH KHẨU ');
+  expect(richCopyText(view.editor)).toBe('TỊNH KHẨU ');
 });
 
-it('keeps ghost aligned to live composed text while composing and snaps to canonical on commit', async () => {
+it('renders a completed composed word in canonical format before native commit', async () => {
   const ghostRuns = [
     { text: 'TỊNH KHẨU NGHIỆP', bold: true, align: 'center' as const, line: 0 },
   ];
@@ -830,21 +850,21 @@ it('keeps ghost aligned to live composed text while composing and snaps to canon
   node.appendData('tinh');
   view.editor.dispatchEvent(new InputEvent('input', { inputType: 'insertCompositionText', data: 'tinh', bubbles: true }));
   flushSync();
-  // While composing, ghost hidden prefix must match the live composed text "tinh", not jump to uppercase "TỊNH"
+  // A completed word already uses the exact source spelling and automatic separator.
   const ghostEl = document.querySelector('.rich-copy-ghost')!;
   const hiddenWhileComposing = Array.from(ghostEl.querySelectorAll<HTMLElement>('span, strong'))
     .filter(el => el.style.visibility === 'hidden').map(el => el.textContent).join('');
-  expect(hiddenWhileComposing).toBe('tinh');
-  // On commit, snaps cleanly to canonical "TỊNH"
+  expect(hiddenWhileComposing).toBe('TỊNH ');
+  // Native commit must retain the already accepted canonical word exactly once.
   view.editor.dispatchEvent(new CompositionEvent('compositionend', { data: 'tinh', bubbles: true }));
   await new Promise(resolve => setTimeout(resolve, 0)); flushSync();
-  expect(view.text()).toBe('TỊNH');
+  expect(view.text()).toBe('TỊNH ');
   const hiddenAfterCommit = Array.from(ghostEl.querySelectorAll<HTMLElement>('span, strong'))
     .filter(el => el.style.visibility === 'hidden').map(el => el.textContent).join('');
-  expect(hiddenAfterCommit).toBe('TỊNH');
+  expect(hiddenAfterCommit).toBe('TỊNH ');
 });
 
-it('traces Space and non-composing keys immediately after compositionend and keeps remaining ghost words intact while composing Telex', () => {
+it('commits composition before ignoring Space and preserves the Ghost tail while composing raw Telex', () => {
   const ghostRuns = [
     { text: 'TỊNH KHẨU NGHIỆP CHƠN NGÔN', bold: true, align: 'center' as const, line: 0 },
   ];
@@ -857,20 +877,23 @@ it('traces Space and non-composing keys immediately after compositionend and kee
 
   // Immediately press Space + 'k' BEFORE setTimeout(0) flushes compositionCommitTimer
   edit(view.editor, 'insertText', ' ');
+  expect(view.text()).toBe('TỊNH ');
   edit(view.editor, 'insertText', 'k');
   expect(view.text()).toBe('TỊNH K');
 
-  // Re-start composition for a longer raw Telex string "nghieepj" after "TỊNH KHẨU "
+  // The next model letter supplies its own separator; manual Space stays a no-op.
   edit(view.editor, 'insertText', 'h');
   edit(view.editor, 'insertText', 'a');
   edit(view.editor, 'insertText', 'u');
   edit(view.editor, 'insertText', ' ');
   expect(view.text()).toBe('TỊNH KHẨU ');
+  edit(view.editor, 'insertText', 'n');
+  expect(view.text()).toBe('TỊNH KHẨU N');
 
   view.editor.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }));
   const node2 = view.editor.querySelector('[data-copy-typed]')!.firstChild as Text;
-  node2.appendData('nghieepj');
-  view.editor.dispatchEvent(new InputEvent('input', { inputType: 'insertCompositionText', data: 'nghieepj', bubbles: true }));
+  node2.appendData('ghieepj');
+  view.editor.dispatchEvent(new InputEvent('input', { inputType: 'insertCompositionText', data: 'ghieepj', bubbles: true }));
   flushSync();
 
   const ghostEl = document.querySelector('.rich-copy-ghost')!;
@@ -923,6 +946,80 @@ it('native empty paragraphs: exclude structural placeholders and visual line wra
   expect(richCopyText(view.editor)).toBe('');
   view.editor.innerHTML = '<div data-copy-line="0"><span>Nam</span></div><div data-copy-line="1"><br data-copy-placeholder></div><div data-copy-line="2"><span> mô</span></div>';
   expect(richCopyText(view.editor)).toBe('Nam mô');
+});
+
+it.each([
+  ['Ghi CHÚ\n', 'Q', false],
+  ['Ghi CHÚ\n\n', 'Q', false],
+  ['Ghi CHÚ\n\n\n', 'á'.normalize('NFD'), false],
+  ['Ghi CHÚ\n', 'QA', true],
+] as const)('ignores only the native trailing BR after deleting the Normal tail %j + %j (selected %s)', (prefix, suffix, selected) => {
+  const initial = prefix + suffix, view = setup({ initial });
+  const start = selected ? prefix.length : initial.length;
+  setRichCopySelection(view.editor, start, initial.length);
+  view.editor.dispatchEvent(new InputEvent('beforeinput', { inputType: 'deleteContentBackward', bubbles: true, cancelable: true }));
+  // Native single-Q evidence: WebView leaves literal newline + an untagged BR
+  // in the same span; its caret sits before that structural BR.
+  const span = view.editor.querySelector('span')!;
+  span.textContent = prefix; span.append(document.createElement('br'));
+  const range = document.createRange(); range.setStart(span, 1); range.collapse(true);
+  window.getSelection()!.removeAllRanges(); window.getSelection()!.addRange(range);
+  view.editor.dispatchEvent(new InputEvent('input', { inputType: 'deleteContentBackward', bubbles: true }));
+  flushSync();
+  expect(view.text()).toBe(prefix);
+  expect(richCopyText(view.editor)).toBe(prefix);
+  expect(richCopySelection(view.editor)).toEqual([prefix.length, prefix.length]);
+  expect(view.editor.querySelector('br:not([data-copy-placeholder])')).toBeNull();
+  view.editor.dispatchEvent(new KeyboardEvent('keydown', { key: 'z', ctrlKey: true, bubbles: true, cancelable: true }));
+  flushSync();
+  expect(view.text()).toBe(initial);
+  expect(richCopySelection(view.editor)).toEqual([start, initial.length]);
+  view.editor.dispatchEvent(new KeyboardEvent('keydown', { key: 'y', ctrlKey: true, bubbles: true, cancelable: true }));
+  flushSync();
+  expect(view.text()).toBe(prefix);
+  expect(richCopySelection(view.editor)).toEqual([prefix.length, prefix.length]);
+});
+
+it('keeps an intentional Normal line break after deleting inside the draft, even when the final DOM leaf is BR', () => {
+  const view = setup({ initial: 'Nam\nQ\n' });
+  setRichCopySelection(view.editor, 5, 5);
+  view.editor.dispatchEvent(new InputEvent('beforeinput', { inputType: 'deleteContentBackward', bubbles: true, cancelable: true }));
+  const span = view.editor.querySelector('span')!;
+  span.textContent = 'Nam\n'; span.append(document.createElement('br'));
+  const range = document.createRange(); range.setStart(span, 1); range.collapse(true);
+  window.getSelection()!.removeAllRanges(); window.getSelection()!.addRange(range);
+  view.editor.dispatchEvent(new InputEvent('input', { inputType: 'deleteContentBackward', bubbles: true }));
+  flushSync();
+  expect(view.text()).toBe('Nam\n\n');
+  expect(richCopyText(view.editor)).toBe('Nam\n\n');
+  expect(richCopySelection(view.editor)).toEqual([4, 4]);
+});
+
+it('preserves literal Normal blank lines when a deletion has no trailing native BR artifact', () => {
+  const view = setup({ initial: 'Nam\nQ' });
+  setRichCopySelection(view.editor, 5, 5);
+  view.editor.dispatchEvent(new InputEvent('beforeinput', { inputType: 'deleteContentBackward', bubbles: true, cancelable: true }));
+  view.editor.querySelector('span')!.textContent = 'Nam\n\n';
+  setRichCopySelection(view.editor, 4, 4);
+  view.editor.dispatchEvent(new InputEvent('input', { inputType: 'deleteContentBackward', bubbles: true }));
+  flushSync();
+  expect(view.text()).toBe('Nam\n\n');
+  expect(richCopyText(view.editor)).toBe('Nam\n\n');
+});
+
+it('keeps Normal composing input active and its literal blank lines unchanged', () => {
+  const view = setup({ initial: 'Nam\nQ' });
+  setRichCopySelection(view.editor, 5, 5);
+  view.editor.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }));
+  const span = view.editor.querySelector('span')!;
+  span.textContent = 'Nam\n'; span.append(document.createElement('br'));
+  const range = document.createRange(); range.setStart(span, 1); range.collapse(true);
+  window.getSelection()!.removeAllRanges(); window.getSelection()!.addRange(range);
+  view.editor.dispatchEvent(new InputEvent('input', { inputType: 'deleteContentBackward', isComposing: true, bubbles: true }));
+  flushSync();
+  expect(instance!.isComposing()).toBe(true);
+  expect(view.text()).toBe('Nam\n\n');
+  expect(richCopyText(view.editor)).toBe('Nam\n\n');
 });
 
 
@@ -1030,4 +1127,181 @@ it('shares uppercase glyph styling across plain ink, traced ink and ghost withou
   expect(visible.textContent).toBe(tail);
   expect(getComputedStyle(visible).textTransform).toBe('uppercase');
   expect(getComputedStyle(ghost.querySelector('[data-copy-line="1"] strong')!).textTransform).not.toBe('uppercase');
+});
+
+it('keeps centered ghost and ink glyphs aligned pixel-for-pixel while Android/iOS IME is actively composing', async () => {
+  const ghostRuns = [
+    { text: 'TỊNH KHẨU NGHIỆP CHƠN NGÔN', bold: true, align: 'center' as const, line: 0, uppercase: true as const },
+  ];
+  const view = setup({ showGhost: true, ghostRuns });
+  view.editor.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }));
+  const node = view.editor.querySelector('[data-copy-typed]')!.firstChild as Text;
+  node.appendData('tịnh');
+  view.editor.dispatchEvent(new InputEvent('input', { inputType: 'insertCompositionText', data: 'tịnh', bubbles: true }));
+  flushSync();
+
+  const css = readFileSync('src/lib/components/RichCopyEditor.svelte', 'utf8')
+    .split('<style>')[1].split('</style>')[0].replace(/:global\(([^)]+)\)/g, '$1');
+  const browser = await chromium.launch({ headless: true });
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 400 } });
+    await page.setContent(`<style>${css}</style>${document.querySelector('.rich-copy-container')!.outerHTML}`);
+    const delta = await page.evaluate(() => {
+      const container = document.querySelector<HTMLElement>('.rich-copy-container')!;
+      container.style.cssText += ';width:360px;height:180px;font-family:Georgia,serif';
+      const ink = document.querySelector<HTMLElement>('#copy-text')!;
+      const ghost = document.querySelector<HTMLElement>('.rich-copy-ghost')!;
+      const firstRect = (root: HTMLElement) => {
+        const textNode = document.createTreeWalker(root, NodeFilter.SHOW_TEXT).nextNode()!;
+        const range = document.createRange();
+        range.setStart(textNode, 0);
+        range.setEnd(textNode, 4);
+        return range.getBoundingClientRect();
+      };
+      const a = firstRect(ink);
+      const b = firstRect(ghost);
+      return Math.max(Math.abs(a.x - b.x), Math.abs(a.y - b.y), Math.abs(a.width - b.width));
+    });
+    expect(delta).toBeLessThanOrEqual(0.5);
+  } finally {
+    await browser.close();
+  }
+});
+
+it('preserves an incomplete Ghost marked range through a noncancelable native final commit', async () => {
+  const initial = 'TỊNH ';
+  const view = setup({ initial, showGhost: true, ghostRuns: [
+    { text: 'TỊNH KHẨU NGHIỆP', bold: true, align: 'center', line: 0, uppercase: true },
+  ] });
+  view.editor.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }));
+  const node = view.editor.querySelector('[data-copy-typed]')!.firstChild as Text;
+  node.appendData('kh');
+  view.editor.dispatchEvent(new InputEvent('input', { inputType: 'insertCompositionText', data: 'kh', isComposing: true, bubbles: true }));
+  flushSync();
+  const range = document.createRange(); range.setStart(node, initial.length); range.setEnd(node, initial.length + 2);
+  view.editor.dispatchEvent(new CompositionEvent('compositionend', { data: 'kh', bubbles: true }));
+  flushSync();
+  view.editor.dispatchEvent(new InputEvent('beforeinput', { inputType: 'insertText', data: 'kh', bubbles: true, cancelable: false }));
+  expect(view.editor.contains(range.startContainer)).toBe(true);
+  expect(range.toString()).toBe('kh');
+  range.deleteContents(); range.insertNode(document.createTextNode('kh'));
+  view.editor.dispatchEvent(new InputEvent('input', { inputType: 'insertText', data: 'kh', bubbles: true }));
+  await new Promise(resolve => setTimeout(resolve, 0)); flushSync();
+  expect(view.text()).toBe('TỊNH KH');
+  expect(richCopyText(view.editor)).toBe(view.text());
+  expect(instance!.mismatchWords()).toEqual([]);
+  view.editor.dispatchEvent(new KeyboardEvent('keydown', { key: 'z', ctrlKey: true, bubbles: true, cancelable: true })); flushSync();
+  expect(view.text()).toBe(initial);
+});
+
+it('retains canonical text and one undo when Android commits a detached completed-word range', async () => {
+  const view = setup({
+    initial: 'TỊNH ',
+    showGhost: true,
+    ghostRuns: [{ text: 'TỊNH KHẨU NGHIỆP', bold: true, align: 'center', line: 0, uppercase: true }],
+  });
+  setRichCopySelection(view.editor, 5, 5);
+  view.editor.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }));
+  const node = view.editor.querySelector('[data-copy-typed]')!.firstChild as Text;
+  node.appendData('khẩu');
+  view.editor.dispatchEvent(new InputEvent('input', { inputType: 'insertCompositionText', data: 'khẩu', isComposing: true, bubbles: true }));
+  flushSync();
+
+  const commitRange = document.createRange();
+  commitRange.setStart(node, 5);
+  commitRange.setEnd(node, 9);
+  view.editor.dispatchEvent(new CompositionEvent('compositionend', { data: 'khẩu', bubbles: true }));
+  flushSync();
+
+  const beforeCommit = new InputEvent('beforeinput', { inputType: 'insertText', data: 'khẩu', isComposing: false, bubbles: true, cancelable: false });
+  view.editor.dispatchEvent(beforeCommit);
+  expect(view.editor.contains(commitRange.startContainer)).toBe(false);
+  expect(commitRange.toString()).toBe('khẩu');
+
+  commitRange.deleteContents();
+  commitRange.insertNode(document.createTextNode('khẩu'));
+  view.editor.dispatchEvent(new InputEvent('input', { inputType: 'insertText', data: 'khẩu', bubbles: true }));
+  flushSync();
+  await new Promise(resolve => setTimeout(resolve, 0));
+  flushSync();
+
+  expect(view.text()).toBe('TỊNH KHẨU ');
+  expect(richCopyText(view.editor)).toBe('TỊNH KHẨU ');
+  expect(instance!.mismatchWords()).toEqual([]);
+  expect(richCopySelection(view.editor)).toEqual([view.text().length, view.text().length]);
+  view.editor.dispatchEvent(new KeyboardEvent('keydown', { key: 'z', ctrlKey: true, bubbles: true, cancelable: true })); flushSync();
+  expect(view.text()).toBe('TỊNH ');
+});
+
+it('moves caret back to the active typing point when tapping an unwritten future ghost line on mobile', () => {
+  const view = setup({
+    initial: 'TỊNH ',
+    showGhost: true,
+    ghostRuns: [
+      { text: 'TỊNH KHẨU NGHIỆP\n', bold: true, align: 'center', line: 0, uppercase: true },
+      { text: 'Con thành tâm đảnh lễ.', bold: false, align: 'justify', line: 1 },
+    ],
+  });
+  view.editor.dispatchEvent(new Event('pointerdown', { bubbles: true }));
+  const unwrittenLine = view.editor.querySelector('[data-copy-line="1"]')!;
+  const range = document.createRange();
+  range.setStart(unwrittenLine, unwrittenLine.childNodes.length);
+  range.collapse(true);
+  const selection = window.getSelection()!;
+  selection.removeAllRanges();
+  selection.addRange(range);
+  window.dispatchEvent(new Event('pointerup'));
+  flushSync();
+
+  const normalizedAnchor = window.getSelection()!.anchorNode!;
+  expect(normalizedAnchor.parentElement?.closest('[data-copy-line]')?.getAttribute('data-copy-line')).toBe('0');
+  expect(richCopySelection(view.editor)).toEqual([5, 5]);
+});
+
+it('auto-snaps unaccented Vietnamese text and prevents stray line breaks even when Android fires input without beforeinput', () => {
+  const view = setup({
+    showGhost: true,
+    ghostRuns: [
+      { text: 'TỊNH KHẨU NGHIỆP CHƠN NGÔN\n', bold: true, align: 'center', line: 0, uppercase: true },
+      { text: 'Tu rị tu rị, ma ha tu rị.', bold: true, align: 'center', line: 1 },
+    ],
+  });
+  // Simulate Android WebView/US keyboard mutating DOM and firing input directly without beforeinput
+  const line0 = view.editor.querySelector('[data-copy-line="0"] [data-copy-typed]')!;
+  line0.textContent = 'tinh khau';
+  const strayDiv = document.createElement('div');
+  strayDiv.append(document.createElement('br'));
+  view.editor.querySelector('[data-copy-line="0"]')!.append(strayDiv);
+  setRichCopySelection(view.editor, 10, 10);
+  view.editor.dispatchEvent(new InputEvent('input', { inputType: 'insertText', data: 'u', bubbles: true }));
+  flushSync();
+
+  expect(view.text()).toBe('TỊNH KHẨU ');
+  expect(richCopyText(view.editor)).toBe('TỊNH KHẨU ');
+  expect(view.text().includes('\n')).toBe(false);
+});
+
+it('flushes and auto-snaps unaccented composing Vietnamese text when mobile keyboard blurs/dismisses', () => {
+  const view = setup({
+    initial: 'TỊNH ',
+    showGhost: true,
+    ghostRuns: [
+      { text: 'TỊNH KHẨU NGHIỆP CHƠN NGÔN', bold: true, align: 'center', line: 0, uppercase: true },
+    ],
+  });
+  setRichCopySelection(view.editor, 5, 5);
+  view.editor.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }));
+  const node = view.editor.querySelector('[data-copy-typed]')!.firstChild as Text;
+  node.appendData('khau');
+  view.editor.dispatchEvent(new InputEvent('input', { inputType: 'insertCompositionText', data: 'khau', isComposing: true, bubbles: true }));
+  flushSync();
+  expect(view.text()).toBe('TỊNH KHẨU ');
+
+  // User dismisses mobile keyboard (blur) without pressing Space
+  view.editor.dispatchEvent(new FocusEvent('blur', { bubbles: true }));
+  flushSync();
+
+  expect(view.text()).toBe('TỊNH KHẨU ');
+  expect(richCopyText(view.editor)).toBe('TỊNH KHẨU ');
+  expect(instance!.isComposing()).toBe(false);
 });

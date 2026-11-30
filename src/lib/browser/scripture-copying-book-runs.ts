@@ -3,6 +3,7 @@ import { copyingChapterCompletion } from '$lib/domain/practice/copying-completio
 import { copyDraftKey, createCopyId, type CopyDraft } from './scripture-copying-workspace';
 
 export type CopyEdition = Pick<CopyBook, 'id' | 'version'> & { chapters: Array<{ number: number }> };
+export type CopyMode = 'ghost' | 'normal';
 
 export interface CopyBookRunStore {
   atomic<T>(keys: readonly string[], change: (values: ReadonlyMap<string, unknown>) => {
@@ -15,6 +16,7 @@ export interface CopyBookRunManifest {
   legacyCompleted?: boolean;
   activeVersion?: string;
   unsentVersion?: string;
+  mode?: CopyMode;
 }
 export interface CopyBookRunSnapshot extends CopyBookRunManifest {
   drafts: CopyDraft[];
@@ -27,7 +29,7 @@ const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 
 /** One transaction owns the active edition and its archived chapter drafts. */
 export function createCopyBookRuns(store: CopyBookRunStore) {
-  function operate(scope: string, book: CopyBook, action: 'ensure' | 'read' | 'restart') {
+  function operate(scope: string, book: CopyBook, action: 'ensure' | 'read' | 'restart' | 'finish', expectedRunId?: string) {
     const manifestKey = copyBookRunKey(scope, book);
     const keys = book.chapters.map(chapter => copyDraftKey(scope, book.id, chapter.number, book.version));
     return store.atomic([manifestKey, ...keys], values => {
@@ -35,6 +37,7 @@ export function createCopyBookRuns(store: CopyBookRunStore) {
       const stored = values.get(manifestKey) as CopyBookRunManifest | undefined;
       if (!stored && action === 'read') return { writes, result: null };
       if (stored && (typeof stored.runId !== 'string' || !Array.isArray(stored.previousRuns))) throw new Error('invalid_copy_book_run');
+      if (stored?.mode !== undefined && stored.mode !== 'ghost' && stored.mode !== 'normal') throw new Error('invalid_copy_mode');
       let manifest: CopyBookRunManifest = stored ? clone(stored) : { runId: createCopyId(), previousRuns: [] };
       let drafts = book.chapters.map((chapter, index): CopyDraft => {
         const raw = values.get(keys[index]) as CopyDraft | undefined;
@@ -61,8 +64,9 @@ export function createCopyBookRuns(store: CopyBookRunStore) {
         const legacy = values.get(key) as CopyDraft | undefined;
         return !!legacy && !legacy.bookRunId;
       })) manifest.legacyCompleted = true;
-      if (action === 'restart') {
-        if (!stored || !complete) throw new Error('copy_book_incomplete');
+      if (action === 'restart' || action === 'finish') {
+        if (!stored || (action === 'restart' && !complete)) throw new Error('copy_book_incomplete');
+        if (action === 'finish' && manifest.runId !== expectedRunId) throw new Error('copy_book_run_changed');
         const previous = { runId: manifest.runId, chapterRunIds: drafts.map(draft => draft.runId) };
         manifest = { runId: createCopyId(), previousRuns: [...manifest.previousRuns, previous] };
         drafts = drafts.map((draft, index) => {
@@ -71,15 +75,28 @@ export function createCopyBookRuns(store: CopyBookRunStore) {
             texts: draft.texts.map(() => ''), savedTexts: draft.texts.map(() => ''), revision: 0,
             savedAt: null, pending: null, block: 0,
             previousRuns: [...new Set([...(draft.previousRuns ?? []), draft.runId])] };
+          if (action === 'finish') delete next.unsentBackupRunId;
           writes.set(keys[index], next);
           return next;
         });
         complete = false;
       }
-      if (!stored || action === 'restart') writes.set(manifestKey, manifest);
+      if (!stored || action === 'restart' || action === 'finish') writes.set(manifestKey, manifest);
       const result: CopyBookRunSnapshot = { ...manifest, drafts, complete };
       return { writes, result };
     });
+  }
+  /** Lock the choice once for the whole book run, without rewriting any chapter. */
+  async function selectMode(scope: string, book: CopyBook, runId: string, mode: CopyMode) {
+    if (mode !== 'ghost' && mode !== 'normal') throw new Error('invalid_copy_mode');
+    const key = copyBookRunKey(scope, book);
+    await store.atomic([key], values => {
+      const stored = values.get(key) as CopyBookRunManifest | undefined;
+      if (!stored || stored.runId !== runId) throw new Error('copy_book_run_changed');
+      if (stored.mode && stored.mode !== mode) throw new Error('copy_mode_locked');
+      return { writes: stored.mode ? new Map() : new Map([[key, { ...clone(stored), mode }]]), result: undefined };
+    });
+    return (await operate(scope, book, 'read'))!;
   }
   /** Select only among bundled editions; no draft key or payload is migrated. */
   async function selectEdition<T extends CopyEdition>(scope: string, editions: readonly T[]) {
@@ -159,7 +176,8 @@ export function createCopyBookRuns(store: CopyBookRunStore) {
     return (await operate(scope, current, 'read'))!;
   }
   return {
-    selectEdition, activateEdition, startNewEdition, rememberUnsentEdition, readUnsentEdition,
+    selectEdition, activateEdition, startNewEdition, rememberUnsentEdition, readUnsentEdition, selectMode,
+    async finishRun(scope: string, book: CopyBook, expectedRunId: string) { return (await operate(scope, book, 'finish', expectedRunId))!; },
     async ensure(scope: string, book: CopyBook) { return (await operate(scope, book, 'ensure'))!; },
     read(scope: string, book: CopyBook) { return operate(scope, book, 'read'); },
     async startNewRun(scope: string, book: CopyBook) { return (await operate(scope, book, 'restart'))!; },

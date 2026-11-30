@@ -4,11 +4,13 @@ import { chromium, webkit } from '@playwright/test';
 import { flushSync, mount, unmount } from 'svelte';
 import type { BiorhythmProfile } from '$lib/browser/spiritual-tools-storage';
 import Harness from './biorhythm-screen-harness.svelte';
+import BiorhythmScreen from '$lib/components/practice/divination/BiorhythmScreen.svelte';
+import { GUEST_SESSION, SESSION_CONTEXT } from '$lib/stores/session.svelte';
 
-const mocks = vi.hoisted(() => ({ read: vi.fn(), save: vi.fn() }));
+const mocks = vi.hoisted(() => ({ read: vi.fn(), save: vi.fn(), locale: 'vi' }));
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
 vi.mock('$app/state', () => ({ page: { state: {} } }));
-vi.mock('$lib/stores/locale.svelte', () => ({ getLocaleContext: () => ({ current: 'vi' }) }));
+vi.mock('$lib/stores/locale.svelte', () => ({ getLocaleContext: () => ({ get current() { return mocks.locale; } }) }));
 vi.mock('$lib/browser/spiritual-tools-storage', () => ({
   loadBiorhythmProfile: mocks.read,
   saveBiorhythmProfile: mocks.save,
@@ -23,6 +25,7 @@ const birthInput = () => document.querySelector<HTMLInputElement>('input[type="d
 
 beforeEach(() => {
   vi.clearAllMocks();
+  mocks.locale = 'vi';
   mocks.save.mockResolvedValue(true);
   vi.stubGlobal('ResizeObserver', class {
     observe() {}
@@ -73,6 +76,7 @@ it('clears a displayed profile as soon as identity resolution becomes pending', 
   expect(nameInput().value).toBe('');
   expect(birthInput().value).toBe('');
   expect(nameInput().disabled).toBe(true);
+  expect(document.querySelector('.bio-greeting')).toBeNull();
   component.selectUser('B');
   await settle();
   expect(mocks.read).toHaveBeenCalledTimes(1);
@@ -80,6 +84,56 @@ it('clears a displayed profile as soon as identity resolution becomes pending', 
   await settle();
   expect(nameInput().value).toBe('Hồ sơ B');
   expect(mocks.read.mock.calls.map(call => call[0])).toEqual(['A', 'B']);
+});
+
+it.each(['vi', 'en'])('greets the cached account name without quotation marks in %s', async language => {
+  mocks.locale = language;
+  mocks.read.mockResolvedValue(profile('Tên hồ sơ tự nhập'));
+  component = mount(Harness, { target: document.body });
+  await settle();
+  component.selectUser('minhtam');
+  await settle();
+  const greeting = document.querySelector('.bio-greeting-title')!.textContent!.trim();
+  expect(greeting).toBe(language === 'vi'
+    ? 'Xin chào minhtam, chúc bạn một ngày tinh tấn và an lạc!'
+    : 'Hello minhtam, wishing you a day of diligent practice and peace!');
+  expect(greeting).not.toMatch(/[“”"]/u);
+  expect(document.querySelector('.bio-greeting')!.textContent).not.toContain('Tên hồ sơ tự nhập');
+  expect(document.querySelector('.bio-greeting')!.textContent).not.toMatch(/ngày sống|days lived/u);
+  if (language === 'vi') expect(document.querySelector('.bio-greeting')!.textContent)
+    .toContain('Hãy cố hiếu thảo với cha mẹ vì họ đã cho bạn cơ hội được đến thế giới này.');
+});
+
+it('keeps the greeting age anchored to today while changing the chart date', async () => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2026-11-29T05:00:00Z'));
+  try {
+    mocks.read.mockResolvedValue({ version: 1, name: 'An', birthDate: '1993-07-17' });
+    component = mount(Harness, { target: document.body });
+    await settle();
+    expect(document.querySelector('.bio-greeting-age')!.textContent!.trim())
+      .toBe('Bạn đã có mặt trên cõi đời này 33 năm 4 tháng 12 ngày.');
+    const before = document.querySelector('.bio-day-center strong')!.textContent;
+    document.querySelector<HTMLButtonElement>('.bio-day-stepper button[aria-label="Ngày sau"]')!.click();
+    await settle();
+    expect(document.querySelector('.bio-day-center strong')!.textContent).not.toBe(before);
+    expect(document.querySelector('.bio-greeting-age')!.textContent!.trim())
+      .toBe('Bạn đã có mặt trên cõi đời này 33 năm 4 tháng 12 ngày.');
+    expect(document.querySelector('.bio-age-badge')!.textContent).toBe('33 tuổi');
+  } finally { vi.useRealTimers(); }
+});
+
+it('uses a friendly guest greeting when no email account is available', async () => {
+  mocks.read.mockResolvedValue(profile('Hồ sơ khách'));
+  const guest = mount(BiorhythmScreen, { target: document.body, context: new Map([
+    [SESSION_CONTEXT, { value: GUEST_SESSION, initialResolutionComplete: true }],
+  ]) });
+  try {
+    await settle();
+    expect(document.querySelector('.bio-greeting-title')!.textContent!.trim())
+      .toBe('Xin chào bạn, chúc bạn một ngày tinh tấn và an lạc!');
+    expect(mocks.read).toHaveBeenCalledWith(null);
+  } finally { await unmount(guest); }
 });
 
 it('ignores delayed reads and saves when the profile owner changes', async () => {

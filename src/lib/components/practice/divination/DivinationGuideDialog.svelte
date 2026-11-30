@@ -19,6 +19,7 @@
 {#if open}
   <dialog
     class="div-guide-dialog"
+    data-dialog-glass
     use:modalDialog
     aria-labelledby="divGuideTitle"
     oncancel={(event) => {
@@ -236,4 +237,18 @@
   :global([data-theme='dark']) .div-guide-eyebrow {
     color: var(--gold2);
   }
+  .div-guide-dialog{
+    background:var(--dialog-surface-background,var(--card));
+    border-color:var(--dialog-surface-border,var(--border));
+    box-shadow:var(--dialog-surface-shadow,var(--shadow-xl));
+  }
+  .div-guide-close,.div-btn{
+    background-image:linear-gradient(145deg,var(--glass-button-edge),transparent 55%);
+    box-shadow:var(--glass-button-shadow);
+    transition:box-shadow var(--motion-press) var(--ease-standard);
+  }
+  .div-btn--primary{background:linear-gradient(145deg,var(--glass-button-edge),transparent 55%),linear-gradient(135deg,var(--gold2),var(--gold))}
+  .div-guide-close:active,.div-btn:active{box-shadow:var(--glass-button-pressed-shadow)}
+  @media(prefers-reduced-motion:reduce){.div-guide-close,.div-btn{transition:none}}
+  @media(prefers-reduced-transparency:reduce){.div-guide-dialog{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}}
 </style>

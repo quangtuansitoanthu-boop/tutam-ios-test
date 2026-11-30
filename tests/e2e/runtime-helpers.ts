@@ -58,11 +58,17 @@ export async function deferStartupNotification(page: Page): Promise<void> {
   await page.addLocatorHandler(prompt, () => prompt.getByRole('button', { name: /^(Để sau|Maybe later)$/ }).click());
 }
 
-export async function beginScriptureCopying(page: Page): Promise<void> {
+export async function beginScriptureCopying(page: Page, mode: 'normal' | 'ghost' = 'normal'): Promise<void> {
   await page.getByTestId('start-copying').click();
   await expect(page.getByTestId('copying-preparation')).toBeVisible();
   await expect(page.locator('#copy-text')).toHaveCount(0);
   await page.getByTestId('confirm-copying-guide').click();
+  const modeHeading = page.getByRole('heading', { name: /^(Chọn cách chép kinh|Choose how to copy)$/ });
+  await expect(modeHeading.or(page.getByRole('textbox', { name: /^(Tự gõ bản chép của bạn|Type your scripture copy)$/ }))).toBeVisible();
+  if (await modeHeading.isVisible()) {
+    await page.getByRole('radio', { name: mode === 'ghost' ? /^(Chép chữ mờ|Trace faint text)/ : /^(Chép chữ thường|Free writing)/ }).check();
+    await page.getByRole('button', { name: /^(Bắt đầu chép|Start copying)$/ }).click();
+  }
 }
 
 export async function openCopyReferenceToc(page: Page): Promise<Locator> {
@@ -77,7 +83,7 @@ export async function openCopyReferenceToc(page: Page): Promise<Locator> {
   return dialog;
 }
 
-export async function chooseCopyReference(page: Page, index: number): Promise<void> {
+export async function chooseCopyReference(page: Page, index: number, expectedIndex = index): Promise<void> {
   expect(Number.isSafeInteger(index) && index >= 0).toBe(true);
   const dialog = await openCopyReferenceToc(page);
   const rows = dialog.getByRole('navigation', { name: /^(Mục lục kinh mẫu|Reference contents)$/ }).getByRole('button');
@@ -88,7 +94,7 @@ export async function chooseCopyReference(page: Page, index: number): Promise<vo
   await row.scrollIntoViewIfNeeded();
   await row.click();
   await expect(dialog).toHaveCount(0);
-  await expect(page.locator('.reference-counter')).toHaveText(new RegExp(`^(?:Phẩm|Quyển|Chapter|Volume) ${index + 1}/${count}$`));
+  await expect(page.locator('.reference-counter')).toHaveText(new RegExp(`^(?:Phẩm|Quyển|Chapter|Volume) ${expectedIndex + 1}/${count}$`));
 }
 
 export async function loginAsMember(page: Page, rawToken = 'e2e-member-session-token'): Promise<void> {

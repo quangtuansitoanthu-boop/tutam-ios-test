@@ -36,7 +36,7 @@ async function storedCopyText(page: Page, block: number) {
 }
 
 async function storedCopyDraft(page: Page, chapter = 1) {
-  return page.evaluate(({ id, version, chapter }) => new Promise<{ block: number; texts: string[] }>((resolve, reject) => {
+  return page.evaluate(({ id, version, chapter }) => new Promise<CopyDraft>((resolve, reject) => {
     const request = indexedDB.open('tutam-scripture-copying-v1');
     request.onerror = () => reject(request.error);
     request.onsuccess = () => {
@@ -172,7 +172,7 @@ test('passage select keeps the requested value through input and change events',
   await expectStoredBlock(page, 1);
 });
 
-test('the fifteen reference entries browse complete sections without changing the active editor draft', async ({ page }) => {
+test('the fifteen reference entries open actual chapter drafts without changing their stored contents', async ({ page }) => {
   const requests: string[] = [];
   page.on('request', request => { if (new URL(request.url()).pathname === '/api/practice/copying') requests.push(request.method()); });
   await page.goto('/tu-tap/chep-kinh');
@@ -182,31 +182,56 @@ test('the fifteen reference entries browse complete sections without changing th
   await editor.pressSequentially(typed);
   await expect.poll(() => storedCopyText(page, 0)).toBe(typed);
   const before = await storedCopyDraft(page);
+  const runBefore = await storedCopyBookRun(page, 'guest');
   const reference = page.locator('.reference-counter');
   const source = page.locator('#copy-source-text');
   const toc = await openCopyReferenceToc(page);
   const entries = toc.getByRole('navigation', { name: 'Mục lục kinh mẫu', exact: true }).getByRole('button');
   await expect(entries).toHaveCount(15);
   await expect(entries.nth(1).locator('span')).toContainText(`2. ${book.chapters[0].title}`);
-  await chooseCopyReference(page, 1);
+  // The first chapter starts inside block 19; its fresh cursor is still in the opening.
+  await chooseCopyReference(page, 1, 0);
+  await expectStoredBlock(page, 19);
+  await expect(editor).toHaveText('');
+  expect(await storedCopyDraft(page)).toEqual({ ...before, block: 19 });
+  await expect(source).toContainText('TỊNH KHẨU NGHIỆP CHƠN NGÔN');
+  await selectPassage(page, 20);
   await expect(reference).toHaveText('Phẩm 2/15');
   await expect(source).toContainText('Còn Thánh nữ Bà La Môn đó, nay là Địa Tạng Bồ Tát vậy');
-  expect(await storedCopyDraft(page)).toEqual(before);
+  await expect(editor).toHaveText('');
+  expect(await storedCopyDraft(page)).toEqual({ ...before, block: 20 });
   const closingToc = await openCopyReferenceToc(page);
   await expect(closingToc.getByRole('navigation').getByRole('button').nth(14).locator('span'))
     .toHaveText('15. PHÁT NGUYỆN & HỒI HƯỚNG');
-  await chooseCopyReference(page, 14);
+  await chooseCopyReference(page, 14, 13);
+  await expectStoredBlock(page, 9, 13);
+  await expect(page.locator('.copy-chapter-location')).toHaveText(book.chapters[12].title);
+  await expect(editor).toHaveText('');
+  expect(await storedCopyDraft(page, 13)).toEqual({ ...runBefore.drafts[12], block: 9 });
+  // Move the real chapter-13 cursor beyond its shared closing cut to read the full closing.
+  await withPassageSelector(page, async select => { await select.selectOption('10'); });
+  await expectStoredBlock(page, 10, 13);
+  await expect(reference).toHaveText('Phẩm 15/15');
   await expect(source).toContainText('Liên Trì Hải Hội Phật');
   await page.getByRole('button', { name: 'Đoạn trước', exact: true }).click();
   await expect(reference).toHaveText('Phẩm 14/15');
+  await expectStoredBlock(page, 0, 13);
   await page.getByRole('button', { name: 'Đoạn sau', exact: true }).click();
-  await expect(reference).toHaveText('Phẩm 15/15');
-  expect(await storedCopyDraft(page)).toEqual(before);
-  await expect(editor).toHaveText(typed);
-  await expect(page.locator('.copy-chapter-location')).toHaveText(book.chapters[0].title);
+  await expect(reference).toHaveText('Phẩm 14/15');
+  await expectStoredBlock(page, 9, 13);
+  await expect(editor).toHaveText('');
+  expect(await storedCopyDraft(page)).toEqual({ ...before, block: 20 });
   await chooseCopyReference(page, 0);
+  await expectStoredBlock(page, 0);
+  await expect(page.locator('.copy-chapter-location')).toHaveText(book.chapters[0].title);
+  await expect(editor).toHaveText(typed);
   await expect(source).toContainText('TỊNH KHẨU NGHIỆP CHƠN NGÔN');
   expect(await storedCopyDraft(page)).toEqual(before);
+  const runAfter = await storedCopyBookRun(page, 'guest');
+  expect(runAfter.manifest).toEqual(runBefore.manifest);
+  expect(runAfter.archives).toEqual(runBefore.archives);
+  expect(runAfter.drafts.map(({ block, ...data }) => data))
+    .toEqual(runBefore.drafts.map(({ block, ...data }) => data));
   expect(requests).toEqual([]);
 });
 
@@ -237,6 +262,7 @@ for (const form of ['NFC', 'NFD'] as const) {
 declare global {
   interface Window {
     __copyingSpoken: SpeechSynthesisUtterance[];
+    __copyingBlockAck: { held: boolean; released: boolean; delayedWrites: number; release(): boolean };
   }
 }
 
@@ -264,9 +290,12 @@ test('English copying controls retain Vietnamese speech for the canonical sutra'
   await mockCopyingSpeech(page, 'en');
   await page.goto('/tu-tap/chep-kinh');
   await beginScriptureCopying(page);
-  await chooseCopyReference(page, 14);
+  await chooseCopyReference(page, 14, 13);
+  await expectStoredBlock(page, 9, 13);
+  await expect(page.locator('#copy-text')).toHaveText('');
+  await expect(page.locator('.copy-chapter-location')).toHaveText(book.chapters[12].title);
   await page.locator('.sample-speech').click();
-  await expect(page.locator('.reference-counter')).toHaveText('Chapter 1/15');
+  await expect(page.locator('.reference-counter')).toHaveText('Chapter 14/15');
   await expect.poll(() => page.evaluate(() => window.__copyingSpoken.filter(utterance => utterance.text).map(utterance => utterance.lang))).toEqual(['vi-VN']);
   await expect(page.locator('#copy-source-text')).toHaveAttribute('lang', 'vi');
   await page.locator('.sample-speech').click();
@@ -476,6 +505,74 @@ for (const width of [375, 1440]) test(`idle completion respects composition and 
   await beginScriptureCopying(page);
   await expectStoredBlock(page, 2);
   await expect(input).toHaveAttribute('data-empty', 'false');
+});
+
+test('auto-advance keeps the next reference word visible after a delayed local-write acknowledgement', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 760 });
+  await page.addInitScript(({ id, version }) => {
+    const completion = Object.getOwnPropertyDescriptor(IDBTransaction.prototype, 'oncomplete');
+    if (!completion?.get || !completion.set) throw new Error('IndexedDB completion fixture is unavailable');
+    const put = IDBObjectStore.prototype.put;
+    const marked = new WeakSet<IDBTransaction>();
+    let releaseCompletion: (() => void) | undefined;
+    const control = {
+      held: false, released: false, delayedWrites: 0,
+      release() {
+        if (!releaseCompletion) return false;
+        const release = releaseCompletion; releaseCompletion = undefined;
+        control.released = true; release(); return true;
+      },
+    };
+    window.__copyingBlockAck = control;
+    IDBObjectStore.prototype.put = function(this: IDBObjectStore, value: unknown, key?: IDBValidKey) {
+      const draft = value as { block?: number } | null;
+      if (control.delayedWrites === 0 && this.name === 'drafts' && this.transaction.mode === 'readwrite'
+        && key === `tt_copy_v1:guest:${id}:${version}:1` && draft?.block === 3) {
+        marked.add(this.transaction); control.delayedWrites++;
+      }
+      return key === undefined ? put.call(this, value) : put.call(this, value, key);
+    };
+    Object.defineProperty(IDBTransaction.prototype, 'oncomplete', {
+      ...completion,
+      set: function(this: IDBTransaction, listener: IDBTransaction['oncomplete']) {
+        const transaction = this;
+        completion.set!.call(transaction, listener === null ? null : function(event: Event) {
+          if (marked.has(transaction)) {
+            control.held = true;
+            releaseCompletion = () => listener!.call(transaction, event);
+          } else listener!.call(transaction, event);
+        });
+      },
+    });
+  }, { id: book.id, version: book.version });
+  await page.goto('/tu-tap/chep-kinh', { waitUntil: 'domcontentloaded' });
+  await beginScriptureCopying(page);
+  await selectPassage(page, 2);
+  const input = page.getByRole('textbox', { name: 'Tự gõ bản chép của bạn', exact: true });
+  const source = page.locator('#copy-source-text');
+  const activeWord = source.locator('.source-word--current');
+  // Real keys finish the block; the existing idle advance runs without another key.
+  await input.pressSequentially(normalizeCopyText(book.chapters[0].blocks[2]));
+  await expect.poll(() => page.evaluate(() => window.__copyingBlockAck.held)).toBe(true);
+  // The real transaction has committed. Only its acknowledgement to the workspace is held.
+  await expect.poll(() => storedCopyDraft(page).then(draft => draft.block)).toBe(3);
+  await expect(input).toHaveText('');
+  await expect(activeWord).toHaveCount(1);
+  await expect.poll(() => activeWord.innerText().then(text => text.trim().toLowerCase()))
+    .toBe(normalizeCopyText(book.chapters[0].blocks[3]).split(' ')[0]);
+  const followed = () => source.evaluate(panel => {
+    const word = panel.querySelector<HTMLElement>('.source-word--current');
+    const bounds = panel.getBoundingClientRect(), rect = word?.getBoundingClientRect();
+    return { scrolled: panel.scrollTop > 0, visible: Boolean(rect && rect.height > 0
+      && rect.top >= bounds.top && rect.bottom <= bounds.bottom) };
+  });
+  await expect.poll(followed).toEqual({ scrolled: true, visible: true });
+  expect(await page.evaluate(() => window.__copyingBlockAck.release())).toBe(true);
+  // Let the actual selectBlock/tick continuations and their animation frame finish.
+  await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  await expect.poll(followed).toEqual({ scrolled: true, visible: true });
+  expect(await page.evaluate(() => ({ released: window.__copyingBlockAck.released,
+    delayedWrites: window.__copyingBlockAck.delayedWrites }))).toEqual({ released: true, delayedWrites: 1 });
 });
 
 test('finishing a passage with Enter advances once and preserves the completed draft', async ({ page }) => {
@@ -738,6 +835,8 @@ test('speech follows the chapter heading inside a shared block and a manual refe
   expect(await storedCopyDraft(page)).toEqual(before);
 
   await chooseCopyReference(page, 0);
+  await expectStoredBlock(page, block);
+  await expect(page.locator('.copy-chapter-location')).toHaveText(book.chapters[0].title);
   await expect(speech).toHaveAttribute('aria-pressed', 'false');
   await expect(page.locator('#copy-source-text .source-word--reading')).toHaveCount(0);
   // A late callback from the canceled utterance must neither restart speech nor override the manual entry.

@@ -11,6 +11,39 @@ export interface CoinPalette {
   rim: string;
 }
 
+export interface QuanAmArtAssets {
+  tube?: HTMLImageElement;
+  coins?: HTMLImageElement;
+}
+
+export function loadQuanAmArtAssets(assets: QuanAmArtAssets, onReady: () => void): () => void {
+  let disposed = false;
+  const images = (['tube', 'coins'] as const).map(kind => {
+    const image = new Image();
+    let settled = false;
+    image.decoding = 'async';
+    const settle = (loaded: boolean) => {
+      if (disposed || settled) return;
+      settled = true;
+      image.onload = null;
+      image.onerror = null;
+      if (!loaded || image.naturalWidth !== 1024 || image.naturalHeight !== (kind === 'tube' ? 512 : 443)) return;
+      assets[kind] = image;
+      onReady();
+    };
+    image.onload = () => settle(true);
+    image.onerror = () => settle(false);
+    image.src = kind === 'tube'
+      ? '/images/icons/divination-casting-crystal-v2.webp'
+      : '/images/icons/divination-coins-crystal-v2.webp';
+    return image;
+  });
+  return () => {
+    disposed = true;
+    for (const image of images) { image.onload = null; image.onerror = null; }
+  };
+}
+
 export const ARTWORK_WIDTH = 350;
 export const ARTWORK_HEIGHT = 234;
 const pi = Math.PI;
@@ -24,7 +57,7 @@ const settleTime = 145;
 export const STICK_MOTION_MS = shakeTime + slideTime + fallTime + settleTime;
 export const COIN_MOTION_MS = 1080;
 
-export function createQuanAmPainter(pen: CanvasRenderingContext2D, palette: CoinPalette) {
+export function createQuanAmPainter(pen: CanvasRenderingContext2D, palette: CoinPalette, assets: QuanAmArtAssets = {}) {
   // Dùng arcTo để tương thích với WebView iOS chưa có Canvas roundRect.
   function roundedRect(x: number, y: number, width: number, height: number, radius: number): void {
     pen.moveTo(x + radius, y);
@@ -62,15 +95,21 @@ export function createQuanAmPainter(pen: CanvasRenderingContext2D, palette: Coin
     pen.translate(x, y);
     pen.rotate(angle);
     const wood = pen.createLinearGradient(-width / 2, 0, width / 2, 0);
-    wood.addColorStop(0, '#a67745');
-    wood.addColorStop(.18, '#ebc58a');
-    wood.addColorStop(.45, '#f7dea8');
-    wood.addColorStop(.85, '#d1a068');
-    wood.addColorStop(1, '#9a6538');
+    const crystal = Boolean(assets.tube);
+    wood.addColorStop(0, crystal ? palette.amber : '#a67745');
+    wood.addColorStop(.18, crystal ? palette.glint : '#ebc58a');
+    wood.addColorStop(.45, crystal ? palette.gold : '#f7dea8');
+    wood.addColorStop(.85, crystal ? palette.glint : '#d1a068');
+    wood.addColorStop(1, crystal ? palette.amber : '#9a6538');
     pen.beginPath();
     roundedRect(-width / 2, -length / 2, width, length, width * .23);
     pen.fillStyle = wood;
     pen.fill();
+    if (crystal) {
+      pen.lineWidth = .7;
+      pen.strokeStyle = palette.gold;
+      pen.stroke();
+    }
     pen.save();
     pen.clip();
     const red = pen.createLinearGradient(-width / 2, 0, width / 2, 0);
@@ -79,7 +118,7 @@ export function createQuanAmPainter(pen: CanvasRenderingContext2D, palette: Coin
     red.addColorStop(1, '#782a21');
     pen.fillStyle = red;
     pen.fillRect(-width / 2, -length / 2, width, 10);
-    pen.strokeStyle = 'rgba(121,69,24,.25)';
+    pen.strokeStyle = crystal ? palette.glint : 'rgba(121,69,24,.25)';
     pen.lineWidth = .6;
     for (const dx of [-2.8, .5, 2.2]) {
       pen.beginPath();
@@ -91,10 +130,10 @@ export function createQuanAmPainter(pen: CanvasRenderingContext2D, palette: Coin
     if (number !== undefined) {
       pen.translate(0, -length / 2 + 22);
       pen.rotate(-pi / 2);
-      pen.font = '700 10px system-ui, sans-serif';
+      pen.font = crystal ? '800 11px system-ui, sans-serif' : '700 10px system-ui, sans-serif';
       pen.textAlign = 'center';
       pen.textBaseline = 'middle';
-      pen.fillStyle = '#452917';
+      pen.fillStyle = crystal ? palette.rim : '#452917';
       pen.fillText(String(number), 0, 0);
     }
     pen.restore();
@@ -190,20 +229,28 @@ export function createQuanAmPainter(pen: CanvasRenderingContext2D, palette: Coin
     pen.save();
     pen.translate(top, base + lift);
     pen.rotate(lean);
-    oval(0, -55, 42, 12.5, '#c49155');
-    oval(0, -55, 38.5, 8.8, '#44291b');
-    const cluster = [[-29,-49,-.18,98,8],[-22,-57,-.12,104,9],[-14,-48,-.07,106,8],
-      [-8,-56,-.08,115,9],[2,-52,.035,104,9],[8,-54,.11,109,8],
-      [23,-44,.15,97,7],[29,-46,.17,90,8]];
-    for (const [i, chip] of cluster.entries()) {
-      const [x, y, angle, length, width] = chip;
-      const bob = ms < shakeTime ? Math.sin(ms * .024 + i * .73) * Math.sin(pi * ms / shakeTime) * 3.5 : 0;
-      stick(x, y + bob, angle, length, width);
+    if (assets.tube) {
+      if (!leaving) {
+        stick(xInside, blend(-45, endInside, ease(slide)), 0, stickLength, 9.5, slide > .12 ? number ?? undefined : undefined);
+      }
+      // The approved left frame includes its crystal cylinder and background sticks.
+      pen.drawImage(assets.tube, 0, 0, 512, 512, -112, -148, 224, 224);
+    } else {
+      oval(0, -55, 42, 12.5, '#c49155');
+      oval(0, -55, 38.5, 8.8, '#44291b');
+      const cluster = [[-29,-49,-.18,98,8],[-22,-57,-.12,104,9],[-14,-48,-.07,106,8],
+        [-8,-56,-.08,115,9],[2,-52,.035,104,9],[8,-54,.11,109,8],
+        [23,-44,.15,97,7],[29,-46,.17,90,8]];
+      for (const [i, chip] of cluster.entries()) {
+        const [x, y, angle, length, width] = chip;
+        const bob = ms < shakeTime ? Math.sin(ms * .024 + i * .73) * Math.sin(pi * ms / shakeTime) * 3.5 : 0;
+        stick(x, y + bob, angle, length, width);
+      }
+      if (!leaving) {
+        stick(xInside, blend(-45, endInside, ease(slide)), 0, stickLength, 9.5, slide > .12 ? number ?? undefined : undefined);
+      }
+      bambooBody();
     }
-    if (!leaving) {
-      stick(xInside, blend(-45, endInside, ease(slide)), 0, stickLength, 9.5, slide > .12 ? number ?? undefined : undefined);
-    }
-    bambooBody();
     pen.restore();
 
     if (leaving) {
@@ -263,6 +310,16 @@ export function createQuanAmPainter(pen: CanvasRenderingContext2D, palette: Coin
   }
 
   function coin(x: number, y: number, turn: number, scaleY: number, isBack: boolean): void {
+    if (assets.coins) {
+      pen.save();
+      pen.translate(x, y);
+      pen.scale(1, scaleY);
+      pen.rotate(turn);
+      // Keep each face's aspect ratio and transparent square hole under the original flip transform.
+      pen.drawImage(assets.coins, isBack ? 512 : 0, 0, 512, 443, isBack ? -51 : -59, -48.5, 112, 443 * 112 / 512);
+      pen.restore();
+      return;
+    }
     pen.save();
     pen.translate(x, y + 3);
     pen.scale(1, scaleY);

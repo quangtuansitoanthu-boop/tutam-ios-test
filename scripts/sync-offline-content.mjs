@@ -15,6 +15,7 @@ export async function syncOfflineContent({ root = process.cwd(), fetcher = fetch
   const snapshot = randomUUID();
   const read = (file, fallback) => fs.existsSync(path.join(root, file))
     ? JSON.parse(fs.readFileSync(path.join(root, file), 'utf8')) : fallback;
+  const coverFallbacks = read('src/lib/data/book-cover-overrides.json', {});
   let requests = 0;
   let payloadBytes = 0;
   const unavailableOrigins = new Set();
@@ -191,6 +192,9 @@ export async function syncOfflineContent({ root = process.cwd(), fetcher = fetch
   for (const [rows, field] of bookScriptureOnly ? [[articles, 'anh_url']] : [[articles, 'anh_url'], [talks, 'anh_dai_dien']]) {
     for (const row of rows.values()) {
       if (bookScriptureOnly && !selectedIds.has(row.id)) continue;
+      if (field === 'anh_url' && !row[field] && typeof coverFallbacks[row.id] === 'string') {
+        row[field] = coverFallbacks[row.id];
+      }
       if (!row[field]) continue;
       if (field === 'anh_dai_dien') {
         const cover = bundledTalkCover(row.id, row[field]);

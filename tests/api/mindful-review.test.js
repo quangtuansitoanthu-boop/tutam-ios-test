@@ -1,4 +1,4 @@
-import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { applyD1Migrations, env } from 'cloudflare:test';
 import application from '../../migrations/0001-application-schema.sql?raw';
 import auth from '../../migrations/0002-auth-and-session-schema.sql?raw';
@@ -15,6 +15,7 @@ import { createMindfulCommunityService } from '../../src/lib/server/services/min
 import { createMindfulCommunityRepository } from '../../src/lib/server/repositories/mindful-community-repository.ts';
 import { createMindfulModerationService } from '../../src/lib/server/services/mindful-moderation.ts';
 import { createMindfulModerationRepository } from '../../src/lib/server/repositories/mindful-moderation-repository.ts';
+import { getAdminNotifications } from '../../src/lib/server/services/admin-notifications.ts';
 
 const NOW = '2026-11-21T10:00:00.000Z';
 const DUE = '2026-11-23T10:00:00.000Z';
@@ -38,6 +39,27 @@ const draft = (id = 'one', kind = 'repentance', content = 'Tôi thành tâm nh�
 const reaction = { templateId: 'tam-bao', nickname: 'Thiện Tâm' };
 
 describe('mindful 48 hour review on actual D1', () => {
+  it.each(['repentance', 'good_deed'])('shows a new %s submission in the admin bell and removes its notice after approval', async kind => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(NOW));
+    try {
+      const { post } = await service().create(draft('admin-notice', kind));
+      expect(post).toMatchObject({ status: 'hidden', reviewState: 'pending' });
+      const inbox = await getAdminNotifications(context('admin'));
+      expect(inbox.notifications.filter(item => item.type === 'pending_mindful')).toEqual([
+        expect.objectContaining({ id: `mindful-pending-${post.id}`, title: 'Bài quán chiếu chờ duyệt',
+          link: '/admin/community?moderation=mindful', level: 'warning' }),
+      ]);
+      expect((await admin().list('pending')).items.map(item => item.id)).toContain(post.id);
+      expect((await service('viewer').list(kind, false, null)).items).toEqual([]);
+      expect((await getAdminNotifications(context('viewer'))).notifications).toEqual([]);
+      await admin().decide(post.id, { action: 'approve', revision: 1 });
+      expect((await getAdminNotifications(context('admin'))).notifications.some(item => item.id === `mindful-pending-${post.id}`)).toBe(false);
+      expect((await service('viewer').list(kind, false, null)).items).toEqual([
+        expect.objectContaining({ id: post.id, status: 'published' }),
+      ]);
+    } finally { vi.useRealTimers(); }
+  });
   it.each(['repentance', 'good_deed'])('holds %s until exactly 48 hours, including all public reads and reactions', async kind => {
     const { post } = await service().create(draft('one', kind));
     expect(post).toMatchObject({ status: 'hidden', reviewState: 'pending', reviewDueAt: DUE, reviewRevision: 1, publishedAt: null });

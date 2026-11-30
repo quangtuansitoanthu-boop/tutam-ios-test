@@ -1,10 +1,63 @@
 import { describe, expect, it } from 'vitest';
 import {
+  advanceGhostWord,
   canonicalizeGhostPrefix,
   nextGhostTraceText,
   reconcileGhostInput,
   reconcileGhostTyping,
 } from '../../../src/lib/domain/practice/copying-ghost-format';
+
+describe('live Ghost word completion without manual separators', () => {
+  it('formats every completed word and advances the exact source separators immediately', () => {
+    const canonical = 'TỊNH KHẨU NGHIỆP CHƠN NGÔN\nTu rị tu rị, ma ha.';
+    const checkpoints = [
+      ['tinh', 'TỊNH '], ['khau', 'TỊNH KHẨU '], ['nghiep', 'TỊNH KHẨU NGHIỆP '],
+      ['chon', 'TỊNH KHẨU NGHIỆP CHƠN '], ['ngon', 'TỊNH KHẨU NGHIỆP CHƠN NGÔN\n'],
+      ['tu', 'TỊNH KHẨU NGHIỆP CHƠN NGÔN\nTu '], ['ri', 'TỊNH KHẨU NGHIỆP CHƠN NGÔN\nTu rị '],
+      ['tu', 'TỊNH KHẨU NGHIỆP CHƠN NGÔN\nTu rị tu '], ['ri', 'TỊNH KHẨU NGHIỆP CHƠN NGÔN\nTu rị tu rị, '],
+      ['ma', 'TỊNH KHẨU NGHIỆP CHƠN NGÔN\nTu rị tu rị, ma '], ['ha', canonical],
+    ];
+    let text = '';
+    let state: Parameters<typeof reconcileGhostTyping>[3];
+    for (const [word, expected] of checkpoints) {
+      for (const key of word) {
+        const result = reconcileGhostTyping(canonical, text, { incoming: key, autoAdvance: true }, state);
+        expect(result.mismatch, `${key} after ${text}`).toBe(false);
+        text = result.text; state = result.state;
+      }
+      expect(text).toBe(expected);
+    }
+  });
+
+  it.each(['tinhjkhaaurnghieepj', 'tinh5kha6u3nghie6p5'])('keeps late Telex/VNI marks after automatic boundaries (%s)', keys => {
+    const canonical = 'TỊNH KHẨU NGHIỆP\nNam mô.';
+    let text = '';
+    let state: Parameters<typeof reconcileGhostTyping>[3];
+    for (const key of keys) {
+      const result = reconcileGhostTyping(canonical, text, { incoming: key, autoAdvance: true }, state);
+      expect(result.mismatch, `${key} after ${text}`).toBe(false);
+      text = result.text; state = result.state;
+    }
+    expect(text).toBe('TỊNH KHẨU NGHIỆP\n');
+  });
+
+  it.each(['NFC', 'NFD'] as const)('accepts committed %s words and advances punctuation/newline without copying the next word', normalization => {
+    const canonical = 'Nam Phật.\nTâm an.';
+    const result = reconcileGhostTyping(canonical, 'Nam ', { incoming: 'phật'.normalize(normalization), autoAdvance: true });
+    expect(result.text).toBe('Nam Phật.\n');
+    expect(result.mismatch).toBe(false);
+    expect(reconcileGhostTyping(canonical, result.text, { incoming: 'j', autoAdvance: true }, result.state).mismatch).toBe(true);
+  });
+
+  it('does not advance an unfinished or mismatched word, or rewrite a restored prefix', () => {
+    const canonical = 'TỊNH KHẨU NGHIỆP';
+    expect(reconcileGhostTyping(canonical, '', { incoming: 'tin', autoAdvance: true }).text).toBe('TỊN');
+    expect(reconcileGhostTyping(canonical, '', { incoming: 'xyz', autoAdvance: true }).text).toBe('');
+    expect(canonicalizeGhostPrefix(canonical, 'tinh')).toEqual({ text: 'TỊNH', matched: true });
+    expect(advanceGhostWord(canonical, 'tinh')).toBe('tinh');
+    expect(advanceGhostWord(canonical, 'TỊN')).toBe('TỊN');
+  });
+});
 
 describe('raw Vietnamese tracing keys without native composition', () => {
   it.each([

@@ -136,10 +136,15 @@ test('lands the numbered stick before xin keo and settles the drawn coins on the
     const pen = canvas.getContext('2d')!;
     const density = canvas.width / 350;
     const alpha = (x: number) => pen.getImageData(Math.round(x * density), Math.round(144 * density), 1, 1).data[3];
-    return { holes: [alpha(102), alpha(248)], faces: [alpha(84), alpha(230)] };
+    const body = (x: number) => {
+      const pixels=pen.getImageData(Math.round(x*density)-1,Math.round(144*density)-1,3,3).data;
+      return Array.from({length:9},(_,index)=>pixels[index*4+3]);
+    };
+    return { holes: [alpha(102), alpha(248)], faces: [body(74), body(220)] };
   });
   expect(idleCoins.holes).toEqual([0, 0]);
-  expect(idleCoins.faces.every((alpha) => alpha === 255)).toBe(true);
+  // Approved crystal is slightly translucent; retain a dense visible body around each clear hole.
+  expect(idleCoins.faces.flat().every((alpha) => alpha >= 240)).toBe(true);
   await page.evaluate(() => { Math.random = () => 0.89; });
   await first.click();
   await expect(faces).toBeHidden();

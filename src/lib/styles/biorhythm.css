@@ -73,9 +73,11 @@
   min-width: var(--touch-target-size);
   min-height: var(--touch-target-size);
   color: var(--brown-dark);
-  background: var(--card);
-  border: 1px solid var(--border);
+  background: linear-gradient(155deg, var(--glass-button-edge), transparent 48%), var(--bg2);
+  border: 1px solid color-mix(in srgb, var(--glass-button-edge) 55%, var(--border));
   border-radius: var(--radius-pill);
+  box-shadow: var(--glass-button-shadow);
+  transition: box-shadow var(--motion-press) var(--ease-standard), transform var(--motion-press) var(--ease-standard), border-color var(--motion-press) var(--ease-standard);
 }
 
 .bio-icon-button {
@@ -89,17 +91,15 @@
   font-weight: 600;
 }
 
-.bio-guide-button:hover, .bio-chip:hover {
-  background: var(--gold-light);
-}
-
 .bio-profile {
   display: grid;
   gap: calc(var(--space-page) * .5);
   padding: calc(var(--space-page) * .7);
-  border: 1px solid color-mix(in srgb, var(--gold) 40%, var(--border));
+  border: 1px solid color-mix(in srgb, var(--glass-button-edge) 55%, var(--border));
   border-radius: var(--radius-card);
-  background: var(--gold-light);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--glass-button-edge) 40%, transparent), transparent 60%),
+    linear-gradient(145deg, color-mix(in srgb, var(--bio-tint) 45%, var(--card)), var(--card));
+  box-shadow: inset 0 1px 0 var(--glass-button-edge), var(--shadow-md);
 }
 
 .bio-profile-inputs {
@@ -129,6 +129,7 @@
   color: var(--text);
   font-family: var(--font-app);
   font-size: var(--font-size-input);
+  box-shadow: var(--glass-button-pressed-shadow);
 }
 
 .bio-date-field {
@@ -140,6 +141,7 @@
   border-radius: var(--radius-control);
   background: var(--bg);
   overflow: hidden;
+  box-shadow: var(--glass-button-pressed-shadow);
 }
 
 .bio-date-field:focus-within {
@@ -156,6 +158,7 @@
   border-radius: 0;
   background: transparent;
   outline: none;
+  box-shadow: none;
 }
 
 .bio-date-field input[type='text']:focus,
@@ -218,14 +221,52 @@
   background: var(--card);
   border: 1px solid var(--border2);
   border-radius: var(--radius-control);
+  box-shadow: inset 0 1px 0 var(--glass-button-edge);
 }
 
 .bio-age-badge {
   padding: calc(var(--space-page) * .15) calc(var(--space-page) * .5);
-  background: linear-gradient(135deg,var(--gold2),var(--gold));
+  background: linear-gradient(155deg, var(--glass-button-edge), transparent 48%), linear-gradient(135deg,var(--gold2),var(--gold));
   color: var(--on-gold);
   border-radius: var(--radius-pill);
   white-space: nowrap;
+  box-shadow: var(--glass-button-shadow);
+}
+
+.bio-greeting {
+  display: grid;
+  align-items: initial;
+  gap: calc(var(--space-page) * .5);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.bio-greeting-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: calc(var(--space-page) * .4);
+}
+
+.bio-greeting p {
+  color: var(--text2);
+  font-size: var(--font-size-card-title);
+  line-height: 1.5;
+}
+
+.bio-greeting .bio-greeting-title,
+.bio-greeting .bio-greeting-age {
+  color: var(--text);
+}
+
+.bio-greeting-reminder {
+  text-align: justify;
+  text-align-last: left;
+}
+
+.bio-greeting .bio-age-badge {
+  flex-shrink: 0;
+  font-size: var(--font-size-card-title);
 }
 
 .bio-note {
@@ -243,11 +284,12 @@
   display: grid;
   gap: calc(var(--space-page) * .7);
   padding: calc(var(--space-page) * .8);
-  border: 1px solid var(--glass-button-edge);
+  border: 1px solid color-mix(in srgb, var(--glass-button-edge) 55%, var(--border));
   border-radius: var(--radius-feature);
-  background: linear-gradient(145deg,var(--bio-tint),color-mix(in srgb,var(--card) 72%,var(--bio-tint)));
+  background: linear-gradient(145deg, color-mix(in srgb, var(--glass-button-edge) 40%, transparent), transparent 60%),
+    linear-gradient(145deg,var(--bio-tint),color-mix(in srgb,var(--card) 72%,var(--bio-tint)));
   color: var(--bio-ink);
-  box-shadow: var(--shadow-md);
+  box-shadow: inset 0 1px 0 var(--glass-button-edge), var(--shadow-md);
 }
 
 .bio-hero-top {
@@ -264,7 +306,7 @@
   padding: calc(var(--space-page) * .3);
   background: conic-gradient(var(--gold) var(--bio-score),var(--card) 0);
   border-radius: 50%;
-  box-shadow: var(--shadow-sm);
+  box-shadow: inset 0 1px 0 var(--glass-button-edge), var(--shadow-sm);
 }
 
 .bio-harmony > div {
@@ -310,9 +352,10 @@
   display: grid;
   gap: calc(var(--space-page) * .2);
   padding: calc(var(--space-page) * .45);
-  background: color-mix(in srgb,var(--card) 68%,transparent);
-  border: 1px solid var(--glass-button-edge);
+  background: linear-gradient(155deg, var(--glass-button-edge), transparent 48%), color-mix(in srgb, var(--card) 88%, var(--bio-tint));
+  border: 1px solid color-mix(in srgb, var(--glass-button-edge) 55%, var(--border));
   border-radius: var(--radius-control);
+  box-shadow: inset 0 1px 0 var(--glass-button-edge), var(--shadow-sm);
 }
 
 .bio-composites span {
@@ -330,19 +373,23 @@
   align-items: center;
   gap: calc(var(--space-page) * .3);
   padding: calc(var(--space-page) * .2);
-  border: 1px solid var(--glass-button-edge);
+  border: 1px solid color-mix(in srgb, var(--glass-button-edge) 55%, var(--border));
   border-radius: var(--radius-pill);
-  background: color-mix(in srgb,var(--card) 75%,transparent);
+  background: color-mix(in srgb, var(--card) 90%, var(--bio-tint));
+  box-shadow: var(--glass-button-shadow);
 }
 
 .bio-day-stepper button {
   min-width: var(--touch-target-size);
   min-height: var(--touch-target-size);
   padding: calc(var(--space-page) * .2);
-  border: 0;
+  border: 1px solid var(--glass-button-edge);
   border-radius: var(--radius-pill);
-  background: transparent;
+  background: linear-gradient(155deg, var(--glass-button-edge), transparent 48%), var(--card);
   color: inherit;
+  align-self: stretch;
+  box-shadow: var(--glass-button-shadow);
+  transition: box-shadow var(--motion-press) var(--ease-standard), transform var(--motion-press) var(--ease-standard);
 }
 
 .bio-day-stepper .bio-day-center {
@@ -380,10 +427,11 @@
   gap: calc(var(--space-page) * .5);
   min-width: 0;
   padding: calc(var(--space-page) * .8);
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--glass-button-edge) 55%, var(--border));
   border-radius: var(--radius-card);
-  background: var(--card);
-  box-shadow: var(--shadow-sm);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--glass-button-edge) 40%, transparent), transparent 60%),
+    linear-gradient(145deg, color-mix(in srgb, var(--bio-tint) 18%, var(--card)), var(--card));
+  box-shadow: inset 0 1px 0 var(--glass-button-edge), var(--shadow-md);
 }
 
 .bio-metric {
@@ -430,6 +478,7 @@
   background: var(--bg3);
   position: relative;
   overflow: hidden;
+  box-shadow: var(--glass-button-pressed-shadow);
 }
 
 .bio-track > span {
@@ -555,7 +604,8 @@
   padding: calc(var(--space-page) * .6);
   border: 1px solid var(--border2);
   border-radius: var(--radius-control);
-  background: var(--bg2);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--bio-tint) 12%, var(--bg2)), var(--bg2));
+  box-shadow: inset 0 1px 0 var(--glass-button-edge);
 }
 
 .bio-advice-grid h3 {
@@ -602,14 +652,17 @@
   margin: auto;
   padding: var(--space-page);
   overflow-y: auto;
-  border: 1px solid var(--border);
+  border: 1px solid var(--dialog-surface-border, var(--border));
   border-radius: var(--radius-feature);
-  background: var(--card);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--glass-button-edge) 40%, transparent), transparent 60%),
+    var(--dialog-surface-background, var(--card));
   color: var(--text);
   font-family: var(--font-app);
   font-size: var(--font-size-card-title);
   line-height: 1.7;
-  box-shadow: var(--shadow-xl);
+  box-shadow: var(--dialog-surface-shadow, var(--shadow-xl)), inset 0 1px 0 var(--glass-button-edge), inset 1px 0 0 var(--glass-button-edge);
+  -webkit-backdrop-filter: var(--dialog-surface-filter, none);
+  backdrop-filter: var(--dialog-surface-filter, none);
 }
 
 .bio-guide-dialog::backdrop {
@@ -634,6 +687,29 @@
 
 .bio-guide-dialog li + li {
   margin-top: calc(var(--space-page) * .5);
+}
+
+.bio-icon-button:active:not(:disabled),
+.bio-guide-button:active:not(:disabled),
+.bio-chip:active:not(:disabled),
+.bio-day-stepper button:active:not(:disabled) {
+  transform: translateY(calc(var(--notice-gap) / 8));
+  box-shadow: var(--glass-button-pressed-shadow);
+}
+
+.bio-chip[aria-pressed='true'] {
+  border-color: var(--gold);
+  background: linear-gradient(155deg, var(--glass-button-edge), transparent 48%), var(--gold-light);
+  box-shadow: var(--glass-button-pressed-shadow);
+}
+
+@media (hover: hover) {
+  .bio-icon-button:hover:not(:disabled),
+  .bio-guide-button:hover:not(:disabled),
+  .bio-chip:hover:not(:disabled),
+  .bio-day-stepper button:hover:not(:disabled) {
+    border-color: var(--gold);
+  }
 }
 
 @media (max-width:768px) {
@@ -661,8 +737,41 @@
 }
 
 @media (prefers-reduced-motion:reduce) {
-  .bio-track > span {
+  .bio-track > span,
+  .bio-page button,
+  .bio-guide-dialog button {
     transition: none;
+  }
+  .bio-page button:active:not(:disabled),
+  .bio-guide-dialog button:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .bio-profile,
+  .bio-panel,
+  .bio-hero,
+  .bio-composites > div,
+  .bio-day-stepper,
+  .bio-guide-dialog {
+    background: var(--card);
+  }
+  .bio-hero {
+    color: var(--text);
+  }
+  .bio-icon-button,
+  .bio-guide-button,
+  .bio-chip,
+  .bio-day-stepper button {
+    background: var(--bg2);
+  }
+  .bio-chip[aria-pressed='true'] {
+    background: var(--gold-light);
+  }
+  .bio-guide-dialog {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 

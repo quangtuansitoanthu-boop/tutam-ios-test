@@ -12,23 +12,25 @@
   height: var(--touch-target-size);
   min-width: var(--touch-target-size);
   min-height: var(--touch-target-size);
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--glass-button-edge) 55%, var(--border));
   border-radius: var(--radius-pill);
-  background: var(--card);
+  background: linear-gradient(155deg, var(--glass-button-edge), transparent 48%), var(--bg2);
   color: var(--text);
   font: inherit;
   font-size: var(--font-size-section-title);
   box-shadow: var(--glass-button-shadow);
   cursor: pointer;
+  transition: box-shadow var(--motion-press) var(--ease-standard), transform var(--motion-press) var(--ease-standard), border-color var(--motion-press) var(--ease-standard);
 }
 
 .dream-page .dream-verse-banner {
   padding: var(--notice-padding);
   border-radius: var(--radius-card);
-  background: linear-gradient(145deg, var(--dream-tint), var(--card));
-  border: 1px solid var(--border2);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--glass-button-edge) 40%, transparent), transparent 60%),
+    linear-gradient(145deg, color-mix(in srgb, var(--dream-tint) 38%, var(--card)), var(--card));
+  border: 1px solid color-mix(in srgb, var(--glass-button-edge) 55%, var(--border));
   text-align: center;
-  box-shadow: var(--shadow-sm);
+  box-shadow: inset 0 1px 0 var(--glass-button-edge), var(--shadow-md);
 }
 
 .dream-page .dream-verse-banner p {
@@ -59,14 +61,15 @@
   gap: var(--notice-gap);
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  background: var(--card);
+  background: var(--bg2);
   padding: calc(var(--notice-gap) / 2) var(--notice-padding);
   transition: border-color var(--motion-press) var(--ease-standard), box-shadow var(--motion-press) var(--ease-standard);
+  box-shadow: var(--glass-button-pressed-shadow);
 }
 
 .dream-page .dream-search-wrap:focus-within {
   border-color: var(--gold);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 28%, transparent);
+  box-shadow: var(--glass-button-pressed-shadow), 0 0 0 2px color-mix(in srgb, var(--gold) 28%, transparent);
 }
 
 .dream-page .dream-search-wrap > span {
@@ -115,8 +118,8 @@
   padding: calc(var(--notice-gap) * .75) calc(var(--notice-gap) * 1.25);
   min-height: var(--touch-target-size);
   border-radius: var(--radius-control);
-  border: 1px solid var(--border);
-  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--glass-button-edge) 55%, var(--border));
+  background: linear-gradient(155deg, var(--glass-button-edge), transparent 48%), var(--bg2);
   color: var(--text);
   cursor: pointer;
   text-align: left;
@@ -125,22 +128,26 @@
   grid-template-columns: auto minmax(0, 1fr);
   gap: var(--notice-gap);
   align-items: center;
+  box-shadow: var(--glass-button-shadow);
+  transition: box-shadow var(--motion-press) var(--ease-standard), transform var(--motion-press) var(--ease-standard), border-color var(--motion-press) var(--ease-standard);
 }
 
 .dream-page .dream-topic-card[aria-pressed='true'] {
   border-color: var(--gold);
-  background: var(--gold-light);
+  background: linear-gradient(155deg, var(--glass-button-edge), transparent 48%), color-mix(in srgb, var(--dream-tint) 38%, var(--card));
+  box-shadow: var(--glass-button-pressed-shadow);
 }
 
 .dream-page .dream-topic-icon {
   width: calc(var(--touch-target-size) * .64);
   height: calc(var(--touch-target-size) * .64);
   border-radius: var(--radius-sm);
-  background: var(--bg2);
+  background: linear-gradient(145deg, var(--dream-tint), var(--bg2));
   display: grid;
   place-items: center;
   color: var(--brown);
   font-size: var(--font-size-card-title);
+  box-shadow: inset 0 1px 0 var(--glass-button-edge), var(--shadow-sm);
 }
 
 .dream-page .dream-topic-card strong {
@@ -192,18 +199,21 @@
   justify-content: space-between;
   gap: var(--notice-gap);
   padding: var(--notice-padding);
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--glass-button-edge) 55%, var(--border));
   border-radius: var(--radius-control);
-  background: var(--card);
+  background: linear-gradient(155deg, var(--glass-button-edge), transparent 48%), color-mix(in srgb, var(--dream-tint) 12%, var(--card));
   color: var(--text);
   font: inherit;
   text-align: left;
   cursor: pointer;
+  box-shadow: var(--glass-button-shadow);
+  transition: box-shadow var(--motion-press) var(--ease-standard), transform var(--motion-press) var(--ease-standard), border-color var(--motion-press) var(--ease-standard);
 }
 
 .dream-page .dream-row-btn[aria-pressed='true'] {
   border-color: var(--gold);
-  background: var(--gold-light);
+  background: linear-gradient(155deg, var(--glass-button-edge), transparent 48%), color-mix(in srgb, var(--dream-tint) 38%, var(--card));
+  box-shadow: var(--glass-button-pressed-shadow);
 }
 
 .dream-page .dream-row-main {
@@ -232,6 +242,7 @@
   color: var(--text);
   font-size: var(--font-size-meta);
   font-weight: 700;
+  box-shadow: inset 0 1px 0 var(--glass-button-edge);
 }
 
 .dream-page .dream-article {
@@ -240,6 +251,10 @@
   padding: var(--notice-padding);
   min-width: 0;
   overflow-wrap: anywhere;
+  border-color: color-mix(in srgb, var(--glass-button-edge) 55%, var(--border));
+  background: linear-gradient(145deg, color-mix(in srgb, var(--glass-button-edge) 40%, transparent), transparent 60%),
+    linear-gradient(145deg, color-mix(in srgb, var(--dream-tint) 12%, var(--card)), var(--card));
+  box-shadow: inset 0 1px 0 var(--glass-button-edge), var(--shadow-md);
 }
 
 .dream-page .dream-sheet-hero {
@@ -249,8 +264,10 @@
   gap: var(--notice-gap);
   padding: var(--notice-padding);
   border-radius: var(--radius-card);
-  background: var(--gold-light);
-  border: 1px solid var(--border2);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--glass-button-edge) 40%, transparent), transparent 60%),
+    linear-gradient(145deg, color-mix(in srgb, var(--dream-tint) 38%, var(--card)), var(--card));
+  border: 1px solid color-mix(in srgb, var(--glass-button-edge) 55%, var(--border));
+  box-shadow: inset 0 1px 0 var(--glass-button-edge), var(--shadow-sm);
 }
 
 .dream-page .dream-sheet-title {
@@ -349,6 +366,7 @@
   background: var(--bg2);
   border: 1px solid var(--border2);
   border-radius: var(--radius-control);
+  box-shadow: inset 0 1px 0 var(--glass-button-edge);
 }
 
 .dream-page .dream-scenario-item h5 {
@@ -413,10 +431,14 @@
   color: var(--text);
   font: inherit;
   font-size: var(--font-size-input);
+  box-shadow: var(--glass-button-pressed-shadow);
 }
 
 .dream-page .dream-empty {
   padding: var(--notice-padding);
+  border-color: color-mix(in srgb, var(--glass-button-edge) 55%, var(--border));
+  background: linear-gradient(145deg, color-mix(in srgb, var(--dream-tint) 38%, var(--card)), var(--card));
+  box-shadow: inset 0 1px 0 var(--glass-button-edge), var(--shadow-md);
 }
 
 .dream-page .dream-empty p {
@@ -427,9 +449,11 @@
 
 .dream-page .dream-history {
   border-radius: var(--radius-card);
-  border: 1px solid var(--border);
-  background: var(--card);
+  border: 1px solid color-mix(in srgb, var(--glass-button-edge) 55%, var(--border));
+  background: linear-gradient(145deg, color-mix(in srgb, var(--glass-button-edge) 40%, transparent), transparent 60%),
+    linear-gradient(145deg, color-mix(in srgb, var(--dream-tint) 12%, var(--card)), var(--card));
   overflow: hidden;
+  box-shadow: inset 0 1px 0 var(--glass-button-edge), var(--shadow-md);
 }
 
 .dream-page .dream-history summary {
@@ -480,10 +504,12 @@
   padding: var(--notice-padding);
   border-radius: var(--radius-control);
   border: 1px solid var(--border2);
-  background: var(--bg2);
+  background: linear-gradient(155deg, var(--glass-button-edge), transparent 48%), var(--bg2);
   color: var(--text);
   font: inherit;
   cursor: pointer;
+  box-shadow: var(--glass-button-shadow);
+  transition: box-shadow var(--motion-press) var(--ease-standard), transform var(--motion-press) var(--ease-standard), border-color var(--motion-press) var(--ease-standard);
 }
 
 .dream-page .dream-history-open time {
@@ -503,10 +529,12 @@
   min-height: var(--touch-target-size);
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
-  background: var(--card);
+  background: linear-gradient(155deg, var(--glass-button-edge), transparent 48%), var(--card);
   color: var(--danger-text);
   font: inherit;
   cursor: pointer;
+  box-shadow: var(--glass-button-shadow);
+  transition: box-shadow var(--motion-press) var(--ease-standard), transform var(--motion-press) var(--ease-standard), border-color var(--motion-press) var(--ease-standard);
 }
 
 .dream-guide-dialog {
@@ -517,11 +545,14 @@
   max-height: min(var(--practice-dialog-height), calc(100dvh - var(--space-page) * 2 - var(--app-safe-top, env(safe-area-inset-top, 0px)) - env(safe-area-inset-bottom, 0px)));
   margin: auto;
   padding: 0;
-  border: 1px solid var(--border);
+  border: 1px solid var(--dialog-surface-border, var(--border));
   border-radius: var(--radius-feature);
-  background: var(--card);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--glass-button-edge) 40%, transparent), transparent 60%),
+    var(--dialog-surface-background, var(--card));
   color: var(--text);
-  box-shadow: var(--shadow-xl);
+  box-shadow: var(--dialog-surface-shadow, var(--shadow-xl)), inset 0 1px 0 var(--glass-button-edge), inset 1px 0 0 var(--glass-button-edge);
+  -webkit-backdrop-filter: var(--dialog-surface-filter, none);
+  backdrop-filter: var(--dialog-surface-filter, none);
 }
 
 .dream-guide-dialog::backdrop {
@@ -534,7 +565,7 @@
   justify-content: space-between;
   gap: var(--notice-gap);
   padding: var(--notice-padding);
-  background: var(--bg2);
+  background: color-mix(in srgb, var(--card) 94%, var(--dream-tint));
 }
 
 .dream-guide-dialog h2 {
@@ -561,7 +592,7 @@
   display: flex;
   justify-content: flex-end;
   padding: var(--notice-padding);
-  background: var(--bg2);
+  background: color-mix(in srgb, var(--card) 94%, var(--dream-tint));
 }
 
 @media (max-width: 767px) {
@@ -574,8 +605,66 @@
 }
 
 @media (hover: hover) {
-  .dream-page .dream-row-btn:hover, .dream-page .dream-topic-card:hover {
+  .dream-page .dream-row-btn:hover:not(:disabled),
+  .dream-page .dream-topic-card:hover:not(:disabled),
+  .dream-page .dream-history-open:hover:not(:disabled),
+  .dream-page .dream-history-delete:hover:not(:disabled),
+  .dream-circle-button:hover:not(:disabled) {
     border-color: var(--gold);
+  }
+}
+
+.dream-page :is(.dream-row-btn, .dream-topic-card, .dream-history-open, .dream-history-delete):active:not(:disabled),
+.dream-circle-button:active:not(:disabled) {
+  transform: translateY(calc(var(--notice-gap) / 8));
+  box-shadow: var(--glass-button-pressed-shadow);
+}
+
+.dream-page button:focus-visible,
+.dream-page summary:focus-visible,
+.dream-page textarea:focus-visible,
+.dream-guide-dialog button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.dream-page button:disabled,
+.dream-guide-dialog button:disabled {
+  cursor: default;
+  opacity: .45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dream-page button,
+  .dream-page :is(.dream-row-btn, .dream-topic-card, .dream-history-open, .dream-history-delete),
+  .dream-page .dream-search-wrap,
+  .dream-guide-dialog button {
+    transition: none;
+  }
+  .dream-page button:active:not(:disabled),
+  .dream-page :is(.dream-row-btn, .dream-topic-card, .dream-history-open, .dream-history-delete):active:not(:disabled),
+  .dream-circle-button:active:not(:disabled),
+  .dream-guide-dialog button:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .dream-page :is(.dream-verse-banner, .dream-article, .dream-empty, .dream-history, .dream-sheet-hero),
+  .dream-guide-dialog,
+  .dream-guide-dialog header,
+  .dream-guide-dialog footer {
+    background: var(--card);
+  }
+  .dream-page :is(.dream-topic-card, .dream-row-btn, .dream-history-open, .dream-history-delete),
+  .dream-circle-button {
+    background: var(--bg2);
+  }
+  .dream-page :is(.dream-topic-card, .dream-row-btn)[aria-pressed='true'] {
     background: var(--gold-light);
+  }
+  .dream-guide-dialog {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }

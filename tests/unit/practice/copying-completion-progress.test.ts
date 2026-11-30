@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { copyingBlockCompleted, copyingChapterCompletion, copyingTextCompletion } from '../../../src/lib/domain/practice/copying-completion-progress';
+import { copyingBlockCompleted, copyingChapterReachedEnd, copyingChapterCompletion, copyingTextCompletion } from '../../../src/lib/domain/practice/copying-completion-progress';
 
 it('accepts 90 percent, but not 89 percent, with no required copying of notes', () => {
   const words = Array.from({ length: 100 }, (_, index) => `từ${index}`);
@@ -41,4 +41,14 @@ it('detects when typing reaches the end of the sample text of a block', () => {
   // Empty or unrelated
   expect(copyingBlockCompleted(source, '')).toBe(false);
   expect(copyingBlockCompleted(source, 'Văn bản hoàn toàn khác')).toBe(false);
+});
+
+
+it('reaches the final words only after typing them, ignoring optional final instructions', () => {
+  const blocks = ['Nam mô Phật.', 'Tự quy y Tăng (1 lạy)', '(3 lần)'];
+  expect(copyingChapterReachedEnd(blocks, ['Nam mô Phật', 'Tự quy y', ''])).toBe(false);
+  expect(copyingChapterReachedEnd(blocks, ['Nam mô Phật', 'Tự quy y Tă', ''])).toBe(false);
+  expect(copyingChapterReachedEnd(blocks, ['Nam mô Phật', 'TỰ QUY Y TĂNG', ''])).toBe(true);
+  expect(copyingChapterReachedEnd(blocks, ['Nam mô Phật', 'Tự quy y Tăng.', ''])).toBe(true);
+  expect(copyingChapterReachedEnd(['(3 lần)'], [''])).toBe(false);
 });

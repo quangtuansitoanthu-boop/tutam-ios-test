@@ -14,7 +14,7 @@
   import { canPasteCopy } from '$lib/domain/practice/copying-access';
   import RichCopyEditor from '$lib/components/RichCopyEditor.svelte';
   import CopyingPreparation from '$lib/components/practice/copying/CopyingPreparation.svelte';
-  import { formatTypedCopy, type TypedRun } from '$lib/domain/practice/copying-typed-format';
+  import { formatTypedCopy, overlayUserFormatRuns, toggleFormatSpansRange, updateFormatSpansOnEdit, formatAtCursor, type TypedRun, type UserFormatSpan } from '$lib/domain/practice/copying-typed-format';
   import { formatGhostRuns, clipGhostRuns, alignGhostRuns, canonicalizeGhostPrefix } from '$lib/domain/practice/copying-ghost-format';
   import '$lib/styles/copying-fonts.css';
   import { copyingChapterProgress } from '$lib/domain/practice/copying-progress';
@@ -455,6 +455,14 @@
     if (composing && !continuousScroll) return;
     if (caretFollowFrame !== undefined) cancelAnimationFrame(caretFollowFrame);
     const target = editor, current = ticket, currentBlock = block, currentPage = editorPage, pageStart = editorPages[editorPage];
+    if (!ghostEnabled && !composing && !caretFormatPinned) {
+      const sel = editor.getSelection();
+      if (sel && sel[0] === sel[1]) {
+        const at = formatAtCursor(userFormatSpans, pageStart + sel[1]);
+        activeBold = at.bold;
+        activeItalic = at.italic;
+      }
+    }
     caretFollowFrame = requestAnimationFrame(async () => {
       caretFollowFrame = undefined;
       // Intercepted ghost input restores its selection during the Svelte render.
@@ -837,8 +845,13 @@
     if (!canPaste && (rejectedInput || isBlockedCopyInput(inputType))) {
       text = acceptedText; rejectedInput = false; return;
     }
+    const prevText = text;
     const edited = editCopyingPage(text, editorPages, editorPage, value);
     text = edited.text; editorPages = edited.starts;
+    if (!ghostEnabled) {
+      userFormatSpans = updateFormatSpansOnEdit(userFormatSpans, prevText, text, activeBold, activeItalic);
+      caretFormatPinned = false;
+    }
     acceptedText = text; checked = false; issues = []; pageTurnPending = true;
     followEditorCaret();
     const current = ticket, edit = ++editTicket;
@@ -1105,6 +1118,7 @@
   onMount(() => {
     // Each visit starts with Bookerly; font changes apply to the current session.
     try { const savedSize = Number(localStorage.getItem('tt_copy_font_size_v1') ?? 20); if (Number.isFinite(savedSize)) editorFontSize = Math.max(14, Math.min(40, savedSize)); } catch { /* Device preference only. */ }
+    try { editorAutoAlign = localStorage.getItem('tt_copy_auto_align_v1') === '1'; } catch { /* Device preference only. */ }
     try { legacyGhostEnabled = localStorage.getItem('tt_copy_ghost_v1') === '1'; } catch { /* Device preference only. */ }
     try { practiceSync = createPracticeSyncClient(fetchWithSessionRefresh); }
     catch { /* Bộ nhớ công phu bị chặn không làm mất workspace IndexedDB độc lập. */ }
@@ -1279,9 +1293,54 @@
     if (!chapterDraft) return false;
     return item.ranges.every(range => copyingTextCompletion(targetChapter.blocks[range.block], chapterDraft.texts[range.block] ?? '').accepted);
   }
+  let userFormatSpans = $state<UserFormatSpan[]>([]);
+  let activeBold = $state(false);
+  let activeItalic = $state(false);
+  let caretFormatPinned = false;
+  let editorAutoAlign = $state(false);
+  $effect(() => {
+    scope; selected; chapterNumber; block;
+    userFormatSpans = []; activeBold = false; activeItalic = false; caretFormatPinned = false;
+  });
+  function toggleEditorAutoAlign() {
+    editorAutoAlign = !editorAutoAlign;
+    try { localStorage.setItem('tt_copy_auto_align_v1', editorAutoAlign ? '1' : '0'); } catch { /* Device preference only. */ }
+  }
+  function toggleInlineFormat(field: 'bold' | 'italic') {
+    if (ghostEnabled || composing) return;
+    const pageStart = editorPages[editorPage] ?? 0;
+    const sel = editor?.getSelection();
+    const relStart = sel ? sel[0] : Math.max(0, (caretPosition ?? text.length) - pageStart);
+    const relEnd = sel ? sel[1] : relStart;
+    const start = pageStart + Math.min(relStart, relEnd);
+    const end = pageStart + Math.max(relStart, relEnd);
+    if (end > start) {
+      const target = field === 'bold' ? !activeBold : !activeItalic;
+      userFormatSpans = toggleFormatSpansRange(userFormatSpans, start, end, field, target);
+      if (field === 'bold') activeBold = target;
+      else activeItalic = target;
+      caretFormatPinned = false;
+      void tick().then(() => {
+        editor?.focus({ preventScroll: true });
+        editor?.setSelectionRange(relStart, relEnd);
+      });
+    } else {
+      if (field === 'bold') activeBold = !activeBold;
+      else activeItalic = !activeItalic;
+      caretFormatPinned = true;
+    }
+  }
   function editorTextRuns(value: string): TypedRun[] {
-    return ghostEnabled ? formatTypedCopy(sourceSentences, value)
-      : [{ text: value, line: 0, align: 'left', bold: false }];
+    if (ghostEnabled) return formatTypedCopy(sourceSentences, value);
+    const base: TypedRun[] = editorAutoAlign
+      ? formatTypedCopy(sourceSentences, value)
+      : value.split('\n').map((lineText, index, lines) => ({
+          text: index < lines.length - 1 ? `${lineText}\n` : lineText,
+          line: index,
+          align: 'left',
+          bold: false,
+        }));
+    return overlayUserFormatRuns(base, userFormatSpans);
   }
   const typedRuns = $derived.by(() => {
     let offset = 0;
@@ -1630,42 +1689,113 @@
         </section>
         {/if}
         <section class="editor-panel" aria-labelledby="copy-editor-title">
-          <div class="panel-heading editor-heading">
-            <label id="copy-editor-title" for="copy-text">{localizeUi('Bản chép của bạn')}</label>
-            <button class="editor-tools-trigger" type="button" aria-label={normalKeyboard ? localizeUi('Tùy chọn') : editorToolsLabel} aria-expanded={normalKeyboard ? optionsOpen : editorToolsOpen} aria-controls={normalKeyboard ? 'copy-options' : 'copy-editor-tools'} data-copy-options-trigger={normalKeyboard ? true : undefined} onclick={() => { if (normalKeyboard) void toggleOptions(); else editorToolsOpen = !editorToolsOpen; }}>{#if !normalKeyboard && editorToolsOpen}<ChevronUp size={16} aria-hidden="true" />{:else}<SlidersHorizontal size={16} aria-hidden="true" />{/if}<span>{normalKeyboard ? localizeUi('Tùy chọn') : editorToolsLabel}</span></button>
-          </div>
-          <div class="editor-tools" class:tools-open={editorToolsOpen} id="copy-editor-tools">
-              <div class="compact-editor-display">
+          {#if !ghostEnabled}
+            <div class="panel-heading editor-heading">
+              <label id="copy-editor-title" for="copy-text">{localizeUi('Bản chép của bạn')}</label>
+              <div class="editor-tools tools-open" id="copy-editor-tools" role="toolbar" aria-label={localizeUi('Công cụ bản chép')}>
+                <div class="compact-editor-display">
+                  <button
+                    type="button"
+                    class="compact-select-btn font-select-btn"
+                    disabled={composing}
+                    aria-label={localizeUi('Phông chữ: {0}', fontOptions.find(f => f.id === selectedFont)?.name ?? 'Bookerly')}
+                    title={localizeUi('Phông chữ: {0}', fontOptions.find(f => f.id === selectedFont)?.name ?? 'Bookerly')}
+                    aria-haspopup="dialog"
+                    aria-expanded={fontSheetOpen}
+                    onclick={() => { fontSheetOpen = true; sizeSheetOpen = false; }}
+                  >
+                    <span class="btn-text">{(fontOptions.find(f => f.id === selectedFont)?.name ?? 'Bookerly').slice(0, 2)}</span>
+                    <ChevronDown size={12} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    class="compact-select-btn size-select-btn"
+                    disabled={composing}
+                    aria-label={localizeUi('Cỡ chữ bản chép: {0}px', editorFontSize)}
+                    aria-haspopup="dialog"
+                    aria-expanded={sizeSheetOpen}
+                    onclick={() => { sizeSheetOpen = true; fontSheetOpen = false; }}
+                  >
+                    <span class="btn-text">{editorFontSize}</span>
+                    <ChevronDown size={12} aria-hidden="true" />
+                  </button>
+                </div>
                 <button
                   type="button"
-                  class="compact-select-btn font-select-btn"
+                  class="icon-button editor-fmt-btn editor-fmt-bold"
                   disabled={composing}
-                  aria-label={localizeUi('Phông chữ: {0}', fontOptions.find(f => f.id === selectedFont)?.name ?? 'Bookerly')}
-                  aria-haspopup="dialog"
-                  aria-expanded={fontSheetOpen}
-                  onclick={() => { fontSheetOpen = true; sizeSheetOpen = false; }}
+                  aria-pressed={activeBold}
+                  aria-label={localizeUi('Chữ đậm')}
+                  title={localizeUi('Chữ đậm')}
+                  onpointerdown={event => { if (editor?.hasFocus()) event.preventDefault(); }}
+                  onmousedown={event => { if (editor?.hasFocus()) event.preventDefault(); }}
+                  onclick={() => toggleInlineFormat('bold')}
+                >B</button>
+                <button
+                  type="button"
+                  class="icon-button editor-fmt-btn editor-fmt-italic"
+                  disabled={composing}
+                  aria-pressed={activeItalic}
+                  aria-label={localizeUi('Chữ nghiêng')}
+                  title={localizeUi('Chữ nghiêng')}
+                  onpointerdown={event => { if (editor?.hasFocus()) event.preventDefault(); }}
+                  onmousedown={event => { if (editor?.hasFocus()) event.preventDefault(); }}
+                  onclick={() => toggleInlineFormat('italic')}
+                >I</button>
+                <button
+                  type="button"
+                  class="icon-button editor-align-btn"
+                  disabled={composing}
+                  aria-pressed={editorAutoAlign}
+                  aria-label={localizeUi(editorAutoAlign ? 'Căn lề giống kinh mẫu' : 'Bố trí tự do')}
+                  title={localizeUi(editorAutoAlign ? 'Đang căn lề giống kinh mẫu (bấm để về bố trí tự do)' : 'Đang bố trí tự do (bấm để căn lề giống kinh mẫu)')}
+                  onpointerdown={event => { if (editor?.hasFocus()) event.preventDefault(); }}
+                  onmousedown={event => { if (editor?.hasFocus()) event.preventDefault(); }}
+                  onclick={toggleEditorAutoAlign}
                 >
-                  <span class="btn-text">{fontOptions.find(f => f.id === selectedFont)?.name ?? 'Bookerly'}</span>
-                  <ChevronDown size={14} aria-hidden="true" />
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M4 18h16"/></svg>
                 </button>
                 <button
                   type="button"
-                  class="compact-select-btn size-select-btn"
-                  disabled={composing}
-                  aria-label={localizeUi('Cỡ chữ bản chép: {0}px', editorFontSize)}
-                  aria-haspopup="dialog"
-                  aria-expanded={sizeSheetOpen}
-                  onclick={() => { sizeSheetOpen = true; fontSheetOpen = false; }}
+                  class="compact-select-btn editor-review-btn"
+                  disabled={composing || restarting}
+                  aria-label={localizeUi('Rà soát đoạn này')}
+                  onpointerdown={event => { if (editor?.hasFocus()) event.preventDefault(); }}
+                  onmousedown={event => { if (editor?.hasFocus()) event.preventDefault(); }}
+                  onclick={review}
                 >
-                  <span class="btn-text">{editorFontSize}</span>
-                  <ChevronDown size={14} aria-hidden="true" />
+                  <span class="desktop-review-label">{localizeUi('Rà soát đoạn này')}</span>
+                  <span class="mobile-review-label">{localizeUi('Rà soát')}</span>
                 </button>
+                <button
+                  type="button"
+                  class="compact-select-btn editor-finish-btn"
+                  disabled={loading || !draft || networkBusy || restarting || composing || referenceNavigating}
+                  aria-label={localizeUi('Kết thúc chép')}
+                  onpointerdown={event => { if (editor?.hasFocus()) event.preventDefault(); }}
+                  onmousedown={event => { if (editor?.hasFocus()) event.preventDefault(); }}
+                  onclick={() => { cancelAutoAdvance(); finishError = ''; finishChoiceOpen = true; }}
+                >
+                  <span class="desktop-review-label">{localizeUi('Kết thúc chép')}</span>
+                  <span class="mobile-review-label">{localizeUi('Kết thúc')}</span>
+                </button>
+                {#if !continuousScroll}<div class="editor-pages" role="group" aria-label={localizeUi('Trang gõ')}><button type="button" aria-label={localizeUi('Trang gõ trước')} disabled={editorPage === 0 || composing} onclick={() => goEditorPage(editorPage - 1)}><ChevronLeft size={16} aria-hidden="true" /></button><output aria-live="polite">{editorPage + 1}/{editorPages.length}</output><button type="button" aria-label={localizeUi('Trang gõ sau')} disabled={editorPage === editorPages.length - 1 || composing} onclick={() => goEditorPage(editorPage + 1)}><ChevronRight size={16} aria-hidden="true" /></button></div>{/if}
               </div>
-              <button class="icon-button editor-scroll-mode-toggle" type="button" disabled={composing} aria-pressed={continuousScroll} aria-label={localizeUi('Cuộn liên tục')} title={localizeUi(continuousScroll ? 'Chuyển sang chia trang' : 'Chuyển sang cuộn liên tục')} onclick={toggleEditorScroll}>{#if continuousScroll}<ArrowDownUp size={18} aria-hidden="true" />{:else}<BookOpen size={18} aria-hidden="true" />{/if}</button>
-              {#if !continuousScroll}<div class="editor-pages" role="group" aria-label={localizeUi('Trang gõ')}><button type="button" aria-label={localizeUi('Trang gõ trước')} disabled={editorPage === 0 || composing} onclick={() => goEditorPage(editorPage - 1)}><ChevronLeft size={16} aria-hidden="true" /></button><output aria-live="polite">{editorPage + 1}/{editorPages.length}</output><button type="button" aria-label={localizeUi('Trang gõ sau')} disabled={editorPage === editorPages.length - 1 || composing} onclick={() => goEditorPage(editorPage + 1)}><ChevronRight size={16} aria-hidden="true" /></button></div>{/if}
-          </div>
+            </div>
+          {:else}
+            <span id="copy-editor-title" class="sr-only">{localizeUi('Bản chép của bạn')}</span>
+          {/if}
           <RichCopyEditor editingContext={JSON.stringify([scope, selected, chapterNumber, block, editorPage])} readonly={restarting || referenceNavigating} allowPaste={canPaste} bind:this={editor} value={pageText} runs={typedRuns} {ghostRuns} {canonicalGhostRuns} traceCanonical={canonicalTraceEligible} showGhost={ghostEnabled} mismatch={Boolean(ghostMismatchWord)} onmismatch={triggerGhostMismatch} font={editorFont} scale={editorScale} size={editorFontSize} label={localizeUi('Tự gõ bản chép của bạn')} placeholder={localizeUi('Chậm rãi gõ từng lời kinh…')} invalid={issues.length > 0} maxlength={Math.max(0, chapter.blocks[block].length * 2 + 1000 - (text.length - pageText.length))} onreferencepaste={pasteReference} onlayout={scheduleEditorReflow} onvalue={(next, type) => { clearGhostMismatch(); input(next, type); }} onbeforeinput={beforeInput} ondisallow={disallow} oncaret={followEditorCaret} oncomposing={active => { composing = active; if (active) cancelAutoAdvance(); if (!active) { pageTurnPending = true; followEditorCaret(); if (reflowPending) { reflowPending = false; scheduleEditorReflow(); } checkTypingAutoAdvance(text, ''); } }} />{#if ghostMismatchWord}<span class="copy-mismatch-hint" role="status" aria-live="polite">{localizeUi('Cần gõ:')} <strong>{ghostMismatchWord}</strong></span>{/if}<span class="copy-note">{localizeUi('Phần trong ngoặc ( ) là hướng dẫn, không bắt buộc chép.')}</span><span id="copy-input-help" class="sr-only">{localizeUi(canPaste ? "Quản trị viên có thể dán văn bản để kiểm tra." : "Không hỗ trợ dán hoặc kéo thả. Bạn có thể sửa, xóa và gõ dấu tiếng Việt.")}</span>
-          <div class="review-actions"><button type="button" disabled={composing || restarting} aria-label={localizeUi('Rà soát đoạn này')} onpointerdown={event => { if (editor?.hasFocus()) event.preventDefault(); }} onmousedown={event => { if (editor?.hasFocus()) event.preventDefault(); }} onclick={review}><span class="desktop-review-label">{localizeUi('Rà soát đoạn này')}</span><span class="mobile-review-label">{localizeUi('Rà soát')}</span></button>{#if copyingTextCompletion(chapter.blocks[block], text).accepted}<strong>{#if autoAdvancePending || autoAdvancingBlock}{localizeUi('✓ Đã xong · Đang chuyển đoạn tiếp theo…')}{:else}{localizeUi('✓ Đạt yêu cầu chép')}{/if}</strong>{#if block < chapter.blocks.length - 1}<button type="button" class="btn-next-block" onclick={() => void triggerAutoAdvanceBlock()}>{localizeUi('Sang đoạn tiếp theo')} →</button>{/if}{:else}<span class="muted">{localizeUi(canPaste ? 'Quản trị · Cho phép dán' : 'Tự gõ · Không dán văn bản')}</span>{/if}</div>
+          {#if ghostEnabled || copyingTextCompletion(chapter.blocks[block], text).accepted}
+            <div class="review-actions">
+              {#if ghostEnabled}
+                <button type="button" disabled={composing || restarting} aria-label={localizeUi('Rà soát đoạn này')} onpointerdown={event => { if (editor?.hasFocus()) event.preventDefault(); }} onmousedown={event => { if (editor?.hasFocus()) event.preventDefault(); }} onclick={review}><span class="desktop-review-label">{localizeUi('Rà soát đoạn này')}</span><span class="mobile-review-label">{localizeUi('Rà soát')}</span></button>
+              {/if}
+              {#if copyingTextCompletion(chapter.blocks[block], text).accepted}
+                <strong>{#if autoAdvancePending || autoAdvancingBlock}{localizeUi('✓ Đã xong · Đang chuyển đoạn tiếp theo…')}{:else}{localizeUi('✓ Đạt yêu cầu chép')}{/if}</strong>{#if block < chapter.blocks.length - 1}<button type="button" class="btn-next-block" onclick={() => void triggerAutoAdvanceBlock()}>{localizeUi('Sang đoạn tiếp theo')} →</button>{/if}
+              {/if}
+            </div>
+          {/if}
         </section>
       </div>
     {/if}
@@ -1889,21 +2019,18 @@
 
 <style>
   
-  .compact-editor-display{display:flex;gap:6px;align-items:center}
-  .compact-select-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:4px;min-height:44px;padding:6px 10px;font-size:12px;font-weight:600;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg2);color:var(--text);cursor:pointer;user-select:none;transition:background .15s,border-color .15s}
+  .compact-editor-display{display:flex;gap:4px;align-items:center}
+  .compact-select-btn{display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:44px;min-width:44px;padding:0 8px;font-size:12px;font-weight:600;border:1px solid var(--border);border-radius:var(--radius-control);background:var(--bg2);color:var(--text);cursor:pointer;user-select:none;transition:background .15s,border-color .15s}
   .compact-select-btn:hover{background:var(--bg3);border-color:var(--gold)}
-  .compact-select-btn.font-select-btn{min-width:86px;max-width:130px}
-  .compact-select-btn.size-select-btn{min-width:64px;max-width:none;flex-shrink:0}
+  .compact-select-btn.font-select-btn,.compact-select-btn.size-select-btn{min-width:44px;width:auto;flex-shrink:0}
   .compact-select-btn .btn-text{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .compact-select-btn.size-select-btn .btn-text{overflow:visible;text-overflow:clip;flex-shrink:0}
   @media(max-width:700px){
-    .copy-writing .compact-editor-display{display:flex;gap:calc(var(--space-page) / 5);min-width:0}
-    .copy-writing .compact-select-btn{min-height:44px;padding:calc(var(--space-page) / 5) 8px;font-size:11px}
-    .copy-writing .compact-select-btn.font-select-btn{width:86px}
-    .copy-writing .compact-select-btn.size-select-btn{width:64px}
-    .copy-writing .editor-heading>label{min-width:0;flex:1;line-height:1.4}
+    .copy-writing .compact-editor-display{display:flex;gap:4px;min-width:0;flex-shrink:0}
+    .copy-writing .compact-select-btn{min-height:44px;min-width:44px;width:auto;padding:0 7px;font-size:12px}
+    .copy-writing .editor-heading>label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
     .copy-writing .editor-tools>.icon-button{min-width:44px!important;min-height:44px!important}
-    .copy-writing .editor-tools{flex-shrink:0}
+    .copy-writing .editor-tools{flex:1;min-width:0}
   }
 
   /* Bottom sheet picker */
@@ -1930,8 +2057,14 @@
   .choose-header p,.notice p,.storage-details>p,.cloud-panel>p,.edition-note{text-align:justify}
   .choose-header .copy-book-title,#copy-preparation-book{font-weight:700;text-align:center;text-transform:uppercase;margin-inline:auto}
   /* Giấy vẫn sáng trong chế độ tối; chữ trên giấy dùng màu mực riêng. */
-  .copy-writing .copy-note,.copy-writing .review-actions .muted,.copy-writing .review-actions strong{color:var(--copy-paper-ink)}
+  .copy-writing .copy-note,.copy-writing .review-actions strong{color:var(--copy-paper-ink)}
+  .editor-review-btn,.editor-finish-btn{flex-shrink:0;white-space:nowrap}
   .copy-writing .editor-tools>.icon-button{color:var(--text)}
+  .editor-fmt-btn,.editor-align-btn{min-width:44px;min-height:44px;padding:0;font-family:var(--font-reader);font-size:1rem}
+  .editor-fmt-bold{font-weight:800}
+  .editor-fmt-italic{font-style:italic;font-weight:700}
+  .editor-fmt-btn[aria-pressed="true"],.editor-align-btn[aria-pressed="true"]{background:var(--gold-light);border-color:var(--gold);color:var(--brown)}
+  :global([data-theme='dark']) .editor-fmt-btn[aria-pressed="true"],:global([data-theme='dark']) .editor-align-btn[aria-pressed="true"]{color:var(--gold2)}
   .mobile-writing-options{display:none}@media(min-width:701px){.mobile-writing-options{display:block}.mobile-writing-options>:not(label[for="mobile-copy-block"]):not(#mobile-copy-block){display:none}}
   .source-paragraph{margin:0 0 .15em;white-space:pre-line;text-align-last:auto}
   .source-paragraph[style*="justify"]{text-align-last:left}
@@ -1958,13 +2091,13 @@
   .selection-section{border:1px solid var(--border);background:var(--bg2);border-radius:22px;padding:26px}.books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 24px}.books button{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:20px 18px;gap:12px;border:2px solid var(--border);min-height:160px;background:var(--bg);transition:border-color .15s,background .15s}.books button.active{border-color:var(--gold);background:var(--gold-light,var(--bg3))}.books strong{font-family:var(--font-reader,serif);font-size:17px;line-height:1.5;text-transform:uppercase}.book-number,.books small{color:var(--text2);font-size:12px}.books :global(.selected-mark){position:absolute;right:12px;top:15px;color:var(--brown)}.chapter-choice{display:grid;gap:9px}.chapter-choice label{font-size:13px;font-weight:650}.chapter-choice select{width:100%;min-width:0;max-width:100%;text-overflow:ellipsis;padding-right:36px}.primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--gold);border-color:var(--gold);color:var(--on-gold,#fff);font-weight:700}.start-copying{width:100%;margin:22px 0 10px;min-height:52px}.selection-hint{text-align:center}.resume-note{font-size:13px;color:var(--brown);margin-top:14px}.notice{margin-top:20px;border-radius:16px;background:var(--bg3);padding:18px 20px;border:1px solid var(--border)}.notice h2{font-size:15px;margin-bottom:8px}.notice p{color:var(--text2);font-size:13px}.notice button{margin-top:12px}
   .copy-writing{position:fixed;inset:0;top:var(--copy-viewport-top,0px);height:100vh;height:var(--copy-viewport-height,100dvh);max-width:none;width:100%;box-sizing:border-box;z-index:150;background:var(--bg);padding:0 max(20px,calc((100vw - 1440px)/2)) max(10px,env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden}
   .writing-bar{display:flex;align-items:center;gap:12px;padding:12px 0 8px;flex-shrink:0}.icon-button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;padding:8px;flex-shrink:0}.writing-title{flex:1;min-width:0}.writing-title h1{font-size:16px;line-height:1.4;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.writing-title p{font-size:11px;color:var(--text2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.save-button{font-size:12px;max-width:190px}.save-status{display:flex;justify-content:space-between;gap:12px;color:var(--text2);font-size:11px;padding:0 0 10px;flex-shrink:0}.save-status.error{color:var(--danger-text)}.message{display:flex;align-items:flex-start;gap:8px;background:var(--bg3);border-left:3px solid var(--gold);padding:6px 10px;margin:0 0 8px;max-height:20vh;overflow:auto;flex-shrink:0}.message p{font-size:12px;flex:1}.guest-draft{display:flex;align-items:center;gap:10px;font-size:12px;padding:8px 12px;background:var(--bg3);border-left:3px solid var(--gold);border-radius:10px;max-height:20vh;overflow:auto;flex-shrink:0;animation:guestBannerFadeIn .25s ease-out}.guest-draft p{font-size:12px;flex:1;margin:0;line-height:1.4}.guest-draft .guest-adopt-btn{font-size:12px;padding:6px 12px;white-space:nowrap;flex-shrink:0}.guest-draft .guest-close-btn{min-width:32px;min-height:32px;padding:4px;flex-shrink:0;color:var(--text2);border:none;background:transparent;cursor:pointer}@keyframes guestBannerFadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}.block-nav{display:flex;align-items:center;gap:8px}.chapter-progress{display:block;width:100%;height:3px;min-height:3px;margin:10px 0 14px;accent-color:var(--gold);flex-shrink:0}
-  .writing-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:18px;flex:1;min-height:0}.source-panel,.editor-panel{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--bg2);border:1px solid var(--border);border-radius:16px;overflow:hidden}.panel-heading{display:flex;align-items:center;gap:10px;padding:10px 14px;flex-shrink:0;flex-wrap:wrap}.panel-heading h2,.panel-heading label{font-size:13px;font-weight:700;margin-right:auto}.source-font-controls{display:flex;align-items:center;gap:7px}.source-font-controls button{padding:6px;min-width:40px;min-height:40px;font-size:14px;font-weight:700}.source-font-controls output{font-size:11px;min-width:30px;font-variant-numeric:tabular-nums;text-align:center}.source-toggle{display:flex;align-items:center;gap:5px;border:0;background:none;padding:5px;font-size:11px;min-height:40px}.source{font-family:var(--font-reader,serif);font-size:20px;line-height:1.8;user-select:none;-webkit-user-select:none;overflow-wrap:anywhere;overflow:auto;overscroll-behavior:contain;flex:1;padding:10px 20px 24px;scrollbar-width:thin}.source-line{margin:0 0 .5em;line-height:inherit;white-space:pre-wrap}.source-line:last-child{margin-bottom:0}.review-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-top:1px solid var(--border);flex-shrink:0}.review-actions button{font-size:12px;padding:8px 12px}.review-actions strong{font-size:11px;color:var(--brown)}.review-actions .muted{font-size:10px}.source-hidden{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.source-hidden .source-panel{align-self:start}
+  .writing-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:18px;flex:1;min-height:0}.source-panel,.editor-panel{display:flex;flex-direction:column;min-width:0;min-height:0;background:var(--bg2);border:1px solid var(--border);border-radius:16px;overflow:hidden}.panel-heading{display:flex;align-items:center;gap:10px;padding:10px 14px;flex-shrink:0;flex-wrap:wrap}.panel-heading h2,.panel-heading label{font-size:13px;font-weight:700;margin-right:auto}.source-font-controls{display:flex;align-items:center;gap:7px}.source-font-controls button{padding:6px;min-width:40px;min-height:40px;font-size:14px;font-weight:700}.source-font-controls output{font-size:11px;min-width:30px;font-variant-numeric:tabular-nums;text-align:center}.source-toggle{display:flex;align-items:center;gap:5px;border:0;background:none;padding:5px;font-size:11px;min-height:40px}.source{font-family:var(--font-reader,serif);font-size:20px;line-height:1.8;user-select:none;-webkit-user-select:none;overflow-wrap:anywhere;overflow:auto;overscroll-behavior:contain;flex:1;padding:10px 20px 24px;scrollbar-width:thin}.source-line{margin:0 0 .5em;line-height:inherit;white-space:pre-wrap}.source-line:last-child{margin-bottom:0}.review-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border-top:1px solid var(--border);flex-shrink:0}.review-actions button{font-size:12px;padding:8px 12px}.review-actions strong{font-size:11px;color:var(--brown)}.source-hidden{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}.source-hidden .source-panel{align-self:start}
   .options-panel{position:absolute;right:max(16px,calc((100vw - 1440px)/2));top:68px;bottom:max(16px,env(safe-area-inset-bottom));width:min(440px,calc(100% - 32px));z-index:3;overflow:auto;box-sizing:border-box;background:var(--bg2);border:1px solid var(--border);border-radius:18px;box-shadow:0 12px 48px #0003;padding:6px 18px 20px}.options-panel>.panel-heading{position:sticky;top:-6px;z-index:1;background:var(--bg2);padding:8px 0;border-bottom:1px solid var(--border)}.storage-details,.cloud-panel{padding:18px 0;border-bottom:1px solid var(--border)}.options-panel h3{margin-bottom:8px}.options-panel p{font-size:13px;color:var(--text2);margin:8px 0}.options-panel button{font-size:12px}.cloud-panel ul{list-style:none;padding:0}.cloud-panel li{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;margin:12px 0}.edition-note{margin-top:16px!important}
-  @media(max-width:700px){.copy-page{padding:20px 14px 90px}.choose-header h1{font-size:var(--font-size-section-title)}.choose-header p{font-size:var(--font-size-body)}.stepper{margin:20px 0;gap:8px}.stepper li{flex-direction:column;text-align:center;font-size:12px}.selection-section{padding:18px 14px;border-radius:18px}.selection-section h2{font-size:var(--font-size-card-title)}.books{grid-template-columns:1fr;gap:9px;margin:16px 0}.books button{min-height:78px;padding:12px 34px 12px 13px;display:grid;grid-template-columns:24px 1fr;gap:4px 10px}.books strong{font-size:15px}.books small{grid-column:2}.book-number{align-self:center}.chapter-choice select{font-size:12px}.selection-hint{font-size:11px}.copy-writing{padding:0 10px max(6px,env(safe-area-inset-bottom))}.writing-bar{padding:7px 0 5px;gap:6px}.writing-title h1{font-size:12px}.writing-title p{display:none}.writing-bar .icon-button{min-width:40px;min-height:40px;padding:7px}.save-button{max-width:105px;font-size:10px;padding:7px 9px;min-height:40px;line-height:1.4}.save-status{font-size:10px;padding-bottom:6px}.account-note{max-width:52%;text-align:right}.block-nav{gap:5px}.block-nav .icon-button{min-width:36px;min-height:36px;padding:4px}.chapter-progress{margin:5px 0 8px}.writing-grid,.source-hidden{display:flex;flex-direction:column;gap:8px}.source-panel{flex:0 1 auto;max-height:36%;border-radius:12px}.source-hidden .source-panel{align-self:stretch;max-height:none;flex-shrink:0}.panel-heading{padding:5px 9px;gap:5px;flex-wrap:nowrap}.panel-heading h2,.panel-heading label{font-size:12px}.source-font-controls{gap:3px}.source-font-controls button{min-width:36px;min-height:36px;font-size:12px;padding:5px}.source-font-controls output{font-size:10px;min-width:28px}.source-toggle{font-size:10px;min-height:36px;padding:4px;gap:2px}.source-toggle :global(svg){width:12px}.source{max-height:20vh;max-height:20dvh;padding:4px 12px 12px;flex:0 1 auto;line-height:1.7}.editor-panel{flex:1;border-radius:12px}.review-actions{padding:5px 8px;gap:6px}.review-actions button{font-size:11px;min-height:36px;padding:7px 10px}.review-actions .muted{font-size:9px}.options-panel{top:55px;right:10px;bottom:8px;width:calc(100% - 20px)}.message p,.guest-draft{font-size:11px}.guest-draft{padding:6px 8px;gap:6px}.guest-draft .guest-adopt-btn{font-size:10px;padding:6px 8px}.guest-draft .guest-close-btn{min-width:28px;min-height:28px;padding:2px}}
+  @media(max-width:700px){.copy-page{padding:20px 14px 90px}.choose-header h1{font-size:var(--font-size-section-title)}.choose-header p{font-size:var(--font-size-body)}.stepper{margin:20px 0;gap:8px}.stepper li{flex-direction:column;text-align:center;font-size:12px}.selection-section{padding:18px 14px;border-radius:18px}.selection-section h2{font-size:var(--font-size-card-title)}.books{grid-template-columns:1fr;gap:9px;margin:16px 0}.books button{min-height:78px;padding:12px 34px 12px 13px;display:grid;grid-template-columns:24px 1fr;gap:4px 10px}.books strong{font-size:15px}.books small{grid-column:2}.book-number{align-self:center}.chapter-choice select{font-size:12px}.selection-hint{font-size:11px}.copy-writing{padding:0 10px max(6px,env(safe-area-inset-bottom))}.writing-bar{padding:7px 0 5px;gap:6px}.writing-title h1{font-size:12px}.writing-title p{display:none}.writing-bar .icon-button{min-width:40px;min-height:40px;padding:7px}.save-button{max-width:105px;font-size:10px;padding:7px 9px;min-height:40px;line-height:1.4}.save-status{font-size:10px;padding-bottom:6px}.account-note{max-width:52%;text-align:right}.block-nav{gap:5px}.block-nav .icon-button{min-width:36px;min-height:36px;padding:4px}.chapter-progress{margin:5px 0 8px}.writing-grid,.source-hidden{display:flex;flex-direction:column;gap:8px}.source-panel{flex:0 1 auto;max-height:36%;border-radius:12px}.source-hidden .source-panel{align-self:stretch;max-height:none;flex-shrink:0}.panel-heading{padding:5px 9px;gap:5px;flex-wrap:nowrap}.panel-heading h2,.panel-heading label{font-size:12px}.source-font-controls{gap:3px}.source-font-controls button{min-width:36px;min-height:36px;font-size:12px;padding:5px}.source-font-controls output{font-size:10px;min-width:28px}.source-toggle{font-size:10px;min-height:36px;padding:4px;gap:2px}.source-toggle :global(svg){width:12px}.source{max-height:20vh;max-height:20dvh;padding:4px 12px 12px;flex:0 1 auto;line-height:1.7}.editor-panel{flex:1;border-radius:12px}.review-actions{padding:5px 8px;gap:6px}.review-actions button{font-size:11px;min-height:36px;padding:7px 10px}.options-panel{top:55px;right:10px;bottom:8px;width:calc(100% - 20px)}.message p,.guest-draft{font-size:11px}.guest-draft{padding:6px 8px;gap:6px}.guest-draft .guest-adopt-btn{font-size:10px;padding:6px 8px}.guest-draft .guest-close-btn{min-width:28px;min-height:28px;padding:2px}}
   .writing-grid.ghost-enabled{grid-template-rows:minmax(0,1fr)}
   .source.admin-copy{user-select:text;-webkit-user-select:text}.source-line--current{background:var(--gold-light,var(--bg3));box-shadow:-3px 0 0 var(--gold);border-radius:3px}
   .editor-pages{display:flex;align-items:center;gap:5px}.editor-pages button{display:flex;align-items:center;justify-content:center;padding:4px;min-width:34px;min-height:34px}.editor-pages output{font-size:11px;min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
-  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.keyboard-open .source{max-height:64px}.keyboard-open .source-panel{max-height:32%}.keyboard-open .review-actions .muted,.keyboard-open .account-note{display:none}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.keyboard-open .source{max-height:64px}.keyboard-open .source-panel{max-height:32%}.keyboard-open .account-note{display:none}
   @media(max-height:520px){.save-status .account-note{display:none}.writing-bar{padding:3px 0}.source-panel{max-height:32%}.source{max-height:14dvh}.chapter-progress{margin:3px 0}.panel-heading{padding-block:3px}.review-actions{padding-block:3px}}
   @media(max-width:700px){
     .mobile-writing-options{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:12px 8px}
@@ -1977,15 +2110,9 @@
     .copy-writing .save-button{min-height:36px;max-width:96px;font-size:10px;padding:5px 7px}
     .copy-writing .save-status{font-size:10px;padding-bottom:3px}
     .copy-writing .chapter-progress{margin:2px 0 5px}
-    .copy-writing .panel-heading{padding:3px 8px;min-height:34px;flex-wrap:nowrap}
-    .copy-writing .editor-heading>label{flex-basis:auto;margin-right:auto}
-    .copy-writing .editor-tools{width:auto;gap:4px}
-    .copy-writing .editor-tools>.icon-button{min-width:34px;min-height:34px;padding:5px}
-    @media(max-width:360px){
-      .compact-editor-display .compact-select-btn.font-select-btn{width:68px}
-      .compact-editor-display .compact-select-btn.size-select-btn{width:64px}
-      .editor-heading>label{font-size:11px}
-    }
+    .copy-writing .panel-heading{padding:4px 8px;min-height:44px;flex-wrap:nowrap}
+    .copy-writing .editor-tools{width:100%;gap:4px}
+    .copy-writing .editor-tools>.icon-button{min-width:44px;min-height:44px;padding:0}
     .copy-writing .source-panel,.copy-writing .editor-panel{border-radius:8px}
     .copy-writing .source-toggle{min-height:34px}
     .copy-writing .copy-note{display:none}
@@ -2059,12 +2186,12 @@
   .options-panel>.panel-heading{background:var(--dialog-surface-background,var(--card));border-radius:var(--radius-control);padding-inline:var(--radius-sm)}
 
   .writing-actions{display:flex;align-items:center;justify-content:flex-end;gap:inherit;min-width:0}
-  .editor-tools-trigger,.source-tools-trigger,.mobile-account-actions,.mobile-review-label{display:none}
+  .source-tools-trigger,.mobile-account-actions,.mobile-review-label{display:none}
   .source-tools,.editor-tools{display:flex;align-items:center;flex-wrap:wrap;gap:var(--radius-sm);padding:0 var(--space-page) var(--radius-sm);flex-shrink:0}
   .copy-writing .source-heading .icon-button{min-width:var(--touch-target-size);min-height:var(--touch-target-size)}
   .source-heading .block-nav .reference-counter{min-width:56px;padding-inline:4px;font-size:var(--font-size-label);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:center}
   .copy-writing .source-heading .source-toc-trigger{display:inline-flex;align-items:center;justify-content:center;gap:4px;flex-shrink:0;min-width:44px;min-height:44px;padding:0 var(--radius-sm);border:1px solid var(--border);border-radius:var(--radius-control);background:var(--gold-light);color:var(--brown);font:600 var(--font-size-label) var(--font-app);white-space:nowrap}
-  .source-heading button,.editor-pages button,.editor-tools-trigger{color:var(--text)}
+  .source-heading button,.editor-pages button{color:var(--text)}
   .source-tools .source-toggle{color:var(--copy-paper-ink)}
   .copy-reference-toc-dialog{box-sizing:border-box;position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,560px);max-width:100%;max-height:80vh;max-height:80dvh;padding:var(--space-page);padding-bottom:calc(var(--space-page) + env(safe-area-inset-bottom));border:1px solid var(--border);border-radius:var(--radius-card) var(--radius-card) 0 0;background:var(--card);color:var(--text);font-family:var(--font-app);box-shadow:var(--shadow);overflow:auto}
   .copy-reference-toc-dialog::backdrop{background:var(--practice-dialog-backdrop)}
@@ -2077,8 +2204,6 @@
   .copy-reference-toc-dialog nav button.current{background:var(--gold-light);border-color:var(--gold)}
   .copy-reference-toc-dialog small{display:flex;align-items:center;gap:4px;color:var(--text2);margin-top:calc(var(--space-page)/4)}
   .copy-reference-toc-dialog button:disabled{opacity:.6;cursor:wait}
-  :global(:root[data-native-app='true']) .editor-tools > .editor-scroll-mode-toggle{display:none}
-  @media(max-width:700px){.editor-tools > .editor-scroll-mode-toggle{display:none}}
   .copy-mismatch-hint{display:inline-flex;align-items:center;gap:4px;padding:4px var(--space-page);font-size:var(--font-size-meta);color:var(--danger-text);font-weight:600}
   .copy-review{position:fixed;inset:0;margin:auto;height:fit-content;width:min(calc(100% - var(--space-page) * 2), 32rem);max-height:70vh;max-height:min(70dvh, calc(var(--copy-viewport-height, 100dvh) - var(--space-page) * 2), 38rem);box-sizing:border-box;padding:0;overflow:hidden;background:color-mix(in srgb,var(--card) 96%,transparent);color:var(--text);border:1px solid var(--border);border-radius:var(--radius-card);box-shadow:var(--shadow-xl)}
   .copy-review[open]{display:flex;flex-direction:column}
@@ -2128,15 +2253,14 @@
     .copy-writing .source-heading .block-nav .reference-counter{padding-inline:2px}
     .copy-writing .source-heading .icon-button{padding:0}
     .copy-writing .source-heading h2{min-width:0;overflow-wrap:anywhere}
-    .source-heading .source-tools-trigger,.editor-heading .editor-tools-trigger{display:inline-flex;align-items:center;justify-content:center;gap:var(--radius-sm)}
-    .copy-writing .source-tools:not(.tools-open),.copy-writing .editor-tools:not(.tools-open){display:none}
-    .copy-writing .source-tools.tools-open,.copy-writing .editor-tools.tools-open{display:flex;padding:0 var(--radius-sm) var(--radius-sm);gap:var(--radius-sm);justify-content:flex-start}
-    .copy-writing .editor-tools.tools-open{flex-wrap:nowrap;gap:calc(var(--radius-sm) / 2)}
+    .source-heading .source-tools-trigger{display:inline-flex;align-items:center;justify-content:center;gap:var(--radius-sm)}
+    .copy-writing .source-tools:not(.tools-open){display:none}
+    .copy-writing .source-tools.tools-open,.copy-writing .editor-tools.tools-open{display:flex;padding:0 var(--radius-sm) var(--radius-sm);gap:4px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+    .copy-writing .editor-tools.tools-open{padding:0;border:0;width:100%;align-items:center}
     .copy-writing .editor-tools .compact-editor-display{flex:0 1 auto}
     .copy-writing .editor-tools .editor-pages{gap:calc(var(--radius-sm) / 2)}
     .copy-writing .source-tools .source-font-controls{display:flex}
-    .source-tools .sample-speech,.editor-tools-trigger{font-size:var(--font-size-meta);padding-inline:var(--radius-sm)}
-    .editor-tools-trigger{white-space:nowrap}
+    .source-tools .sample-speech{font-size:var(--font-size-meta);padding-inline:var(--radius-sm)}
     .copy-writing .source-panel{flex-shrink:0;max-height:50%}
     .copy-writing .source-panel:has(.tools-open){max-height:60%}
     .copy-writing .source{max-height:25dvh;padding-inline:var(--radius-sm)}
@@ -2298,10 +2422,11 @@
     .copy-writing.normal-keyboard .writing-title .normal-keyboard-context{display:flex;align-items:center;justify-content:center;gap:calc(var(--radius-sm) / 2);font-size:var(--font-size-meta);line-height:1.3;margin:0}
     .normal-keyboard-context .normal-keyboard-book{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .normal-keyboard-context .normal-keyboard-section{flex-shrink:0}
-    .copy-writing.normal-keyboard .copy-session-actions,.copy-writing.normal-keyboard .copy-chapter-location,.copy-writing.normal-keyboard .chapter-progress,.copy-writing.normal-keyboard .review-actions,.copy-writing.normal-keyboard .source-tools,.copy-writing.normal-keyboard .source-tools-trigger,.copy-writing.normal-keyboard .editor-tools{display:none}
+    .copy-writing.normal-keyboard .copy-session-actions,.copy-writing.normal-keyboard .copy-chapter-location,.copy-writing.normal-keyboard .chapter-progress,.copy-writing.normal-keyboard .review-actions,.copy-writing.normal-keyboard .source-tools,.copy-writing.normal-keyboard .source-tools-trigger{display:none}
     .copy-writing.normal-keyboard .writing-grid{gap:var(--radius-sm)}
     .copy-writing.normal-keyboard .source-panel,.copy-writing.normal-keyboard .source-panel:has(.tools-open){flex:0 0 auto;max-height:none}
-    .copy-writing.normal-keyboard .source-heading,.copy-writing.normal-keyboard .editor-heading{height:var(--touch-target-size);min-height:var(--touch-target-size);flex-shrink:0;padding-block:0}
+    .copy-writing.normal-keyboard .source-heading{height:var(--touch-target-size);min-height:var(--touch-target-size);flex-shrink:0;padding-block:0}
+    .copy-writing.normal-keyboard .editor-heading{height:auto;min-height:calc(var(--touch-target-size) + 6px);flex-shrink:0;padding:3px 8px}
     .copy-writing.normal-keyboard .source{flex:0 1 auto;min-height:0;max-height:calc(var(--touch-target-size) + var(--radius-sm) * 2);padding:0 var(--radius-sm);line-height:1.4}
     .copy-writing.normal-keyboard.normal-keyboard-short .editor-heading{display:none}
     .copy-writing.normal-keyboard.normal-keyboard-short .source{max-height:1.4em}

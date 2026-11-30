@@ -13,6 +13,33 @@ const book = { kind: 'article', mode: 'full', version: 'a'.repeat(64), row: { id
 const talk = { kind: 'talk', mode: 'shell', version: 'b'.repeat(64), row: { id: 'talk', dien_gia: 'Latest speaker', tracks: [] } };
 const read = (root: string, file: string) => JSON.parse(readFileSync(path.join(root, file), 'utf8'));
 
+it('keeps a packaged article cover across repeated empty-catalog syncs and accepts later artwork', async () => {
+  const root = temporary();
+  const id = 'kinh-dai-bat-niet-ban';
+  const cover = '/covers/nirvana.webp';
+  mkdirSync(path.join(root, 'src/lib/data'), { recursive: true });
+  mkdirSync(path.join(root, 'static/covers'), { recursive: true });
+  writeFileSync(path.join(root, 'src/lib/data/book-cover-overrides.json'), JSON.stringify({ [id]: cover }));
+  writeFileSync(path.join(root, 'static/covers/nirvana.webp'), 'packaged image');
+  writeFileSync(path.join(root, 'static/covers/editorial.webp'), 'later image');
+  const row = { ...book.row, id, anh_url: '' };
+  const volume = { ...chapter, bai_viet_id: id };
+  const fetcher = vi.fn(async (url: URL) => {
+    expect(url.pathname).toBe('/api/content-updates');
+    if (url.searchParams.get('action') === 'chapter-index') return json([volume]);
+    if (url.searchParams.get('action') === 'article') return json({ article: row, chapters: [volume], next: null });
+    return json({ items: [{ ...book, row }], articlesNext: null, talksNext: null, chapterIndexVersion: 1 });
+  });
+  for (let build = 0; build < 2; build++) {
+    await syncOfflineContent({ root, fetcher });
+    expect(read(root, 'static/offline-bundled-articles.json')[0].anh_url).toBe('covers/nirvana.webp');
+  }
+  row.anh_url = 'covers/editorial.webp';
+  await syncOfflineContent({ root, fetcher });
+  expect(read(root, 'static/offline-bundled-articles.json')[0].anh_url).toBe('covers/editorial.webp');
+  expect(fetcher).toHaveBeenCalledTimes(7);
+});
+
 it('bundles the approved Địa Tạng album shell on repeated sync without fetching its video files', async () => {
   const root = temporary();
   const cover = 'covers/kinh-dia-tang-vu-tien-dung.webp';

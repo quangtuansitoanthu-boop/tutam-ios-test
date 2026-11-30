@@ -450,3 +450,13 @@ it('opens the guide on every visit despite the legacy seen flag, and allows manu
  await unmount(component!);component=mount(PersonalJournal,{target:document.body,props:{storage:owner}});await settle();
  expect(document.querySelector('[data-testid=reflection-guide]')).not.toBeNull();
 });
+
+it('focuses the active mobile tab editor when dismissing the guide', async () => {
+  const owner = storage();
+  await readyJournal(owner);
+  document.querySelector<HTMLButtonElement>('#tab-good-deed')!.click(); await settle();
+  document.querySelector<HTMLButtonElement>('.guide-toggle-button')!.click(); await settle();
+  document.querySelector<HTMLButtonElement>('.start-button')!.click(); await settle();
+  const goodDeedTextarea = document.querySelector<HTMLTextAreaElement>('#panel-good-deed textarea')!;
+  expect(document.activeElement).toBe(goodDeedTextarea);
+});

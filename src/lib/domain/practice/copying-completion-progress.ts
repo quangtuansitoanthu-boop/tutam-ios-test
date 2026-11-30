@@ -42,3 +42,15 @@ export function copyingBlockCompleted(source: string, typed: string): boolean {
   const trailingDelimiter = /[.\s,;!?…。！？]$/u.test(typed.trimEnd());
   return exactLast || trailingDelimiter || actual.length > expected.length;
 }
+
+/** Optional instructions do not prevent reaching the final words of a chapter. */
+export function copyingChapterReachedEnd(blocks: readonly string[], texts: readonly string[]): boolean {
+  for (let index = blocks.length - 1; index >= 0; index--) {
+    const expected = normalizeCopyText(blocks[index]).split(' ').filter(Boolean);
+    if (!expected.length) continue;
+    const actual = normalizeCopyText(texts[index] ?? '').split(' ').filter(Boolean);
+    const tail = expected.slice(-Math.min(2, expected.length));
+    return actual.length >= tail.length && tail.every((word, offset) => word === actual[actual.length - tail.length + offset]);
+  }
+  return false;
+}

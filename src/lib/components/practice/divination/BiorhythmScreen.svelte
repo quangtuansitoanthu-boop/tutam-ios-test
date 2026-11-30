@@ -8,6 +8,7 @@
     addBiorhythmDays,
     biorhythmToday,
     calculateBiorhythm,
+    calculateBiorhythmAge,
     formatBiorhythmDisplayDate,
     formatBiorhythmTypingText,
     parseBiorhythmDate,
@@ -52,6 +53,10 @@
     ),
   );
   const snapshot = $derived(dateValid ? calculateBiorhythm(birth, selected) : null);
+  const greetingAge = $derived(dateValid ? calculateBiorhythmAge(birth, today) : null);
+  const greetingName = $derived(session.value.authenticated
+    ? session.value.user?.displayName?.trim() || session.value.user?.email?.split('@')[0]?.trim() || ''
+    : '');
 
   function handleBack(): void {
     if (guideOpen) guideOpen = false;
@@ -261,13 +266,15 @@
         </div>
       </div>
     </div>
-    {#if snapshot}
-      <div class="bio-age-bar">
-        <span>
-          <strong>{name.trim() || copy.you}</strong> · {copy.age(snapshot.age)}
-          <em>({copy.daysAlive(snapshot.age.totalDays)})</em>
-        </span>
-        <strong class="bio-age-badge">{copy.ageBadge(snapshot.age.years)}</strong>
+    {#if snapshot && greetingAge}
+      <div class="bio-age-bar bio-greeting">
+        <div class="bio-greeting-top">
+          <p class="bio-greeting-title">{copy.greetingStart} <strong>{greetingName || copy.greetingGuest}</strong>{copy.greetingWish}</p>
+          <strong class="bio-age-badge">{copy.ageBadge(greetingAge.years)}</strong>
+        </div>
+        <p class="bio-greeting-age">{copy.greetingPresence} <strong>{copy.age(greetingAge)}{copy.greetingPresenceEnd}</strong></p>
+        <p class="bio-greeting-reminder">{copy.greetingParents}</p>
+        <p class="bio-greeting-reminder">{copy.greetingPracticeBefore}<em>{copy.greetingPracticeExamples}</em>{copy.greetingPracticeAfter}</p>
       </div>
     {/if}
     <div aria-live="polite">

@@ -1,10 +1,13 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import {
     ARTWORK_HEIGHT,
     ARTWORK_WIDTH,
     COIN_MOTION_MS,
     STICK_MOTION_MS,
     createQuanAmPainter,
+    loadQuanAmArtAssets,
+    type QuanAmArtAssets,
     type CoinPalette,
     type CoinFaces,
   } from './quan-am-artwork';
@@ -15,6 +18,11 @@
 
   let { scene, onMotionEnd }: { scene: Scene; onMotionEnd: (reducedMotion: boolean) => void } = $props();
   let canvas = $state<HTMLCanvasElement>();
+  const assets: QuanAmArtAssets = {};
+  let repaint: (() => void) | undefined;
+
+  // Asset readiness repaints the current elapsed frame; it never restarts the motion effect.
+  onMount(() => loadQuanAmArtAssets(assets, () => repaint?.()));
 
   $effect(() => {
     if (!canvas) return;
@@ -37,7 +45,7 @@
       brown: styles.getPropertyValue('--practice-coin-brown').trim(),
       rim: styles.getPropertyValue('--practice-coin-rim').trim(),
     };
-    const painter = pen ? createQuanAmPainter(pen, palette) : undefined;
+    const painter = pen ? createQuanAmPainter(pen, palette, assets) : undefined;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame: number | undefined;
     let start: number | undefined;
@@ -81,6 +89,7 @@
       complete(true);
     }
 
+    repaint = paint;
     if (moving) {
       if (motion.matches || !painter) queueMicrotask(() => complete(motion.matches));
       else frame = requestAnimationFrame(animate);
@@ -91,6 +100,7 @@
 
     return () => {
       cancelled = true;
+      if (repaint === paint) repaint = undefined;
       if (frame !== undefined) cancelAnimationFrame(frame);
       motion.removeEventListener('change', finishWhenReduced);
     };

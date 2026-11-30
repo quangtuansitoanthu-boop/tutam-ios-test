@@ -36,6 +36,7 @@ export function renderCopyRuns(target: HTMLElement, runs: TypedRun[], start = 0,
       group.style.textAlign = run.align; fragment.append(group); previousLine = run.line;
     }
     const span = document.createElement(run.bold ? 'strong' : 'span');
+    if (run.italic) span.style.fontStyle = 'italic';
     if (run.uppercase) span.style.textTransform = 'uppercase';
     appendInkText(span, text, noteMask.slice(left, right));
     group.append(span);

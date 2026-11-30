@@ -8,6 +8,8 @@
   import ItalicParensText from './ItalicParensText.svelte';
   import QuanAmArtwork from './QuanAmArtwork.svelte';
   import type { CoinFaces } from './quan-am-artwork';
+  import { COIN_MOTION_MS, STICK_MOTION_MS } from './quan-am-artwork';
+  import { createDivinationAudio } from '$lib/browser/divination-audio';
   import { getSessionContext } from '$lib/stores/session.svelte';
   import { getLocaleContext } from '$lib/stores/locale.svelte';
   import { getDivinationCopy } from '$lib/i18n/divination-ui';
@@ -39,6 +41,7 @@
   const locale = getLocaleContext();
   const copy = $derived(getDivinationCopy(locale.current === 'en'));
   const principalId = $derived(session.value.authenticated ? session.value.user?.id ?? null : null);
+  const actionAudioPrincipal = $derived(JSON.stringify([principalId, session.value.user?.role ?? 'guest']));
 
   let stage = $state<Stage>('draw');
   let selectedTopicId = $state('');
@@ -60,6 +63,8 @@
   let history = $state<DivinationHistoryEntry[]>([]);
   let historyPending = $state(true);
   let disposed = false;
+  let actionAudio: ReturnType<typeof createDivinationAudio> | undefined;
+  $effect(() => { actionAudioPrincipal; actionAudio?.stop(); });
   let toastMessage = $state<string>('');
   let toastTimer: ReturnType<typeof setTimeout> | undefined;
   let transitionTimer: ReturnType<typeof setTimeout> | undefined;
@@ -110,6 +115,7 @@
   }
 
   function handleBackStep(): void {
+    actionAudio?.stop();
     if (stage === 'result' || stage === 'keo') {
       resetToDraw();
     } else if (page.state.homeDivination) {
@@ -135,6 +141,7 @@
   }
 
   onMount(() => {
+    actionAudio = createDivinationAudio();
     refreshDay();
     window.addEventListener('focus', refreshDay);
     void loadHistory();
@@ -147,6 +154,7 @@
 
   onDestroy(() => {
     disposed = true;
+    actionAudio?.dispose();
     clearTimers();
     if (dayTimer) clearTimeout(dayTimer);
     if (toastTimer) clearTimeout(toastTimer);
@@ -168,6 +176,7 @@
     drawnStickId = chosenId;
     currentStick = getQuanAmStick(chosenId);
     bambooShaking = true;
+    actionAudio?.play('shake', STICK_MOTION_MS);
   }
 
   async function enterKeo(): Promise<void> {
@@ -179,6 +188,7 @@
 
   function finishBambooShake(reducedMotion: boolean): void {
     if (stage !== 'draw' || !bambooShaking) return;
+    if (!reducedMotion) actionAudio?.stop();
     bambooShaking = false;
     stickLanded = true;
     transitionTimer = setTimeout(enterKeo, reducedMotion ? 240 : 570);
@@ -188,10 +198,12 @@
     if (stage !== 'keo' || coinTossing || keoTosses.length >= 3) return;
     const nextRound = (keoTosses.length + 1) as 1 | 2 | 3;
     pendingToss = tossKeoCoins(nextRound);
+    actionAudio?.play('coins', COIN_MOTION_MS);
   }
 
   function finishKeoToss(reducedMotion: boolean): void {
     if (stage !== 'keo' || !pendingToss) return;
+    if (!reducedMotion) actionAudio?.stop();
     const toss = pendingToss;
     pendingToss = null;
     lastCoins = [toss.coin1, toss.coin2];
@@ -243,6 +255,7 @@
   }
 
   function resetToDraw(): void {
+    actionAudio?.stop();
     clearTimers();
     bambooShaking = false;
     stickLanded = false;

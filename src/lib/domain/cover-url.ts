@@ -24,8 +24,10 @@ function splitPositionSuffix(raw: string): { base: string; suffix: string } {
 }
 
 /** `covers/a.webp` hoặc URL online có ảnh bìa đã đóng gói -> `/covers/a.webp`. */
-export function normalizeCoverSrc(raw: unknown): string {
-  const trimmed = String(raw ?? '').trim();
+export function normalizeCoverSrc(raw: unknown, articleId?: unknown): string {
+  const fallback = typeof articleId === 'string'
+    ? (bookCoverOverrides as Record<string, string>)[articleId] : '';
+  const trimmed = String(raw ?? '').trim() || (typeof fallback === 'string' ? fallback : '');
   if (!trimmed) return '';
   const { base, suffix } = splitPositionSuffix(trimmed);
   const clean = base.trim();

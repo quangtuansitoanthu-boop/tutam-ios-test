@@ -8,7 +8,7 @@ import { copySourceLayoutLines, copySourceText } from '../../../src/lib/domain/p
 import { copyingCursorPosition, copyingSentences } from '../../../src/lib/domain/practice/copying-follow';
 import type { CopyBook } from '../../../src/lib/domain/practice/scripture-copying';
 import {
-  annotateCopyReferenceProjection, buildCopyReferenceSections, copyReferenceSourceOffset, findCopyReferenceSection, projectCopyReferenceSection,
+  annotateCopyReferenceProjection, buildCopyReferenceSections, copyReferenceSourceOffset, findCopyReferenceSection, projectCopyReferenceSection, copyReferenceDraftBlock,
   type CopyReferenceLayouts, type CopyReferencePart,
 } from '../../../src/lib/domain/practice/copying-reference';
 
@@ -16,6 +16,32 @@ const editions: Array<[string, CopyBook, number]> = [
   ['current Dia Tang', current, 15], ['legacy Dia Tang', legacy, 15],
   ['Phap Hoa', phapHoa, 28], ['Lang Nghiem', langNghiem, 10],
 ];
+
+it.each(editions)('opens an existing incomplete draft block without rewriting %s text', (_name, book) => {
+  const section = buildCopyReferenceSections(book).find(item => item.kind === 'chapter' && item.chapter === 2)!;
+  const blocks = book.chapters[1].blocks;
+  const texts = blocks.map(() => '');
+  texts[0] = copySourceText(blocks[0]);
+  texts[1] = 'Bản đang chép còn dở';
+  const before = [...texts];
+  expect(copyReferenceDraftBlock(section, blocks, texts, 1)).toBe(1);
+  expect(copyReferenceDraftBlock(section, blocks, texts, 0)).toBe(1);
+  expect(texts).toEqual(before);
+  expect(copyReferenceDraftBlock(section, blocks, blocks.map(copySourceText), 1)).toBe(section.ranges[0].block);
+});
+
+it.each([current, legacy])('keeps full shared boundary blocks and resolves the visible section from the real prefix: $version', book => {
+  const sections = buildCopyReferenceSections(book);
+  for (const section of [sections[1], sections[14]]) {
+    const range = section.ranges[0], blocks = book.chapters[section.chapter - 1].blocks;
+    const texts = blocks.map(() => '');
+    expect(copyReferenceDraftBlock(section, blocks, texts, range.block)).toBe(range.block);
+    const beforeCut = findCopyReferenceSection(sections, section.chapter, range.block, undefined, 0);
+    expect(beforeCut?.id).not.toBe(section.id);
+    expect(findCopyReferenceSection(sections, section.chapter, range.block, undefined, range.start)?.id).toBe(section.id);
+    expect(texts.every(text => text === '')).toBe(true);
+  }
+});
 const fallback = (book: CopyBook): CopyReferenceLayouts => layouts[book.id as keyof typeof layouts];
 const sourceParts = (book: CopyBook) => buildCopyReferenceSections(book).flatMap(section =>
   projectCopyReferenceSection(book, section, fallback(book)).lines.flatMap(line => line.parts).filter(part => !part.separator));

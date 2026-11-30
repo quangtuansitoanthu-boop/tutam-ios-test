@@ -168,3 +168,50 @@ it('remembers an unsent edition on the account manifest without changing drafts 
   expect(entries.get(copyDraftKey('guest', current.id, 1, current.version))).toEqual(currentDraft);
   expect((await runs.selectEdition('account:another', [current, book])).version).toBe(current.version);
 });
+
+
+it('locks one mode for the whole run without changing existing raw drafts', async () => {
+  const {runs, entries} = fixture();
+  const original = await runs.ensure('guest', book);
+  const key = copyDraftKey('guest', book.id, 1, book.version);
+  const raw = {...entries.get(key) as CopyDraft, texts: ['an  lam\n\n'], revision: 4, savedAt: 'old', savedTexts: ['an']};
+  entries.set(key, raw);
+  const locked = await runs.selectMode('guest', book, original.runId, 'normal');
+  expect(locked.mode).toBe('normal');
+  expect(entries.get(key)).toEqual(raw);
+  await expect(runs.selectMode('guest', book, original.runId, 'ghost')).rejects.toThrow('copy_mode_locked');
+  await expect(runs.selectMode('guest', book, 'stale', 'normal')).rejects.toThrow('copy_book_run_changed');
+  expect((await runs.ensure('guest', book)).mode).toBe('normal');
+  expect((await runs.ensure('account:other', book)).mode).toBeUndefined();
+});
+
+it('ends an incomplete run atomically, archives every exact draft and unlocks only the new empty run', async () => {
+  const {runs, entries} = fixture();
+  const original = await runs.ensure('guest', book);
+  await runs.selectMode('guest', book, original.runId, 'ghost');
+  const before = book.chapters.map(chapter => {
+    const key = copyDraftKey('guest', book.id, chapter.number, book.version);
+    const value = {...entries.get(key) as CopyDraft, texts: [chapter.number === 1 ? 'aN  lam\n\n' : 'Nam mô'], unsentBackupRunId: 'old-backup', savedTexts: [''], revision: 2, savedAt: 'saved'};
+    entries.set(key, value); return {key,value};
+  });
+  const fresh = await runs.finishRun('guest', book, original.runId);
+  expect(fresh.complete).toBe(false); expect(fresh.mode).toBeUndefined(); expect(fresh.runId).not.toBe(original.runId);
+  expect(fresh.previousRuns.at(-1)?.runId).toBe(original.runId);
+  for(const {key,value} of before){
+    expect(entries.get(key+':run:'+value.runId)).toEqual(value);
+    expect((entries.get(key) as CopyDraft).unsentBackupRunId).toBeUndefined();
+    expect(entries.get(key)).toMatchObject({texts:[''], savedTexts:[''], revision:0, savedAt:null, pending:null, block:0, bookRunId:fresh.runId});
+  }
+  const stable = structuredClone(entries);
+  await expect(runs.finishRun('guest', book, original.runId)).rejects.toThrow('copy_book_run_changed');
+  expect(entries).toEqual(stable);
+  expect((await runs.selectMode('guest', book, fresh.runId, 'normal')).mode).toBe('normal');
+});
+
+it('retains all current bytes and mode when finishing fails to archive locally', async () => {
+  const state = fixture(); const current = await state.runs.ensure('guest',book);
+  await state.runs.selectMode('guest',book,current.runId,'normal');
+  const before = structuredClone(state.entries); state.fail();
+  await expect(state.runs.finishRun('guest',book,current.runId)).rejects.toThrow('storage_full');
+  expect(state.entries).toEqual(before);
+});

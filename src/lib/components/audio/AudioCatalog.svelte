@@ -880,10 +880,6 @@
           <span class="pt-card-thumb-playing" aria-hidden="true">
             <span class="pt-as-playing-bars"><i></i><i></i><i></i></span>
           </span>
-        {:else}
-          <span class="pt-card-thumb-play" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
-          </span>
         {/if}
       </button>
 
@@ -1240,10 +1236,6 @@
   .pt-card-thumb-icon{position:relative;z-index:1;font-size:28px;opacity:.6;transition:transform .25s}
   .pt-card-thumb-icon.with-art{opacity:.1}
   .pt-card:hover .pt-card-thumb-icon{transform:scale(1.08)}
-  .pt-card-thumb-play{position:absolute;z-index:3;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(200,150,62,.22);opacity:0;transition:opacity .2s}
-  @media (hover:hover){.pt-card:hover .pt-card-thumb-play{opacity:1}}
-  @media (hover:none){.pt-card-thumb-play{opacity:1;background:transparent}}
-  .pt-card-thumb-play svg{width:28px;height:28px;padding:6px;border-radius:10px;background:var(--gold);color:var(--on-gold);box-shadow:0 2px 10px rgba(200,150,62,.5)}
   .pt-card-body{position:relative;display:flex;min-width:0;flex:1;flex-direction:column;justify-content:center;gap:3px;padding:14px 16px}
   .pt-card-body-open{position:absolute;inset:0;padding:0;border:0;background:transparent;cursor:pointer}
   .pt-card-body-open:focus-visible{outline:3px solid var(--gold);outline-offset:-3px;border-radius:10px}

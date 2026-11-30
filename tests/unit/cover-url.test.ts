@@ -1,6 +1,14 @@
 import { expect, it } from 'vitest';
 import { normalizeCoverSrc, coverRemoteFallback } from '$lib/domain/cover-url';
 
+it('keeps the bundled Nirvana cover when catalog updates still have an empty image', () => {
+  const id = 'kinh-dai-bat-niet-ban';
+  expect(normalizeCoverSrc('', id)).toBe('/covers/tu-tap-kinh-dai-bat-niet-ban-20261128.webp');
+  expect(normalizeCoverSrc(null, id)).toBe('/covers/tu-tap-kinh-dai-bat-niet-ban-20261128.webp');
+  expect(normalizeCoverSrc('https://images.example.org/new-cover.jpg', id)).toBe('https://images.example.org/new-cover.jpg');
+  expect(normalizeCoverSrc('', 'another-book')).toBe('');
+});
+
 it('keeps remote images outside the bundled covers namespace on the original host', () => {
   for (const url of [
     'https://archive.org/download/album/cover.jpg',

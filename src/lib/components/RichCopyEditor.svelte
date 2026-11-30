@@ -120,6 +120,7 @@
   export function blur() { element?.blur(); }
   export function getValue() { return element ? richCopyText(element) : value; }
   export function getSelectionEnd() { return pendingSelection?.[1] ?? (element ? richCopySelection(element)?.[1] ?? value.length : value.length); }
+  export function getSelection(): [number, number] | null { return pendingSelection ?? (element ? richCopySelection(element) : null); }
   export function hasFocus() { return element === document.activeElement; }
   export function pageStarts(text: string, allRuns: TypedRun[]) { return element ? measureCopyPages(element, text, allRuns) : [0]; }
   export function setSelectionRange(start: number, end: number) { if (element) setRichCopySelection(element, start, end); }
@@ -615,6 +616,7 @@
   .rich-copy-ghost :global([data-copy-line][style*="justify"]){text-align-last:left}
   .rich-copy :global([data-copy-typed]){color:var(--copy-paper-ink);opacity:1}
   .rich-copy[data-has-ghost="false"] :global(em){font-style:normal}
+  .rich-copy[data-has-ghost="false"] :global([style*="italic"] em){font-style:italic}
   .rich-copy[data-has-ghost="false"] :global([data-copy-line]){white-space:pre-wrap}
   .rich-copy{position:relative;display:block;flex:1;min-height:120px;width:100%;padding:14px 20px;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;white-space:pre-wrap;overflow-wrap:anywhere;font-size:calc(var(--copy-font-size,20px) * var(--copy-font-scale,1));line-height:var(--copy-line-height,1.8);outline:none;background-color:transparent}
   .rich-copy:focus{box-shadow:inset 0 0 0 2px var(--gold)}

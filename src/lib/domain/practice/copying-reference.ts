@@ -1,5 +1,6 @@
 import { copySourceText, type CopySourceLine } from './copying-formatting';
 import { copyingSourceWordLines } from './copying-follow';
+import { copyingBlockCompleted } from './copying-completion-progress';
 import type { CopyBook } from './scripture-copying';
 
 type Alignment = CopySourceLine['align'];
@@ -112,6 +113,14 @@ export function findCopyReferenceSection(sections: readonly CopyReferenceSection
     ?? (Number.isInteger(sourceOffset) ? matches.find(section => section.ranges.some(range =>
       range.chapter === chapter && range.block === block && sourceOffset! >= range.start && sourceOffset! < range.end)) : undefined)
     ?? matches[0];
+}
+
+/** Mở đúng nháp của mục được chọn, không chèn kinh mẫu hoặc đổi nội dung đã lưu. */
+export function copyReferenceDraftBlock(section: CopyReferenceSection, blocks: readonly string[], texts: readonly string[], currentBlock: number): number | undefined {
+  const candidates = [...new Set(section.ranges.map(range => range.block))].filter(index => typeof blocks[index] === 'string');
+  const incomplete = (index: number) => !copyingBlockCompleted(blocks[index], texts[index] ?? '');
+  if (candidates.includes(currentBlock) && incomplete(currentBlock)) return currentBlock;
+  return candidates.find(incomplete) ?? candidates[0];
 }
 
 interface SourceRun {

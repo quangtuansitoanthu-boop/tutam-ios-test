@@ -39,6 +39,9 @@ it('enables compatible edge-to-edge on both application windows before creating 
 
 it('styles system bar icons without directly using deprecated window color or overlay APIs', () => {
   const java = readFileSync('android/app/src/main/java/vn/quangtu/tutam/AppSystemBarsPlugin.java', 'utf8');
+  expect(java).toContain('SystemBarStyle.dark(Color.TRANSPARENT)');
+  expect(java).toContain('SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)');
+  expect(java).toContain('window.setBackgroundDrawable(new ColorDrawable(background))');
   expect(java).toContain('setAppearanceLightStatusBars(!dark)');
   expect(java).toContain('setAppearanceLightNavigationBars(!dark)');
   expect(java).not.toMatch(/setStatusBarColor|setNavigationBarColor|setSystemUiVisibility|setDecorFitsSystemWindows/u);

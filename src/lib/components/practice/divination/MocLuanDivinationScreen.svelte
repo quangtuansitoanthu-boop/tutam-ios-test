@@ -9,6 +9,7 @@
   import { getSessionContext } from '$lib/stores/session.svelte';
   import { getLocaleContext } from '$lib/stores/locale.svelte';
   import { getDivinationCopy } from '$lib/i18n/divination-ui';
+  import { createDivinationAudio } from '$lib/browser/divination-audio';
   import {
     MOC_LUAN_HAN_NUMERALS,
     MOC_LUAN_WHEELS,
@@ -34,6 +35,7 @@
   const locale = getLocaleContext();
   const copy = $derived(getDivinationCopy(locale.current === 'en'));
   const principalId = $derived(session.value.authenticated ? session.value.user?.id ?? null : null);
+  const actionAudioPrincipal = $derived(JSON.stringify([principalId, session.value.user?.role ?? 'guest']));
   const ritual = getMocLuanRitual();
 
   let stage = $state<Stage>('ritual');
@@ -51,6 +53,8 @@
   let history = $state<DivinationHistoryEntry[]>([]);
   let historyPending = $state(true);
   let disposed = false;
+  let actionAudio: ReturnType<typeof createDivinationAudio> | undefined;
+  $effect(() => { actionAudioPrincipal; actionAudio?.stop(); });
   let toastMessage = $state<string>('');
   let toastTimer: ReturnType<typeof setTimeout> | undefined;
   let rollTimer: ReturnType<typeof setTimeout> | undefined;
@@ -80,6 +84,7 @@
   }
 
   function handleBackStep(): void {
+    actionAudio?.stop();
     if (stage === 'result') {
       startNextRound();
     } else if (stage === 'roll') {
@@ -104,6 +109,7 @@
   }
 
   onMount(() => {
+    actionAudio = createDivinationAudio();
     void loadHistory();
     document.dispatchEvent(
       new CustomEvent('qts:subpage-header', {
@@ -114,6 +120,7 @@
 
   onDestroy(() => {
     disposed = true;
+    actionAudio?.dispose();
     clearRollTimers();
     if (toastTimer) clearTimeout(toastTimer);
     if (typeof document !== 'undefined') {
@@ -138,8 +145,10 @@
     const reduceMotion =
       typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     const rollMs = reduceMotion ? 120 : 1080;
+    actionAudio?.play('moc', rollMs);
 
     rollTimer = setTimeout(() => {
+      actionAudio?.stop();
       rolling = false;
       const nextRounds = [...rounds, outcome.sum];
       rounds = nextRounds;
@@ -155,6 +164,7 @@
   }
 
   function resetRoll(): void {
+    actionAudio?.stop();
     clearRollTimers();
     rolling = false;
     rounds = [];
@@ -393,7 +403,7 @@
         <strong>Tổng: {runningTotal}</strong>
       </div>
 
-      <!-- Khăn trải & 6 khối gỗ Mộc Luân -->
+      <!-- Giữ mặt số động; chất liệu pha lê dùng chung một vùng ảnh đã duyệt. -->
       <div class="ml-cloth-mat">
         <div class="ml-wheels-grid">
           {#each MOC_LUAN_WHEELS as wheel, idx (wheel.idx)}
@@ -407,31 +417,21 @@
                 style="--rest-angle: {angle}deg; transform: rotate({angle}deg); animation-delay: {idx * 65}ms;"
               >
                 <svg class="ml-wheel-svg" viewBox="0 0 64 98" aria-hidden="true">
-                  <defs>
-                    <linearGradient id={`mlWoodFront-${idx}`} x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stop-color="#8b3b18" />
-                      <stop offset="45%" stop-color="#b55226" />
-                      <stop offset="100%" stop-color="#6c2a0d" />
-                    </linearGradient>
-                  </defs>
-                  <ellipse cx="32" cy="92" rx="16" ry="3.5" fill="rgba(55,22,6,0.2)" />
-                  <polygon points="32,4 14,19 32,19" fill="#ce6d3d" stroke="#471a08" stroke-width="1.1" />
-                  <polygon points="32,4 32,19 50,19" fill="#8f3d19" stroke="#471a08" stroke-width="1.1" />
-                  <rect x="14" y="19" width="36" height="54" fill={`url(#mlWoodFront-${idx})`} stroke="#471a08" stroke-width="1.2" />
-                  <line x1="32" y1="19" x2="32" y2="73" stroke="#53200a" stroke-width="0.9" opacity="0.35" />
-                  <polygon points="14,73 32,73 32,88" fill="#7c3314" stroke="#471a08" stroke-width="1.1" />
-                  <polygon points="32,73 50,73 32,88" fill="#521d09" stroke="#471a08" stroke-width="1.1" />
+                  <ellipse class="ml-crystal-shadow" cx="32" cy="93" rx="16" ry="3" />
+                  <svg x="10" y="2" width="44" height="91" viewBox="605 11 78 236" overflow="hidden">
+                    <image href="/images/icons/divination-casting-crystal-v2.webp" width="1024" height="512" />
+                  </svg>
                   {#if face === 0}
-                    <circle cx="32" cy="46" r="10" fill="none" stroke="#f7dc84" stroke-width="1.7" opacity="0.5" stroke-dasharray="3 3" />
+                    <circle class="ml-crystal-empty" cx="32" cy="46" r="9" fill="none" stroke-width="1.4" opacity="0.6" stroke-dasharray="3 3" />
                   {:else if hanText && hanText.length > 1}
-                    <text x="32" y="42" text-anchor="middle" font-size="16" font-weight="800" fill="#fce186">
+                    <text x="32" y="42" text-anchor="middle" font-size="16" font-weight="800">
                       {hanText[0]}
                     </text>
-                    <text x="32" y="61" text-anchor="middle" font-size="16" font-weight="800" fill="#fce186">
+                    <text x="32" y="61" text-anchor="middle" font-size="16" font-weight="800">
                       {hanText.slice(1)}
                     </text>
                   {:else}
-                    <text x="32" y="52" text-anchor="middle" font-size="20" font-weight="800" fill="#fce186">
+                    <text x="32" y="52" text-anchor="middle" font-size="20" font-weight="800">
                       {hanText}
                     </text>
                   {/if}
@@ -880,6 +880,14 @@
   .ml-wheel-svg {
     width: 100%;
     height: 100%;
+  }
+  .ml-crystal-shadow { fill: var(--practice-coin-brown); opacity: .18; }
+  .ml-crystal-empty { stroke: var(--practice-scripture-copy-card-ink); }
+  .ml-wheel-svg text {
+    fill: var(--practice-scripture-copy-card-ink);
+    stroke: var(--practice-coin-glint);
+    stroke-width: .6px;
+    paint-order: stroke;
   }
   .ml-wheel-motion--rolling {
     animation: woodWheelRoll 1.05s cubic-bezier(0.22, 1, 0.36, 1);

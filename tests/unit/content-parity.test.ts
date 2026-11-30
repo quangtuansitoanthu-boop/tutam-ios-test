@@ -43,7 +43,7 @@ it.each(['nghi-thuc-tri-chu-phat-danh-ton-thang-da-la-ni', 'tt_nghi_thuc_tri_chu
 
 it('verifies every English pack entry against actual bytes after the schema/content corrections', () => {
   const manifest = read('src/lib/data/english-pack-manifest.json');
-  expect(manifest.entries).toHaveLength(99);
+  expect(manifest.entries).toHaveLength(100);
   expect(read('static/offline-data/english-pack-manifest.json')).toEqual(manifest);
   for (const entry of manifest.entries) {
     const bytes = readFileSync(`static/offline-data/chapters-en/${entry.file}`);

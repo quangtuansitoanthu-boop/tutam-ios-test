@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { beginScriptureCopying, chooseCopyReference, deferStartupNotification, openCopyReferenceToc } from './runtime-helpers';
+import book from '../../src/lib/data/scripture-copying/dia-tang.json' with { type: 'json' };
 
 type BookId = 'dia-tang' | 'duoc-su';
 type Draft = { block: number; texts: string[]; [key: string]: unknown };
@@ -63,8 +64,8 @@ async function continuousWriting(page: Page) {
   if (await continuous.getAttribute('aria-pressed') !== 'true') await continuous.click();
 }
 
-async function draft(page: Page, id: BookId) {
-  return page.evaluate(id => new Promise<Draft | undefined>((resolve, reject) => {
+async function draft(page: Page, id: BookId, chapter = 1) {
+  return page.evaluate(({ id, chapter }) => new Promise<Draft | undefined>((resolve, reject) => {
     const request = indexedDB.open('tutam-scripture-copying-v1');
     request.onerror = () => reject(request.error);
     request.onsuccess = () => {
@@ -72,18 +73,18 @@ async function draft(page: Page, id: BookId) {
       const keys = store.getAllKeys(), values = store.getAll();
       transaction.oncomplete = () => {
         const index = keys.result.findIndex(key => String(key).startsWith(`tt_copy_v1:guest:${id}:`)
-          && String(key).endsWith(':1') && !String(key).includes(':run:'));
+          && String(key).endsWith(`:${chapter}`) && !String(key).includes(':run:'));
         resolve(index < 0 ? undefined : values.result[index]); db.close();
       };
       transaction.onerror = () => { reject(transaction.error); db.close(); };
     };
-  }), id);
+  }), { id, chapter });
 }
 
-async function expectRaw(page: Page, id: BookId, block: number, text: string) {
+async function expectRaw(page: Page, id: BookId, block: number, text: string, chapter = 1) {
   await expect(editorFor(page)).toHaveText(text);
-  await expect.poll(async () => (await draft(page, id))?.texts[block]).toBe(text);
-  await expect.poll(async () => (await draft(page, id))?.block).toBe(block);
+  await expect.poll(async () => (await draft(page, id, chapter))?.texts[block]).toBe(text);
+  await expect.poll(async () => (await draft(page, id, chapter))?.block).toBe(block);
 }
 
 async function expectLine(page: Page, text: string, align: 'center' | 'justify', bold: boolean) {
@@ -197,7 +198,7 @@ test('Medicine Buddha prose and synthetic NFD IME notes keep justification, ital
   await expectRaw(page, 'duoc-su', 1, persistedPrefix + note + '.');
 });
 
-test('the existing mixed opening and chapter block retains centered titles and justified prose while browsing either reference section', async ({ page }) => {
+test('the existing mixed opening and chapter block retains actual text and formatting when either shared reference entry is selected', async ({ page }) => {
   await openBook(page);
   await selectPassage(page, 19);
   await continuousWriting(page);
@@ -218,14 +219,15 @@ test('the existing mixed opening and chapter block retains centered titles and j
   await expect(page.locator('#copy-source-text')).toContainText('Ta nghe như thế này:');
   const before = await draft(page, 'dia-tang');
   for (const entry of [0, 1]) {
-    await chooseCopyReference(page, entry);
+    // Both entries include the incomplete shared block; its actual typed cursor is past the cut.
+    await chooseCopyReference(page, entry, 1);
     await expectRaw(page, 'dia-tang', 19, persisted);
     expect(await draft(page, 'dia-tang')).toEqual(before);
     await expectLine(page, 'Ta nghe như thế này:', 'justify', true);
   }
 });
 
-test('ghost, scaled font reflow and fifteen-entry browsing preserve typed text, caret and formatting', async ({ page }) => {
+test('ghost and scaled font reflow preserve caret and formatting while reference navigation opens stored chapter drafts', async ({ page }) => {
   const requests: string[] = [];
   page.on('request', request => { if (new URL(request.url()).pathname === '/api/practice/copying') requests.push(request.method()); });
   await openBook(page);
@@ -242,15 +244,34 @@ test('ghost, scaled font reflow and fifteen-entry browsing preserve typed text, 
   const caret = await selectionOffsets(editor);
   expect(caret).toEqual([2, 2]);
   const before = await draft(page, 'dia-tang');
+  const closingBefore = await draft(page, 'dia-tang', 13);
+  await expect(page.locator('.source-panel')).toHaveCount(0);
+  await ghost.click();
+  await expect(ghost).toHaveAttribute('aria-pressed', 'false');
+  await expect(editor).toBeFocused();
+  expect(await selectionOffsets(editor)).toEqual(caret);
+  expect(await draft(page, 'dia-tang')).toEqual(before);
   const toc = await openCopyReferenceToc(page);
   await expect(toc.getByRole('navigation', { name: 'Mục lục kinh mẫu', exact: true }).getByRole('button')).toHaveCount(15);
   for (const entry of [14, 0]) {
-    await chooseCopyReference(page, entry);
-    await editor.focus();
-    expect(await selectionOffsets(editor)).toEqual(caret);
-    await expectRaw(page, 'dia-tang', 0, typed);
-    await expectLine(page, typed, 'center', true);
+    await chooseCopyReference(page, entry, entry === 14 ? 13 : 0);
+    if (entry === 14) {
+      await expectRaw(page, 'dia-tang', 9, '', 13);
+      await expect(page.locator('.copy-chapter-location')).toHaveText(book.chapters[12].title);
+      expect(await draft(page, 'dia-tang', 13)).toEqual({ ...closingBefore, block: 9 });
+    } else {
+      await expectRaw(page, 'dia-tang', 0, typed);
+      await expect(page.locator('.copy-chapter-location')).toHaveText(book.chapters[0].title);
+      await expectLine(page, typed, 'center', true);
+    }
+    expect(await draft(page, 'dia-tang')).toEqual(before);
   }
+  // Chapter navigation may move the caret; restore it with real keys before testing font reflow.
+  await editor.focus(); await editor.press('ControlOrMeta+Home'); await editor.press('ArrowRight'); await editor.press('ArrowRight');
+  expect(await selectionOffsets(editor)).toEqual(caret);
+  await ghost.click();
+  await expect(ghost).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.source-panel')).toHaveCount(0);
   for (const font of [{ id: 'reader', family: 'Bookerly', size: '20', pixels: 20 },
     { id: 'brignola', family: 'CopyBrignola', size: '28', pixels: 37.8 }]) {
     await page.setViewportSize({ width: 375, height: 1000 });

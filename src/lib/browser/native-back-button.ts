@@ -52,6 +52,11 @@ export async function initializeNativeBackButton(): Promise<void> {
     }
     function handleBack(canGoBack: boolean | undefined, handleRootBack?: () => void) {
       if (dismissTopModal()) return;
+      const loginModalClose = document.querySelector<HTMLElement>('.login-overlay .close, .login-overlay [aria-label="Đóng"], .login-overlay [aria-label="Close"]');
+      if (loginModalClose && loginModalClose.offsetParent !== null) {
+        loginModalClose.click();
+        return;
+      }
       const notificationClose = document.querySelector<HTMLElement>('.notification-popover .close-popover-btn');
       if (notificationClose && notificationClose.offsetParent !== null && !notificationClose.closest('[hidden], [inert]')) {
         notificationClose.click();

@@ -17,3 +17,13 @@ it('preserves runtime bridge annotations and stack trace locations without keepi
   expect(rules).toContain('-keep @interface com.getcapacitor.annotation.**');
   expect(rules).not.toMatch(/-keep\s+class\s+vn\.quangtu\.tutam\.\*\*/u);
 });
+
+it('enables R8 optimized resource shrinking and protects dynamically resolved Capacitor resources', () => {
+  const props = readFileSync('android/gradle.properties', 'utf8');
+  expect(props).toMatch(/^android\.r8\.optimizedResourceShrinking=true$/m);
+  const keepXml = readFileSync('android/app/src/main/res/raw/keep.xml', 'utf8');
+  expect(keepXml).toContain('xmlns:tools="http://schemas.android.com/tools"');
+  expect(keepXml).toContain('@drawable/ic_notification_small');
+  expect(keepXml).toContain('@drawable/ic_notification');
+  expect(keepXml).toContain('@drawable/splash');
+});

@@ -1,5 +1,6 @@
 import { normalizeCopyText } from './scripture-copying';
 import { copySourceLines, type CopySourceLine } from './copying-formatting';
+import { copyingUppercaseParagraphs } from './copying-typed-format';
 
 /** Keep alignment and bold runs while dividing the reference into visible sentences. */
 export function copyingSentences(blocks: string[], block: number, layout?: CopySourceLine[]): CopySourceLine[] {
@@ -85,7 +86,25 @@ export function copyingCursorPosition(sentences: CopySourceLine[], typed: string
     }
     previous = row;
   }
-  const index = Math.max(0, best - 1), current = expected[index], next = expected[index + 1];
+  let index = Math.max(0, best - 1);
+  // A skipped heading can cost more than treating the next short chant as typos.
+  // Recover only at the beginning of the next paragraph, never a lone repeated word.
+  const paragraph = (position: number) => sentences[expected[position].sentence].paragraph ?? expected[position].sentence;
+  if (!bestMatch && actual.length >= 2 && copyingUppercaseParagraphs(sentences).has(paragraph(index))) {
+    const afterHeading = expected.findIndex((_, position) => position > index && paragraph(position) !== paragraph(index));
+    if (afterHeading !== -1) {
+      for (let length = Math.min(12, actual.length, expected.length - afterHeading); length >= 2; length--) {
+        if (expected[afterHeading + length - 1].sentence !== expected[afterHeading].sentence) continue;
+        const suffix = actual.slice(-length);
+        if (suffix.every((key, offset) => offset === length - 1
+          ? expected[afterHeading + offset].key.startsWith(key) : expected[afterHeading + offset].key === key)) {
+          index = afterHeading + length - 1;
+          break;
+        }
+      }
+    }
+  }
+  const current = expected[index], next = expected[index + 1];
   // A fully copied sentence points to the next required sentence, skipping notes.
   if (next && next.sentence !== current.sentence && current.key === actual[actual.length - 1]) return next;
   return current;

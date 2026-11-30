@@ -332,7 +332,7 @@
   :global([data-theme='dark']) .tt-music-menu__item{border-color:color-mix(in srgb,var(--gold) 22%,transparent);background:color-mix(in srgb,var(--text) 4%,var(--card));color:var(--text)}
   :global([data-theme='dark']) .tt-music-menu__item.active{background:color-mix(in srgb,var(--gold) 20%,var(--card));color:var(--gold2);border-color:var(--gold)}
   /* A separate composited halo avoids repainting the reading surface every frame. */
-  .ttr-toggle-btn::after{position:absolute;inset:0;border:2px solid var(--gold);border-radius:inherit;content:'';pointer-events:none;animation:ttr-practice-pulse 3s ease-out infinite}
+  .ttr-toggle-btn::after{position:absolute;inset:0;border:2px solid var(--gold);border-radius:inherit;content:'';pointer-events:none;animation:ttr-practice-pulse 3s ease-out 2}
   .ttr-toggle-btn.expanded::after,:global(.ttr-fabs.dragging) .ttr-toggle-btn::after{display:none}
   @keyframes ttr-practice-pulse{0%,100%{transform:scale(1);opacity:0}20%{opacity:.2}75%{transform:scale(1.32);opacity:0}}
   @media(prefers-reduced-motion:reduce){.ttr-toggle-btn::after{display:none}}

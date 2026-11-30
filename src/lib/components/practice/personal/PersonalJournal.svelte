@@ -42,6 +42,7 @@
   let clearTarget = $state<'repentance' | 'good_deed' | null>(null);
   let clearTrigger = $state<HTMLButtonElement>();
   let repentanceEditor = $state<HTMLTextAreaElement>();
+  let goodDeedsEditor = $state<HTMLTextAreaElement>();
   let receipts = $state<Partial<Record<'repentance' | 'good_deed', MindfulPostReceipt>>>({});
   let latestReceipt = $state<MindfulPostReceipt | null>(null);
   let blockedReceipt = $state<MindfulPostReceipt | null>(null);
@@ -98,7 +99,7 @@
   async function startWriting(): Promise<void> {
     showGuide = false;
     await tick();
-    repentanceEditor?.focus();
+    (mobileTab === 'good_deed' ? goodDeedsEditor : repentanceEditor)?.focus();
   }
 
   function openZen(target: 'repentance' | 'good_deed', trigger: HTMLButtonElement): void {
@@ -520,6 +521,7 @@
           <textarea
             use:followTextareaCaret
             aria-label={copy.goodDeeds}
+            bind:this={goodDeedsEditor}
             bind:value={() => goodDeeds, (value) => editEntry('good_deed', value)}
             maxlength="20000"
             placeholder={copy.goodPlaceholder}

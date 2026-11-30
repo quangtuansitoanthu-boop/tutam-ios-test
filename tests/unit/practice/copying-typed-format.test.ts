@@ -8,6 +8,35 @@ import { copySourceLayoutLines, type CopySourceLine } from '../../../src/lib/dom
 import { normalizeCopyText } from '../../../src/lib/domain/practice/scripture-copying';
 
 describe('formatting the typed copy', () => {
+  it.each(['NFC', 'NFD'] as const)('keeps every incremental unaccented title/chant word on its source paragraph (%s)', normalization => {
+    const block = currentDiaTang.chapters[0].blocks[0];
+    const source = copyingSentences([block], 0, copySourceLayoutLines(block, currentDiaTang.layouts[0][0]));
+    let prefix = 'TỊNH KHẨU NGHIỆP CHƠN NGÔN\n Tu rị tu rị, ma ha tu rị tu tu rị, ta bà ha.\n TỊNH TAM NGHIỆP CHÂN NGÔN\n Án ta phạ bà phạ, truật đà ta phạ, đạt mạ ta phạ, bà phạ truật độ hám.\n';
+    for (const [part, line, uppercase] of [['Tinh PHAP GIOI CHAN NGON', 4, true], ['AN lam, toa ha', 5, false], ['an tho dia chan ngon', 6, true]] as const) {
+      for (let length = 1; length <= part.length; length++) {
+        if (!/[\p{L}\p{M}]$/u.test(part.slice(0, length))) continue;
+        const typed = (prefix + part.slice(0, length)).normalize(normalization);
+        const runs = formatTypedCopy(source, typed);
+        expect(runs.map(run => run.text).join('')).toBe(typed);
+        expect(runs.at(-1)?.line, typed).toBe(line);
+        expect(Boolean(runs.at(-1)?.uppercase), typed).toBe(uppercase);
+      }
+      prefix += part + '\n';
+    }
+  });
+  it.each(['NFC', 'NFD'] as const)('keeps an unaccented chant on one source line after an omitted heading (%s)', normalization => {
+    const block = currentDiaTang.chapters[0].blocks[0];
+    const source = copyingSentences([block], 0, copySourceLayoutLines(block, currentDiaTang.layouts[0][0]));
+    const prefix = 'TỊNH KHẨU NGHIỆP CHƠN NGÔN\n Tu rị tu rị, ma ha tu rị tu tu rị, ta bà ha.\n TỊNH TAM NGHIỆP CHÂN NGÔN\n Án ta phạ bà phạ, truật đà ta phạ, đạt mạ ta phạ, bà phạ truật độ hám.\n';
+    for (const ending of ['an l', 'an lam, toa']) {
+      const typed = (prefix + ending).normalize(normalization);
+      const runs = formatTypedCopy(source, typed);
+      expect(runs.map(run => run.text).join('')).toBe(typed);
+      const chant = runs.filter(run => run.line === 5);
+      expect(chant.map(run => run.text).join('')).toBe(ending);
+      expect(chant.every(run => run.align === 'center' && !run.uppercase)).toBe(true);
+    }
+  });
   it('keeps Nguyện xin in one source paragraph when the repeated Nguyện is omitted at the boundary', () => {
     const block = diaTang.chapters[0].blocks[0];
     const source = copyingSentences([block], 0, copySourceLayoutLines(block, layouts['dia-tang'][0][0]));
