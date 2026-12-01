@@ -54,7 +54,7 @@ export function createRosaryWater(area: HTMLElement, canvas: HTMLCanvasElement, 
   let waves: Wave[] = [];
   let sceneDirty = true;
   let boundsDirty = true;
-  let themeDirty = true;
+  let styleDirty = true;
   let cachedBounds: DOMRect | null = null;
   let cachedBg = '';
   let cachedGradient: { top: number; height: number; stop0: string; stop1: string } | null = null;
@@ -119,10 +119,6 @@ export function createRosaryWater(area: HTMLElement, canvas: HTMLCanvasElement, 
     canvas.dataset.waterActive = 'false';
   }
 
-  function isEfficientMode() {
-    return document.documentElement.dataset.performance === 'efficient';
-  }
-
   function getBounds(): DOMRect {
     if (!cachedBounds || boundsDirty) {
       cachedBounds = area.getBoundingClientRect();
@@ -132,7 +128,7 @@ export function createRosaryWater(area: HTMLElement, canvas: HTMLCanvasElement, 
   }
 
   function add(x: number, y: number, strength = 1) {
-    if (!ready || !enabled || disposed || document.hidden || isEfficientMode()) return;
+    if (!ready || !enabled || disposed || document.hidden) return;
     if (!waves.length) sceneDirty = true;
     waves.push({ x, y, started: performance.now(), strength });
     if (waves.length > 8) waves.shift();
@@ -141,7 +137,7 @@ export function createRosaryWater(area: HTMLElement, canvas: HTMLCanvasElement, 
 
   function draw(now: number) {
     frame = 0;
-    if (!enabled || disposed || document.hidden || isEfficientMode() || !gl || !context || !ready) { clear(); return; }
+    if (!enabled || disposed || document.hidden || !gl || !context || !ready) { clear(); return; }
     if (lastDraw && now - lastDraw < minFrameInterval - 1) {
       frame = requestAnimationFrame(draw);
       return;
@@ -173,7 +169,7 @@ export function createRosaryWater(area: HTMLElement, canvas: HTMLCanvasElement, 
     }
     if (sceneDirty || area.classList.contains('animating')) {
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      if (themeDirty || boundsDirty) {
+      if (styleDirty) {
         const host = area.closest('.tt-rosary') ?? area;
         const hostStyle = getComputedStyle(host);
         cachedBg = hostStyle.getPropertyValue('--bg');
@@ -201,7 +197,7 @@ export function createRosaryWater(area: HTMLElement, canvas: HTMLCanvasElement, 
             };
           }
         }
-        themeDirty = false;
+        styleDirty = false;
       }
       context.clearRect(0, 0, bounds.width, bounds.height);
       context.fillStyle = cachedBg;
@@ -265,7 +261,7 @@ export function createRosaryWater(area: HTMLElement, canvas: HTMLCanvasElement, 
     return { x: event.clientX-bounds.left, y: event.clientY-bounds.top };
   }
   function pointerDown(event: PointerEvent) {
-    if (!enabled || isEfficientMode() || event.isPrimary === false || event.button !== 0 || activePointer !== null) return;
+    if (!enabled || event.isPrimary === false || event.button !== 0 || activePointer !== null) return;
     boundsDirty = true;
     // Dải hạt có feedback riêng sau khi owner chấp nhận lần niệm.
     const target = point(event);
@@ -293,18 +289,17 @@ export function createRosaryWater(area: HTMLElement, canvas: HTMLCanvasElement, 
   document.addEventListener('visibilitychange', visibilityChanged);
   canvas.addEventListener('webglcontextlost', contextLost);
   const resizeObserver = typeof ResizeObserver !== 'undefined'
-    ? new ResizeObserver(() => { boundsDirty = true; sceneDirty = true; })
+    ? new ResizeObserver(() => { boundsDirty = true; styleDirty = true; sceneDirty = true; })
     : null;
   resizeObserver?.observe(area);
   const themeObserver = new MutationObserver(() => {
-    themeDirty = true;
+    styleDirty = true;
     sceneDirty = true;
-    if (isEfficientMode()) clear();
   });
-  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-performance'] });
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   return {
     setEnabled(value: boolean) { enabled = value; if (!value) clear(); },
-    invalidate() { sceneDirty = true; },
+    invalidate() { styleDirty = true; sceneDirty = true; },
     pulse() { add(area.clientWidth/2, area.clientHeight/2); },
     destroy() {
       disposed = true;

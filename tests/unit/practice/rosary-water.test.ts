@@ -210,19 +210,18 @@ describe('rosary-water performance optimizations', () => {
     water.destroy();
   });
 
-  it('skips wave creation and clears canvas when data-performance is efficient', () => {
+  it('keeps water ripple active on native/efficient profile when uiMotion is enabled, and clears when disabled', () => {
     (document.documentElement as { dataset: Record<string, string> }).dataset.performance = 'efficient';
     const water = createRosaryWater(area, canvas);
     water.setEnabled(true);
 
     water.pulse();
-    expect(pendingFrame).toBeNull();
-    expect(canvas.dataset.waterActive).toBe('false');
-
-    (document.documentElement as { dataset: Record<string, string> }).dataset.performance = '';
-    mutationCallback?.([], {} as MutationObserver);
-    water.pulse();
     expect(pendingFrame).not.toBeNull();
+    pendingFrame?.(116);
+    expect(canvas.dataset.waterActive).toBe('true');
+
+    water.setEnabled(false);
+    expect(canvas.dataset.waterActive).toBe('false');
 
     water.destroy();
   });
