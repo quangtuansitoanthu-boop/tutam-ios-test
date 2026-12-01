@@ -1,0 +1,44 @@
+# NHẬT KÝ PHIÊN LÀM VIỆC — ĐÓNG GÓI BẢN DỰNG & TẢI LÊN GOOGLE PLAY / APPLE APP STORE
+Thời gian cập nhật: 23/11/2026 13:53:00 (Asia/Ho_Chi_Minh)
+Mục tiêu: Đóng gói bản phát hành mới (versionCode 33 / versionName 1.2.29) cho Android & iOS và thực hiện nộp xét duyệt hoàn tất trên cả hai cửa hàng ứng dụng Google Play Console và Apple App Store.
+
+---
+
+## 1. TỔNG KẾT KẾT QUẢ THỰC HIỆN CHI TIẾT
+
+### 1.1 Google Play Console (Android) — 🟢 ĐÃ ĐƯỢC DUYỆT & XUẤT BẢN THÀNH CÔNG (ACTIVE / PUBLISHED)
+- **Thông tin bản phát hành**:
+  * Mã phiên bản: **33 (1.2.29)**.
+  * Kênh phân phối: **Bản phát hành chính thức (Production track)**.
+  * Phạm vi phân phối: **100% người dùng** trên toàn bộ **178 quốc gia/khu vực**.
+- **Kết quả kiểm tra thực tế trên Google Play Console**:
+  * Trạng thái kênh: 🟢 **ĐANG HOẠT ĐỘNG (Active)**.
+  * Bản phát hành mới nhất: **33 (1.2.29)**.
+  * Thông báo chính thức từ Google Play:
+    > *"Đã xuất bản bản cập nhật ứng dụng. Người dùng sẽ thấy các thay đổi ngay lập tức nhưng cũng có thể mất nhiều thời gian hơn."*
+  * Mục "Các thay đổi đang được xem xét" đã hoàn tất 100%, không phát sinh bất kỳ yêu cầu bổ sung nào.
+
+---
+
+### 1.2 Apple App Store Connect (iOS) — 🟡 ĐANG TRONG HÀNG ĐỢI XÉT DUYỆT (WAITING FOR REVIEW)
+- **Thông tin ứng dụng**:
+  * Tên ứng dụng: **Tu tập - Phật pháp** (Apple ID: `6829182305`).
+  * Phiên bản: **iOS App Version 1.2.29**.
+  * Bản dựng liên kết (Build): **1.2.29 (Build 1119)**.
+- **Trạng thái thực tế trên App Store Connect**:
+  * Trạng thái: 🟡 **WAITING FOR REVIEW** *(Đang chờ Apple xét duyệt)*.
+  * Thông báo hệ thống Apple:
+    > *"1 Item Submitted. It can take up to 48 hours to be reviewed."*
+  * Toàn bộ What's New tiếng Việt, xếp hạng độ tuổi (13+ toàn cầu) và ghi chú App Review Notes đã hợp lệ và được lưu đầy đủ 100%.
+  * Apple thường xử lý xét duyệt trong vòng vài giờ đến tối đa 24-48 giờ trước khi phát hành lên App Store.
+
+---
+
+## 2. BẢNG TỔNG KẾT BẰNG CHỨNG XÁC MINH TOÀN DIỆN
+
+| Nền tảng | Trạng thái chính thức | Phiên bản & Build | Kết quả thực tế |
+|---|---|---|---|
+| **Google Play (Android)** | 🟢 **ĐÃ XUẤT BẢN (ACTIVE)** | 33 (1.2.29) | Google đã duyệt xong và chính thức phát hành 100% trên 178 quốc gia |
+| **Apple App Store (iOS)** | 🟡 **WAITING FOR REVIEW** | 1.2.29 (Build 1119) | Đã vào hàng đợi xét duyệt của Apple, What's New & Age rating 13+ sẵn sàng |
+| **GitHub Actions (CI/CD)** | 🟢 **SUCCESS (100%)** | Run #9 (45116344207) | 8m 0s macOS build, archive và upload IPA pass hoàn toàn |
+| **D1 & Backend Budget** | 🟢 **0 D1, 0 SQL, 0 row** | Native Store Check | Giữ nguyên 100% ngân sách 0 D1 cho tính năng tự động kiểm tra Store update |

@@ -1,0 +1,12 @@
+2026-11-07 19:07 Asia/Ho_Chi_Minh:
+User request:
+1. Phan hoi huong trong khoa le hang ngay co the tuy chinh hoi huong (mau: Chu Dai Bi, Chu Lang Nghiêm, Kinh Dia Tang; nguoi dung co the sua theo y nguyen).
+2. Ten ung dung la "Tu tap Phat phap" khong phai la "Tu Tam".
+3. Trong ke hoach phai dua cac tinh nang moi de sua doi trong phan huong dan cho phu hop.
+
+Action:
+- Updated plan artifact and docs/plans/2026-11-07-ke-hoach-nang-cap-tu-tap.md.
+- Standardized app name to "ứng dụng Tu tập Phật pháp".
+- Added customization for Dedication / Hồi hướng with defaults from Đại Bi, Lăng Nghiêm, Địa Tạng.
+- Added Hạng mục 5: Cập nhật & bổ sung hệ thống Hướng Dẫn (/huong-dan) bao quát tất cả tính năng mới.
+- All code and content source files remain untouched.

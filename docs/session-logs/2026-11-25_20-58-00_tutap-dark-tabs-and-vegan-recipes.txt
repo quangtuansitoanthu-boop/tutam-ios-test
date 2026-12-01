@@ -1,0 +1,32 @@
+Thời gian: 2026-11-25 20:58:00 +07:00
+Phạm vi:
+1. Sửa màu một số tab/thẻ trong giao diện Tu Tập chưa chuyển đúng màu ở chế độ nền tối (`data-theme="dark"`).
+2. Biên tập lại 250 công thức nấu món chay (`recipes-metric.json`, `recipes-rotation.json`, `static/vegan/weeks/v5/*.json`) cho văn phong tự nhiên, dễ hiểu, gần gũi hơn; sửa lỗi gõ `tngò rí` trong `src/lib/domain/vegan/dishes.json`.
+
+Thay đổi đã thực hiện:
+- `src/lib/components/practice/catalog/PracticeCatalog.svelte`: Bỏ các rule `.tt-beginner-guide`, `.tt-beginner-icon-box`, `.tt-banner-arrow` cũ ghi đè lại style 3D nền tối của `.tt-entry--newbie` và `.tt-entry--study`.
+- `src/lib/components/practice/thanh-tinh/ThanhTinhScreen.svelte`: Đồng bộ độ ưu tiên CSS cho `.practice-theme.reference-view .tt-tabs-nav .tt-tab-btn` (nền `var(--card)`, chữ `var(--text2)`) và `.active` (nền `var(--gold)`, chữ `var(--on-gold)`), bỏ các rule thừa có độ ưu tiên thấp hơn.
+- `src/routes/tu-tap/an-chay/+page.svelte`: Thêm `:global([data-theme='dark']) .dish-tag { color: #a7f3d0 }` để nhãn món ăn dễ đọc trên nền tối.
+- `docs/plans/vegan-sources/recipes-metric.json` (150 món) & `docs/plans/vegan-sources/recipes-rotation.json` (100 món): Viết lại phần `steps` mềm mại, dễ làm theo, giữ nguyên `id`, `name`, thời gian, nhiệt độ và nguyên liệu.
+- `src/lib/contracts/vegan-week.ts`: Tăng `VEGAN_RECIPE_REVISION` từ `2` lên `3` để máy khách tự làm mới cache công thức.
+- `static/vegan/weeks/v5/2026-11-09.json`, `2026-11-16.json`, `2026-11-23.json`: Cập nhật công thức mới và `recipeRevision: 3`.
+- `src/lib/domain/vegan/dishes.json`: Sửa lỗi gõ `tngò rí` -> `thành`.
+
+Kết quả kiểm tra:
+- `npm run check`: 0 errors, 0 warnings.
+- `npm run test:unit -- tests/unit/vegan-week.test.ts tests/unit/vegan-week-publisher.test.ts tests/unit/vegan-week-cache.test.ts`: 3/3 files, 21/21 tests passed.
+- `npm run build:mobile`: đang chạy đồng bộ Android & iOS.
+
+Cập nhật sang `../tutam-main` (theo xác nhận của người dùng):
+- Lễ Phật: `LePhatScreen.svelte` (giữ prop `initialBuddhaId`), `BuddhaProfileDialog.svelte`, `buddha-profile-ui.ts`, `buddhas.json`, `buddha-profiles.json`, `prostration-pacing.ts`, `practice-audio-timing.ts`.
+- Món Chay: Cập nhật `steps` mới cho 190/190 món và `rotationRevision: 2` trong `static/vegan/weeks/v5/2026-11-09.json`, `2026-11-16.json`, `2026-11-23.json`; tăng `VEGAN_ROTATION_REVISION = 2` trong `src/lib/contracts/vegan-week.ts`.
+- Màu tab nền tối Tu Tập: Cập nhật `PracticeCatalog.svelte` và `ThanhTinhScreen.svelte` trong `../tutam-main`.
+- Kiểm tra tại `../tutam-main`:
+  - `npm run check`: 0 errors.
+  - `npm run test:unit -- tests/unit/vegan-week.test.ts tests/unit/vegan-week-cache.test.ts`: 2/2 files, 11/11 tests passed.
+  - `npm run build`: thành công (`@sveltejs/adapter-cloudflare`, 33.07s).
+- Deploy `quangtu.vn` (`npm run deploy:production` tại `../tutam-main`): Bị chặn do token Wrangler đã hết hạn và không kết nối được máy chủ xác thực Cloudflare (`Your auth token has expired and could not be refreshed because the Cloudflare auth server could not be reached`). Cần người dùng chạy `npx wrangler login` (hoặc kiểm tra mạng/proxy) rồi chạy lại lệnh deploy.
+
+Cập nhật câu trong banner quy y và phóng sinh ngắn (`src/lib/i18n/refuge-release.ts`, dòng 85):
+- Sửa `ưu tiên ngắn quá dài, quá rườm rà` thành `ưu tiên ngắn, tránh quá dài và rườm rà`.
+- Đã cập nhật đồng bộ câu trên sang `../tutam-main/src/lib/i18n/refuge-release.ts` (dòng 85) theo xác nhận của người dùng.

@@ -1,0 +1,46 @@
+20/11/2026 20:51 ICT. Kiểm tra và rà soát toàn diện các lỗi và điểm bất cập về giao diện iOS của ứng dụng TuTam Mobile (Svelte 5 + Capacitor 7).
+Phạm vi: Rà soát chỉ đọc trên codebase tutam-mobile, không sửa mã nguồn, không tác động tutam-main (tuân thủ Rule 0 & Rule 9). Đã đối chiếu nhật ký rà soát tutam-main ngày 20/11/2026 (HEAD f3351a0 trùng mốc 19/11).
+svelte-check hiện tại: 0 lỗi, 0 cảnh báo.
+
+Tổng hợp các phát hiện về giao diện iOS:
+1. Vấn đề Safe Area Insets:
+   - `--app-safe-top` trong `src/lib/styles/tokens.css` dùng `max(env(safe-area-inset-top, 0px), 32px)`. Trên iPhone không có tai thỏ (iPhone SE 2/3, iPhone 8) hoặc iPad nơi safe-area-inset-top là 20px, bị ép thành 32px dẫn đến dư thừa 12px khoảng trống phía trên header.
+   - Trùng lặp padding top safe area: `html` trong `master-shell.css:70` có `padding-top: env(safe-area-inset-top, 0px)`, trong khi các header (`.tt-topbar`, `.qts-nav`) lại tự cộng thêm `var(--app-safe-top)` vào padding-top.
+   - Thiếu fallback giá trị 0px cho `env(safe-area-inset-bottom)` tại nhiều vị trí (`master-shell.css:711, 723, 858`, `routes/+layout.svelte:516`, `ReadingAnnotations.svelte:637, 640`), có thể khiến biểu thức `calc()` bị drop nếu WebKit không phân giải được env.
+   - Chế độ xoay ngang (Landscape) trên iPhone tai thỏ / Dynamic Island: Thiếu safe area padding ngang (`safe-area-inset-left`, `safe-area-inset-right`) trên container nội dung chính `.qts-shell__main`, khiến nội dung các trang (kinh sách, pháp thoại, cá nhân) bị dính sát hoặc che bởi notch.
+2. Lỗi phóng to tự động (Auto-Zoom) khi gõ phím trên iOS WKWebView:
+   - Trên iOS Safari/WKWebView, các ô input/textarea có `font-size < 16px` sẽ tự động kích hoạt tính năng zoom màn hình. Do app đặt `zoomEnabled: false` (tắt pinch gesture), người dùng không thể thu nhỏ lại được sau khi bị zoom.
+   - Điểm vi phạm: `ReadingAnnotations.svelte` (.annotation-textarea: 14px), `ReaderToolbar.svelte` (select: 11px), `ChapterEditor.svelte` (11.5px), `ChapterImageInsertDialog.svelte` (13px), `import-json-modal.css` (12px), `admin-content-management.css` (12px).
+3. Thiếu tiền tố `-webkit-backdrop-filter` cho hiệu ứng làm mờ kính mờ (Frosted Glass):
+   - Safari/WKWebView trên iOS bắt buộc dùng `-webkit-backdrop-filter`. Nhiều component chỉ khai báo `backdrop-filter: blur(...)` mà thiếu tiền tố WebKit khiến hiệu ứng kính mờ bị mất hoàn toàn trên iOS: `LePhatScreen.svelte` (9 vị trí), `QuoteCardModal.svelte:347`, `ReaderToolsPanel.svelte:243, 274`, `MeditationScreen.svelte:417`, `MeditationChooser.svelte:388`, `PracticeContinueReadingShelf.svelte:251`, `PracticeTracker.svelte:298`, `RejectReasonModal.svelte:79`, `AudioAdminEditor.svelte:722`, `ca-nhan/+page.svelte:3032`.
+4. Điều hướng liên kết ngoài bằng `window.location.href` trong WKWebView:
+   - Tại `ca-nhan/+page.svelte:449-472` và `PhapBaoModal.svelte:467`, việc gán `window.location.href` sang URL ngoài (`fb://`, `https://facebook.com`, `https://shopee.vn`) khiến WebView của app bị điều hướng sang trang ngoài, làm mất giao diện app và không có nút quay lại. Cần dùng `openExternalBrowser` hoặc `window.open(url, '_blank')`.
+5. Kích thước vùng chạm (Touch Target) dưới chuẩn 44×44px:
+   - Vi phạm chuẩn Apple HIG và quy tắc 4.6 của dự án:
+     + `ReaderToolbar.svelte`: nút cỡ chữ, màu nền, nút đóng, nút tải có kích thước 30×30px hoặc 32×32px.
+     + `SessionStatus.svelte:443`: nút đóng login modal 32×32px.
+     + `admin-member-management.css:165`: nút phân trang 36×38px / 34×36px.
+     + `ChapterEditor.svelte:567, 600, 612`: nút đổi vị trí và xóa 20×20px đến 28×28px.
+6. Khóa cuộn màn hình khi mở Modal Dialog (`scroll-lock.ts`):
+   - `scroll-lock.ts` chỉ gán `overflow: hidden` cho `html`/`body`. Trên iOS WebKit, thao tác này không ngăn được việc cuộn trang nền khi vuốt trên màn hình.
+7. Bố cục thanh điều hướng dưới (`.qts-bottom-nav`) trên màn hình lớn iPad:
+   - Trên iPad Pro, `.qts-bottom-nav` cố định `left: 0; right: 0; justify-content: space-around;` không có giới hạn `max-width`, làm 5 icon bị kéo giãn cách xa nhau (~250-270px), gây mất cân đối giao diện.
+8. Tương thích CSS trên các phiên bản iOS 15 cũ:
+   - Dự án hỗ trợ tối thiểu iOS 15.0. Các tính năng như `color-mix()` (hỗ trợ từ iOS 16.2), `overflow-x: clip` (iOS 16.0), `oklch()` (iOS 15.4) được dùng nhiều nhưng thiếu fallback giá trị thuần hex/rgba cho iOS 15.0–15.3.
+9. Thanh trượt cuộn (Scrollbar) hiển thị thô và vướng trên iOS:
+   - Nguyên nhân: Các container con có `overflow-y: auto` (danh sách bài Pháp thoại `.album-body-scroll`, `.pt-as-track-list-wrap`, sheet phát nhạc `.pt-fp-body`, màn hình lần hạt `.tt-rosary`, lễ Phật `.lp`, thiền `.meditation-screen`, mục lục `.toc-modal-list`, xem lại chép kinh `.copy-review-body`...) hoàn toàn chưa có CSS ẩn scrollbar (`scrollbar-width: none; ::-webkit-scrollbar { display: none; }`).
+   - Khác với Android (Chromium tự ẩn mượt mà hoặc làm thanh trượt cực mảnh sát mép), WebKit trên iOS vẽ thanh trượt trực tiếp bên trong bounding box của container, đè lên padding, border-radius hoặc chữ. Ngoài ra, khi mở modal toàn màn hình, cả `html` và modal con cùng có `overflow-y: auto` sinh ra 2 thanh cuộn kép (double scrollbars) chạy song song rất thô và vướng mắt.
+   - Giải pháp: Bổ sung chuẩn hóa ẩn scrollbar cho các container con trong `global.css` và triệt tiêu double scrollbars khi mở overlay.
+
+## Tiến độ triển khai & Kiểm tra xác minh (21:30)
+1. Đã triển khai chuẩn hóa ẩn thanh cuộn thô trên iOS/Mobile trong `src/lib/styles/global.css` và bỏ `scrollbar-gutter: stable` trong `+page.svelte` (chép kinh) và `AudioAdminEditor.svelte`.
+2. Đã khắc phục lỗi auto-zoom WebKit iOS (font-size >= 16px) trên các ô input/textarea/select nhỏ.
+3. Đã bổ sung đầy đủ `-webkit-backdrop-filter` cho các hiệu ứng kính mờ (LePhatScreen, QuoteCardModal, MeditationScreen, MeditationChooser, PracticeContinueReadingShelf, PracticeTracker, RejectReasonModal, ArticleAdminModal, AudioAdminEditor).
+4. Đã an toàn hóa điều hướng liên kết ngoài trên iOS tránh chiếm dụng WKWebView.
+5. Đã bổ sung fallback an toàn `env(safe-area-inset-bottom, 0px)` trong `master-shell.css` và `+layout.svelte`.
+6. Kết quả kiểm tra:
+   - `svelte-check`: 0 errors, 0 warnings.
+   - `vitest`: 338 test files, toàn bộ passed.
+   - `npm run build:mobile`: Thành công, đã sync đầy đủ web assets sang cả `android/` và `ios/`.
+7. Giải đáp vấn đề phát Pháp Thoại trên Android Studio Emulator:
+   - Nguyên nhân chính: Máy ảo đang bật Chế độ máy bay (Airplane Mode ✈️) hoặc máy ảo bị lỗi DNS/mất mạng ảo, khiến ExoPlayer không thể stream audio từ backend.

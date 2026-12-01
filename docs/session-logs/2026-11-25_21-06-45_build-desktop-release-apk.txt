@@ -1,0 +1,9 @@
+2026-11-25 21:06:45 ICT. Người dùng yêu cầu build APK mới và thay thế file ở màn hình chính (Desktop).
+Phạm vi: Không sửa source code ứng dụng; chỉ đồng bộ web tĩnh mobile từ checkout tutam-mobile hiện tại và đóng gói Android release APK (vn.quangtu.tutam, versionName 1.2.29, versionCode 33).
+Kiểm tra thực tế:
+- npm run check: PASS (0 errors, 0 warnings).
+- npm run build:android: PASS (1042 tài nguyên android kiểm tra SHA-256, bootstrap 4tfu61).
+- Gradle :app:assembleRelease (JAVA_HOME=C:\Program Files\Android\Android Studio\jbr): BUILD SUCCESSFUL in 1m 3s.
+- apksigner verify --print-certs android\app\build\outputs\apk\release\app-release.apk: PASS (CN=Quang Tu, OU=Mobile, O=Tu Tam, L=Ho Chi Minh, ST=Ho Chi Minh, C=VN, SHA-256 cert 210d08cf01e300eefd22d3c254af95ab614c506de6a7bd46d095dd5a438ab5a8).
+Đầu ra Desktop: Đã ghi đè C:\Users\Admin\Desktop\TuTap-1.2.29-build33.apk (141276706 byte, SHA-256 87C3E53AFDDB6FE1D3E8964F7A11C5F27584851203B39E35AAC89B9E556F0758).
+Chưa cài đặt lên thiết bị trong lượt đóng gói này; không phát hành lên Store. Hoàn tất.

@@ -1,0 +1,23 @@
+Scope: user requested remove excessive blank bottom gap from Tu Tap then audit ALL app pages. Agent source audit/patch only; root owns runtime, native baseline and all builds/tests/sync. Main untouched. getdesign/shell/nav/route/importer owners read. Existing 0HTTP/API/D1calls/SQL/rows added, no cache/invalidation or data behavior change.
+Cause: shared master-shell.css body already reserves native max(62px+safe,72px), webmobile max(72px+safe,80px) for fixed nav. Several route containers reserved another90–120px. Root nativebaseline TuTap main gap148px=120px route+28px empty root context-notices margin. Root owns/applied context-notices:empty margin0; comments ignored by CSS:empty, DOM runtime verification pending. Actual notice margin28 retained.
+AUDIT TABLE — route/category | before extra container bottom | action / reason
+/ home | 48desktop/36mobile | KEEP normal content breathing room; no nav-height reserve
+/kinh-sach | page-wrap80desktop/20mobile | FIX native-only override20; desktopweb80 unchanged
+/phap-thoai catalog |24 | KEEP normal content padding
+/tu-tap hub/section |120 | FIX20 via existing space-page; preview/practice0 unchanged
+/tu-tap/chep-kinh selection |100desktop/90mobile | FIX shared ui-refresh .copy-page:not(.copy-writing)20, NO editing concurrent copying route owner; fixed writing/keyboard padding unchanged
+/tu-tap/chep-danh-hieu |calc(nav-h+safe+radius-card) twice | FIX radius-card16; normal document flow, existing globalbody owns bottomnav/safe, input scroll-margin/keyboard behavior unchanged
+/tien-do-tu-tap authenticated/public |112 both container variants | FIX existing pc-space5=24
+/huong-dan |24desktop/110mobile | FIX mobile20; footer/section padding unchanged
+/ca-nhan main/subpages |page0+containers16–24 | KEEP existing compact behavior
+/trich-dan-cua-toi |110desktop/90mobile | FIX20
+/chinh-sach-bao-mat and /privacy-policy alias |6rem | FIX20; alias reuses same page
+/admin all child routes |workspace74+safe mobile plus existing inner44–64 | FIX workspace0 onlymobile; inner content padding unchanged
+/admin unauthorized |80+safe plusbody reserve | FIX normal24; no authorization logic touched
+Reader/PDF/practice reader dialogs | dedicated scroll-content/control/footer clearance | KEEP; own fixed overlays/toolbars/safearea are separate from document body
+Audio album dialog track-list |120 with player/overlay controls | KEEP root owns AudioCatalog; not blindly same as document page padding
+Meditation/rosary/precepts/reminder dialogs | their safearea/footer/keyboard padding | KEEP nested overlays require their own clearance
+Admin sidebar |safearea padding | KEEP fixed sidebar scroll owner
+
+Changed10files only minimal CSS: routes/tu-tap/+page.svelte, styles/guide-page.css, routes/trich-dan-cua-toi/+page.svelte, components/practice/name-copying/NameCopying.svelte, styles/library.css, styles/ui-refresh.css, components/practice/community/PracticeProgressDashboard.svelte, PracticeCommunityPublic.svelte, routes/chinh-sach-bao-mat/+page.svelte, styles/admin-layout.css (all under src/lib except route paths). Before snapshots .artifacts/practice-bottom-gap. Perfile diff1–2line replacements; library1native selector; copying5line scope override. Existing source WIP preserved. Root separately applied1layout CSS rule.
+Verification: source diff reviewed against exact before snapshots. NO app build/test/native/browser by this agent. Root must run focused bottom-gap screenshots+geometry 375/wide, nativephone/tablet, light/dark, lastcontrol still reachable/no overflow, genuine active player/no player, copying choose vs fixed writing+keyboard, auth/public progress and privacy, admin when available. Check root empty context wrapper matches :empty and real notices preserve28px. Final root sequential gates/syncAndroid+iOS mandatory. No commit/push/store action by agent.

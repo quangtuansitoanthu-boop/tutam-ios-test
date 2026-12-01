@@ -1,0 +1,32 @@
+PHIÊN LÀM VIỆC: TRIỂN KHAI TÁCH VIDEO & ÂM THANH THIỀN ON-DEMAND GIẢM DUNG LƯỢNG APP
+Thời gian ghi nhận: 06/11/2026, 10:38:00 (Giờ Việt Nam - Asia/Ho_Chi_Minh)
+Người thực hiện: Antigravity / Gemini Assistant
+Trạng thái: Hoàn tất Giai đoạn 1 & Giai đoạn 2 — Pass 100% tất cả các kiểm tra
+
+1. CÔNG VIỆC ĐÃ TRIỂN KHAI THỰC TẾ:
+- [Giai đoạn 1] Tách 20 video bài pháp của tác giả Quang Từ:
+  + Manifest: `src/lib/data/quang-tu-facebook-videos.json`.
+  + Module quản lý: `src/lib/browser/quang-tu-facebook-videos.ts`.
+  + Giao diện quản lý: `src/lib/components/reader/ReaderVideoDownload.svelte`, `src/lib/components/reader/ReaderMediaModal.svelte`, `ReaderToolbar.svelte`.
+  + Tự động bật modal hỏi tải trong lần đọc đầu tiên; sửa lỗi thanh tiến trình realtime 100% và nhãn toolbar rõ ràng `TẢI ẢNH` / `TẢI VIDEO`.
+- [Giai đoạn 2] Tách Nhạc thiền & Âm thanh phụ trợ thiên nhiên On-Demand:
+  + Viết module quản lý bộ nhớ Cache Storage vĩnh viễn: `src/lib/browser/practice-audio-cache.ts` (lưu vĩnh viễn trong Cache Storage `tutam-practice-audio-v1`, hỗ trợ tải, xóa, và lấy blob url).
+  + Tích hợp phát nhạc đồng bộ an toàn: `src/lib/browser/practice-audio.ts` và `src/lib/browser/ambient-sound.ts`.
+  + Nâng cấp giao diện chọn thiền `src/lib/components/practice/dialog/MeditationChooser.svelte`:
+    * Tab Nhạc thiền: Bài 1 (Tĩnh lặng) giữ sẵn làm mặc định; Bài 2, 3 hiển thị nút `[ ⬇ Tải (3.3 MB) ]`, `[ ⬇ Tải (9.4 MB) ]`, spinner tiến trình `⏳` và nút xóa `🗑️` giải phóng dung lượng.
+    * Tab Âm thanh phụ trợ: Chuông bát Tây Tạng giữ sẵn; 6 âm thanh thiên nhiên (mưa rơi, ồn trắng, nước chảy, sấm sét...) có nút tải riêng kèm dung lượng và nút xóa.
+  + Cập nhật `scripts/build-mobile.mjs`: Loại bỏ `nhac-thien-02.m4a`, `nhac-thien-03.m4a` và toàn bộ thư mục `ambient/` khỏi bản build mobile tĩnh.
+  + Viết script hỗ trợ tải lên Cloudflare R2: `scripts/upload-practice-audio-r2.mjs`.
+
+2. BẰNG CHỨNG XÁC MINH THỰC TẾ (EVIDENCE BEFORE ASSERTIONS):
+- Đo lường dung lượng ban đầu: `build/` nặng 220.20 MB.
+- Đo lường sau Giai đoạn 1 (tách video): `build/` giảm xuống 147.00 MB (-73.20 MB).
+- Đo lường sau Giai đoạn 2 (tách nhạc thiền & ambient): `build/` giảm xuống còn 131.28 MB (-15.72 MB).
+- Tổng dung lượng bộ cài app giảm được: 88.92 MB (giảm ~40% dung lượng toàn app)!
+- `npm run check`: 0 errors.
+- Unit tests: 90 passed test files (695 passed tests, 0 failed).
+- Lệnh `npm run build:mobile` chạy thành công, tự động sync toàn bộ sang `android/app/src/main/assets/public/` và `ios/App/App/public/`.
+
+3. BƯỚC TIẾP THEO:
+- Báo cáo kết quả chi tiết cho người dùng.
+- Khi người dùng sẵn sàng, có thể chạy `node scripts/upload-practice-audio-r2.mjs` để đưa các file âm thanh lên R2 CDN.

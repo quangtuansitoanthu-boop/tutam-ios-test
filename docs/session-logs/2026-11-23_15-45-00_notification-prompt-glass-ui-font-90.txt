@@ -1,0 +1,54 @@
+# Session Log: 2026-11-23 15:45:00 ICT
+Chủ đề: Giao diện kính mờ cho banner thông báo, fix trạng thái quyền thông báo trong cài đặt, cỡ chữ mặc định 90%
+
+## 1. Yêu cầu & Bối cảnh
+- User feedback 1: Giao diện popup xin quyền thông báo khó nhìn (nút Bật thông báo bị chìm chữ trắng trên nền sáng), yêu cầu làm giao diện kính mờ (glassmorphism/frosted glass).
+- User feedback 2: Sau khi cho phép thông báo ở popup nhưng vào "Cài đặt ứng dụng" vẫn hiện cảnh báo vàng "Chưa có quyền thông báo. Cài đặt vẫn được lưu trên thiết bị.", đồng thời yêu cầu ghi rõ trong banner ban đầu là có thể vào mục Cài đặt ứng dụng trong tab Cá nhân để bật/tùy chỉnh thông báo.
+- User feedback 3: Cỡ chữ giao diện trong "Cài đặt ứng dụng" để mặc định là 90% so với hiện tại.
+- User feedback 4: Khi bấm "Bật thông báo" ở banner/popup, tự động kích hoạt luôn quyền "Cho phép nhắc đúng giờ" (báo thức và lời nhắc / exact alarm permission) trên Android để không phải vào bật thủ công.
+
+## 2. Phân tích nguyên nhân gốc (Systematic Debugging)
+- Nút Bật thông báo bị mờ/chìm: do CSS dùng `var(--color-primary)` không được định nghĩa trong `tokens.css`, dẫn tới background bị fallback trong khi text color là `#fff`.
+- Lỗi trạng thái quyền trong Cài đặt ứng dụng:
+  - Khi người dùng bấm cho phép ở popup ban đầu, hàm `requestStartupNotificationPermission()` chỉ ghi nhận state `granted` vào storage mà KHÔNG gọi `syncRemindersWithSystem()`.
+  - Kết quả là `latestSyncResult` trong `practice-reminder-service` vẫn giữ giá trị lỗi ban đầu `reason: 'permission-required'`.
+  - Khi mở `PracticeReminderCard.svelte` trong Cài đặt ứng dụng, component lấy `latestSyncResult` từ cache nên hiển thị cảnh báo sai mặc dù quyền hệ thống đã được cấp.
+- Cỡ chữ giao diện:
+  - Trước đây `UI_FONT_SCALE_DEFAULT = 1` (100%), fallback trong `tokens.css` là `1`.
+
+## 3. Các thay đổi đã thực hiện
+1. **Giao diện kính mờ (Frosted Glass) cho `NativeStartupNotificationPrompt.svelte`**:
+   - `background: color-mix(in srgb, var(--card, #fff) 82%, transparent)`
+   - `backdrop-filter: blur(24px) saturate(140%)`
+   - Viền vàng kim: `border: 1px solid color-mix(in srgb, var(--gold, #c8963e) 45%, var(--border))`
+   - Nút "Bật thông báo": Nền vàng kim `var(--gold, #c8963e)`, viền `var(--gold2, #e0ad5a)`, chữ in đậm màu tối `var(--on-gold, #24180c)` với độ tương phản cực kỳ rõ nét và dễ đọc.
+   - Nút "Để sau": Nền kính mờ bán trong suốt, touch target chuẩn >= 44px.
+2. **Nội dung & Hướng dẫn trong Banner**:
+   - Bổ sung hint box nổi bật trong banner:
+     `ℹ️ Bạn luôn có thể vào mục Cài đặt ứng dụng trong tab Cá nhân để bật hoặc tùy chỉnh lại.` (EN: `You can always enable or adjust reminders in App Settings within the Profile tab.`)
+3. **Fix đồng bộ quyền thông báo vào hệ thống**:
+   - Trong `src/lib/browser/startup-notification-prompt.ts`: Khi quyền được cấp (`result === 'granted'`), kích hoạt `syncRemindersWithSystem()` để ngay lập tức lên lịch nhắc nhở thực tế trên thiết bị và phát event `quangtu:notification-permission-granted`.
+   - Trong `src/lib/components/practice/reminder/PracticeReminderCard.svelte`:
+     - Tự động re-sync (`triggerSync()`) trong `checkPermission()` nếu quyền hệ thống là `granted` nhưng `lastSyncResult` vẫn lưu `permission-required`.
+     - Lắng nghe event `quangtu:notification-permission-granted` để cập nhật trạng thái tức thời.
+4. **Cỡ chữ giao diện mặc định 90%**:
+   - `src/lib/browser/ui-font-scale.ts`:
+     - `UI_FONT_SCALE_DEFAULT = 0.9` (90%).
+     - `UI_FONT_SCALE_MIN = 0.8` (cho phép giảm xuống 80%).
+     - Hàm `normalizeUiFontScale` và giá trị khởi tạo fallback về 0.9.
+   - `src/lib/styles/tokens.css`:
+     - Thiết lập `--ui-font-scale: 0.9;`
+     - Cập nhật fallback các biến `--font-size-*` thành `var(--ui-font-scale, 0.9)`.
+   - `src/routes/ca-nhan/+page.svelte`: Nút reset chuyển sang đặt về `UI_FONT_SCALE_DEFAULT` (90%).
+5. **Tự động kích hoạt quyền "Cho phép nhắc đúng giờ" (Exact Alarm) khi bấm Bật thông báo**:
+   - Trong `src/lib/browser/startup-notification-prompt.ts`: Khi người dùng bấm "Bật thông báo", sau khi cấp quyền thông báo hệ thống, hàm kiểm tra `if (await getExactReminderPermission() === 'denied')` và tự động kích hoạt `requestExactReminderPermission()` để mở màn hình "Báo thức và lời nhắc" trên Android cho người dùng bật một chạm mà không cần phải tự tìm vào mục sâu trong Cài đặt.
+   - Trong `src/lib/components/practice/reminder/PracticeReminderCard.svelte`: Khi người dùng bấm cấp quyền trong phần Cài đặt cũng đồng thời kích hoạt kiểm tra và xin quyền nhắc đúng giờ nếu đang bị tắt.
+6. **Phiên bản iOS tuần tự (1.0.3)**:
+   - `ios/App/App.xcodeproj/project.pbxproj`: `MARKETING_VERSION = 1.0.3;`
+   - `.github/workflows/ios-testflight.yml`: Cập nhật `MARKETING_VERSION="1.0.3"` và `--bundle-short-version-string 1.0.3`.
+
+## 4. Kết quả kiểm tra thực tế (Verification)
+- `npx vitest run tests/unit/startup-notification-prompt.test.ts tests/unit/ui-font-scale.test.ts`: 23/23 tests PASS.
+- `npx vitest run tests/unit/native-notifications-compatibility.test.ts tests/unit/startup-exact-reminder-permission.test.ts`: 24/24 tests PASS.
+- `npm run check`: 0 errors, 0 warnings.
+- `npm run build:mobile`: Đã build thành công và sync 1029 tài nguyên sang cả `android/` và `ios/`.

@@ -1,0 +1,4 @@
+Chặn zoom toàn trang trên Android/iOS. Capacitor mặc định tắt nhưng iOS chỉ tắt pinch khi scrollViewWillBeginZooming; Android chỉ cấu hình built-in controls. Đặt chính sách rõ và áp dụng trực tiếp trên native WebView. Giữ viewport web, CSS/zoom riêng PDF và chỉnh cỡ chữ. 0 API/D1.
+Tham chiếu journal tutam-main hiện có. Yêu cầu đổi giao diện rộng hơn cần xác định phạm vi và mẫu duyệt.
+Nghiên cứu thêm Apple HIG Gestures/Motion và Android Predictive Back; ưu tiên Back, phản hồi chạm, bàn phím, hiệu ứng nhẹ theo cơ chế giảm chuyển động. Tu Tập đã có owner Back và profile hiệu năng. npm test đạt, PDF/cỡ chữ 17 ca đạt. Không đóng gói.
+Đã đồng bộ Android/iOS, mỗi bên 955 tài nguyên, zoomEnabled=false trong config sinh. Chưa thử cử chỉ native với gói mới.

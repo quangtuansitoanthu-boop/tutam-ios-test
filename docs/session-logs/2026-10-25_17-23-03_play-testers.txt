@@ -1,0 +1,7 @@
+Phạm vi: giải thích ảnh Google Play Console báo 9 người chọn tham gia dù người dùng cho biết hơn 12 người cài.
+Đã đọc log mới nhất thanh-tinh-reference; git status có nhiều thay đổi có sẵn, không sửa source.
+Đã đối chiếu tài liệu Google Play chính thức: yêu cầu >=12 người opt-in thử nghiệm khép kín liên tục 14 ngày; cài app hoặc được thêm email không đồng nghĩa đã opt-in. Người tham gia nội bộ cần rời nội bộ trước khi tham gia khép kín.
+Kết luận trong phạm vi ảnh: Console ghi nhận 9 người opt-in; chưa truy cập tài khoản Console để xác định chính xác người thiếu/nguồn cài.
+Hướng tiếp tục: kiểm tra Closed testing > Testers; từng người mở opt-in link bằng đúng tài khoản đủ điều kiện, xác nhận tham gia và cài qua Play.
+Không thay code, dependency, API/D1, native; không commit/deploy/sync. Check/test/build không áp dụng vì chỉ tư vấn và lưu log. Đã kiểm tra nội dung log.
+Nguồn: https://support.google.com/googleplay/android-developer/answer/14151465 và https://support.google.com/googleplay/android-developer/answer/9845334?hl=vi

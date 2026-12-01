@@ -1,8 +1,13 @@
 package vn.quangtu.tutam;
 
 import android.content.res.Configuration;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.Paint;
+import android.graphics.PixelFormat;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.SystemBarStyle;
 import androidx.core.view.WindowCompat;
@@ -72,9 +77,13 @@ public class AppSystemBarsPlugin extends Plugin {
     public void setStyle(PluginCall call) {
         final boolean dark = call.getBoolean("dark", false);
         final String backgroundColor = call.getString("backgroundColor");
+        final String navigationBackgroundColor = call.getString("navigationBackgroundColor");
+        final boolean navigationDark = call.getBoolean("navigationDark", dark);
         final int background;
+        final Integer navigationBackground;
         try {
             background = Color.parseColor(backgroundColor);
+            navigationBackground = navigationBackgroundColor != null ? Color.parseColor(navigationBackgroundColor) : null;
         } catch (IllegalArgumentException | NullPointerException error) {
             call.reject("Invalid system bar background color");
             return;
@@ -86,16 +95,62 @@ public class AppSystemBarsPlugin extends Plugin {
             try {
                 android.view.Window window = activity.getWindow();
                 SystemBarStyle style = dark ? SystemBarStyle.dark(Color.TRANSPARENT) : SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT);
-                EdgeToEdge.enable(activity, style, style);
+                SystemBarStyle navStyle = navigationBackground != null
+                    ? (navigationDark ? SystemBarStyle.dark(Color.TRANSPARENT) : SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT))
+                    : style;
+                EdgeToEdge.enable(activity, style, navStyle);
                 WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(window, window.getDecorView());
                 controller.setAppearanceLightStatusBars(!dark);
-                controller.setAppearanceLightNavigationBars(!dark);
+                if (navigationBackground != null) {
+                    controller.setAppearanceLightNavigationBars(!navigationDark);
+                } else {
+                    controller.setAppearanceLightNavigationBars(!dark);
+                }
                 // Nền cửa sổ hiện dưới thanh trong suốt; không đổi màu thanh bằng API cũ.
-                window.setBackgroundDrawable(new ColorDrawable(background));
+                if (navigationBackground == null || navigationBackground == background) {
+                    window.setBackgroundDrawable(new ColorDrawable(background));
+                } else {
+                    window.setBackgroundDrawable(new SplitBarsDrawable(background, navigationBackground));
+                }
                 call.resolve();
             } catch (RuntimeException error) {
                 call.reject("Unable to update system bar appearance", error);
             }
         });
+    }
+
+    private static final class SplitBarsDrawable extends Drawable {
+        private final Paint topPaint = new Paint();
+        private final Paint bottomPaint = new Paint();
+
+        SplitBarsDrawable(int topColor, int bottomColor) {
+            topPaint.setColor(topColor);
+            bottomPaint.setColor(bottomColor);
+        }
+
+        @Override
+        public void draw(Canvas canvas) {
+            android.graphics.Rect b = getBounds();
+            int midY = b.top + (b.height() / 2);
+            canvas.drawRect(b.left, b.top, b.right, midY, topPaint);
+            canvas.drawRect(b.left, midY, b.right, b.bottom, bottomPaint);
+        }
+
+        @Override
+        public void setAlpha(int alpha) {
+            topPaint.setAlpha(alpha);
+            bottomPaint.setAlpha(alpha);
+        }
+
+        @Override
+        public void setColorFilter(ColorFilter colorFilter) {
+            topPaint.setColorFilter(colorFilter);
+            bottomPaint.setColorFilter(colorFilter);
+        }
+
+        @Override
+        public int getOpacity() {
+            return PixelFormat.OPAQUE;
+        }
     }
 }

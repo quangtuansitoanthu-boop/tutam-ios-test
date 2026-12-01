@@ -1,0 +1,50 @@
+Thời gian: 2026-12-01 09:43:00 (+07:00 Asia/Ho_Chi_Minh)
+Chủ đề: Rà lỗi toàn diện app iOS và kiểm tra nguyên nhân nóng máy / hao pin
+
+Phạm vi đã rà soát (chỉ đọc, chưa sửa code):
+- Cấu hình & mã nguồn iOS native: `capacitor.config.ts`, `ios/App/Podfile`, `ios/App/App/Info.plist`, `ios/App/App/App.entitlements`, `ios/App/App/PrivacyInfo.xcprivacy`, `ios/App/App/AppDelegate.swift`, `ios/App/App/TuTapBridgeViewController.swift`, `ios/App/App/DharmaAudioPlugin.swift`, `ios/App/App/NativeAudioSession.swift`, `ios/App/App/ReaderSpeechPlugin.swift`, `ios/App/App/BuddhistCalendarWidgetPlugin.swift`, `ios/App/App/PracticeWidgetPlugin.swift`, `ios/App/CalendarWidget/DharmaAudioWidget.swift`, `ios/App/App.xcodeproj/project.pbxproj`.
+- Mã nguồn Web/Svelte chạy trong WKWebView iOS: `src/routes/+layout.svelte`, `src/lib/components/layout/MasterShell.svelte`, `src/lib/styles/interaction-performance.css`, `src/lib/browser/interaction-performance.ts`, `src/lib/browser/rosary-water.ts`, `src/lib/browser/meditation-water.ts`, `src/lib/browser/ambient-sound.ts`, `src/lib/browser/practice-sound-native.ts`, `src/lib/browser/native-app-links.ts`, `src/lib/browser/native-system-bars.ts`, `src/lib/browser/native-app-update.ts`, `src/lib/browser/native-auth.ts`, `src/lib/browser/native-notifications.ts`, `src/lib/browser/pwa-registration.ts`, `src/lib/components/reader/PdfCanvasReader.svelte`, `src/lib/components/practice/meditation/MeditationScreen.svelte`, `src/lib/components/practice/le-phat/LePhatScreen.svelte`, `src/lib/components/practice/thanh-tinh/ThanhTinhScreen.svelte`, `src/lib/components/audio/AudioMiniPlayer.svelte`.
+
+Kết quả kiểm tra thực tế:
+- `npm run check` (`svelte-kit sync && svelte-check --tsconfig ./tsconfig.json`): PASS (0 errors, 0 warnings).
+- Giới hạn môi trường: Đang làm việc trên Windows nên chưa chạy được Xcode build, iOS Simulator hay Xcode Instruments (Energy Log / Time Profiler / Metal GPU) trên thiết bị iPhone thật.
+
+Các điểm đã xác minh & phát hiện:
+1. Nguyên nhân tiềm ẩn gây nóng máy / hao pin trên iOS WKWebView:
+   - `backdrop-filter: blur(...)` chưa được tắt trong `src/lib/styles/interaction-performance.css` tại:
+     * `LePhatScreen.svelte` (nhiều lớp `blur(8px..12px)` / `var(--dialog-glass-filter)`).
+     * `MeditationScreen.svelte` (`blur(20px)`, `blur(6px)`, `blur(4px)`) kết hợp `.meditation-screen__breath` (`box-shadow: 0 0 80px`, `guided-breath 10s infinite`).
+     * `AudioMiniPlayer.svelte` (`.pt-fp-sheet::backdrop` `blur(8px)`), `ThanhTinhScreen.svelte` (`blur(4px)`), `NotificationPromptModal.svelte` (`blur(6px)`).
+   - Animation CSS `infinite` chưa tắt trên native:
+     * `AudioCatalog.svelte` dùng `.pt-as-playing-bars i`, trong khi `interaction-performance.css` chỉ tắt `.playing-bars i` (lệch tên class).
+     * `PhapBaoModal.svelte` (6 animation `infinite` đồng thời) và `ThanhTinhScreen.svelte` (4 animation `infinite`).
+   - `DharmaAudioPlugin.swift`: `addPeriodicTimeObserver` gọi `publish()` mỗi 1 giây khi phát, mỗi giây cập nhật `MPNowPlayingInfoCenter.default().nowPlayingInfo` và `updateRemoteCommands()` dù iOS tự nội suy elapsed time theo `PlaybackRate`.
+   - `ambient-sound.ts`: `strikeSingingBowl()` tạo `lfo` + `lfoGain` nhưng không gọi `lfo.start()` và không nối `lfoGain` tới đích (dead audio nodes).
+   - `ThanhTinhScreen.svelte`: `timerInterval` 1s không tạm dừng khi `document.hidden`.
+2. Tình trạng chung iOS:
+   - Không phát hiện lỗi crash/typecheck hay vòng lặp `$effect` / polling mạng bất thường.
+   - `PdfCanvasReader.svelte` có evict canvas ngoài viewport và giới hạn 4M px/trang.
+   - `TuTapBridgeViewController.swift` đã bọc QA logging trong `#if DEBUG`.
+   - `ios/App/App/public/index.html` đã sync lúc 2026-11-30 19:23:38.
+
+Đã áp dụng các bản vá tối ưu nhiệt/pin cho cả iOS và Android:
+1. `src/lib/styles/interaction-performance.css`:
+   - Bổ sung tắt `backdrop-filter` cho `.pt-fp-sheet::backdrop`, `.notification-modal-card::backdrop`, `.meditation-background-picker`, `.meditation-screen__guide-list`, `.lp`, `.lp__header`, `.lp__footer`, `.lp__dropdowns-panel`, `.lp__arrow-btn`, `.lp__badge`, `.lp__dialog-backdrop`, `.lp-fullscreen-back-btn`, `.lp-fullscreen-finish-btn`, `.lp-fullscreen-danh-hieu` trên native/efficient.
+   - Bổ sung tắt `animation: none !important` cho `.pt-as-playing-bars i` (sửa lệch tên class với `.playing-bars i`), `.lp__halo`, `.lp__badge-dot`, `.pb-congrats-lotus`, `.countdown-pulse`, `.pb-hint-pill`, `.pb-hint-badge`, `.pb-hint-hand`, `.pb-btn-shopee-ready`, `.sos-alarm-pulsing`, `.alarm-siren-flashing`.
+2. `src/lib/browser/ambient-sound.ts`:
+   - Xóa `lfo` và `lfoGain` dư thừa trong `strikeSingingBowl()` (`lfo.start()` chưa từng được gọi và `lfoGain` không nối tới đích).
+3. `src/lib/components/practice/thanh-tinh/ThanhTinhScreen.svelte`:
+   - Tạm dừng `timerInterval` 1s khi `document.visibilityState === 'hidden'` và khôi phục ngay khi app quay lại foreground.
+4. `ios/App/App/DharmaAudioPlugin.swift`:
+   - Tách `publish(syncSystemMetadata: Bool = true)`: `addPeriodicTimeObserver` mỗi 1 giây gọi `publish(syncSystemMetadata: false)` để bỏ qua việc dựng lại `MPNowPlayingInfoCenter.default().nowPlayingInfo` và `updateRemoteCommands()` mỗi giây (iOS tự nội suy thời gian phát theo `PlaybackRate`). Android (`DharmaAudioPlugin.java`) đã dùng Media3 nên không có lỗi này.
+
+Kết quả kiểm tra sau khi sửa:
+- `npm run check`: PASS (0 errors, 0 warnings).
+- `npm run test:unit`: 390/393 test files PASS (4078/4082 tests pass, 1 skipped). 2 test files fail sẵn có từ trước (không liên quan thay đổi vừa sửa):
+  * `tests/unit/ios-daily-reminders.test.ts` (2 tests fail: `keeps default daily reminders for absent or legacy saved iOS settings (null)` và `({})`).
+  * `tests/component/english-ui.test.ts` (1 test fail: thiếu bản dịch tiếng Anh trong `src/routes/tu-tap/chep-kinh/+page.svelte`: `Công cụ bản chép`, `Chữ nghiêng`).
+- `npm run build:mobile`: PASS (exit 0), đã sync thành công cả Android (`android/app/src/main/assets/public`) và iOS (`ios/App/App/public`).
+
+Bước tiếp theo:
+- Nếu cần, kiểm tra riêng 2 test fail sẵn có ở `tests/unit/ios-daily-reminders.test.ts` (liên quan logic nhắc nhở iOS khi settings là `null`/`{}`) và `tests/component/english-ui.test.ts`.
+- Khi build/phát hành lên Store, mở Xcode trên macOS để verify build Swift (`DharmaAudioPlugin.swift`) và đo nhiệt thực tế trên iPhone.

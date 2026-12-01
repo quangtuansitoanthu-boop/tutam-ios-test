@@ -1,0 +1,96 @@
+THỜI GIAN: 2026-11-11 20:45:00 (Asia/Ho_Chi_Minh)
+CHỦ ĐỀ: Rà soát toàn diện phân hệ Pháp Thoại, Audio Player, Media Sync & Offline Audio
+NGƯỜI THỰC HIỆN: Subagent phapthoai (Antigravity Swarm)
+MỤC TIÊU:
+1. Rà soát kiến trúc & code audio player đa nền tảng: Media3 trên Android, AVPlayer trên iOS, Web Audio/HTML5 Audio fallback.
+2. Kiểm tra cơ chế streaming & fallback Google Drive vs Archive.org theo nhật ký mới nhất (nguồn dự phòng, Range headers, 206 Partial Content, abort handling, không loop).
+3. Kiểm tra tính năng tải ngoại tuyến (download, resume/restart, lưu trữ trên mobile vs web).
+4. Kiểm tra playback controls, lockscreen media notification, background playback khi app vào background.
+5. Chạy test audio liên quan (`npm run test:unit`, parity tests, worker tests, svelte-check).
+
+PHẠM VI ĐÃ RÀ SOÁT:
+- Client Web & Mobile:
+  + src/routes/phap-thoai/+page.svelte
+  + src/lib/stores/audio-player.svelte.ts
+  + src/lib/browser/audio-player-controller.ts
+  + src/lib/browser/native-talk-audio.ts
+  + src/lib/browser/native-audio-principal.ts
+  + src/lib/browser/audio-downloads.ts
+  + src/lib/browser/offline-audio-database.ts
+  + src/lib/browser/media-session.ts
+  + src/lib/browser/audio-sync.ts
+  + src/lib/components/audio/AudioMiniPlayer.svelte
+  + src/lib/components/audio/AudioCatalog.svelte
+- Native Android:
+  + android/app/src/main/java/vn/quangtu/tutam/audio/DharmaPlaybackService.java (Media3 ExoPlayer, MediaSessionService)
+  + android/app/src/main/java/vn/quangtu/tutam/audio/DharmaAudioPlugin.java (Capacitor plugin, MediaController bridge)
+  + android/app/src/main/java/vn/quangtu/tutam/audio/DharmaAudioRecoveryPolicy.java
+  + android/app/src/main/AndroidManifest.xml (Foreground Service, WAKE_LOCK, Media playback permission)
+- Native iOS:
+  + ios/App/App/DharmaAudioPlugin.swift (AVPlayer, MPRemoteCommandCenter, MPNowPlayingInfoCenter)
+  + ios/App/App/NativeAudioSession.swift (AVAudioSession category playback)
+  + ios/App/App/Info.plist (UIBackgroundModes audio)
+- Server & Gateway:
+  + src/lib/server/services/talks.ts
+  + src/worker/api/google-drive-audio.js
+  + Tham khảo tutam-main: src/lib/server/integrations/archive-talk-audio.ts & co-ba-archive-audio.json
+
+KẾT QUẢ KIỂM THỬ THỰC TẾ:
+- `npm run check` (svelte-check): 0 errors, 0 warnings (PASS)
+- `npx vitest run --config tests/unit/vitest.config.ts audio`: 30 test files, 300 tests PASS (100%)
+- `npm run test:parity`: 3 test files, 22 tests PASS (100%)
+- `npx vitest run --config vitest.config.js tests/worker/google-drive-audio.test.js`: 1 test file, 5 tests PASS (100%)
+
+ĐÁNH GIÁ CHI TIẾT THEO CÁC MỤC:
+
+1. Kiến trúc Audio Player đa nền tảng:
+- Android: Sử dụng Media3 1.9.3 với `DharmaPlaybackService` kế thừa `MediaSessionService`. ExoPlayer chạy hoàn toàn độc lập với vòng đời WebView. Cấu hình AudioAttributes chuẩn (`USAGE_MEDIA`, `CONTENT_TYPE_SPEECH`), tự động xử lý audio focus (`handleAudioFocus = true`), tự động dừng khi rút tai nghe (`handleAudioBecomingNoisy = true`), giữ WakeLock mạng (`C.WAKE_MODE_NETWORK`).
+- iOS: Sử dụng `AVPlayer` với `AVAudioSession` kích hoạt category `.playback`. Tự động lắng nghe và xử lý Audio Interruptions (tạm dừng khi có cuộc gọi, tự động phát lại khi kết thúc nếu có cờ `shouldResume`), ngắt khi route change (rút tai nghe).
+- Web Audio Fallback: `AudioPlayerController` bao bọc thẻ `new Audio()`, tự động cấu hình `navigator.mediaSession` đầy đủ các action (play, pause, stop, nexttrack, previoustrack, seekto, seekbackward, seekforward). Hỗ trợ keyboard shortcut (Space/K, ArrowLeft/Right, M).
+
+2. Cơ chế Streaming & Fallback (Google Drive vs Archive.org):
+- Theo nhật ký ngày 11/11/2026, backend Cloudflare Worker (tutam-main) đã triển khai cơ chế dự phòng cho 31 bài album `pt_1781961851755`:
+  + Archive.org làm nguồn chính (primary), Google Drive làm nguồn dự phòng giới hạn (bounded fallback).
+  + Ngân sách chặt chẽ: Archive tối đa 2s (kết nối + headers + byte đầu tiên), Google Drive tối đa 5s.
+  + Hỗ trợ chuẩn Range headers, 206 Partial Content, Content-Range, Accept-Ranges: bytes.
+  + Sử dụng `FixedLengthStream` để bảo toàn Content-Length chính xác cho Media3 và AVPlayer.
+  + Midstream continuation: nếu Archive gặp sự cố giữa chừng, tự động chuyển tiếp sang Google Drive tại đúng offset byte (`start + delivered` đến `end`) bằng Range request mà không phát lại từ đầu.
+  + Chống vòng lặp vô hạn: cờ `fallbackUsed` đảm bảo chỉ thử sang Drive duy nhất một lần.
+  + Xử lý Abort: khi người dùng pause/seek/skip, signal abort ngắt upstream và reader ngay lập tức, không kích hoạt fallback nhầm.
+  + `highWaterMark: 0` chống lỗi timeout giả khi luồng bị pause hoặc throttle.
+- Phía Client Mobile: Giữ nguyên contract và URL endpoint `/api/audio/drive/:fileId`, không cần sửa mã client, không phát sinh thêm D1/API request.
+
+3. Tính năng tải ngoại tuyến (Offline Audio Download):
+- Lưu trữ:
+  + Web: Lưu Blob trong IndexedDB (database `tutam_offline_audio`, store `tracks`).
+  + Mobile (Android & iOS): Ban đầu lưu vào IndexedDB trong WebView. Khi người dùng phát bài, `cacheNativeTalk` truyền tải dữ liệu theo từng block 384KB qua Capacitor bridge vào thư mục cache native (`context.getCacheDir()/audio_cache` trên Android, `Caches/AudioCache` trên iOS).
+- Cơ chế Resume / Restart:
+  + Tái sử dụng theo độ hạt album/bài: các bài đã tải xong hoàn chỉnh được tái sử dụng nguyên vẹn.
+  + Bài đang tải dở dang (in-flight/interrupted) sẽ được tải lại từ đầu (byte 0), không resume từng byte dang dở.
+  + Tránh N+1 HTTP request khi tính dung lượng: ưu tiên đọc file metadata đóng gói sẵn `audio-download-sizes.json`, fallback endpoint `/api/talks/:id/download-size` duy nhất.
+
+4. Điều khiển Playback, Lockscreen Media Notification, Background Playback:
+- Android: `DharmaPlaybackService` chạy dưới dạng Foreground Service với quyền `FOREGROUND_SERVICE_MEDIA_PLAYBACK`. Media3 tự động sinh Media Notification tương thích Android 13/14 Quick Settings. Hỗ trợ widget màn hình chính (`DharmaAudioWidgetProvider`).
+- iOS: Khai báo `UIBackgroundModes` chứa `audio` trong `Info.plist`. Cấu hình `MPRemoteCommandCenter` và `MPNowPlayingInfoCenter` hiển thị tiêu đề, nghệ sĩ, ảnh bìa, thời lượng và thanh trượt tiến độ trên màn hình khóa / Control Center.
+- Mini Player & Full Player (`AudioMiniPlayer.svelte`): Thiết kế giao diện Svelte 5 runes chuẩn mực, vùng chạm đảm bảo >= 44x44px, safe area insets `env(safe-area-inset-bottom)`, cử chỉ vuốt xuống để thu nhỏ / vuốt phải để đóng.
+
+PHÂN LOẠI CÁC VẤN ĐỀ & ĐỀ XUẤT:
+1. Nghiêm trọng (Critical): 0
+   Không phát hiện lỗi gây sập app, mất dữ liệu hay rò rỉ bảo mật. Toàn bộ 300 unit tests và typecheck đều pass.
+2. Trung bình (Medium): 2
+   - Vấn đề 1: Đồng bộ mã Server Gateway giữa main và mobile:
+     `src/worker/api/google-drive-audio.js` và `src/lib/server/services/talks.ts` trên repo `tutam-mobile` hiện chưa có mã tích hợp fallback Archive.org (`archive-talk-audio.ts`). Dù production chạy trên Worker của main, khi dev/test local với worker trên mobile sẽ chưa có cơ chế fallback này.
+     -> Đề xuất: Đồng bộ các file server từ `tutam-main` sang `tutam-mobile` sau khi phía main đóng băng (freeze) và kiểm thử release hoàn tất.
+   - Vấn đề 2: Chuyển tiếp bộ nhớ đệm ngoại tuyến (Offline Cache Migration) khi app vào background:
+     Khi người dùng tải album ngoại tuyến trên mobile, các file MP3 được lưu vào IndexedDB trong WebView. Quá trình sao chép từ IndexedDB sang native cache (`cacheNativeTalk`) diễn ra khi người dùng phát bài. Nếu người dùng bắt đầu phát khi online rồi lập tức khóa màn hình / cho app xuống background, tiến trình `migrate()` nền của WebView có thể bị hệ điều hành (nhất là iOS) đình chỉ (suspend) trước khi sao chép xong toàn bộ danh sách, dẫn đến các bài tiếp theo chưa có trong native cache nếu sau đó mất mạng.
+     -> Đề xuất: Sau khi tải xong album trong `audio-downloads.ts`, nếu đang ở môi trường native (`hasNativeTalkAudio()`), kích hoạt `cacheNativeTalk` ngay tại thời điểm tải về trong WebView khi người dùng còn đang mở màn hình, thay vì đợi đến lúc phát bài mới migrate.
+3. Nhẹ (Low): 2
+   - Vấn đề 3: Trạng thái hiển thị thời lượng ban đầu trong MediaSession Web:
+     Trên web, nếu stream tải chậm hoặc chưa có metadata, `duration` ban đầu là 0 khiến thanh seek trên lockscreen trình duyệt hiển thị dạng live stream không xác định thời lượng cho đến khi sự kiện `loadedmetadata` kích hoạt.
+     -> Đề xuất: Đã có guard an toàn, có thể bổ sung duration ước tính từ catalog nếu có trước khi metadata tải về.
+   - Vấn đề 4: Tối ưu hóa pin (Battery Optimization / Doze mode) trên một số dòng máy Android:
+     Một số hãng (Xiaomi, Huawei, Samsung) có thể tự động dừng tiến trình background sau 15-30 phút nếu chưa tắt tối ưu hóa pin.
+     -> Đề xuất: Giữ nguyên cơ chế cảnh báo của `nativeTalkPlugin.backgroundStatus()` hiện có trong `AudioMiniPlayer`, bổ sung thêm hướng dẫn người dùng trong mục Trợ giúp/Cài đặt.
+
+KẾT LUẬN:
+Phân hệ Pháp Thoại & Audio Player & Media Sync vận hành rất ổn định, đạt 100% tỷ lệ pass trên test suite, tuân thủ nghiêm ngặt các quy chuẩn kỹ thuật (Svelte 5 runes, Safe area, touch targets, native abstractions, background playback, D1 budget).

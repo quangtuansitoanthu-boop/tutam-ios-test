@@ -1,0 +1,12 @@
+{
+  "highRisk": true,
+  "autoStopRequired": true,
+  "humanApproved": true,
+  "largeDiff": true,
+  "reasons": [
+    "Changes authentication and server-side authorization.",
+    "Converts and imports a production database snapshot.",
+    "Uploads and later serves the complete production media corpus.",
+    "Deployment changes Worker resources and production DNS."
+  ]
+}

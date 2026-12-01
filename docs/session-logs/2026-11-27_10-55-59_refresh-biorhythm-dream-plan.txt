@@ -1,0 +1,16 @@
+Thời gian (Asia/Ho_Chi_Minh): 2026-11-27 10:55:59 +07:00
+Phạm vi: người dùng yêu cầu nghiên cứu HTML và cập nhật kế hoạch cũ cho Nhịp Sinh Học, Giải Mộng. Tác vụ tài liệu.
+Đầu phiên: đã đọc nhật ký bàn giao liên quan mới nhất và nhật ký rà tutam-main trong ngày. Git working tree có nhiều thay đổi từ trước. Hai route mới chưa xuất hiện trong src/routes.
+
+Kết quả:
+- Cập nhật docs/plans/2026-11-27-ke-hoach-nhip-sinh-hoc-va-giai-mong.md tại chỗ theo HTML lúc 10:52:28, 117.738 byte. Đồng bộ các luồng 375/960 px, sáng/tối, thang 0–100% mốc 50%, 8 chủ đề và 8 phiếu mẫu. 120+ là mục tiêu biên tập, cần kiểm đếm trước khi hiển thị.
+- Đối chiếu owner Trang chủ, Hub Tu Tập, Back, dialog, i18n, lưu theo principal, bridge DivinationHistory, cache PWA và xác thực SSR. Dự kiến 2 GET document khi cài cache, ngoài asset tĩnh theo manifest. Nghiệp vụ tính/tra cứu/lưu cục bộ tăng 0 API/D1/SQL/rows. D1 xác thực ở SSR hiện hành hạch toán riêng.
+- Đã kiểm mã Read You theo commit ghim, nghiên cứu thực nghiệm PMID 7417120 và 15676482, cùng dữ liệu Phẩm 6/7 Kinh Địa Tạng trong repo. Chưa mở được giaimagiacmo.vn qua công cụ web, chưa rà quyền dùng nguyên văn.
+
+Kiểm tra:
+- Chrome qua Playwright trên HTML: pass luồng 4 thẻ, đổi ngày, 3/6 chu kỳ, bảng 7 ngày, 8 chủ đề và 8 phiếu, tìm không dấu, mở/quay lại phiếu trên mobile, desktop hai cột, giao diện tối và ghi chú trong phiên. Quan sát desktop giữ phiếu cũ khi không còn kết quả và ghi chú mất khi reload.
+- Node kiểm tra hàm của HTML: tái hiện ngày ngoài lịch được tự sửa, tuổi cuối tháng trả ngày âm và đỉnh ngày mẫu chu kỳ 23 ngày xấp xỉ 99,88%. Thêm quy tắc đề xuất và checklist hồi quy vào kế hoạch.
+- Node kiểm tra 14 nguồn/file đối chiếu và Markdown UTF-8. Git diff --check và kiểm file untracked bằng --no-index --check: không có lỗi khoảng trắng.
+- Chỉ sửa tài liệu và log. Chưa chạy gate ứng dụng, build, sync, QA native, commit hoặc deploy. Không chạy Antigravity và không quét lại hay ghi tutam-main.
+
+Bàn giao: bổ sung trạng thái còn thiếu vào bản duyệt theo mục 6 và chờ duyệt UI/UX rồi mới triển khai. Xác minh ứng dụng, thiết bị native và ngân sách request sau khi có mã.

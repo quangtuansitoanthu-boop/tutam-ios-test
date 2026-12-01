@@ -1,0 +1,35 @@
+Thời gian: 2026-11-14 00:55:00 (Asia/Ho_Chi_Minh)
+Chủ đề: Viết lại cách nấu ăn chay thanh tịnh (toàn bộ 190 món) bằng Swarm Agents
+Phạm vi:
+- docs/plans/vegan-sources/recipes-metric.json (150 món ăn chay định lượng)
+- docs/plans/vegan-sources/recipes-rotation.json (40 món chay vùng miền quay vòng)
+- docs/plans/vegan-sources/recipes-reviewed.json (100 món mẻ gốc)
+- docs/plans/vegan-sources/recipes-extra.json (50 món mẻ bổ sung)
+
+Quyết định đã chốt:
+- Khắc phục hoàn toàn văn phong khô khan, cộc lốc, rời rạc và thiếu chi tiết của cách nấu các món ăn chay thanh tịnh.
+- Tổ chức lại từng bước theo quy trình chuẩn của nghệ thuật ẩm thực chay thanh tịnh:
+  + Bước 1: Sơ chế nguyên liệu cẩn thận, ngâm nở, thái tỉa, thấm ráo.
+  + Bước 2: Nấu cốt / phi thơm gia vị tự nhiên (gừng, sả, dầu điều...) / xào rau nấm vừa tới.
+  + Bước 3: Chế biến chính & nêm nếm gia vị thuần chay, hạ lửa ngấm vị thanh ngọt.
+  + Bước 4: Hoàn thiện & trình bày đĩa/tô trang nhã, rắc tiêu thơm, mè rang, dùng khi còn ấm nóng với tâm an lạc.
+- Bảo toàn tuyệt đối tính hợp lệ của toàn bộ placeholder định lượng {index} tương ứng với ingredients[index] cho chức năng tăng giảm khẩu phần tự động.
+- Không có bất kỳ lỗi out-of-bounds chỉ số nào trên cả 190 món ăn (0 errors).
+
+Phân công Swarm:
+- monitor: Giám sát stall.
+- writer1: Viết lại 40 món quay vòng (work-rotation.json).
+- writer2: Viết lại 50 món mẻ 1 (work-chunk1.json).
+- writer3: Viết lại 50 món mẻ 2 (work-chunk2.json).
+- writer4: Viết lại 50 món mẻ 3 (work-chunk3.json).
+- verifier: Kiểm tra {index}, hợp nhất JSON và xác minh test.
+
+Kết quả kiểm thử thực tế:
+- Kiểm tra tính hợp lệ placeholder {index}: 190/190 món hợp lệ, 0 out-of-bounds index.
+- npx vitest run --config tests/unit/vitest.config.ts tests/unit/vegan*: 3 test files passed, 12 tests passed (tests/unit/vegan-week.test.ts, vegan-week-cache.test.ts, vegan-week-publisher.test.ts).
+- npx vitest run --config src/jobs/vitest.config.ts: 1 test file passed, 14 tests passed.
+- npm run check: 0 errors, 0 warnings.
+- npm run build:mobile: build tĩnh thành công và sync đồng bộ toàn bộ assets vào android và ios (958 tài nguyên mỗi nền tảng đã kiểm SHA-256).
+
+Blocker: Không có.
+Bước tiếp theo: Người dùng trải nghiệm thực tế mục Ăn Chay Thanh Tịnh trên web/app.

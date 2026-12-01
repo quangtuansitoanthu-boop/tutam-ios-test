@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "svelte": {
+      "type": "http",
+      "url": "https://mcp.svelte.dev/mcp"
+    },
+    "cloudflare-docs": {
+      "type": "http",
+      "url": "https://docs.mcp.cloudflare.com/mcp"
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "cmd",
+      "env": {
+        "NODE_USE_SYSTEM_CA": "1"
+      },
+      "args": [
+        "/d",
+        "/c",
+        "npx",
+        "--yes",
+        "@playwright/mcp@0.0.83",
+        "--headless",
+        "--isolated",
+        "--output-dir",
+        "output/playwright-mcp"
+      ]
+    }
+  }
+}

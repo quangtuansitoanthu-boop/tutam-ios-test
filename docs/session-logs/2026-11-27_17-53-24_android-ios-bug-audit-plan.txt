@@ -1,0 +1,51 @@
+2026-11-27 17:53:24 +07:00
+Phạm vi:
+- Tổng rà soát lỗi app Android/iOS (chỉ đọc và kiểm tra baseline, không sửa code ứng dụng) và lập kế hoạch xử lý chi tiết cho Codex tại docs/plans/2026-11-27-ke-hoach-ra-soat-va-sua-loi-android-ios.md.
+- Không sửa, xóa, ghi đè dự án tutam-main.
+
+Đã đọc trước khi kiểm tra:
+- docs/session-logs/2026-11-27_17-18-00_divination-ui-and-avatar-check.txt
+- docs/session-logs/2026-11-27_17-11-18_deploy-repentance-english.txt
+- package.json, capacitor.config.ts, scripts/build-mobile.mjs, scripts/patch-google-auth.mjs, scripts/lib/ios-*.mjs, .github/workflows/android-emulator-verify.yml, .github/workflows/ios-verify.yml
+- Android native: AndroidManifest.xml, build.gradle, variables.gradle, proguard-rules.pro, toàn bộ .java dưới android/app/src/main/java/vn/quangtu/tutam/
+- iOS native: Info.plist, App.entitlements, Podfile, project.pbxproj, AppDelegate.swift, TuTapBridgeViewController.swift, DharmaAudioPlugin.swift, ReaderSpeechPlugin.swift, NativeAudioSession.swift, CalendarWidget/, Shared/
+- Bridge & Frontend: src/app.html, src/hooks.client.ts, src/routes/+layout.svelte, src/lib/browser/native-*.ts, NativeUpdatePrompt.svelte, NotificationPromptModal.svelte, ArticleAdminModal.svelte
+
+Kết quả kiểm tra baseline đã chạy:
+- npm run check: PASS (0 errors, 0 warnings)
+- Native unit tests (startup-branding, native-platform-parity, native-auth-security, native-talk-audio, native-login-transport, native-player-controller): 6 files, 178 passed
+- npm run test:parity: PASS (3 files, 22 passed)
+- tests/unit/notifications/notification-filters.test.ts: PASS (5 passed)
+
+Tóm tắt kết quả rà soát:
+- Đã ghi đầy đủ lỗi đã xác minh (12 mục High, 18 mục Medium, 8 mục Low/hygiene cấu hình) kèm nguyên nhân gốc, file/dòng và hướng sửa vào docs/plans/2026-11-27-ke-hoach-ra-soat-va-sua-loi-android-ios.md.
+- Không sửa code ứng dụng hay chạy build:mobile vì phiên này chỉ rà soát và lập kế hoạch.
+
+Chưa kiểm chứng / Giới hạn:
+- Chưa chạy kiểm tra trực tiếp trên thiết bị Android/iOS thật hoặc Gradle/Xcode build trong phiên này.
+
+Bước tiếp theo:
+- Người dùng/Codex thực hiện sửa lỗi theo từng đợt trong docs/plans/2026-11-27-ke-hoach-ra-soat-va-sua-loi-android-ios.md, chạy test tương ứng và npm run build:mobile để sync Android/iOS sau khi sửa.
+
+2026-11-27 18:46:00 +07:00 — Hoàn tất rà soát sâu đợt 2 (8/8 luồng kiểm toán) và bổ sung đầy đủ vào kế hoạch MD:
+- Kiểm tra test mở rộng đã chạy trên checkout hiện tại (sau đợt sửa đầu của Codex lúc 18:02–18:16):
+  - npm run test:unit: PASS (369 passed, 1 skipped — 3532 passed, 1 skipped)
+  - npm run test:pwa: PASS (4 files, 30 passed)
+  - npm run test:auth + npm run test:api: PASS (18 files, 235 passed)
+  - npm run test:server: PASS (12 files, 164 passed)
+  - npm run test:jobs: PASS (1 file, 14 passed)
+  - npm run test:migration: PASS (4 files, 9 passed, 2 skipped)
+  - npm run test:deployment: PASS (21 files, 167 passed)
+  - npm run test:worker: PASS (5 files, 55 passed)
+  - npm run test:copying-editor: FAIL 1/416 (tests/component/practice/ios-reminder-permission.browser.spec.ts:72, xác nhận tái hiện 2/2 lần sau chỉnh sửa NotificationPromptModal.svelte).
+- Đã bổ sung vào docs/plans/2026-11-27-ke-hoach-ra-soat-va-sua-loi-android-ios.md:
+  - REG-01 (regression đang fail ở test:copying-editor)
+  - Đợt 4: Offline Storage, IndexedDB, Audio, PDF Reader & Cloud Sync (OFF-01..05, PDF-01..05, SYN-01..04)
+  - Đợt 5: Nghiệp vụ cốt lõi, Chép kinh IME, Lịch âm/Nhắc nhở, Đọc kinh & Tu tập (FEAT-01..15)
+  - Đợt 6: Native Auth, Backend API, Service Worker & Ngân sách D1 (API-01..07, D1-01..03)
+  - Đợt 7: Mobile UI, CSS, Safe Area, Dark Mode, Font/Assets & Cử chỉ chạm (UI-01..12)
+  - Đợt 8: Đối chiếu đa nền tảng Lịch âm TS/Java/Swift, Widget/Deep Link, Nội dung Offline & Đóng gói (PAR-01..09)
+  - Mục 6: Thứ tự ưu tiên triển khai cho Codex (Đợt 4–8).
+- Phiên này chỉ rà soát read-only và cập nhật tài liệu kế hoạch + nhật ký; không sửa code ứng dụng, không đụng tutam-main, không chạy build:mobile/Gradle/Xcode/deploy.
+- Chưa kiểm chứng: chạy runtime trực tiếp trên thiết bị Android/iOS thật (emulator/simulator/máy vật lý).
+- Bước tiếp theo: Codex xử lý theo thứ tự ưu tiên tại mục 6 của docs/plans/2026-11-27-ke-hoach-ra-soat-va-sua-loi-android-ios.md (bắt đầu từ REG-01, API-01, FEAT-01..03), chạy lại đầy đủ npm test và npm run build:mobile sau khi sửa.

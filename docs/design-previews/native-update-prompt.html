@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bản duyệt nhắc cập nhật · Tu Tập</title>
+<link rel="stylesheet" href="../../src/lib/styles/tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: var(--font-size-body)/1.5 var(--font-app); }
+  main { max-width: 840px; margin: auto; padding: var(--space-page); }
+  h1 { margin: 0; font-size: var(--font-size-section-title); }
+  .intro, .state { color: var(--text2); }
+  .controls { display: flex; flex-wrap: wrap; gap: var(--dialog-action-gap); align-items: end; margin-block: var(--space-page); }
+  label { display: grid; gap: 4px; font-size: var(--font-size-label); }
+  button, select {
+    min-height: var(--touch-target-size); min-width: var(--touch-target-size);
+    padding: 8px var(--dialog-action-space); border: 1px solid var(--border);
+    border-radius: var(--radius-control); color: var(--text); background: var(--bg2); font: inherit;
+  }
+  button, select { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .frame { position: relative; container-type: inline-size; min-height: 450px; overflow: hidden; border-radius: var(--radius-card); border: 1px solid var(--border); background: var(--bg2); }
+  .frame[data-width="phone"] { width: min(100%, 375px); }
+  .preview:has(.frame[data-width="phone"]) { width: min(100%, 375px); }
+  .app { min-height: inherit; padding: var(--space-page); }
+  .app-title { display: flex; gap: 8px; align-items: center; font-weight: 700; }
+  .app-title img { width: 32px; height: 32px; border-radius: var(--radius-sm); }
+  .screen-title { margin-block: var(--space-page) 0; font-size: var(--font-size-section-title); }
+  .calendar { margin: var(--space-page) 0; padding: var(--space-page); background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); }
+  .calendar strong { display: block; font-size: var(--font-size-dialog-count); }
+  .nav { display: flex; flex-wrap: wrap; gap: var(--dialog-action-gap); font-size: var(--font-size-label); }
+  .overlay { position: absolute; inset: 0; display: grid; place-items: center; padding: max(var(--space-page), env(safe-area-inset-top)) var(--space-page) max(var(--space-page), env(safe-area-inset-bottom)); background: var(--practice-dialog-backdrop); }
+  .overlay[hidden] { display: none; }
+  .dialog {
+    width: min(calc(var(--dialog-compact-width) * .78), 100%);
+    padding: var(--dialog-action-space);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--dialog-corner);
+    box-shadow: var(--shadow-xl);
+  }
+  .dialog h2 { margin: 0; font-size: var(--font-size-dialog-title); line-height: 1.25; }
+  .dialog p { margin: var(--dialog-action-gap) 0; color: var(--text2); line-height: 1.4; overflow-wrap: anywhere; }
+  .dialog p[role="alert"] { color: var(--danger-text); }
+  .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--dialog-action-gap); }
+  .primary { background: var(--gold); color: var(--on-gold); font-weight: 650; }
+  .state { margin: var(--dialog-action-space) 0 0; }
+</style>
+<main>
+  <h1>Nhắc cập nhật Tu Tập</h1>
+  <p class="intro">Hộp thoại xuất hiện khi mở Trang chủ. Số phiên bản trong bản xem trước là ví dụ.</p>
+  <div class="controls">
+    <label>Nền tảng <select id="platform"><option value="ios">iPhone</option><option value="android">Android</option></select></label>
+    <label>Trạng thái <select id="scenario">
+      <option value="old">Có bản mới và có link cửa hàng</option><option value="current">Đã cập nhật</option>
+      <option value="android-unlisted" hidden disabled>Google Play chưa mở công khai</option>
+      <option value="offline">Ngoại tuyến</option><option value="failed">Máy chủ chưa phản hồi</option>
+      <option value="store-failed">Không mở được cửa hàng</option>
+    </select></label>
+    <label>Màn hình <select id="screen"><option value="home">Trang chủ</option><option value="library">Kinh sách</option></select></label>
+    <button type="button" id="theme" aria-pressed="false">Chế độ tối</button>
+    <button type="button" id="width" aria-pressed="false">Màn hình rộng</button>
+    <button type="button" id="language" aria-pressed="false" lang="en">English</button>
+    <button type="button" id="launch">Mở app</button>
+  </div>
+  <div class="preview">
+  <section class="frame" data-width="phone" aria-label="Giao diện mẫu Tu Tập">
+    <div class="app">
+      <div class="app-title"><img src="../../ios/App/App/public/assets/branding/tu-tap-logo.png" alt="">Tu Tập</div>
+      <h2 class="screen-title" id="screen-title">Trang chủ</h2>
+      <div class="calendar"><span id="calendar-label">Lịch Phật giáo</span><strong>11</strong><span id="calendar-caption">Ngày âm lịch</span></div>
+      <div class="nav" id="nav">Trang chủ · Kinh sách · Tu tập · Pháp thoại · Cá nhân</div>
+    </div>
+    <div class="overlay" hidden>
+      <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="prompt-title" aria-describedby="prompt-message">
+        <h2 id="prompt-title"></h2>
+        <p id="prompt-message"></p>
+        <p id="store-error" role="alert" hidden></p>
+        <div class="actions"><button type="button" id="later"></button><button type="button" id="update" class="primary"></button></div>
+      </div>
+    </div>
+  </section>
+  <p id="status" class="state" role="status"></p>
+  </div>
+</main>
+<script>
+  const element = (id) => document.getElementById(id);
+  const frame = document.querySelector('.frame');
+  const app = document.querySelector('.app');
+  const overlay = document.querySelector('.overlay');
+  const launch = element('launch');
+  const later = element('later');
+  const update = element('update');
+  const status = element('status');
+  const storeError = element('store-error');
+  const unlistedOption = element('scenario').querySelector('[value="android-unlisted"]');
+  const appStoreUrl = 'https://apps.apple.com/app/id6829182305';
+  const versions = { ios: '1.0.2', android: '1.2.29' };
+  const copy = {
+    vi: {
+      title: (version) => `Tu tập Phật pháp đã có phiên bản mới ${version}`,
+      message: 'Vui lòng cập nhật để sửa lỗi các tính năng và nâng cao trải nghiệm tu tập.',
+      later: 'Để sau', update: 'Cập nhật', launch: 'Mở app', calendar: 'Lịch Phật giáo', date: 'Ngày âm lịch',
+      nav: 'Trang chủ · Kinh sách · Tu tập · Pháp thoại · Cá nhân',
+      home: 'Trang chủ', library: 'Kinh sách',
+      old: 'Bản cũ được nhắc một lần khi vào Trang chủ ở mỗi lần mở app.', current: 'Đã dùng bản mới. Mở Tu Tập như bình thường.',
+      'android-unlisted': 'Google Play chưa mở công khai. Trang chủ mở bình thường. Lời nhắc sẽ có khi đã có bản mới và link cập nhật công khai.',
+      otherScreen: 'App mở theo màn hình đã chọn. Lời nhắc chỉ hiện khi vào Trang chủ.',
+      offline: 'Đang ngoại tuyến. Có thể dùng phần đã lưu và kiểm tra khi có mạng.',
+      failed: 'Chưa kiểm tra được phiên bản. Tu Tập vẫn mở bình thường.',
+      deferred: 'Tiếp tục dùng Tu Tập. Lời nhắc sẽ hiện ở lần mở tiếp theo nếu vẫn dùng bản cũ.',
+      store: (name) => `Sẽ mở ${name}. Lời nhắc vẫn hiện ở lần mở tiếp theo nếu chưa cập nhật.`,
+      storeFailed: (name) => `Chưa mở được ${name}. Hãy thử lại hoặc chọn Để sau.`,
+    },
+    en: {
+      title: (version) => `Tu Tap - Buddhist Practice version ${version} is now available`,
+      message: 'Please update for bug fixes and a better experience with your daily practice.',
+      later: 'Later', update: 'Update', launch: 'Open app', calendar: 'Buddhist calendar', date: 'Lunar date',
+      nav: 'Home · Scriptures · Practice · Talks · Profile',
+      home: 'Home', library: 'Scriptures',
+      old: 'The reminder appears once on Home each time you open the app on an older version.', current: 'You are up to date. Tu Tap opens as usual.',
+      'android-unlisted': 'Google Play is not public yet. Home opens as usual. The reminder will be available once an update has a public store link.',
+      otherScreen: 'The app opens on the selected screen. The reminder appears only on Home.',
+      offline: 'You are offline. Use saved features and check when connected.',
+      failed: 'The version check is unavailable. Tu Tap opens as usual.',
+      deferred: 'Keep using Tu Tap. You will see the reminder next time if you are still on the older version.',
+      store: (name) => `Opens ${name}. The reminder returns next time if you have not updated.`,
+      storeFailed: (name) => `Could not open ${name}. Try again or choose Later.`,
+    },
+  };
+  let language = 'vi';
+  let promptedThisOpen = false;
+  const platform = () => element('platform').value;
+  const storeName = () => platform() === 'ios' ? 'App Store' : 'Google Play';
+  function dismiss(message, restoreFocus = true) {
+    overlay.hidden = true;
+    app.inert = false;
+    status.textContent = message;
+    if (restoreFocus) launch.focus();
+  }
+  function showScenario(focus = false) {
+    const text = copy[language];
+    const scenario = element('scenario').value;
+    const screen = element('screen').value;
+    element('screen-title').textContent = text[screen];
+    document.querySelector('.calendar').hidden = screen !== 'home';
+    element('prompt-title').textContent = text.title(versions[platform()]);
+    element('prompt-message').textContent = text.message;
+    element('calendar-label').textContent = text.calendar;
+    element('calendar-caption').textContent = text.date;
+    element('nav').textContent = text.nav;
+    later.textContent = text.later;
+    update.textContent = text.update;
+    update.setAttribute('aria-label', `${text.update} (${storeName()})`);
+    if (platform() === 'ios' && scenario === 'old') update.dataset.storeUrl = appStoreUrl;
+    else delete update.dataset.storeUrl;
+    launch.textContent = text.launch;
+    storeError.hidden = true;
+    if (screen !== 'home') return dismiss(text.otherScreen, false);
+    if ((scenario === 'old' || scenario === 'store-failed') && (!promptedThisOpen || !overlay.hidden)) {
+      overlay.hidden = false;
+      app.inert = true;
+      promptedThisOpen = true;
+      status.textContent = text.old;
+      if (focus) later.focus();
+    } else dismiss(promptedThisOpen && scenario === 'old' ? text.deferred : text[scenario] ?? text.deferred, false);
+  }
+  function openApp(focus = false) {
+    promptedThisOpen = false;
+    showScenario(focus);
+  }
+  launch.addEventListener('click', () => openApp(true));
+  element('platform').addEventListener('change', () => {
+    const android = platform() === 'android';
+    unlistedOption.hidden = !android;
+    unlistedOption.disabled = !android;
+    element('scenario').value = android ? 'android-unlisted' : 'old';
+    openApp();
+  });
+  element('scenario').addEventListener('change', () => openApp());
+  element('screen').addEventListener('change', () => showScenario());
+  later.addEventListener('click', () => dismiss(copy[language].deferred));
+  update.addEventListener('click', () => {
+    if (element('scenario').value !== 'store-failed') {
+      if (update.dataset.storeUrl) window.open(update.dataset.storeUrl, '_blank', 'noopener,noreferrer');
+      return dismiss(copy[language].store(storeName()));
+    }
+    storeError.textContent = copy[language].storeFailed(storeName());
+    storeError.hidden = false;
+  });
+  overlay.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') dismiss(copy[language].deferred);
+    if (event.key === 'Tab') {
+      event.preventDefault();
+      (document.activeElement === later ? update : later).focus();
+    }
+  });
+  element('theme').addEventListener('click', (event) => {
+    const dark = document.documentElement.dataset.theme !== 'dark';
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    event.currentTarget.setAttribute('aria-pressed', String(dark));
+  });
+  element('width').addEventListener('click', (event) => {
+    const wide = frame.dataset.width === 'phone';
+    frame.dataset.width = wide ? 'wide' : 'phone';
+    event.currentTarget.setAttribute('aria-pressed', String(wide));
+  });
+  element('language').addEventListener('click', (event) => {
+    language = language === 'vi' ? 'en' : 'vi';
+    frame.lang = language;
+    status.lang = language;
+    launch.lang = language;
+    event.currentTarget.setAttribute('aria-pressed', String(language === 'en'));
+    showScenario();
+  });
+  showScenario();
+</script>
+</html>

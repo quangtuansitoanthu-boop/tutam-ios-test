@@ -1,0 +1,82 @@
+[
+  {
+    "kind": "tt-mode-card tt-mode-card--rec svelte-4ukvxb",
+    "color": "rgb(123, 52, 64)",
+    "start": "#ffbfc7",
+    "end": "#ffe2df",
+    "gradient": "linear-gradient(135deg, rgb(255, 191, 199), rgb(255, 226, 223))",
+    "minimumContrast": 5.619718392780684
+  },
+  {
+    "kind": "tt-mode-card tt-mode-card--tracker",
+    "color": "rgb(56, 75, 125)",
+    "start": "#c4d0ff",
+    "end": "#e4eaff",
+    "gradient": "linear-gradient(135deg, rgb(196, 208, 255), rgb(228, 234, 255))",
+    "minimumContrast": 5.590892522006377
+  },
+  {
+    "kind": "tt-mode-card tt-mode-card--community",
+    "color": "rgb(54, 93, 34)",
+    "start": "#bce79e",
+    "end": "#e1f5ce",
+    "gradient": "linear-gradient(135deg, rgb(188, 231, 158), rgb(225, 245, 206))",
+    "minimumContrast": 5.485814966548303
+  },
+  {
+    "kind": "tt-mode-card tt-mode-card--thien",
+    "color": "rgb(72, 38, 110)",
+    "start": "#d6c0ff",
+    "end": "#eee1ff",
+    "gradient": "linear-gradient(135deg, rgb(214, 192, 255), rgb(238, 225, 255))",
+    "minimumContrast": 7.223548277413022
+  },
+  {
+    "kind": "tt-mode-card tt-mode-card--chuoi",
+    "color": "rgb(113, 61, 32)",
+    "start": "#ffce9c",
+    "end": "#ffe8c9",
+    "gradient": "linear-gradient(135deg, rgb(255, 206, 156), rgb(255, 232, 201))",
+    "minimumContrast": 6.091028922221665
+  },
+  {
+    "kind": "tt-mode-card tt-mode-card--le-phat",
+    "color": "rgb(103, 72, 17)",
+    "start": "#ffe291",
+    "end": "#fff0c2",
+    "gradient": "linear-gradient(135deg, rgb(255, 226, 145), rgb(255, 240, 194))",
+    "minimumContrast": 6.584807144125749
+  },
+  {
+    "kind": "tt-mode-card tt-mode-card--thanh-tinh",
+    "color": "rgb(24, 93, 81)",
+    "start": "#a9e6d5",
+    "end": "#d5f7e9",
+    "gradient": "linear-gradient(135deg, rgb(169, 230, 213), rgb(213, 247, 233))",
+    "minimumContrast": 5.495549000100467
+  },
+  {
+    "kind": "tt-mode-card tt-mode-card--kinh",
+    "color": "rgb(121, 52, 73)",
+    "start": "#ffc5d9",
+    "end": "#ffe5ef",
+    "gradient": "linear-gradient(135deg, rgb(255, 197, 217), rgb(255, 229, 239))",
+    "minimumContrast": 5.932547621376229
+  },
+  {
+    "kind": "tt-mode-card tt-mode-card--tri-chu",
+    "color": "rgb(36, 79, 123)",
+    "start": "#afd7ff",
+    "end": "#dceeff",
+    "gradient": "linear-gradient(135deg, rgb(175, 215, 255), rgb(220, 238, 255))",
+    "minimumContrast": 5.641228814562942
+  },
+  {
+    "kind": "tt-mode-card tt-mode-card--nghi-thuc",
+    "color": "rgb(116, 67, 45)",
+    "start": "#f4c6b0",
+    "end": "#ffe9d9",
+    "gradient": "linear-gradient(135deg, rgb(244, 198, 176), rgb(255, 233, 217))",
+    "minimumContrast": 5.245570395097088
+  }
+]

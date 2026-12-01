@@ -1,0 +1,20 @@
+Thời gian: 2026-11-24 17:44:00 ICT (Asia/Ho_Chi_Minh)
+Phạm vi:
+- Đưa khối "Hướng Dẫn & Lịch Tu Tập" lên vị trí đầu tiên trên trang Tu tập (/tu-tap).
+
+Thay đổi đã thực hiện:
+- src/lib/components/practice/catalog/PracticeCatalog.svelte:
+  - Di chuyển khối `.tt-hub-section--guides` ("Hướng Dẫn & Lịch Tu Tập") lên vị trí đầu tiên trong `{#if currentSection === null}` (trước `.tt-hub-section--companion` "Đồng Hành Tu Tập" và "Chế Độ Hành Trì").
+  - Chuyển class `.tt-hub-section--primary` (`margin-top: 12px`) sang `.tt-hub-section--guides` để giữ đúng khoảng cách đầu trang.
+
+Ngân sách D1 & Request:
+- 0 HTTP API, 0 lượt D1, 0 SQL, 0 rows đọc/ghi (chỉ đổi thứ tự render khối giao diện có sẵn).
+
+Kết quả kiểm tra thực tế:
+- `npm run check`: PASS (0 errors, 0 warnings).
+- `npm run build:mobile`: PASS (đã build static SPA và sync sang `ios/App/App/public`, SHA-256 1030 tài nguyên OK).
+- `npx cap sync android`: PASS (đang chạy/xác nhận đồng bộ sang `android/app/src/main/assets/public`).
+
+Blocker / Lưu ý:
+- Không có blocker. Chỉ sync Capacitor, chưa chạy Gradle/Xcode đóng gói APK/AAB/IPA.
+- Tuân thủ bảo vệ `tutam-main` tuyệt đối chỉ đọc.

@@ -1,0 +1,3 @@
+Đã duyệt bộ chọn ở Hôm nay và Lịch tuần & Đi chợ. Ưu tiên thứ tự món trong mỗi bữa, vùng chọn rồi phổ biến, giữ 189 món và checklist kể cả đổi vùng giữa chu kỳ. Không thêm request/D1. Gồm A−/A+ từ lượt trước, build iOS lượt trước lỗi tạm thiếu manifest.
+npm test=0, build:mobile=0
+QA bundle Android Chromium và iOS WebKit: bộ chọn ở cả hai tab, ưu tiên đúng thứ tự, ghi nhớ lựa chọn, checklist còn dấu tích khi đổi vùng, nút cỡ chữ chạy offline và qua reload, responsive. Core test kiểm 21 ngày với đổi vùng giữa chu kỳ. Chưa cài APK mới.

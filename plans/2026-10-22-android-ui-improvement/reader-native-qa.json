@@ -1,0 +1,30 @@
+{
+  "platform": "android",
+  "browserSpeech": "undefined",
+  "results": [
+    {
+      "kind": "book-dom",
+      "started": true,
+      "completed": true,
+      "states": [
+        "loading",
+        "playing",
+        "idle",
+        "idle"
+      ],
+      "notices": []
+    },
+    {
+      "kind": "pdf-extracted-text",
+      "started": true,
+      "completed": true,
+      "states": [
+        "loading",
+        "playing",
+        "idle",
+        "idle"
+      ],
+      "notices": []
+    }
+  ]
+}

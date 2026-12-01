@@ -1,0 +1,36 @@
+Phạm vi: đối chiếu lượt xem sách/lượt nghe pháp thoại với tutam-main (quangtu.vn).
+Bắt đầu: đọc log gần nhất và log liên quan; checkout có nhiều thay đổi sẵn, không reset/commit gộp.
+Phát hiện ban đầu: album-plays.ts bỏ POST trên native và dùng cache native không hết hạn. Chưa kết luận toàn luồng; đang đối chiếu caller/source/test.
+Kiểm tra/build: chưa chạy trong phiên này. Chưa sửa code, chưa deploy/sync.
+Tiếp: xác định owner lượt xem/cache, ngân sách và baseline test trước sửa.
+Mốc đối chiếu và sửa:
+- GET read-only production hai host quangtu.vn và quangtu-web.quangtu-ansitoanthu.workers.dev: /api/album-plays 44/44 ID, 0 lệch tổng; /api/data/luot_xem?select=bai_viet_id,so_luot 90/90 ID, 0 lệch tổng. Không POST production, không wrangler remote. Công cụ web không mở được JSON, xác minh qua Invoke-RestMethod; không in dữ liệu người dùng.
+- Baseline test popularity-parity: 3 fail/1 pass (tổng native cũ, không ghi play native, view không dùng native transport). Sau sửa cùng test và regression liên quan: 28/28 pass/5 file.
+- Sửa album-plays.ts: online luôn đọc tổng server khi Query yêu cầu; giữ offline cache, loại bỏ cache native vô hạn/TTL ba ngày; native play dùng fetchNativeJsonMutation hiện có rồi web fallback; UUID v4 dùng createBrowserId; offline không gửi bù, giữ cycle dedup/pause/resume/replay.
+- article-views-outbox.ts: dùng native mutation wrapper giữ Origin/cookie cho book view; giữ dedup session và outbox offline cũ. Không đổi schema/API/storage key. tests/unit/album-play-reporter.test.ts kiểm cache ack trực tiếp để bảo đảm POST không gây GET; thêm tests/unit/popularity-parity.test.ts.
+- Ngân sách: tải tổng play online cache Query miss trước native0/webTTL0 -> sau1 HTTP GET,1 service SELECT/1 D1 call; cache Query hit0 ->0, không polling. Ghi chu kỳ native trước0 ->1 POST, service4SQL/3D1call (lookup + batch2 + total); web vẫn1; rows thực chưa đo, SQL auth/rate-limit ngoài service chưa đo. Nhận tổng qua POST cập nhật UI không GET thêm. View book vẫn1POST/session/sách, service increment2SQL/2D1call; tổng middleware/rows chưa đo. Chỉ đổi transport, không tăng số lần gửi. Offline sách giữ hàng đợi cũ, không thiết kế lại idempotency.
+- npm test đang chạy; chưa báo pass. Cần build mobile/sync và kiểm thiết bị thật sau gate.
+Ngân sách chi tiết (suy source/test; rows và payload byte thực chưa đo):
+Hành động | HTTP trước -> sau | D1 calls/SQL trước -> sau | rows đọc/ghi | cache/invalidation | bằng chứng
+Mở thư viện sách online, Query miss | 2 -> 2 GET catalog+totals | Không đổi, tổng SQL catalog/auth chưa đo | chưa đo | Query root/keys giữ nguyên | content-catalogs tests, GET live 90 mục
+Chuyển lại thư viện, Query hit | 0 -> 0 | 0 -> 0 | 0/0 mới | TTL root 10 phút giữ nguyên | source root
+Tải tổng lượt nghe online, Query miss | native cache0 ->1 GET; web cache0 ->1 | service0/0 ->1call/1SQL | chưa đo | chỉ dùng local fallback offline, không polling | parity test + service source
+Query hit lượt nghe | 0 ->0 | 0 ->0 | 0/0 mới | cache Query root, nhận count POST không refetch | reporter tests
+Phát bài online native | 0 ->1 POST/chu kỳ | service0/0 ->3calls/4SQL | chưa đo; receipt+total tối đa2 row ghi/chu kỳ mới | giữ playbackId khi retry, ended mới mở chu kỳ | reporter+native-origin tests
+Pause/resume/buffering | 0 ->0 | 0 ->0 | 0/0 mới | sent/pending dedup | reporter tests
+Mở sách | 1 ->1 POST/session/sách online | service2calls/2SQL -> không đổi | tối đa1 row counter ghi; rows đọc chưa đo | sessionStorage/outbox cũ | parity tests
+Offline nghe | 0 ->0 | 0 ->0 | 0/0 | không outbox play, không gửi bù khi online lại | parity test
+Refresh thủ công Pháp thoại | tổng GET trước có thể0 do localcache ->1 | service0/0 ->1call/1SQL ngoài catalog cũ | chưa đo | action sẵn có, không listener mới | source caller
+Rows trả về từ GET live (44/90) không phải rows_read. Middleware/auth/rate-limit nằm ngoài số SQL service ghi ở trên; chưa đo tổng D1 production. Không thêm endpoint, body payload play như web {playbackId,trackUrl}.
+Steering của người dùng:
+- Bỏ câu thông báo offline trên giao diện chính theo screenshot. Đã bỏ riêng block offline-catalog-notice và CSS của nó tại src/routes/+page.svelte; giữ offlineCatalog và các guard quyền/chỉnh sửa/reader. UI tăng0 HTTP/0 D1/0SQL, không thay token/layout khác. Đã đọc docs/design-guidelines.md và tokens hiện có; không cần skill thiết kế cho xóa một khối chữ.
+- Người dùng yêu cầu chỉ kiểm tra/fix, KHÔNG BUILD. npm test đã khởi chạy và đã hoàn thành bước build web trước chỉ thị này; phần còn lại chỉ test. Không chạy build/mobile/sync/Gradle thêm. Sau xóa notice chỉ chạy check và test liên quan; asset native/APK trước đó chưa có bản sửa phiên này.
+MỐC KẾT THÚC
+- npm test khởi chạy trước yêu cầu không build: PASS exit0,1652 test pass; giữ skipped cấu hình. Check core và check riêng: 0 lỗi,105 warnings/10file. Build web trong core đã chạy trước chỉ thị không build; không build lại sau đó. Xóa notice sau build web, không khẳng định output build chứa UI cuối.
+- Test sau sửa UI: PASS67 test/7file gồm popularity-parity7, reporter,native mutation origin,content catalogs,offline PDF/request safety,library component. git diff --check PASS (chỉ thông báo LF/CRLF).
+- Bỏ notice,CSS và derived offlineCatalog chỉ phục vụ notice trong src/routes/+page.svelte (đính chính mốc trước nói giữ biến). Giữ loader/catalog/offline/PDF source. UI thêm0HTTP/0SQL.
+- Không build mobile,sync,Gradle,deploy,push,commit. Owner có thay đổi sẵn chồng lấn nên không gom commit. APK/asset native trước đây chưa chứa bản sửa phiên này.
+- Chưa kiểm browser UI chạy thật sau bỏ notice,Android/iOS thật hoặc tăng lượt trên production. Không reset tổng. GET live xác nhận cùng số tại thời điểm đọc; Query cache10phút giữ như web nên không khẳng định realtime tuyệt đối.
+- Không skill mới/dependency/schema/permission. Tiếp nếu user muốn: build/sync khi được yêu cầu rồi thử đọc/phát online trên thiết bị; pause/resume không cộng lặp,offline giữ snapshot.
+- Hoàn tác chỉ hunk transport/cache,notice và test của nhiệm vụ; không ghi đè toàn file có thay đổi khác,không clear storage/draft. Không migration.
+- Dọn raw log trong .cache/popularity-*.log bị bộ kiểm duyệt tự động chặn (blocked by policy); chưa xóa,không thử vượt chặn. Log TXT này là bàn giao cần giữ.

@@ -1,0 +1,131 @@
+BÁO CÁO ĐỐI CHIẾU CÁC NHẬN ĐỊNH VỀ TU TÂM MOBILE
+Ngày: 07/11/2026, giờ Việt Nam
+Phạm vi: kiểm tra lại các nghi vấn và năm đề xuất trong báo cáo người dùng cung cấp.
+Checkout: D:/CA NHAN/A.WEB_HP/tutam-mobile; HEAD b7951da, có thay đổi chưa commit.
+Không phải kiểm toán toàn bộ ứng dụng. Không sửa code ứng dụng hoặc test.
+
+1. LỖI GIAO DIỆN ĐÃ XÁC NHẬN CÒN TỒN TẠI
+
+F01 — Một số nút trong modal Ngày Lễ Cá Nhân nhỏ hơn chuẩn vùng chạm
+Mức độ: thấp; ảnh hưởng khả năng thao tác trên màn hình cảm ứng.
+
+Bước tái hiện:
+  - Mở trang chủ, bấm “Thêm ngày lễ cá nhân”.
+  - Đo DOMRect các nút đóng, lưu và hoàn tất trong modal đang hiển thị.
+  - Lặp trên Chromium/WebKit, rộng 320/375px, sáng/tối.
+
+Kết quả ở cả 8 tổ hợp:
+  - Nút đóng: 32 x 32 CSS px.
+  - Nút “Lưu Ngày Lễ Cá Nhân”: cao 42px.
+  - Nút “Hoàn tất”: cao 38px.
+Các nút này có kích thước thực dưới chuẩn tối thiểu 44 x 44px tại AGENTS.md 4.6.
+Không suy diễn đây là lỗi bàn phím che nút hoặc lỗi mất dữ liệu.
+
+Nguồn: src/lib/components/practice/reminder/PersonalEventsModal.svelte:
+  dòng 640-642 (.pem-close-btn), 865-866 (.pem-submit-btn), 1029-1030 (.pem-done-btn).
+Bằng chứng: .cache/report-ui-probe.json; ảnh đại diện:
+  .artifacts/report-verification/webkit-320-light-events-short.png
+Luồng kiểm tra chỉ nhập bản nháp/đọc bố cục, không bấm lưu, không thay đổi API/D1.
+
+2. VẤN ĐỀ CHẤT LƯỢNG MÃ VÀ KIỂM THỬ ĐÃ XÁC NHẬN
+Các mục này được tách khỏi lỗi chức năng của ứng dụng.
+
+Q01 — 94 cảnh báo CSS unused selector trong 12 file vẫn tồn tại
+  npm run check chạy lại: 0 errors, 94 warnings; toàn bộ 94 cảnh báo là Unused CSS selector.
+  Phân bổ: AudioCatalog 9; DailyDhammapadaCard 4; HomeDailyReminders 1;
+  ContinueReadingShelf 6; PracticeContinueReadingShelf 12; LePhatScreen 2;
+  NameCopying 1; ThanhTinhScreen 43; PdfCanvasReader 4; ca-nhan/+page 3;
+  kinh-sach/+page 1; phap-thoai/+page 8.
+  Đây là vấn đề bảo trì. Không có bằng chứng nó làm hỏng thao tác người dùng.
+  Không khẳng định xóa hết selector sẽ không có rủi ro hoặc chắc chắn giảm bundle.
+  Bằng chứng: .cache/report-verification-check.log.
+
+Q02 — Một test reset chép danh hiệu có kỳ vọng thứ tự phụ thuộc thời gian thực
+  tests/unit/practice/name-copying.test.ts:134-162 tạo các log không chỉ định created,
+  rồi dòng 160 yêu cầu thứ tự cố định ['Niệm danh hiệu', 'Ngồi thiền'].
+  createPracticeLog mặc định created = new Date().toISOString()
+  (src/lib/domain/practice/logs.ts:89); normalizePracticeLogs sắp theo created giảm dần
+  khi cùng ngày (dòng 64-68). Hai bản ghi cùng hoặc khác mili giây có thể cho thứ tự khác.
+  Lượt đầu: 89/90 test đạt; test này thất bại chỉ vì thứ tự hai log còn lại đảo ngược.
+  Lượt riêng, 5 lượt lặp và lượt mở rộng sau đó đều đạt; không sửa test để làm xanh.
+  Đây là vấn đề độ ổn định của test, không phải bằng chứng lặp/mất dữ liệu ứng dụng.
+  Bằng chứng: .cache/report-verification-unit.log, report-verification-reset-repeat.log,
+  report-reset-summary.log, report-verification-unit-final.log.
+
+Q03 — Helper E2E Tu Tập chờ một GET /api/session không cần thiết khi đã hydrate phiên
+  tests/e2e/tu-tap.spec.ts:37-41 (gotoPractice) chờ GET /api/session trước khi tiếp tục.
+  Khi chạy riêng ca “rosary offers supported sizes, phrases and circular daily goals”,
+  test timeout 30 giây ngay tại helper, chưa đi tới các bước kiểm tra niệm chuỗi.
+  Kiểm tra UI riêng bằng dấu hiệu root đã mount, cùng cookie fixture và runtime:
+  cả 8 tổ hợp Chromium/WebKit x 320/375px x sáng/tối đều mở được niệm chuỗi,
+  hiện mục tiêu 1.000/3.000/10.000, đồng thời không có GET /api/session.
+  Hành vi không fetch lại phiên phù hợp docs/system-architecture.md:61-65.
+  Đây là lỗi đồng bộ điều kiện chờ của test với contract hiện tại; không phải thiếu mục tiêu.
+  Bằng chứng: .cache/report-verification-rosary-e2e.log, report-practice-probe.json.
+  Những ca dùng chung helper cũng có nguy cơ mắc cùng điều kiện chờ; chưa chạy toàn bộ
+  nên không công bố số ca bị ảnh hưởng.
+
+3. CÁC KHẢ NĂNG CÒN THIẾU TRONG NĂM ĐỀ XUẤT BAN ĐẦU
+Đây là lựa chọn nâng cấp, không mặc định là yêu cầu bắt buộc hoặc lỗi cần sửa.
+
+M01 — Nhiều mốc thời gian audio do người dùng tạo, kèm ghi chú và chạm để nghe lại
+  Chưa tìm thấy UI/owner lưu danh sách mốc có ghi chú cho từng track.
+  App đã lưu vị trí nghe để tiếp tục; phần thiếu là nhiều mốc được đặt tên/ghi chú.
+  Nguồn: src/lib/browser/audio-player-controller.ts:938-957;
+  src/lib/browser/audio-sync.ts:4-20 và các component audio hiện hành.
+
+M02 — Màn hình quản lý dung lượng offline tập trung theo nhóm
+  Chưa có một màn hình tại Cá Nhân tổng hợp audio/PDF/nội dung và quản lý theo nhóm.
+  App đã có số dung lượng audio và xóa album tải về tại AudioCatalog.svelte:462,
+  503-506, 918-919; có dung lượng PDF đang mở và “Xóa và giải phóng” tại
+  PdfCanvasReader.svelte:1768-1772; có helper tổng byte PDF trong offline-pdf-database.ts:261.
+  Phần thiếu là tổng quan tập trung và thao tác theo nhóm, không phải mọi khả năng xem/xóa.
+  Nếu triển khai, lấy byte từ owner audio/PDF tương ứng và phân biệt web/native;
+  navigator.storage.estimate() không tự cung cấp phân loại PDF/audio/nội dung.
+
+M03 — Xuất thiệp câu kệ theo tỷ lệ dọc 9:16
+  Chưa có chọn tỷ lệ hoặc nhánh canvas dọc.
+  Tỷ lệ vuông 1:1 đã có: QuoteCardModal.svelte:93-95 tạo canvas 1080 x 1080,
+  preview dòng 435 cũng dùng 1:1. Chỉ phần 9:16 là thiếu trong đề xuất này.
+
+Không chốt chi phí HTTP/D1 hoặc rủi ro cho các tính năng chưa thiết kế.
+Lưu cục bộ có thể tránh D1 cho dữ liệu mốc/thiệp, nhưng chưa có triển khai để đo hoặc bảo đảm.
+Không tự áp đặt storage key, dependency, cơ chế xóa dữ liệu hoặc yêu cầu đồng bộ mới.
+
+4. PHƯƠNG PHÁP VÀ KẾT QUẢ KIỂM CHỨNG
+
+  - Đọc source, caller, contract và test liên quan; đọc lại nhật ký tutam-main ngày hiện tại.
+    Không quét lại, ghi hoặc chạy lệnh trong tutam-main.
+  - npm run check: đạt với 0 errors/94 warnings, không phải hoàn toàn sạch cảnh báo.
+  - npx vite build --config vite.config.ts: đạt; tạo bản web mới cho kiểm tra local.
+    Không chạy prebuild ghi manifest, không build APK/AAB/IPA, không sync native.
+  - Runtime E2E dùng cấu hình local và database fixture mới trong thư mục tạm;
+    không sử dụng D1/R2 production. Browser chặn request ngoài loopback.
+  - 6 E2E đạt: admin-community-moderation.spec.ts (5), practice-sync-status.spec.ts (1).
+    Các GET hàng đợi trong các ca budget được mock có đếm request; đây không phải phép đo
+    rows_read/SQL D1 thực tế. Mutation và dữ liệu kiểm thử không đi tới production.
+  - 8 file unit đạt 116/116 ở lượt cuối: name-copying, scripture-copying,
+    scripture-copying-storage, scripture-copying-server, practice-session-outbox,
+    completed-log-sync, guided-sessions, quote-card-layout.
+    Giữ nguyên và công bố thất bại Q02 ở lượt trước, không chỉ báo lượt xanh.
+  - 16 kịch bản PWA/sync + mini player trên Chromium/WebKit, 320/375px, sáng/tối;
+    mỗi kịch bản đo ở chiều cao 568px, desktop 1440x900 và viewport thấp 320px.
+    Không chồng lấn trong 48 phép đo; khe hở tối thiểu khoảng 6,625 CSS px.
+    PWA waiting worker và lỗi sync được giả lập để kích hoạt banner production.
+    Đây là kiểm tra bố cục thật với trigger giả lập, không phải kiểm thử cập nhật SW đầy đủ.
+    Bằng chứng: .cache/report-player-probe.json và ảnh trong .artifacts/report-verification/.
+  - Modal sự kiện: 8 tổ hợp trình duyệt/kích thước/theme; ở viewport cao 300px,
+    cuộn tới nút Lưu được, không tràn ngang. Ghi nhận kích thước nút F01.
+  - Modal thiền và mục tiêu niệm chuỗi: 8 tổ hợp tương tự đạt ở lượt probe cuối.
+    Nút bắt đầu thiền nằm trong viewport cao 300px; mục tiêu niệm hiển thị đủ ba lựa chọn.
+    Probe đầu có một timeout chờ page load; lượt cuối dùng DOMContentLoaded + root mounted.
+    Không sửa code ứng dụng hoặc test E2E hiện có để đạt các kết quả này.
+
+GIỚI HẠN
+  - Giảm viewport là kiểm tra responsive khi không gian bị thu hẹp, không phải bàn phím
+    iOS/Android thật. Chưa kiểm chứng bàn phím native, safe-area phần cứng hoặc thiết bị thật.
+    Không đưa nghi vấn bàn phím thành lỗi đã xác nhận.
+  - Chưa chạy lại toàn bộ core/E2E 708 lượt; không công bố ứng dụng “đã kiểm tra toàn diện”.
+  - Các phần đã có hoặc chưa chứng minh được lỗi không nằm trong danh sách lỗi/tính năng thiếu.
+  - Chỉ tạo báo cáo, nhật ký và artifact kiểm chứng; không sửa source/test/native,
+    không cài dependency, commit, deploy, sync hoặc tác động dữ liệu dùng chung.

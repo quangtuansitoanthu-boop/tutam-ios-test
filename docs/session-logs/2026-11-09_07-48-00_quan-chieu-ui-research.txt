@@ -1,0 +1,34 @@
+2026-11-09 08:43:00 Asia/Ho_Chi_Minh. Session log for Quan Chieu Thien Ac UI/UX implementation & Zen Mode upgrade.
+
+1. Pham vi & Yeu cau:
+- Cai tien toan dien giao dien quan chieu viec thien ac trong ngay (dep, trang nghiem, de dung, de hieu).
+- Bo sung trang huong dan trang nghiem ban dau (ReflectionGuide.svelte & reflection-guide.ts):
+  + Phat lo sam hoi truoc dai chung, dac biet sam hoi voi PHAP DANH THAT, HO TEN THAT, DIA CHI THAT CU THE de gia tang toc do tieu nghiep vuot bac.
+  + Tuy hy cong duc (Kinh Tu Thap Nhi Chuong chuong 10 ngon duoc moi lua nhan phuoc vo luong).
+  + Cau truc chuan 4 phan cua bai quan chieu "du y" (Boi canh -> Nhan dien tam -> Ho then Tam-Quy -> Phat nguyen/hoi huong) kem bai mau truc quan.
+- Bo dem tu thoi gian thuc va rang buoc toi thieu 50 tu.
+- NANG CAP CHO BAI SAM HOI DAI (vi du: 1.000 tu):
+  + Tich hop Che do Toan Man Hinh Tinh Tam (Zen Writing Mode) cho ca 2 o nhap sam hoi va viec thien, co nut phong to [⛶ Toan man hinh] o header card.
+  + Zen overlay full-screen, ton trong safe-area, typography font-reader, line-height 1.85, scroll muot ma, khong bi scroll-trap hoac che khuat boi ban phim ao.
+  + Thanh cong cu chen phan doan nhanh (Quick insertion pills: [+ Than], [+ Khau], [+ Y], [+ Phat Nguyen] cho sam hoi; [+ Viec Thien], [+ Tam Thai], [+ Hoi Huong] cho viec thien).
+  + Sticky footer trong Zen mode: bo dem tu truc quan (tu, ky tu), kiem tra nguong 50 tu va canh bao gioi han 3.000 ky tu khi chia se dai chung (luu tren may khong gioi han den 20.000 ky tu).
+  + Nang cap bang tin cong dong (MindfulCommunity.svelte): co che Tom luoc & Doc tiep (Read more) cho cac bai viet dai tren 280 ky tu voi nut [📖 Doc toan van (X tu) ▼] va [Thu gon ▲].
+
+2. Cac file da thuc hien:
+- src/lib/domain/practice/personal-practice.ts: countReflectionWords(), REFLECTION_MINIMUM_WORDS = 50.
+- src/lib/i18n/reflection-guide.ts: Tu dien huong dan song ngu VI/EN.
+- src/lib/i18n/personal-practice-copy.ts: Chuoi dich i18n cho bo dem tu, goi y phap danh that, Zen mode, chen muc nhanh, doc toan van / thu gon.
+- src/lib/components/practice/personal/ReflectionGuide.svelte: Component huong dan trang nghiem.
+- src/lib/components/practice/personal/PersonalJournal.svelte: Tich hop xem huong dan, bo dem tu 50 tu, Che do Zen Toan Man Hinh, chen phan doan nhanh.
+- src/lib/components/practice/community/MindfulCommunity.svelte: Co che doc toan van / thu gon cho bai dai tren bang tin cong dong.
+- tests/unit/practice/reflection-word-count.test.ts: Unit test ham dem tu (PASS).
+- tests/unit/practice/reflection-guide.test.ts: Unit test noi dung huong dan (PASS).
+- tests/unit/practice/personal-journal-word-limit.test.ts: Unit test logic chia se theo nguong tu (PASS).
+
+3. Ket qua kiem tra Verification Gate:
+- svelte-check: 0 errors, 0 warnings (npm run check).
+- Unit test practice: 91/91 test files, 733/733 tests PASS (npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/).
+- Build web SSR: Thanh cong 100%, 0 bundle errors (npm run build).
+- Build mobile sync: Dong bo thanh cong vao android/app/src/main/assets/public/ va ios/App/App/public/ (npm run build:mobile) theo quy tac 0.12 / 5.6.
+- Bao ve tutam-main: Khong thay doi bat ky file nao trong tutam-main.
+- Ngan sach D1: 0 HTTP API moi, 0 D1 queries moi, 0 rows moi.

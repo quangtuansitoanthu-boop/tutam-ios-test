@@ -1,0 +1,127 @@
+Thời gian: 2026-11-28 17:13:00 +07:00 (Asia/Ho_Chi_Minh)
+Phạm vi: Kiểm tra sâu & sửa toàn bộ lỗi Chép kinh (đặc biệt là chế độ Chữ mờ / Ghost Tracing) trên Android, iOS và Web (chỉ trong tutam-mobile, không tác động tutam-main).
+
+1. Các nguyên nhân gốc (Root Causes) đã phát hiện & sửa triệt để:
+A. Nhóm lỗi Chữ mờ (Ghost Mode) trên Android & iOS:
+- Lỗi 1 (Lệch chữ / bóng đôi / rớt dòng sớm khi đang gõ tiếng Việt IME trên Android Gboard & iOS):
+  Khi composing === true, #copy-text giữ nguyên DOM để không làm gãy IME range, dẫn đến [data-copy-future] không được cắt bớt phần chữ tương ứng với từ đang gõ -> độ dài dòng trong #copy-text dài hơn lớp .rich-copy-ghost bên dưới, làm các dòng căn giữa (tiêu đề, kệ) và căn đều (văn xuôi) bị lệch sang trái, tạo bóng đôi và xuống dòng lệch nhau suốt lúc đang gõ.
+  -> Khắc phục: Bổ sung syncComposingFutureRuns() trong copying-layout.ts và gọi trong RichCopyEditor.svelte khi composing === true để cập nhật riêng dataset.copyFuture mà không chạm vào [data-copy-typed] hay Selection/IME range (độ lệch về 0.0px).
+- Lỗi 2 (Vỡ commitRange trên Android Chromium WebView sau compositionend):
+  Khi Android WebView bắn beforeinput(insertText, cancelable: false) ngay sau compositionend để chốt từ tiếng Việt vừa gõ, before() gọi flushPendingComposition() -> flushSync() -> replaceChildren() làm mất text node chứa commitRange của trình duyệt.
+  -> Khắc phục: Chỉ gọi flushPendingComposition() trong beforeinput khi event.cancelable === true; với non-cancelable commit thì giữ nguyên DOM và beforeEdit từ compositionstart để oninput (changed) chốt và snap chữ chuẩn sạch sẽ trong 1 bước Undo duy nhất.
+- Lỗi 3 (Gõ dấu Telex/VNI tự do & nguyên âm đôi ươ báo lỗi đỏ oan):
+  reconcileGhostTyping() chỉ cho phép tối đa 1 dấu móc 'horn' (làm các từ có cả ư và ơ như "trước", "hương", "thường", "được" gõ 2 lần 'w' bị báo lỗi đỏ), bắt buộc dấu mũ a/e/o và gạch ngang d phải gõ liền nhau (không cho gõ cuối âm tiết kiểu phataj, nguyenej, dadf, không khớp NFD khi có dấu nặng \u0323 đứng trước \u0302), và xóa trạng thái sau chunk nhiều ký tự chưa dấu trên iOS.
+  -> Khắc phục: Cho phép số lần phím 'horn' tối đa bằng số ký tự móc thực tế trong âm tiết (1 hoặc 2 cho ươ), hỗ trợ gõ mũ a/e/o (kể cả có combining mark \u0323 ở giữa) và gạch ngang d ở cuối âm tiết, đồng thời bảo toàn state cho chunk nhiều ký tự trong phiên gõ mà vẫn giữ nguyên hành vi sau Undo.
+- Lỗi 4 (Ký tự Non-Breaking Space \u00A0 trên contenteditable mobile):
+  Trình duyệt di động thường chèn \u00a0 thay cho ' ' (ASCII 32), khiến nextGhostTraceText không nhảy qua dấu câu + khoảng trắng/xuống dòng (", ", ".\n") và làm lệch so sánh startsWith giữa prevNfc và nextNfc.
+  -> Khắc phục: Xử lý \u00a0 tương đương ' ' trong nextGhostTraceText và khi đối chiếu prefix trong RichCopyEditor.svelte.
+- Lỗi 5 (Chạm tay vào dòng chữ mờ chưa gõ trên điện thoại làm con trỏ kẹt ở dòng dưới):
+  Khi người dùng chạm vào dòng chữ mờ phía dưới (nơi chỉ có [data-copy-future]), WebView đặt selection ngoài [data-copy-typed].
+  -> Khắc phục: Bổ sung normalizeTracingCaret() khi pointerup để tự đưa caret về đúng vị trí đang chép nếu người dùng chạm vào vùng chữ mờ chưa gõ (vẫn giữ nguyên 100% khi chạm/bôi đen sửa chữ đã gõ).
+- Lỗi 6 (Không tự cuộn giấy ở đầu dòng mới hoặc khi đang gõ dài bằng Gboard):
+  caretRect() trả về undefined trên text node rỗng đầu dòng mới sau \n, và followEditorCaret() chặn cuộn khi composing === true.
+  -> Khắc phục: Fallback tọa độ dòng trong caretRect() và cho phép followCaret() cuộn khung giấy mượt ở chế độ continuousScroll ngay khi đang gõ IME.
+
+B. Nhóm lỗi giao diện & nền tảng Android/iOS đã sửa trước đó trong phiên:
+- Tách hướng dẫn cài giọng đọc iOS ("Cài đặt iPhone → Trợ năng → Nội dung được đọc") thay vì báo nhầm "Cài đặt Android".
+- Bổ sung safe-area-inset-left/right cho chế độ xoay ngang (landscape).
+- Bỏ bộ điều khiển cỡ chữ .editor-font-controls bị trùng trên màn hình > 700px.
+- Đồng bộ disabled cho nút Lưu và cố định thanh thông báo .options-message dạng sticky trong bảng Cài đặt.
+
+2. File đã sửa / cập nhật:
+- src/lib/domain/practice/copying-ghost-format.ts
+- src/lib/browser/copying-layout.ts
+- src/lib/components/RichCopyEditor.svelte
+- src/routes/tu-tap/chep-kinh/+page.svelte
+- src/lib/i18n/copying-interface-en.json
+- tests/unit/practice/copying-mobile-fixes.test.ts
+- tests/component/practice/copying-editor.browser.spec.ts
+- Đồng bộ đầy đủ sang android/app/src/main/assets/public và ios/App/App/public qua npm run build:mobile.
+
+3. Kết quả kiểm tra thực tế:
+- npx vitest run --config tests/unit/vitest.config.ts copying: PASS (27/27 files, 302/302 tests)
+- npx vitest run --config tests/component/practice/vitest.config.ts tests/component/practice/copying-editor.browser.spec.ts: PASS (1/1 file, 64/64 tests)
+- npm run check (svelte-check): PASS (0 errors, 0 warnings)
+- npm run build:mobile: PASS (đã build và sync thành công cả Android & iOS, kiểm tra SHA-256 1104 tài nguyên).
+- Ngân sách D1/API: tăng 0 HTTP request, 0 D1 query.
+
+4. Blocker / Bước tiếp theo:
+- Không có blocker. Khuyến nghị mở thử chế độ Chữ mờ trên thiết bị thật Android (Gboard) và iPhone (bàn phím Tiếng Việt iOS) để cảm nhận trực tiếp độ khớp chữ khi đang gõ kệ/văn xuôi.
+
+---
+Cập nhật 17:27:00 +07:00 (sau ảnh chụp Android Emulator từ người dùng):
+- Nguyên nhân ảnh chụp hiện "TINH KHAU" không dấu và rớt "NGHIỆP CHƠN NGÔN" xuống dòng 2:
+  1) Khi Android WebView / bàn phím US bắn input trực tiếp không kèm beforeinput (beforeEdit === null), changed() bỏ qua nhánh snap chữ chuẩn (do điều kiện previous !== undefined).
+  2) Khi hạ bàn phím (blur) trong lúc Gboard vẫn đang composing từ không dấu cuối cùng, onblur chưa chốt composition nên từ vẫn giữ nguyên không dấu.
+  3) Android WebView chèn stray <div>/<br> tạo '\n' thừa sau "tinh khau" làm alignGhostRuns chẻ đôi dòng tiêu đề thành 2 hàng; đồng thời padding-inline 12px + scrollbar 8px trên mobile làm khung giấy hẹp hơn khung Kinh mẫu 16px.
+- Đã sửa trong src/lib/components/RichCopyEditor.svelte:
+  + Fallback previous = beforeEdit?.value ?? lastCommitted ?? value và kiểm tra liveSelection cho atEnd để luôn tự bắt dấu & định dạng khi gõ không dấu kể cả không có beforeinput.
+  + Loại bỏ '\n' thừa do <div>/<br> khi phần chữ nối lại khớp kinh mẫu kể cả ngoài compositionstart.
+  + Flush & tự bắt dấu ngay khi onblur (hạ bàn phím).
+  + Trên mobile (<=700px), đồng bộ padding-inline: 8px và ẩn scrollbar chiếm chỗ (width: 0) để khung giấy bằng đúng chiều rộng khung Kinh mẫu.
+- Kiểm tra thực tế sau sửa:
+  + tests/component/practice/copying-editor.browser.spec.ts: PASS (66/66 tests, gồm 2 test TDD mới tái hiện chính xác ảnh chụp).
+  + npm run check: PASS (0 errors, 0 warnings).
+  + npm run build:mobile: PASS (đã sync cả Android & iOS).
+
+---
+Cập nhật 17:48:00 +07:00 (kiểm tra tổng thể toàn bộ app Android/iOS + sửa hộp thoại rời trang chép kinh):
+- Sửa hộp thoại "Lưu bản chép trước khi rời?" trong src/routes/tu-tap/chep-kinh/+page.svelte: hàng dưới giữ đúng 2 nút ("Rời không lưu", "Lưu và rời"), thêm nút đóng X (44x44px, aria-label="Ở lại") ở góc trên bên phải.
+- Kiểm tra toàn diện app Android/iOS:
+  + npm run test:core (13/13 bộ test: check, build, migration, parity, unit, 33 file component/browser 520/520 tests, auth, api, server 177/177, pwa 30/30, jobs 14/14, deployment 173/173 gồm Android R8/Edge-to-Edge/security & iOS native plugins/notifications/Google SDK/content policy/widget privacy, worker 55/55): PASS 100%.
+  + tests/unit/practice/copying-mobile-fixes.test.ts (11/11 tests): PASS.
+  + Rà soát cấu hình native: android/app/build.gradle (v1.2.31 / code 35, appId vn.quangtu.tutam), AndroidManifest.xml, ios/App/App/Info.plist, project.pbxproj (MARKETING_VERSION 1.0.3 / build 1 đồng nhất giữa App và CalendarWidget): hợp lệ.
+  + npm run check (sau sửa hộp thoại): 0 errors, 0 warnings.
+  + npm run build:mobile: PASS, đã sync đầy đủ sang Android & iOS (SHA-256 1104 tài nguyên).
+
+========================================================================
+CẬP NHẬT 17:58 (2026-11-28, Asia/Ho_Chi_Minh) — Hộp thoại báo lưu thành công / lỗi trong Chép kinh
+========================================================================
+Yêu cầu: Khi bấm nút Lưu trong Chép kinh phải hiện hộp thoại thông báo lưu thành công hoặc lỗi.
+
+Thay đổi:
+- src/routes/tu-tap/chep-kinh/+page.svelte:
+  * Thêm state `saveFeedback` (`tone: 'success' | 'error'`, `title`, `body`), reset trong `loadLocal`.
+  * Cập nhật `save(showSuccessDialog = true)`:
+    - Khi ngoại tuyến (`!navigator.onLine`): mở hộp thoại lỗi (`Chưa thể lưu bản chép`).
+    - Khi chưa có thay đổi mới (`!draft.dirty`): mở hộp thoại phản hồi (`Đã lưu bản chép` nếu đã lưu trước đó, hoặc `Chưa thể lưu bản chép` nếu chưa có nội dung để lưu).
+    - Khi lưu máy chủ thành công: mở hộp thoại thành công (`Đã lưu bản chép`) khi `showSuccessDialog === true`.
+    - Khi lưu máy chủ lỗi (`catch`): mở hộp thoại lỗi (`Chưa thể lưu bản chép`).
+    - Luồng `Lưu và rời` (`allowDeparture`) gọi `save(false)` để rời trang mượt khi thành công, vẫn hiện hộp thoại lỗi nếu lưu thất bại.
+  * Thêm `<dialog class="copy-save-dialog copy-save-feedback" ... use:modalDialog>` có nút `X` đóng góc trên phải (44x44px), hỗ trợ Escape / nút Back Android, và nút `Đóng` phía dưới; ẩn banner `.message` trùng lặp khi hộp thoại đang mở.
+  * Chi phí D1/API: +0 HTTP request, +0 D1 query.
+- src/lib/i18n/copying-interface-en.json:
+  * Thêm bản dịch `"Đã lưu bản chép"` và `"Chưa thể lưu bản chép"`.
+- tests/unit/practice/copying-mobile-fixes.test.ts:
+  * Thêm unit test TDD kiểm tra hộp thoại lưu thành công/lỗi (đã xác nhận RED trước khi sửa, PASS sau khi sửa).
+- tests/e2e/copying-account-save.spec.ts:
+  * Cập nhật assertion xác minh hộp thoại `Đã lưu bản chép` / `Chưa thể lưu bản chép` và đóng hộp thoại trước bước tiếp theo.
+
+Kiểm chứng thực tế:
+- `npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/copying-mobile-fixes.test.ts`: PASS (12/12 tests).
+- `npm run check`: PASS (0 errors, 0 warnings).
+- `npm run build:mobile`: PASS (build + sync Android `android/app/src/main/assets/public` & iOS `ios/App/App/public`, xác minh SHA-256 1104 assets).
+
+========================================================================
+CẬP NHẬT 18:38 (2026-11-28, Asia/Ho_Chi_Minh) — Đẩy bản sửa Chép kinh lên GitHub công khai tutam-ios-test & kích hoạt test iOS Simulator
+========================================================================
+- Đóng gói 7 file sửa Chép kinh vào `.github/qa-audit-overlay.tar.gz` và đẩy lên nhánh mới `codex/ios-copying-fixes-20261128` (từ `codex/ios-audit-final-20261128-ao`) trên repo công khai `https://github.com/quangtuansitoanthu-boop/tutam-ios-test` thông qua trình duyệt tích hợp đã đăng nhập GitHub.
+- Commit: `ad49f25fb6c8e29431e6765029d8f4ac7e3e4518` (`ci: upload copying fixes overlay for iOS simulator test`).
+- Xác minh trực tiếp qua GitHub Actions REST API:
+  * Run #106 (`test_suite: copying-paragraphs`): `in_progress` — https://github.com/quangtuansitoanthu-boop/tutam-ios-test/actions/runs/46140763384
+  * Run #105 (`test_suite: copying`): `cancelled` tự động do `concurrency.cancel-in-progress: true` của `ios-verify.yml` khi #106 bắt đầu chạy trên cùng nhánh.
+- Lưu ý: Sau khi Run #106 hoàn tất, có thể chạy tiếp `test_suite: copying` hoặc `smoke` nếu muốn kiểm tra thêm.
+
+========================================================================
+CẬP NHẬT 20:30 (2026-11-28, Asia/Ho_Chi_Minh) — Kết quả Run #107 (audit) & Run #108 (copying) + điều tra lỗi iOS Simulator
+========================================================================
+1. Run #107 (`test_suite: audit`, commit `a9675d00`):
+   - PASS 5/6 job (17/18 bài test native iPhone Simulator): `ios (smoke)` PASS, `ios (typing)` PASS, `ios (audio)` PASS, `ios (personal)` PASS, `ios (snapshot)` PASS, `ios (extended)` 5/6 PASS.
+   - So với baseline `5644ae66` (Run #104 fail 3/6 job `smoke`, `typing`, `extended`), bản sửa hôm nay đã đưa `smoke` và `typing` lên PASS.
+   - 1 bài FAIL duy nhất: `NativeExtendedGuestTests.testNativeScriptureCopyingReferenceAndGhost` (`The reference must scroll the later word into view while typing`, có sẵn từ Run #104).
+2. Run #108 (`test_suite: copying`, job `140986752991`):
+   - FAIL 4/4 tại `NativeGuestSmokeTests.swift:4187` (`Phải có đúng một nút Mục lục`, có sẵn từ baseline Run #103).
+   - Nguyên nhân gốc: `openTOC` kiểm tra `trigger.count == 1` ngay sau `tap(begin)` mà không chờ `beginWriting()` (async) render nút `"Mục lục"` trên WKWebView.
+3. Kiểm chứng cục bộ:
+   - `npm run test:copying-editor`: PASS (33/33 files, 520/520 tests).
+   - `npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/copying-mobile-fixes.test.ts`: PASS (13/13 tests, đã thêm test mô phỏng đúng chuỗi gõ Địa Tạng Phẩm 1 của `testNativeScriptureCopyingReferenceAndGhost` xác nhận `reconcileGhostTyping` và `copyingCursorPosition` hoạt động đúng).

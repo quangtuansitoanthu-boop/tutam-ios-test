@@ -1,0 +1,204 @@
+{
+  "current": [
+    {
+      "file": "assets/audio/ambient/am-thanh-mua-gio-va-sam-set.mp3",
+      "sha256": "38663e3896ab6da322914e393306b415f776f2c20f88810efc593392af456fdb",
+      "duration": "62.850612",
+      "tags": {},
+      "streamTags": [
+        {
+          "encoder": "LAME3.100"
+        }
+      ],
+      "status": "UNVERIFIED_RIGHTS"
+    },
+    {
+      "file": "assets/audio/ambient/tieng-mua-roi.mp3",
+      "sha256": "711a5b837c826dd0578a3650ad4c4513906affabd4ecff199ed5b28d59de91ec",
+      "duration": "60.024000",
+      "tags": {
+        "encoder": "Lavf61.7.103"
+      },
+      "streamTags": [
+        {
+          "encoder": "Lavc61.19"
+        }
+      ],
+      "status": "UNVERIFIED_RIGHTS"
+    },
+    {
+      "file": "assets/audio/ambient/tieng-nuoc-chay.mp3",
+      "sha256": "96e897f439ccef1be6713c066c3dbac2645cddda7d51241ce62730ce4e69932d",
+      "duration": "19.148750",
+      "tags": {},
+      "streamTags": [
+        {}
+      ],
+      "status": "UNVERIFIED_RIGHTS"
+    },
+    {
+      "file": "assets/audio/ambient/tieng-on-trang.mp3",
+      "sha256": "67848f4a29744a24eba75dc5b0716939b19bce3158e9df9f87a6456740deed56",
+      "duration": "45.024000",
+      "tags": {
+        "encoder": "Lavf61.7.103"
+      },
+      "streamTags": [
+        {
+          "encoder": "Lavc61.19"
+        }
+      ],
+      "status": "UNVERIFIED_RIGHTS"
+    },
+    {
+      "file": "assets/audio/ambient/tieng-troi-mua-lon.mp3",
+      "sha256": "a2f6b1e9da76d1c8743f754b0dd80d068fffd8c53f99f471d7366db5696232f5",
+      "duration": "38.217125",
+      "tags": {},
+      "streamTags": [
+        {}
+      ],
+      "status": "UNVERIFIED_RIGHTS"
+    },
+    {
+      "file": "assets/audio/ambient/tieng-troi-mua-nhe.mp3",
+      "sha256": "8b48b7acb29cea4391e9afcb43a537568660672ff0c715331f146f8a7360deec",
+      "duration": "30.040816",
+      "tags": {
+        "encoder": "Lavf61.7.103"
+      },
+      "streamTags": [
+        {
+          "encoder": "Lavc61.19"
+        }
+      ],
+      "status": "UNVERIFIED_RIGHTS"
+    },
+    {
+      "file": "assets/audio/chu-lang-nghiem.mp3",
+      "sha256": "3ca67911d6711e49d6c9f7fdfb18982201d54120693129459c708fb6d48fd292",
+      "duration": "1122.912000",
+      "tags": {
+        "encoder": "Lavf62.12.102"
+      },
+      "streamTags": [
+        {}
+      ],
+      "status": "UNVERIFIED_RIGHTS"
+    },
+    {
+      "file": "assets/audio/nhac-thien-01.m4a",
+      "sha256": "9ddcba71e87366e6c3687891d94dee7088fcef51d7b6c686cb0210c933908dd7",
+      "duration": "962.000000",
+      "tags": {
+        "major_brand": "M4A ",
+        "minor_version": "512",
+        "compatible_brands": "M4A isomiso2",
+        "encoder": "Lavf61.7.103"
+      },
+      "streamTags": [
+        {
+          "language": "und",
+          "handler_name": "SoundHandler",
+          "vendor_id": "[0][0][0][0]"
+        }
+      ],
+      "status": "UNVERIFIED_RIGHTS"
+    },
+    {
+      "file": "assets/audio/nhac-thien-02.m4a",
+      "sha256": "c53404e5fdafdce4feb1a827443b88ca7fbea4b5cafbd3b0cd3f0a95416b8371",
+      "duration": "335.400000",
+      "tags": {
+        "major_brand": "M4A ",
+        "minor_version": "512",
+        "compatible_brands": "M4A isomiso2",
+        "encoder": "Lavf61.7.103"
+      },
+      "streamTags": [
+        {
+          "language": "und",
+          "handler_name": "SoundHandler",
+          "vendor_id": "[0][0][0][0]"
+        }
+      ],
+      "status": "UNVERIFIED_RIGHTS"
+    },
+    {
+      "file": "assets/audio/nhac-thien-03.m4a",
+      "sha256": "9db7c5bef552af4d591ac64db213bef49ebb9ea5c513548ce3291f5a6b83c89b",
+      "duration": "961.000000",
+      "tags": {
+        "major_brand": "M4A ",
+        "minor_version": "512",
+        "compatible_brands": "M4A isomiso2",
+        "encoder": "Lavf61.7.103"
+      },
+      "streamTags": [
+        {
+          "language": "und",
+          "handler_name": "SoundHandler",
+          "vendor_id": "[0][0][0][0]"
+        }
+      ],
+      "status": "UNVERIFIED_RIGHTS"
+    },
+    {
+      "file": "assets/audio/tieng-mo.m4a",
+      "sha256": "7fe8e4cbc9a47a9e925ca91716a8b247c31812b559021d76cc877939a737eafc",
+      "duration": "340.700000",
+      "tags": {
+        "major_brand": "M4A ",
+        "minor_version": "512",
+        "compatible_brands": "M4A isomiso2",
+        "encoder": "Lavf61.7.103"
+      },
+      "streamTags": [
+        {
+          "language": "und",
+          "handler_name": "SoundHandler",
+          "vendor_id": "[0][0][0][0]"
+        }
+      ],
+      "status": "UNVERIFIED_RIGHTS"
+    }
+  ],
+  "historical": [
+    {
+      "commit": "a368662",
+      "file": "nhac-thien-01.mp3",
+      "tags": {
+        "artist": "Phật Pháp Nhiệm Màu Audio",
+        "title": "Nhạc Thiền Tĩnh Tâm | An Tĩnh Giữa Dòng Đời, Giúp Bạn Buông Bỏ Muộn Phiền",
+        "encoder": "Lavf61.7.100"
+      }
+    },
+    {
+      "commit": "a368662",
+      "file": "nhac-thien-02.mp3",
+      "tags": {
+        "artist": "Lê Tân Vlogs",
+        "title": "Nhạc Thiền Phật Giáo Hay | #06",
+        "encoder": "Lavf61.7.100"
+      }
+    },
+    {
+      "commit": "a368662",
+      "file": "nhac-thien-03.mp3",
+      "tags": {
+        "artist": "Nhạc Thiền Tịnh Tâm",
+        "title": "Nhạc Thiền Tĩnh Tâm - Khúc Nhạc An Nhiên, Thấm Đẫm Triết Lý Nhân Sinh - RẤT HAY",
+        "encoder": "Lavf61.7.100"
+      }
+    },
+    {
+      "commit": "a368662",
+      "file": "tieng-mo.mp3",
+      "tags": {
+        "artist": "TỊNH TÂM",
+        "title": "♫ TIẾNG GÕ MÕ (NHANH) DÙNG ĐỂ TỤNG KINH, NIỆM PHẬT - LUÔN THỨC TỈNH GIỮ GÌN CHÁNH NIỆM|MOKUGYO SOUND",
+        "encoder": "Lavf61.7.100"
+      }
+    }
+  ]
+}

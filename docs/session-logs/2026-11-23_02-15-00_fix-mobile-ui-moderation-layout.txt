@@ -1,0 +1,54 @@
+Nhật ký phiên làm việc: Tối ưu và căn chỉnh giao diện kiểm duyệt hoạt động cộng đồng trên Mobile (quangtu.vn & App)
+Thời gian (Giờ Việt Nam): 2026-11-23 02:15:00
+
+1. BỐI CẢNH VÀ YÊU CẦU:
+- Người dùng phản ánh giao diện kiểm duyệt trong hoạt động cộng đồng ở chế độ mobile bị lệch, căn không đều ở quangtu.vn và app:
+  + Tab chính ("Bình luận chờ duyệt", "Quán chiếu thiện ác") bị wrap hoặc không co giãn đều (50/50), để lại khoảng trống bất đối xứng.
+  + Các sub-tab ("Chờ duyệt", "Đã đăng") hiển thị chữ kèm ba chấm "Chờ duyệt …", "Đã đăng …" gây hiểu nhầm bị cắt cụt text (do hàm countLabel trả về '…' khi dữ liệu đang tải hoặc chưa sẵn sàng).
+  + Nút "Duyệt tất cả(...)" hiển thị ngoặc đơn kèm ba chấm khi chưa có số liệu.
+  + Banner và nút duyệt hàng loạt, thẻ bài viết bị tràn ngang hoặc nút thao tác (Duyệt / Từ chối / Xem chi tiết) bị lệch sang phải màn hình do padding lồng nhau quá dày (34px lề mỗi bên) và xung đột display flex/grid giữa CSS toàn cục và CSS scoped component.
+  + Khi có lỗi tải hàng đợi, nút phân trang (Trang trước / Trang sau) vẫn hiển thị vô duyên lệch về bên trái.
+
+2. NGUYÊN NHÂN GỐC (ROOT CAUSE INVESTIGATION):
+- Xung đột CSS giữa `src/lib/styles/admin-community.css` và scoped style của `AdminModerationQueue.svelte`:
+  + `admin-community.css` định nghĩa `.admin-moderation-tabs, .admin-moderation-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block: var(--space-page); }` và `.admin-moderation-tabs button[aria-pressed=true] { background: var(--gold-light); }`, ghi đè segmented control dạng grid 2 cột của component.
+  + Padding lồng nhau: `<main class="admin-community">` có padding 18px 14px 44px, `<section class="admin-moderation">` có padding 20px (`var(--space-page)`), tổng lề ngang 34px mỗi bên. Trên màn hình mobile 360px-375px, chiều rộng thực chỉ còn ~292px khiến các nút bấm và chip bị bóp méo, tràn mép phải.
+  + Hàm `countLabel` trả về `'…'` khi summary là undefined, dẫn đến các chuỗi hiển thị như `Chờ duyệt …`, `Đã đăng …`, `Duyệt tất cả(...)`.
+  + Nút phân trang nằm ngoài khối điều kiện kiểm tra dữ liệu, hiển thị cả khi có lỗi tải hàng đợi.
+
+3. GIẢI PHÁP VÀ CÁC THAY ĐỔI ĐÃ TRIỂN KHAI:
+- Tại `src/lib/styles/admin-community.css`:
+  + Loại bỏ các rule xung đột `.admin-moderation-tabs`, `.admin-moderation-grid`, `.admin-moderation-card` khỏi global stylesheet để component tự chủ layout.
+  + Thêm media query `@media (max-width: 650px)`:
+    * Giảm padding `.admin-community` xuống `16px 12px 40px`, gap `14px`.
+    * Giảm padding `.admin-moderation` xuống `14px 12px`, border-radius `var(--radius-control)`.
+- Tại `src/lib/components/admin/community/AdminModerationQueue.svelte`:
+  + Sửa hàm `countLabel` để trả về `''` thay vì `'…'` khi summary chưa sẵn sàng.
+  + Thiết kế lại `.admin-moderation-tabs` thành Segmented Control chuẩn mực:
+    * Grid 2 cột đối xứng hoàn hảo (`grid-template-columns: repeat(2, minmax(0, 1fr))`, `width: 100%`, `max-width: 440px`).
+    * Chiều cao tối thiểu 44px (đáp ứng touch target), font chữ 13.5px, căn giữa tuyệt đối, bo góc hài hòa (`var(--radius-control)`).
+    * Active tab có nền card, đổ bóng nhẹ, chữ đậm nổi bật; Dark mode tương thích hoàn hảo.
+  + Thiết kế lại `.mindful-state-tabs`:
+    * Grid 2 cột 50/50, badge số lượng dạng pill tròn (`tab-count-badge`), chỉ hiển thị số lượng khi có dữ liệu thật (tránh hiện dấu ba chấm).
+  + Tối ưu `.mindful-filter`:
+    * Chip dạng pill bo tròn (`border-radius: 999px`), min-height 38px, canh lề đều đặn.
+  + Tối ưu `.bulk-actions-banner`:
+    * Hiển thị chữ rõ ràng `Duyệt tất cả` (hoặc kèm số lượng thật khi > 0), loại bỏ chữ `(...)`.
+    * Nút bulk full width trên mobile, min-height 44px, bo góc 10px.
+  + Tối ưu `.admin-moderation-card` & `.mod-card-actions`:
+    * Card có `box-sizing: border-box`, `width: 100%`, `overflow: hidden`.
+    * Grid actions 2 cột: Nút 1 (Duyệt) 50%, Nút 2 (Từ chối) 50%, Nút 3 (Chi tiết) 100% full-width.
+    * Thêm `min-width: 0`, `max-width: 100%`, `white-space: nowrap`, `text-overflow: ellipsis` đảm bảo không bao giờ bị tràn hoặc lệch sang mép phải màn hình.
+  + Ẩn thanh phân trang khi có lỗi tải và tạo layout dạng grid 2 cột cân xứng cho nút phân trang trên mobile.
+  + Trình bày hộp lỗi `.admin-moderation-error-box` gọn gàng, nút "Thử lại" có chiều cao 40px, padding 8px 16px, bo góc và hiệu ứng hover.
+
+4. XÁC MINH & TRIỂN KHAI THỰC TẾ:
+- Type check: `npm run check` -> `0 errors and 0 warnings`.
+- Unit & Server tests: `npm run test:server` -> 12 test files passed, 164 tests passed.
+- API tests: `npm run test:api` -> 18 test files passed, 232 tests passed.
+- Production Build: `npm run build` -> Đóng gói SSR & static asset thành công trong 20.21s.
+- Mobile Sync (Tuân thủ Điều 12): `npm run build:mobile` -> Đã đồng bộ toàn bộ asset web mới nhất vào cả `android/app/src/main/assets/public/` (1029 files, SHA-256 verified) và `ios/App/App/public/` (1029 files, SHA-256 verified).
+- Deploy Cloudflare Production: `npm run deploy:production` -> Đã deploy thành công lên quangtu.vn (Worker Version ID: `8ccb1afd-1203-4a5c-a245-5eb5a0b80a7f`).
+
+5. KẾT QUẢ:
+- Mọi thành phần trên mobile (320px, 360px, 375px, 412px và tablet/desktop) đều căn chỉnh đối xứng, cân đối, không còn hiện tượng lệch mép, tràn ngang hoặc chữ bị cắt cụt ba chấm.

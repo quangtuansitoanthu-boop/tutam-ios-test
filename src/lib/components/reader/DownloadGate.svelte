@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { ArrowDownToLine } from '@lucide/svelte';
   import { throwIfAborted } from '$lib/browser/abort-signal';
   import { onDestroy, onMount } from 'svelte';
   import { fetchWithSessionRefresh, getBrowserSession } from '$lib/browser/session-csrf';
@@ -83,11 +84,11 @@
 </script>
 
 <button class:locked={!sessionAuthenticated} class="download-gate" type="button" aria-label={preparing ? (isEn ? 'Packaging EPUB...' : 'Đang đóng gói EPUB...') : checking ? (isEn ? 'Checking...' : 'Đang kiểm tra...') : label} aria-busy={checking} onclick={(event) => void download(event.currentTarget)} disabled={checking}>
-  <span class="download-icon" aria-hidden="true">⬇️</span>
+  <span class="download-icon" aria-hidden="true"><ArrowDownToLine size={15} strokeWidth={2.1} /></span>
   <span class="download-label">{preparing ? (isEn ? 'Packaging...' : 'Đang đóng gói...') : checking ? (isEn ? 'Checking...' : 'Đang kiểm tra...') : label}</span>
 </button>
 {#if error}<span class="download-error" role="alert">{error}</span>{/if}
 
 <style>
-  .download-gate{position:relative;display:flex;min-height:38px;align-items:center;justify-content:center;gap:4px;padding:0 12px;border:1px solid var(--border);border-radius:19px;background:var(--card);color:var(--text2);cursor:pointer;font:14px var(--font-app)}.download-icon{font-size:13px;line-height:1}.download-label{font-size:var(--font-size-label);font-weight:600;line-height:1}.download-gate.locked::after{position:absolute;top:-5px;right:-5px;display:grid;width:17px;height:17px;place-items:center;border-radius:50%;background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.18);content:'🔒';font-size:9px;pointer-events:none}.download-error{color:var(--red);font-size:var(--font-size-meta)}
+  .download-gate{position:relative;display:flex;min-height:38px;align-items:center;justify-content:center;gap:4px;padding:0 12px;border:1px solid var(--border);border-radius:19px;background:var(--card);color:var(--text2);cursor:pointer;font:14px var(--font-app)}.download-icon{display:inline-flex;align-items:center;font-size:13px;line-height:1}.download-label{font-size:var(--font-size-label);font-weight:600;line-height:1}.download-gate.locked::after{position:absolute;top:-5px;right:-5px;display:grid;width:17px;height:17px;place-items:center;border-radius:50%;background:var(--card);box-shadow:0 1px 4px rgba(0,0,0,.18);content:'🔒';font-size:9px;pointer-events:none}.download-error{color:var(--red);font-size:var(--font-size-meta)}
 </style>

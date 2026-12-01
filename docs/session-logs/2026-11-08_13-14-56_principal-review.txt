@@ -1,0 +1,6 @@
+Scope: read-only independent principal/data-preservation review for current practice names, units, outbox/date/summary fixes. No source edits, tests, build, browser, sync, production/main operations.
+Read root names-fix session log and reused daily tutam-main2026-11-08 log. ExistingWIP preserved.
+Inspected dashboard query keys, per-instance title lookup maps, privateVisible and sessionChanged teardown; practiceBreakdown WHERE owner_id; service private owner source; principal-storage scoped key behavior; outbox capturedowner/generation/deletion marker handling; new outbox regression source.
+Finding: no concrete new cross-account regression in current scoped changes. Title maps retain principal/role-scoped catalog ownership; private data hidden and private query families cancelled/removed on principal switch. Server evidence title projection remains owner-scoped. Outbox tombstones and pending work remain principal-scoped and late ack gated by generation/principal.
+Known concern already sent root by sql_review: untyped json_extract title may be nonstring; ensure text guard/sanitization before display helper. No extra finding or unrelated security audit.
+Budget: review0API/D1/SQL; application query/request counts not measured here. Tests not run by this review agent. Root owns global gates/native sync and remaining verification.

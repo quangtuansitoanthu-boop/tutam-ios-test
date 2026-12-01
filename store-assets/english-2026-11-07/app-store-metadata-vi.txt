@@ -1,0 +1,40 @@
+TÊN ỨNG DỤNG
+Tu tập - Phật pháp
+
+PHỤ ĐỀ
+Trì chú, niệm Phật, tụng kinh
+
+TỪ KHÓA
+thien,lan hat,le phat,sam hoi,chep kinh,phap am,lich am,giu gioi,an chay,phat giao,quang tu,tinh tam
+
+NỘI DUNG QUẢNG BÁ
+Đồng hành công phu mỗi ngày: tụng kinh, trì chú, lần tràng hạt, thiền và lễ Phật. Đọc kinh sách, nghe pháp thoại và sử dụng nội dung được hỗ trợ khi ngoại tuyến.
+
+MÔ TẢ
+Tu tập - Phật pháp đồng hành cùng bạn trong công phu hằng ngày: tụng kinh, trì chú, niệm Phật, thiền định và lễ Phật, kết hợp thư viện kinh sách và pháp thoại trong một ứng dụng.
+
+TỤNG KINH, TRÌ CHÚ VÀ NGHI THỨC
+Tìm bài kinh, thần chú hoặc nghi thức phù hợp để đọc và hành trì. Mở mục lục với những bài có chia phần; điều chỉnh cỡ chữ và sử dụng các công cụ cuộn, chuông, mõ hoặc âm thanh theo nội dung được hỗ trợ. Có thể đọc hướng dẫn trước khi bắt đầu thời khóa và hồi hướng sau khi kết thúc.
+
+TRÀNG HẠT NIỆM PHẬT VÀ ĐẾM BIẾN
+Lần tràng hạt trên màn hình để hỗ trợ niệm Phật, trì chú và theo dõi số biến. Chọn nội dung trì niệm và những tùy chọn âm thanh sẵn có để duy trì sự tập trung trong thời công phu.
+
+THIỀN ĐỊNH, LỄ PHẬT VÀ THEO DÕI CÔNG PHU
+Sử dụng công cụ thiền với thời lượng và tiếng chuông, hoặc thực hành lễ Phật với bộ đếm lạy. Xem lại tiến trình tu tập để duy trì thói quen thực hành đều đặn. Các công cụ hỗ trợ việc thực hành cá nhân, không thay thế sự hướng dẫn của người có chuyên môn Phật học.
+
+THƯ VIỆN KINH SÁCH VÀ PHÁP THOẠI
+Tìm kiếm kinh sách theo tên và danh mục, đọc tiếp từ vị trí đã lưu và tùy chỉnh cách hiển thị nội dung. Khám phá các album pháp thoại, nghe pháp âm và tiếp tục nghe khi chuyển ứng dụng hoặc khóa màn hình với nội dung được hỗ trợ.
+
+LỊCH PHẬT GIÁO VÀ NHẮC NHỞ
+Theo dõi lịch âm dương, các ngày chay và ngày lễ Phật giáo. Thiết lập nhắc nhở thời khóa và ngày kỷ niệm cá nhân theo nhu cầu; thông báo cần được cho phép trên thiết bị.
+
+ĐỌC, NGHE VÀ THỰC HÀNH NGOẠI TUYẾN
+Sử dụng nội dung đã đóng gói sẵn và tải nội dung được hỗ trợ để mở lại khi không có mạng. Không phải mọi sách, tệp PDF hoặc bản âm thanh đều được tải sẵn; hãy kiểm tra và hoàn tất tải trước khi dùng ngoại tuyến.
+
+GIAO DIỆN VIỆT VÀ ANH
+Chuyển đổi ngôn ngữ giao diện, chọn chế độ sáng hoặc tối và điều chỉnh chữ cho dễ đọc. Ngôn ngữ và mức độ sẵn có của từng tài liệu hoặc bản thu có thể khác nhau. Bản dịch tiếng Anh của một số nội dung có sử dụng AI và có thể còn sai sót.
+
+Bạn có thể khám phá các chức năng đọc, nghe và thực hành cơ bản ở chế độ khách. Đăng nhập là tùy chọn để sử dụng các tính năng tài khoản và đồng bộ được hỗ trợ.
+
+Ứng dụng được phát triển từ tâm nguyện chia sẻ Phật pháp của Quang Từ.
+Hỗ trợ và góp ý: tutap.phatphap26@gmail.com

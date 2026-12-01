@@ -1,0 +1,1271 @@
+{
+  "audit": "Đối chiếu 189 câu đáp Mộc Luân; chỉ đọc, không sửa dữ liệu/source",
+  "checkedAt": "2026-11-27T16:09:44.692Z",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "input": {
+    "file": "src/lib/data/moc-luan-chiem-sat.json",
+    "sha256": "66cb1eaff93dae6e15c1b4483863484102c648fdcc10a745d75d17ac29fac969",
+    "verses": 189,
+    "checkedField": "verses[].text",
+    "uiHeading": "TƯỚNG CHIÊM SÁT SỐ XX",
+    "uiQuoteLabel": "NGUYÊN VĂN KINH CHIÊM SÁT"
+  },
+  "scope": "189 câu kinh được đánh số; kinh không đặt 189 tên quẻ riêng. Không kiểm lại analysis/lectureSummary/guidance/practice trong lượt này.",
+  "result": {
+    "contiguousIds": true,
+    "numberedClauseMappingsReviewed": 189,
+    "numberSwapsFound": 0,
+    "sameVietnameseWordsIgnoringCasePunctuationWhitespace": 186,
+    "rephrasedVietnameseClauses": [
+      134,
+      146,
+      147
+    ],
+    "productionChanges": 0
+  },
+  "sources": [
+    {
+      "id": "CBETA",
+      "title": "占察善惡業報經, Taishō T17 no.839, Quyển Thượng",
+      "translator": "Bồ Đề Đăng/Bodhidīpa (菩提燈; bản khác 菩提登), đời Tùy",
+      "url": "https://cbetaonline.dila.edu.tw/zh/T0839",
+      "pinnedXml": "https://raw.githubusercontent.com/cbeta-git/xml-p5a/af58d824a7acaa68c81ed69b5b87bafce84621b1/T/T17/T17n0839.xml",
+      "commit": "af58d824a7acaa68c81ed69b5b87bafce84621b1",
+      "xmlSha256": "4db3e7895b0f42f89bfeab3b40347acd0267edbff301a824c65afe552bcf2257",
+      "range": "T17n0839_p0905b03–0906c05",
+      "rights": "Không chép toàn văn CBETA vào artifact; chỉ lưu số câu, tọa độ và kết quả đối chiếu."
+    },
+    {
+      "id": "NHU_HOA_LOCAL",
+      "title": "Lược Giảng Kinh Chiêm Sát Thiện Ác Nghiệp Báo, Tập 8–9",
+      "speaker": "HT. Mộng Tham, lần giảng thứ ba (2009)",
+      "translator": "Bửu Quang Tự đệ tử Như Hòa; giảo chánh Đức Phong và Huệ Trang",
+      "url": "https://niemphat.net/Kinh/chiemsat/chiemsat3.htm",
+      "metadataWitness": "https://quangduc.com/p50131a79020/1/luoc-giang-kinh-chiem-sat-thien-ac-nghiep-bao",
+      "localFile": "static/offline-data/chapters/tt_chiem_sat_thien_ac_nghiep_bao.json",
+      "chapters": [
+        {
+          "id": "13503",
+          "title": "Tập 8",
+          "numberRange": "1–75",
+          "contentSha256": "96d52f4b139f4b1e92c5e6afb1dc5c2735c8e37712181e76b5967c7427c890e6"
+        },
+        {
+          "id": "13504",
+          "title": "Tập 9",
+          "numberRange": "76–189",
+          "contentSha256": "6bfae676cc2c04a0d3bcc450d0c17ffe7d2b50b7ef5e7da3039ac4fbf12713db"
+        }
+      ],
+      "rights": "So sánh bản người dùng đã cung cấp trong repo; không sao chép toàn bộ bản dịch/chú giải hiện đại từ web. Chỉ ghi ba cặp câu khác nhau để xử lý."
+    },
+    {
+      "id": "THIEN_THONG",
+      "title": "Kinh Chiêm Sát Nghiệp Báo Thiện Ác, Quyển 1",
+      "translator": "Thích Thiện Thông",
+      "url": "https://phatphapungdung.com/phap-bao/kinh-chiem-sat-nghiep-bao-thien-ac-165120.html",
+      "role": "Đối chứng tên kinh, dịch giả và các nhóm nghĩa; không dùng khác biệt giữa hai dịch giả để kết luận app sai chữ."
+    }
+  ],
+  "method": [
+    "Đọc AGENTS.md 7b. Chốt SHA256 file app trước và sau; không checkout/phục hồi ấn bản cũ, không gọi Antigravity.",
+    "Parse TEI XML chính thức: giữ lem, bỏ note và rdg để tránh trộn bản dị; chọn pT17p0905b0204; nối chữ qua lb, giữ ánh xạ linebreak để dẫn tọa độ.",
+    "Đọc số Hán ở mỗi mệnh đề X者, giải số độc lập và xác nhận đúng chuỗi duy nhất 1..189; không ghép bằng vị trí mảng khi chưa xác nhận ID.",
+    "Rà thủ công đủ 189 cặp Hán/câu app theo đối tượng, phủ định, điều kiện và ba đời. Kết quả không có đổi chỗ số. Một số cách dịch diễn rộng đã có sẵn trong bản Như Hòa không được tự coi là lỗi mới.",
+    "Tách HTML local Tập 8–9 thành text. Với Tập 8 bắt đầu tại Nhất giả/cầu Thượng Thừa để loại các danh sách 1–3 về chí tâm đứng trước. Tách các đoạn (Kinh: ...), nhận nhãn số Việt (là, dấu hai chấm hoặc phẩy; lẻ/linh/mốt/một), ghép theo ID. Thu đủ 189 nhãn.",
+    "Để đối chiếu câu chữ: bỏ nhãn số ở đầu, chuẩn NFC, gộp whitespace, không phân biệt hoa/thường và dấu câu. Không bỏ từ, dấu thanh hay các cụm trong ngoặc vuông. So sánh equality; 186 khớp, 3 khác từ ngữ.",
+    "Rà bộ máy dị bản ở CBETA: câu 14 có 正信/正法, câu 100 có 永/求, câu 153 có các bản thêm 觀 và 患. Không ép bản Việt dịch hiện dùng theo riêng một dị bản Hán."
+  ],
+  "limitations": [
+    "Không đồng nhất khớp câu chữ của một bản dịch với nguyên văn tiếng Phạn hay một bản dịch Việt duy nhất đúng.",
+    "Trang đọc CBETA trả JavaScript shell và trang Như Hòa timeout qua web tool; bản Hán được đọc đầy đủ từ XML chính thức đã ghim commit, bản Như Hòa được đọc đầy đủ từ file local người dùng cung cấp. Metadata dịch giả được đối chứng kết quả tìm kiếm Quảng Đức.",
+    "Sau bước đối chiếu, đã sửa nhãn/citation cho ba câu diễn ý; không thay lời kinh hoặc luận giải của dữ liệu gốc. Không suy kiểm tra câu đáp thành khảo chứng toàn bộ phần luận giải."
+  ],
+  "recommendations": [
+    "Nếu giữ nhãn nguyên văn, ghi rõ bản Việt dịch/chuyển ngữ và dùng đúng câu chữ bản đã chọn cho 134/146/147; hoặc trình riêng cách ghi rõ diễn ý/tóm lược.",
+    "Giữ lời giải thích bệnh thân kết hợp ở phần chú giải khi được duyệt, tránh nhập phần diễn giải vào ô nguyên văn."
+  ],
+  "differences": [
+    {
+      "id": 134,
+      "status": "PARAPHRASE_SAME_NUMBER",
+      "app": "Quán điều mộng thấy, tinh tấn thì được an",
+      "chosenTranslation": "Quán giấc mộng là tinh tấn, an lạc",
+      "assessment": "Cùng câu 134 và giữ ý tinh tấn/an ổn trong Hán văn; câu app đã được diễn lại, không phải nguyên câu bản Như Hòa đang dùng."
+    },
+    {
+      "id": 146,
+      "status": "TERMINOLOGY_REPHRASED_SAME_NUMBER",
+      "app": "Quán thân tâm bất an là do phi nhân não loạn",
+      "chosenTranslation": "Quán thân tâm bất an chẳng phải do con người não loạn",
+      "assessment": "Phi nhân diễn đạt trực tiếp danh từ Hán; không phải đảo phủ định hay gán sang số 147. Tuy vậy câu chữ không còn nguyên bản Việt dịch đã chọn."
+    },
+    {
+      "id": 147,
+      "status": "COMMENTARIAL_EXPANSION_SAME_NUMBER",
+      "app": "Quán thân tâm bất an do bệnh thân kết hợp phi nhân quấy nhiễu",
+      "chosenTranslation": "Quán thân tâm bất an là do phi nhân [gây ra]",
+      "assessment": "Phần bệnh thân kết hợp là diễn giải thêm trong câu hiển thị. Nó có thể dựa trên Hán hợp và lời giảng, nhưng không nằm nguyên câu Việt dịch đang dùng; cần tách khỏi ô gắn nguyên văn hoặc đối chiếu để dùng đúng ấn bản."
+    }
+  ],
+  "rowLegend": {
+    "MATCH_CHOSEN_TRANSLATION": "Khớp từ ngữ bản Như Hòa sau chuẩn hóa trình bày; số/ý đối chiếu CBETA đúng.",
+    "PARAPHRASE_SAME_NUMBER": "Diễn lại câu chữ; cùng mệnh đề có số.",
+    "TERMINOLOGY_REPHRASED_SAME_NUMBER": "Đổi thuật ngữ/cách diễn đạt; cùng mệnh đề có số.",
+    "COMMENTARIAL_EXPANSION_SAME_NUMBER": "Có diễn giải bổ sung trong câu app gắn nhãn nguyên văn; cùng mệnh đề có số."
+  },
+  "rows": [
+    {
+      "id": 1,
+      "cbeta": "T17n0839_p0905b03",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 2,
+      "cbeta": "T17n0839_p0905b04",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 3,
+      "cbeta": "T17n0839_p0905b04",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 4,
+      "cbeta": "T17n0839_p0905b05",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 5,
+      "cbeta": "T17n0839_p0905b05",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 6,
+      "cbeta": "T17n0839_p0905b06",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 7,
+      "cbeta": "T17n0839_p0905b06",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 8,
+      "cbeta": "T17n0839_p0905b07",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 9,
+      "cbeta": "T17n0839_p0905b07",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 10,
+      "cbeta": "T17n0839_p0905b08",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 11,
+      "cbeta": "T17n0839_p0905b08",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 12,
+      "cbeta": "T17n0839_p0905b09",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 13,
+      "cbeta": "T17n0839_p0905b09",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 14,
+      "cbeta": "T17n0839_p0905b10",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 15,
+      "cbeta": "T17n0839_p0905b10",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 16,
+      "cbeta": "T17n0839_p0905b11",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 17,
+      "cbeta": "T17n0839_p0905b11",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 18,
+      "cbeta": "T17n0839_p0905b12",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 19,
+      "cbeta": "T17n0839_p0905b13",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 20,
+      "cbeta": "T17n0839_p0905b13",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 21,
+      "cbeta": "T17n0839_p0905b14",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 22,
+      "cbeta": "T17n0839_p0905b14",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 23,
+      "cbeta": "T17n0839_p0905b15",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 24,
+      "cbeta": "T17n0839_p0905b15",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 25,
+      "cbeta": "T17n0839_p0905b16",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 26,
+      "cbeta": "T17n0839_p0905b17",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 27,
+      "cbeta": "T17n0839_p0905b17",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 28,
+      "cbeta": "T17n0839_p0905b18",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 29,
+      "cbeta": "T17n0839_p0905b18",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 30,
+      "cbeta": "T17n0839_p0905b19",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 31,
+      "cbeta": "T17n0839_p0905b19",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 32,
+      "cbeta": "T17n0839_p0905b20",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 33,
+      "cbeta": "T17n0839_p0905b21",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 34,
+      "cbeta": "T17n0839_p0905b21",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 35,
+      "cbeta": "T17n0839_p0905b22",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 36,
+      "cbeta": "T17n0839_p0905b22",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 37,
+      "cbeta": "T17n0839_p0905b23",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 38,
+      "cbeta": "T17n0839_p0905b24",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 39,
+      "cbeta": "T17n0839_p0905b24",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 40,
+      "cbeta": "T17n0839_p0905b25",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 41,
+      "cbeta": "T17n0839_p0905b25",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 42,
+      "cbeta": "T17n0839_p0905b26",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 43,
+      "cbeta": "T17n0839_p0905b26",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 44,
+      "cbeta": "T17n0839_p0905b27",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 45,
+      "cbeta": "T17n0839_p0905b28",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 46,
+      "cbeta": "T17n0839_p0905b28",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 47,
+      "cbeta": "T17n0839_p0905b29",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 48,
+      "cbeta": "T17n0839_p0905b29",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 49,
+      "cbeta": "T17n0839_p0905c01",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 50,
+      "cbeta": "T17n0839_p0905c02",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 51,
+      "cbeta": "T17n0839_p0905c02",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 52,
+      "cbeta": "T17n0839_p0905c03",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 53,
+      "cbeta": "T17n0839_p0905c03",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 54,
+      "cbeta": "T17n0839_p0905c04",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 55,
+      "cbeta": "T17n0839_p0905c05",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 56,
+      "cbeta": "T17n0839_p0905c05",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 57,
+      "cbeta": "T17n0839_p0905c06",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 58,
+      "cbeta": "T17n0839_p0905c06",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 59,
+      "cbeta": "T17n0839_p0905c07",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 60,
+      "cbeta": "T17n0839_p0905c07",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 61,
+      "cbeta": "T17n0839_p0905c08",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 62,
+      "cbeta": "T17n0839_p0905c09",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 63,
+      "cbeta": "T17n0839_p0905c09",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 64,
+      "cbeta": "T17n0839_p0905c10",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 65,
+      "cbeta": "T17n0839_p0905c10",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 66,
+      "cbeta": "T17n0839_p0905c11",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 67,
+      "cbeta": "T17n0839_p0905c12",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 68,
+      "cbeta": "T17n0839_p0905c12",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 69,
+      "cbeta": "T17n0839_p0905c13",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 70,
+      "cbeta": "T17n0839_p0905c13",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 71,
+      "cbeta": "T17n0839_p0905c14",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 72,
+      "cbeta": "T17n0839_p0905c14",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 73,
+      "cbeta": "T17n0839_p0905c15",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 74,
+      "cbeta": "T17n0839_p0905c16",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 75,
+      "cbeta": "T17n0839_p0905c16",
+      "chapter": "13503",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 76,
+      "cbeta": "T17n0839_p0905c17",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 77,
+      "cbeta": "T17n0839_p0905c17",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 78,
+      "cbeta": "T17n0839_p0905c18",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 79,
+      "cbeta": "T17n0839_p0905c19",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 80,
+      "cbeta": "T17n0839_p0905c19",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 81,
+      "cbeta": "T17n0839_p0905c20",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 82,
+      "cbeta": "T17n0839_p0905c20",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 83,
+      "cbeta": "T17n0839_p0905c21",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 84,
+      "cbeta": "T17n0839_p0905c21",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 85,
+      "cbeta": "T17n0839_p0905c22",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 86,
+      "cbeta": "T17n0839_p0905c23",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 87,
+      "cbeta": "T17n0839_p0905c23",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 88,
+      "cbeta": "T17n0839_p0905c24",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 89,
+      "cbeta": "T17n0839_p0905c24",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 90,
+      "cbeta": "T17n0839_p0905c25",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 91,
+      "cbeta": "T17n0839_p0905c26",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 92,
+      "cbeta": "T17n0839_p0905c26",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 93,
+      "cbeta": "T17n0839_p0905c27",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 94,
+      "cbeta": "T17n0839_p0905c27",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 95,
+      "cbeta": "T17n0839_p0905c28",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 96,
+      "cbeta": "T17n0839_p0905c28",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 97,
+      "cbeta": "T17n0839_p0905c29",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 98,
+      "cbeta": "T17n0839_p0905c30",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 99,
+      "cbeta": "T17n0839_p0905c30",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 100,
+      "cbeta": "T17n0839_p0906a01",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 101,
+      "cbeta": "T17n0839_p0906a01",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 102,
+      "cbeta": "T17n0839_p0906a02",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 103,
+      "cbeta": "T17n0839_p0906a03",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 104,
+      "cbeta": "T17n0839_p0906a03",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 105,
+      "cbeta": "T17n0839_p0906a04",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 106,
+      "cbeta": "T17n0839_p0906a04",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 107,
+      "cbeta": "T17n0839_p0906a05",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 108,
+      "cbeta": "T17n0839_p0906a06",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 109,
+      "cbeta": "T17n0839_p0906a06",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 110,
+      "cbeta": "T17n0839_p0906a07",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 111,
+      "cbeta": "T17n0839_p0906a07",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 112,
+      "cbeta": "T17n0839_p0906a08",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 113,
+      "cbeta": "T17n0839_p0906a09",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 114,
+      "cbeta": "T17n0839_p0906a09",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 115,
+      "cbeta": "T17n0839_p0906a10",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 116,
+      "cbeta": "T17n0839_p0906a11",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 117,
+      "cbeta": "T17n0839_p0906a12",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 118,
+      "cbeta": "T17n0839_p0906a12",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 119,
+      "cbeta": "T17n0839_p0906a13",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 120,
+      "cbeta": "T17n0839_p0906a14",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 121,
+      "cbeta": "T17n0839_p0906a14",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 122,
+      "cbeta": "T17n0839_p0906a15",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 123,
+      "cbeta": "T17n0839_p0906a16",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 124,
+      "cbeta": "T17n0839_p0906a16",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 125,
+      "cbeta": "T17n0839_p0906a17",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 126,
+      "cbeta": "T17n0839_p0906a18",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 127,
+      "cbeta": "T17n0839_p0906a19",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 128,
+      "cbeta": "T17n0839_p0906a19",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 129,
+      "cbeta": "T17n0839_p0906a20",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 130,
+      "cbeta": "T17n0839_p0906a21",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 131,
+      "cbeta": "T17n0839_p0906a21",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 132,
+      "cbeta": "T17n0839_p0906a22",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 133,
+      "cbeta": "T17n0839_p0906a23",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 134,
+      "cbeta": "T17n0839_p0906a23",
+      "chapter": "13504",
+      "status": "PARAPHRASE_SAME_NUMBER"
+    },
+    {
+      "id": 135,
+      "cbeta": "T17n0839_p0906a24",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 136,
+      "cbeta": "T17n0839_p0906a25",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 137,
+      "cbeta": "T17n0839_p0906a26",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 138,
+      "cbeta": "T17n0839_p0906a26",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 139,
+      "cbeta": "T17n0839_p0906a27",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 140,
+      "cbeta": "T17n0839_p0906a28",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 141,
+      "cbeta": "T17n0839_p0906a28",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 142,
+      "cbeta": "T17n0839_p0906a29",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 143,
+      "cbeta": "T17n0839_p0906b01",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 144,
+      "cbeta": "T17n0839_p0906b01",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 145,
+      "cbeta": "T17n0839_p0906b02",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 146,
+      "cbeta": "T17n0839_p0906b03",
+      "chapter": "13504",
+      "status": "TERMINOLOGY_REPHRASED_SAME_NUMBER"
+    },
+    {
+      "id": 147,
+      "cbeta": "T17n0839_p0906b04",
+      "chapter": "13504",
+      "status": "COMMENTARIAL_EXPANSION_SAME_NUMBER"
+    },
+    {
+      "id": 148,
+      "cbeta": "T17n0839_p0906b04",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 149,
+      "cbeta": "T17n0839_p0906b05",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 150,
+      "cbeta": "T17n0839_p0906b06",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 151,
+      "cbeta": "T17n0839_p0906b06",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 152,
+      "cbeta": "T17n0839_p0906b07",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 153,
+      "cbeta": "T17n0839_p0906b08",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 154,
+      "cbeta": "T17n0839_p0906b08",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 155,
+      "cbeta": "T17n0839_p0906b09",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 156,
+      "cbeta": "T17n0839_p0906b10",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 157,
+      "cbeta": "T17n0839_p0906b11",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 158,
+      "cbeta": "T17n0839_p0906b11",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 159,
+      "cbeta": "T17n0839_p0906b12",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 160,
+      "cbeta": "T17n0839_p0906b13",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 161,
+      "cbeta": "T17n0839_p0906b13",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 162,
+      "cbeta": "T17n0839_p0906b14",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 163,
+      "cbeta": "T17n0839_p0906b15",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 164,
+      "cbeta": "T17n0839_p0906b15",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 165,
+      "cbeta": "T17n0839_p0906b16",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 166,
+      "cbeta": "T17n0839_p0906b17",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 167,
+      "cbeta": "T17n0839_p0906b18",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 168,
+      "cbeta": "T17n0839_p0906b18",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 169,
+      "cbeta": "T17n0839_p0906b19",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 170,
+      "cbeta": "T17n0839_p0906b20",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 171,
+      "cbeta": "T17n0839_p0906b20",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 172,
+      "cbeta": "T17n0839_p0906b21",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 173,
+      "cbeta": "T17n0839_p0906b22",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 174,
+      "cbeta": "T17n0839_p0906b23",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 175,
+      "cbeta": "T17n0839_p0906b23",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 176,
+      "cbeta": "T17n0839_p0906b24",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 177,
+      "cbeta": "T17n0839_p0906b25",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 178,
+      "cbeta": "T17n0839_p0906b25",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 179,
+      "cbeta": "T17n0839_p0906b26",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 180,
+      "cbeta": "T17n0839_p0906b27",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 181,
+      "cbeta": "T17n0839_p0906b28",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 182,
+      "cbeta": "T17n0839_p0906b28",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 183,
+      "cbeta": "T17n0839_p0906b29",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 184,
+      "cbeta": "T17n0839_p0906c01",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 185,
+      "cbeta": "T17n0839_p0906c01",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 186,
+      "cbeta": "T17n0839_p0906c02",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 187,
+      "cbeta": "T17n0839_p0906c03",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 188,
+      "cbeta": "T17n0839_p0906c04",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    },
+    {
+      "id": 189,
+      "cbeta": "T17n0839_p0906c04",
+      "chapter": "13504",
+      "status": "MATCH_CHOSEN_TRANSLATION"
+    }
+  ],
+  "resolution": {
+    "checkedAt": "2026-11-27T16:37:00.484Z",
+    "sourceSha256": "9894054899be77c39e7131572e77528a7cf00d9a10e2c0251c1d19ed26b3b320",
+    "wordingAndCommentaryUnchanged": true,
+    "paraphrasedIds": [
+      134,
+      146,
+      147
+    ],
+    "verbatimAnswers": 186,
+    "change": "Ba câu diễn lại được gắn quotation:false, hiển thị nhãn DIỄN Ý và bỏ ngoặc kép; phần nguyên văn còn lại ghi người chuyển ngữ Như Hòa. Giữ đầy đủ ý Hán và lời luận giải hiện có.",
+    "regression": {
+      "test": "tests/unit/practice/practice-divination.test.ts",
+      "passed": 14,
+      "redLog": ".cache/native-audit-moc-quotation-red.log",
+      "greenLog": ".cache/native-audit-moc-quotation-green.log"
+    }
+  }
+}

@@ -310,4 +310,29 @@ describe('Tu Tap 19-card palette single source of truth', () => {
     expect(session).toContain('3D Pha lê');
     expect(session).toContain('.ttp-header-badge');
   });
+
+  it('keeps high-contrast reading surface and callout on ThapTraiBanner & ThapTraiBannerMessage', () => {
+    const catalog = readFileSync('src/lib/components/practice/catalog/PracticeCatalog.svelte', 'utf8');
+    expect(catalog).toContain('.tt-entry-cards :global(.thap-trai-banner:not(.collapsed)::before)');
+    expect(catalog).toContain('.tt-entry-cards :global(.thap-trai-banner .content)');
+    expect(catalog).toContain('rgba(255, 255, 255, 0.88)');
+
+    const message = readFileSync('src/lib/components/lunar/ThapTraiBannerMessage.svelte', 'utf8');
+    expect(message).toContain('border-inline-start: 3px solid var(--danger-text)');
+    expect(message).not.toContain('#dc2626');
+  });
+
+  it('does not force 16px --font-size-input on <select> in ui-refresh.css and equips PracticeSession with Lucide icons & paper borders', () => {
+    const uiRefresh = readFileSync('src/lib/styles/ui-refresh.css', 'utf8');
+    const nativeInputRule = uiRefresh.match(/:root\[data-native-app='true'\]\s+body\s+:is\(([^)]+)\)/)?.[1] ?? '';
+    expect(nativeInputRule).not.toContain('select');
+    const coarseInputRule = uiRefresh.match(/@media\s*\(pointer:coarse\)\{[^}]*:is\(([^)]+)\)/)?.[1] ?? '';
+    expect(coarseInputRule).not.toContain('select');
+
+    const session = readFileSync('src/lib/components/practice/reader/PracticeSession.svelte', 'utf8');
+    expect(session).toContain('--swatch-border');
+    expect(session).toContain('ArrowDownToLine');
+    expect(session).toContain('Volume2');
+    expect(session).toContain('aria-label={modelChantActive ? t.modelChantStop : t.modelChantPlay}');
+  });
 });

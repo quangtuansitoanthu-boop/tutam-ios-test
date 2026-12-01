@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Volume1, Volume2, VolumeX } from '@lucide/svelte';
   import type { Snippet } from 'svelte';
   import { onDestroy, onMount, tick } from 'svelte';
   import { getLocaleContext } from '$lib/stores/locale.svelte';
@@ -403,7 +404,13 @@
             }
           }}
         >
-          {(activeVolumePopover === 'music' ? musicVolume : ambientVolume) === 0 ? '🔇' : (activeVolumePopover === 'music' ? musicVolume : ambientVolume) < 0.5 ? '🔉' : '🔊'}
+          {#if (activeVolumePopover === 'music' ? musicVolume : ambientVolume) === 0}
+            <VolumeX size={18} strokeWidth={2.1} aria-hidden="true" />
+          {:else if (activeVolumePopover === 'music' ? musicVolume : ambientVolume) < 0.5}
+            <Volume1 size={18} strokeWidth={2.1} aria-hidden="true" />
+          {:else}
+            <Volume2 size={18} strokeWidth={2.1} aria-hidden="true" />
+          {/if}
         </button>
         <input
           type="range"

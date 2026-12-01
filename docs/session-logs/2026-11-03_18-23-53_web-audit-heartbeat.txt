@@ -1,0 +1,4 @@
+Heartbeat a-ch-m-v-l-i-web-v-o-app, 2026-11-03 18:23:53 Asia/Saigon.
+Readonly wait_threads: web active/inProgress. Hai browsercases lỗi do test dùng dropdown/tiêu đề kỳ vọng cũ, web đang cập nhật test giữ invariant URL/count/chapter/persisted data. Chưa có gate cuối; không suy diễn hoàn tất.
+Cursor tiếp theo b0f0c264-0957-4d13-83cb-2170d7b7c15e:9.
+Không sửa app/main/backend, không port Chữ mờ, không quét main hay chạy test/build/sync. Chỉ ghi nhật ký, automation ACTIVE. DONT_NOTIFY vì vẫn đang audit, không có hành động cần người dùng.

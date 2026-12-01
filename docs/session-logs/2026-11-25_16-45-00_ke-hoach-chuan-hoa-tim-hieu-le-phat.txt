@@ -1,0 +1,44 @@
+[2026-11-25 16:45:00 +07:00] Lập kế hoạch chuẩn hóa từ ngữ, văn phong và bổ sung nội dung phần Tìm hiểu (Lễ Phật)
+
+1. Phạm vi phiên làm việc:
+- Khảo sát toàn bộ dữ liệu và mã nguồn tính năng Tìm hiểu trong Lễ Phật (`src/lib/data/buddhas.json`, `src/lib/data/buddha-profiles.json`, `src/lib/i18n/buddha-profile-ui.ts`, `src/lib/components/practice/le-phat/BuddhaProfileDialog.svelte`, `src/lib/components/practice/le-phat/LePhatScreen.svelte`, `tests/unit/practice/buddha-profiles.test.ts`).
+- Đối chiếu nhật ký rà soát `docs/journals/tutam-main/2026-11-25.txt` (không có thay đổi liên quan).
+- Soạn kế hoạch triển khai chi tiết tại `docs/plans/2026-11-25-ke-hoach-chuan-hoa-va-bo-sung-tim-hieu-le-phat.md`.
+
+2. Phát hiện chính trong hiện trạng:
+- Bất nhất tên gọi giữa `buddhas.json` và `buddha-profiles.json` ở 4 vị (`duoc-su`, `di-lac`, `nhat-quang`, `nguyet-quang`) và sai khác `Tỳ Lô Giá Na` vs `Tỳ Lô Xá Na` ở câu xưng niệm trong `ty-lo-gia-na`.
+- Lỗi chính tả nghiêm trọng cần sửa: `"dâm tâm"` (thay vì `"dã tâm"`) ở tích voi Nalagiri trong `thich-ca-mau-ni`; lặp từ `"tiều tụy tiều tụy"` trong `van-thu-su-loi`; lỗi ký tự `"Gyō状"` ở notes của `hu-khong-tang`.
+- Bất nhất thuật ngữ (`Bồ Tát` / `Bồ-tát` / `Bồ tát`, `Bồ-đề` / `Bồ Đề`, `Niết-bàn` / `Niết Bàn`, `chúng sinh` / `chúng sanh` ở phần văn xuôi diễn giải) và văn phong một số truyện cảm ứng còn giật gân/chưa chuẩn mực Phật học.
+- Một số tên tài liệu cảm ứng trong `buddha-profiles.json` cần tra cứu Internet xác minh tính xác thực và thay thế nếu không có nguồn thực.
+- Nhóm hồ sơ còn mỏng nội dung ở các mục 1–4: `ty-lo-gia-na`, `duoc-su`, `di-lac`, `hu-khong-tang`, `nhat-quang`, `nguyet-quang`.
+- Có các test SHA-256 bảo vệ nguyên văn kinh điển trong `tests/unit/practice/buddha-profiles.test.ts` cần bảo toàn tuyệt đối.
+
+3. Kết quả kiểm tra baseline:
+- Lệnh: `npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/buddha-profiles.test.ts`
+- Kết quả: PASS (11/11 tests).
+
+4. Trạng thái & Kết quả triển khai ([2026-11-25 20:32:00 +07:00]):
+- Đã thống nhất theo Cách A + đề xuất của người dùng: `di-lac` thống nhất là `"Bồ Tát Di Lặc"` ở cả `src/lib/data/buddhas.json` và `src/lib/data/buddha-profiles.json`; các vị còn lại giữ tên ngắn trên thẻ chọn (`buddhas.json`) và tên đầy đủ trong hộp thoại Tìm hiểu (`buddha-profiles.json`); câu xưng niệm `ty-lo-gia-na` thống nhất thành `"Nam Mô Tỳ Lô Giá Na Phật"`.
+- Đã cập nhật test TDD tại `tests/unit/practice/buddha-profiles.test.ts` (Red -> Green), bảo toàn toàn bộ các assertion SHA-256 nguyên văn kinh điển.
+- Đã biên tập `src/lib/data/buddhas.json` và `src/lib/data/buddha-profiles.json`:
+  + Sửa lỗi chính tả (`dâm tâm` -> `dã tâm`, `tiều tụy tiều tụy`, `Gyō状`), chuẩn hóa thuật ngữ (`Bồ-tát` -> `Bồ Tát`, `Nam Mô` viết hoa chữ M ở câu xưng niệm).
+  + Bổ sung nội dung chuyên sâu cho nhóm hồ sơ mỏng (`ty-lo-gia-na`, `duoc-su`, `di-lac`, `hu-khong-tang`, `nhat-quang`, `nguyet-quang`).
+  + Thay thế các truyện linh ứng và nguồn chưa xác thực bằng các tích có xuất xứ rõ ràng (Cao Tăng Truyện, Tục Cao Tăng Truyện, Tống Cao Tăng Truyện, Pháp Uyển Châu Lâm, Tịnh Độ Thánh Hiền Lục, Tân Biên Quán Âm Linh Cảm Lục, Kinh tạng Đại Chính...).
+  + Lưu ý: `Di Lặc Tôn Phật` trong `src/lib/content/eight-precept-rite.ts` là nguyên văn nghi thức tụng niệm nên giữ nguyên.
+- Kết quả kiểm tra sau chỉnh sửa:
+  + `npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/buddha-profiles.test.ts`: PASS (12/12 tests).
+  + `npm run check` (`svelte-check`): PASS (0 errors, 0 warnings).
+  + `npm run test:unit`: 3401 passed, 1 failed (pre-existing & không liên quan: `tests/unit/styles/practice-card-palette.test.ts`), 1 skipped.
+  + `npm run build`: PASS.
+  + `npm run build:mobile`: PASS (đã sync web assets sang Android và iOS, SHA-256 verified).
+- Đã dọn dẹp script tạm trong thư mục scratch.
+- Bổ sung sâu đợt 2 ([2026-11-25 20:41:00 +07:00]):
+  + Bổ sung thêm nội dung kinh điển và hướng dẫn thực hành cho toàn bộ các phần còn mỏng của cả 14 vị (Phát tâm ban đầu, Đại nguyện ở các vị không khóa SHA-256, Công đức/Thực hành niệm danh hiệu, Sự tích cảm ứng và Tài liệu tham khảo).
+  + Nâng chuẩn test TDD trong `tests/unit/practice/buddha-profiles.test.ts`: mọi section của cả 14 vị có >= 3 đoạn văn, `su-tich-cam-ung` >= 3 đoạn và `references` >= 4 nguồn.
+  + Xác minh lại sau đợt 2: `buddha-profiles.test.ts` PASS (12/12), `npm run check` PASS (0 errors, 0 warnings), `npm run build` PASS, `npm run build:mobile` PASS (đã sync Android & iOS).
+- Bổ sung truyện linh ứng đợt 3 ([2026-11-25 20:53:00 +07:00]):
+  + `dia-tang-vuong`: Bổ sung 2 truyện từ sách `Địa Tạng Bồ Tát Bản Tích Linh Cảm Lục` có sẵn trong thư viện app (`static/offline-data/chapters/book_aeea64c77b4096fa80518c759d3337f6.json`): Vương Ký vẽ tượng Địa Tạng thoát nạn đắm thuyền đời Đường; cô giáo Tào Tông Thanh ăn chay tụng 30 bộ Kinh Địa Tạng cứu mẹ khỏi bệnh phù thũng nặng.
+  + `quan-the-am`: Bổ sung tích Cáp Lị Quán Âm (Vua Đường Văn Tông và Thiền sư Duy Chính) và tổng hợp các hạng cứu nạn cùng cơ chế “cảm ứng đạo giao” trong `Pháp Uyển Châu Lâm` / `Tân Biên Quán Âm Linh Cảm Lục`.
+  + `duoc-su`: Bổ sung tích cô gái nghèo ở Biên Châu cúng một đồng tiền trước tượng Phật Dược Sư (*Minh Chí Ký* / *Tam Bảo Cảm Ứng Yếu Lược Lục*) và ý nghĩa tâm thành sám hối chuyển hóa thân tâm bệnh.
+  + Xác minh sau đợt 3: `buddha-profiles.test.ts` PASS (12/12), `npm run check` PASS (0 errors, 0 warnings), `npm run build:mobile` PASS (đã sync Android & iOS).
+- Bước tiếp theo: Không còn tác vụ bắt buộc; nếu người dùng muốn chuẩn hóa hiển thị UI (căn giữa khổ kệ, hiển thị ghi chú) trong `BuddhaProfileDialog.svelte` thì sẽ thiết kế và trình duyệt UI/UX riêng.

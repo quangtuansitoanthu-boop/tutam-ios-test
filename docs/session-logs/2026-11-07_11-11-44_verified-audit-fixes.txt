@@ -1,0 +1,51 @@
+User scope: fix confirmed touch targets,94 CSS warnings,two test issues; keep layout; no features; full regression and both native sync.
+Daily main journal reused; no main writes/rescan. getdesign and deployment/mobile build read.
+Existing concurrent task already fixed name-copying reset test via pre-reset unrelatedLogs equality; TuTap helper now awaits mounted state without initial session GET. Preserve both.
+Concurrent full708E2E currently owns runtime/build gate; do not run competing heavy gates. CSS agent owns12warningfiles; root ownsPersonalEventsModal.
+Budget all actions open/route/theme/modal/save/resume: unchanged HTTP/D1/SQL/rows/payload/cache behavior; UI/CSS and test-only fix +0 added. Rows actual not measured.
+UI bugfix uses existing tokens, touch44, keeps hierarchy/colors/content/flows. No newfeature/mockup needed. Baseline report+screenshots+redtestlogs reused.
+No dependencies, production, schema, migration, main, APK/IPA or deploy authorized.
+11:15 Scope source edits complete: rootPersonalEventsModal4numericCSSvalues->44px, added target geometry/viewport assertions to existing ios-overlays-overflow E2E(320/375WebKitlargefont). CSSagent removes94unusedselectors/12files only; normalized compiledliveCSSsamefor12 withmarkup/scriptunchanged; evidence.cache/css-fix-compile-comparison.json.
+User explicitly approved coordination between this chat and Xác nhận quy tắc sync Android/iOS. Sent concrete coordination message via tool; no heavygate until agreed ownership. Other chat alreadyownsfull708and2testfixes; requestedcombinedfinalcore/bothsync thenfocusedUIregression to avoid redundantgates. No appdata/API/SQLchange.
+11:18 Confirmed cross-chat ownership agreement from other task: they finishcurrent708,runmergedfinalcore/webbuild,thenhandoffruntimeforme focusedUI; I return gatewithlogs/screenshots; theyrunrelatednamecopyingandbothmobileSyncwithSHA/bootstrap. Root source FROZEN, noadditionalfixeswithoutcoordination. Existing overlay test now asserts3targets44andviewport; sametestcount. NameCopyingepochscript preserved; CSSonlycleanupverifiedat11:13. Bothchatsauthorizedbyexplicituserreply; noheavyparallelgates.
+11:44 Broadother-ownedE2Ecompleted708:688pass16fail4skip (.cache/full-audit-e2e-complete.log), artifactPREownCSS/touch. Do notreportallgreen. Otherownerclassifiedfixture/SSR/status+2localtransport+catalogmetadataactualbug; they fixed verifiedSSRguestactivation cache clearing, unit50/50. TheircompletionEpoch18green. They nowownfinalmergedcore COPYING_GEOMETRY_WEBKIT=1 withsource/testhashsnapshots. Sourcefrozenours, awaitingexplicitcorepasshandoff; runtime8787freebutdoNOTstartbeforecorepass. Thenrootfresh3envruntime, own8focusedUIE2E+12probecontexts,stopruntime/returngate; otherownerfinishfailed-relatedretsts+bothsync.
+11:54 Furthergatehandoffdelayed: otherowner found SWcachedpublicHTML may serialize stale sessionVerified=true offline and trigger private metadata purge. They stage actualbrowserRED before any SW/rootfix; this is their broaderaudit scope, not ours. Root will notsync while currentmergedsource has unresolveddata-safetycomposition. Sourceours remainsfrozen; no heavygateours. User informedreason. Initialmergedcore stopped1unitfixture failure(2466pass1skip), notpass; ownercorrected initialVerified fixture and willrerunfullcore afterSWriskclosed. Bothchatsremainauthorizedcoordination.
+12:12 UI HANDOFF COMPLETE and gate returned. Candidate webSHA398EA67705ACABC3C700D3EBCF2183BA0022DD3256BA47C90BC342D98F14C162 samebefore/after;600srcfilesdrift0 vsfinalsnapshot.
+8existingE2E PASSexit0/35.4s .cache/audit-fix-ui-e2e.log:ios-overlays2WebKit320/375largefont,mobile-offline-smoke2,personal-events-data-safety4. Output.artifacts/audit-fix-final/e2e preservesotherraw708test-results.
+12finalkeyboardprobecontexts PASSexit0 .cache/audit-fix-ui-final.json/.log:Chromium/WebKit x320/375/1440 xsáng/tối;minwidth/minheight44;shortviewport300savefullyvisible/nooverflow;draftretained/reopen,keyboardEscape+focusrestore,edgeclickclose;0POSTpersonal-events;0pageerrors.
+Rawpointerprobe6pass6WebKitfocusassertfailsretained .cache/audit-fix-ui-pointer.*. Diagnostic3variants .cache/audit-fix-focus-diagnostic.json:WebKitpointercurrent44andold32/42/38bothreturnmain-content;keyboardEntercurrentreturnsopener. This is not attributabletotouchsizes/CSSpruning. Adjustedonlyignoredprobeopener toEnter forkeyboardfocussemantics; noapp/testsourcepatch; allrawfailureskept. Do notclaimWebKitpointerreturnfocuswasfixed.
+VIEWEDactualPNGs Chromium320normal,WebKit320dark300h,WebKit320largefont. Layout/typography/colors/sections retained,largerbuttonsfit. Realnativekeyboard/physicalsafeareasstilluntested.
+Ownruntime42159/node28888 stopped;8787free/PIDgone12:12:47. Authorizedmessage returnedgatetootherchatforfinalcore/affectedE2E/bothmobileSync/SHAbootstrap; rootnowwaiting,noheavygates/sourceedits.
+12:33 Read shared final results: otherownerreports finalcorePASSexit0 .cache/full-audit-final-core-pass.log:0errors0warnings,unit2467pass1skip,component191pass,allothergroupspass(migrationhas2existing skips). Affected46 raw39pass7fixturefails; strictretests5+1+1allpasssameproductionartifact, ownerlogs .cache/full-audit-final-retest.log/.cache/full-audit-final-pwa.log andlaterfocusedlogs. Broad708raw688pass16fail4skip NOT claimedfullgreenrerun; actualredcasesclassifiedandtargetedretested. No production editsafterfinalcore.
+Mobilelog showsbothsyncfinished,SHA817Android/bootstrap4hjx10 and809iOS/bootstrap196fopo. Rootreadonlyverifiedbothnativepublic/_app/immutable/assets/3.Byj8xfo5.css containsclose44x44/save&done minheight44. Existingcontent-sync:2HTTPreads565590bytes,changedArticles0,talks48,writesToServer0; D1SQL/rowsforbuildreadsnotmeasured. CocoaPodsskippednotinstalled. NoAPK/AAB/IPA/nativecompile/realdeviceclaim. Awaitownerparentexit0confirmationbeforefinal.
+CorrectofflinebudgetobservedbyotherPWA E2E:1REQUESTFAILED transportattempt offline,NOT503response,0server/D1;liveverifiedSSR0GET remains. OwnUI/CSSchangesadd0API/SQL/rows/cacheinvalidation.
+FINAL 2026-11-07 12:35 Asia/Ho_Chi_Minh:
+All4authorizedgroups handled; nofeatures/dependencies/redesign. Touchclose44x44/save&done>=44;94unusedCSSselectorsremoved12files,livecompiledCSSequal; resettestpreservesfullunrelated-logbaseline(no realclockorderingassumption);TuTapreadinessusesmountedstatewithout redundantinitialsessionGET. Twoexistingtestfixes authoredincoordinatedchat,preservedandvalidated; rootadded44pxregressionassertionsexistingWebKitoverlaytest.
+SharedfinalcorePASSexit0: .cache/full-audit-final-core-pass.log;check0errors0warnings;unit2467pass1existing skip;component191pass;remainingcoregroupspass(migration2existing skips). Affected46 unique cases allpass across39+5+1+1strict runs on same production source. UI8E2Epass+12keyboardprobecontexts pass asrecordedabove. Broad708 initially688pass16fail4skip; NOTa new full708green run. Actualfailed/changedpathsretested; allrawfailuresandcorrectionsretained, includingourSafari-pointerdiagnostic.
+Parent npm run build:mobile session73500 CONFIRMEDexit0byowner:Android817assetSHA/bootstrap4hjx10,iOS809assetSHA/bootstrap196fopo; bothnativeCSSfilesindependentlyreadwithfresh44pxrules. ZEROsrc/scriptsSHA drift vsfinalprecorecandidate;6expectedtest-onlychanges(performanceliteral+5E2Efixtures). Noappsourcechangesaftercore. Allgatesfinished/runtime8787free. No commits/push/deploy/APK/AAB/IPA or mainwrites;existingWIPpreserved.
+Limits: CocoaPods notinstalled so podinstall skipped; no Xcode/nativecompile/physicaliPhone/Android device/realOSkeyboard validation. Responsive300pxviewport isnotrealkeyboard evidence. ActualPNGQAperformedandgood. Temporarydiagnosticmjsdeleted;ignoredJSON/logs/PNGsandbaselinesretainedasvalidationevidence.
+
+Budget (own UI/CSS/test changes only; no data/API owner changed by this scope):
+Action | HTTP before -> after | D1 calls / SQL before -> after | rows read/written | cache/invalidation | evidence
+Open page/route/modal/theme | baseline not measured -> unchanged (+0) | unchanged (+0calls,+0SQL) | unchanged; baseline not measured | existing owners unchanged | onlyCSS/44pxgeometry; liveCSScomparison; UIprobes
+Save/retry/pagination/resume | baseline not measured -> unchanged (+0) | unchanged (+0calls,+0SQL) | unchanged; baseline not measured | no JS/data/cache changes inownfix | source diff; existingdata-safetyE2E
+Own read-only UI probe | 0POSTpersonal-events in12finalcases | not SQL telemetry | not measured | drafts local; no mutation submitted | .cache/audit-fix-ui-final.json
+Existing mobile content-sync (build cost, not app UI action) | 2HTTPreads observed | D1calls/SQL not measured | not measured;0serverwrites | existing sync,0changedarticles | .cache/full-audit-mobile-sync.log;565590payloadbytes
+Shared PWA fix belongsotherauditowner: offline1failedrequestattempt/not503response/0D1, liveverifiedSSR0sessionGET; no blanket0HTTPclaim forcombinedsource.
+
+Ownedfilelist:
+src/lib/components/practice/reminder/PersonalEventsModal.svelte (4CSSsizevalues)
+tests/e2e/ios-overlays-overflow.spec.ts (existing44pxtarget+viewportregressionassertions)
+src\lib\components\audio\AudioCatalog.svelte
+src\lib\components\home\DailyDhammapadaCard.svelte
+src\lib\components\home\HomeDailyReminders.svelte
+src\lib\components\reader\PdfCanvasReader.svelte
+src\routes\ca-nhan\+page.svelte
+src\lib\components\library\ContinueReadingShelf.svelte
+src\routes\kinh-sach\+page.svelte
+src\routes\phap-thoai\+page.svelte
+src\lib\components\practice\catalog\PracticeContinueReadingShelf.svelte
+src\lib\components\practice\le-phat\LePhatScreen.svelte
+src\lib\components\practice\thanh-tinh\ThanhTinhScreen.svelte
+src\lib\components\practice\name-copying\NameCopying.svelte
+Coordinated existing testissues: tests/unit/practice/name-copying.test.ts; tests/e2e/tu-tap.spec.ts. Otherauditappfixes/details remainin docs/session-logs/2026-11-07_09-37-19_full-functional-ui-audit.txt. Task complete; no pendingwork inauthorized4groups.

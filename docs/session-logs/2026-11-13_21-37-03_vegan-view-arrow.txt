@@ -1,0 +1,3 @@
+Mẫu đã duyệt: Xem + mũi tên ở cuối hàng Thực đơn gợi ý, không đưa banner mẫu vào app. Chung handler mở công thức và dữ liệu hiện có, 0 API/D1 thêm. Dùng nhật ký main trong ngày.
+Đồng bộ Android/iOS, 956 tài nguyên mỗi nền tảng kiểm SHA. Chromium/WebKit mở đúng công thức từ thực đơn lưu trước khi offline, 320/375/1000px không tràn, vùng chạm >=44px. Không tạo APK/IPA.
+npm test đạt các nhóm, Worker 52/52.

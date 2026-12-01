@@ -1,0 +1,14 @@
+Scope: verify pasted audit claims; no application-code changes authorized.
+Current daily tutam-main journal read; no additional main scan or mutation.
+Plan: source/consumer verification, focused existing tests, local-only runtime checks if available, corrected report.
+Initial evidence: sync banner dynamic bottom, name-copying cumulative IDs/tombstones, admin query closure, streak/badge UI already exist.
+No build/sync/deploy/commit yet.
+Final 2026-11-07 Asia/Ho_Chi_Minh:
+Corrected report: docs/audit-evidence/2026-11-07_verified-report.txt.
+Confirmed UI finding: PersonalEventsModal close32x32/save42px/done38px under44px, observed Chromium/WebKit 320/375 light/dark.
+Quality findings: 94 CSS unused selectors/12 files; reset-name-copying test real-clock ordering fragility (first run89/90, later focused/repeated/final passes); tu-tap.spec gotoPractice waits for redundant /api/session (one actual E2E timeout before rosary assertions; manual mounted-state probes8/8 show goals and0sessionGET).
+Genuine missing capabilities: annotated multiple audio timestamps, unified category offline storage dashboard,9:16quote export. Streak/badges, daily rosary targets, square quotes and distributed download management exist.
+Checks: npm run check exit0/0errors94warnings; npx vite build --config vite.config.ts exit0 fresh web output; selected8unitfiles116/116; admin moderation5+practice sync1 E2E6/6; player/banner16scenarios48measurements nooverlap; events8/8; meditation/rosary8/8 final. First practice probe one page-load timeout resolved diagnostic readiness DOMContentLoaded+mounted; app/test untouched.
+Local runtime fresh fixture DB only, external browser requests blocked. Runtime stopped,8787 no longer listening. No realdevice/nativekeyboard/safe-area/full708/core/native-sync claims.
+Only report/log and ignored evidence/build artifacts created by this task; no application/test/native source edits, dependencies, commit, deploy, shared production/main writes. Existing WIP and concurrent external test-file changes preserved.
+Temporary probe mjs files removed; JSON/logs/screenshots retained as audit evidence. No fixes authorized or implemented; next action only if user selects a verified item.

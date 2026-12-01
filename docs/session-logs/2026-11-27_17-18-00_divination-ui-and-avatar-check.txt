@@ -1,0 +1,45 @@
+2026-11-27 17:18:00 +07:00
+Phạm vi:
+- Sửa các lỗi giao diện và hành vi tại Tu tập, Nhịp Sinh Học, Giải Mộng và Trang chủ (Cảm ứng tâm linh); kiểm tra nguyên nhân avatar Gmail không hiển thị.
+- Không sửa, xóa hay ghi đè dự án tutam-main (đã đọc lại nhật ký rà soát ngày 2026-11-27 tại docs/journals/tutam-main/2026-11-27.txt).
+
+Thay đổi đã thực hiện:
+1. Bỏ gạch dưới chân thẻ Nhịp Sinh Học & Giải Mộng:
+   - src/lib/components/practice/catalog/PracticeCatalog.svelte
+   - src/lib/styles/practice-theme.css
+2. Nhập ngày sinh Nhịp Sinh Học hỗ trợ nhập tay định dạng tiếng Việt (DD/MM/YYYY) và chọn lịch hệ thống:
+   - src/lib/domain/practice/biorhythm.ts (formatBiorhythmDisplayDate, parseBiorhythmInputDate, formatBiorhythmTypingText)
+   - src/lib/i18n/biorhythm-ui.ts
+   - src/lib/components/practice/divination/BiorhythmScreen.svelte
+   - src/lib/styles/biorhythm.css
+3. Giao diện Giải Mộng (bỏ KINH KIM CANG ·, tăng cỡ chữ & độ rõ dòng mô tả, bỏ khung focus chữ nhật trong ô tìm kiếm, thu gọn lưới chủ đề, đưa kết quả tìm kiếm lên ngay dưới ô tìm kiếm theo thời gian thực):
+   - src/lib/components/practice/divination/DreamInterpretationScreen.svelte
+   - src/lib/styles/dream-interpretation.css
+4. Bỏ nút back thừa và đồng bộ thanh tiêu đề theo .div-subbar trên Giải Mộng & Nhịp Sinh Học; bỏ thanh quay lại thừa trên chi tiết bài Giải Mộng; căn giữa hộp thoại hướng dẫn:
+   - src/lib/components/practice/divination/DreamArticle.svelte
+   - src/lib/components/practice/divination/DreamInterpretationScreen.svelte
+   - src/lib/components/practice/divination/BiorhythmScreen.svelte
+   - src/lib/styles/biorhythm.css
+   - src/lib/styles/dream-interpretation.css
+5. Trang chủ — Cảm ứng tâm linh: tăng icon lên 48px (khung 52px) và giữ tiêu đề 1 dòng trên mobile/desktop:
+   - src/lib/components/home/HomeDivinationLinks.svelte
+6. Avatar Gmail tại HomeGreetingHeader:
+   - src/lib/components/home/HomeGreetingHeader.svelte (thêm listener `online` để tự tải lại avatar nếu trước đó lỗi mạng/chế độ máy bay).
+   - Xác định nguyên nhân có thể khiến chữ cái đầu "T" xuất hiện thay vì ảnh Gmail: (a) thiết bị ở chế độ máy bay/mất mạng lúc tải ảnh từ lh3.googleusercontent.com khiến `<img onerror>` đặt `failedAvatarKey` và trước đó không tự thử lại khi có mạng, (b) WebView Android/emulator gặp lỗi chứng chỉ/proxy tới lh3.googleusercontent.com, hoặc (c) tài khoản Google không có `avatar_url`/`picture` được lưu trong D1/session.
+7. Cập nhật kiểm thử:
+   - tests/unit/practice/biorhythm.test.ts
+   - tests/component/practice/biorhythm-screen.browser.spec.ts
+   - tests/component/practice/dream-screen.browser.spec.ts
+   - tests/e2e/spiritual-tools.spec.ts
+   - tests/e2e/practice-divination.spec.ts
+
+Kết quả kiểm tra sau chỉnh sửa cuối:
+- npm run check: PASS (0 errors, 0 warnings)
+- Unit tests (tests/unit/practice/dream-interpretation.test.ts, tests/unit/practice/biorhythm.test.ts): 14/14 PASS
+- Browser component tests (tests/component/practice/biorhythm-screen.browser.spec.ts, tests/component/practice/dream-screen.browser.spec.ts): 13/13 PASS
+- npm run build: PASS
+- Playwright E2E (tests/e2e/spiritual-tools.spec.ts, tests/e2e/practice-divination.spec.ts): 19/19 PASS
+- npm run build:mobile: PASS (Android 1072 tài nguyên / bootstrap 11p8r9y; iOS 1072 tài nguyên / bootstrap 11p8r9y)
+
+Ghi chú / bước tiếp theo:
+- Chưa chạy kiểm tra trực tiếp trên thiết bị Android/iOS thật cho quyền hoặc chọn lịch native hệ thống; cần kiểm tra trực tiếp trên máy khi chạy bản cài đặt.

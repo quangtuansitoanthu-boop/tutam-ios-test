@@ -1,0 +1,43 @@
+Phiên làm việc: 2026-11-22 23:32:00 (Asia/Ho_Chi_Minh)
+Chủ đề: Kiểm tra tổng thể toàn bộ ứng dụng TuTam Mobile (UI, Hệ thống, Backend quangtu.vn, Chức năng)
+
+1. Yêu cầu & Mục tiêu:
+- Kiểm tra toàn diện hệ thống mã nguồn, quy chuẩn Svelte 5 runes, TypeScript.
+- Chạy toàn bộ các test suite (Core Gates: unit, parity, auth, api, server, copying-editor, pwa, jobs, migration, deployment).
+- Kiểm tra tính sẵn sàng và kết nối backend quangtu.vn (dùng chung với tutam-main).
+- Rà soát giao diện mobile, điều hướng routes, CSS tokens và quy chuẩn trình bày nội dung kinh văn.
+- Đề xuất và thực hiện sửa đổi khắc phục các điểm chưa tối ưu.
+
+2. Kết quả kiểm tra thực tế (Baseline Verification):
+- Typecheck: `npm run check` -> 0 errors, 0 warnings.
+- Test suites: Toàn bộ 4,268+ bài test đã pass 100%:
+  * test:unit (3,248 passed)
+  * test:parity (22 passed)
+  * test:auth & test:api (273 passed)
+  * test:server (164 passed)
+  * test:copying-editor (360 passed)
+  * test:pwa (26 passed)
+  * test:jobs (14 passed)
+  * test:migration (9 passed)
+  * test:deployment (152 passed)
+- Build & Sync:
+  * `npm run build`: Web SSR + Cloudflare Worker build thành công.
+  * `npm run build:mobile`: Static SPA build + Capacitor sync thành công 100% (1029 tài nguyên Android & iOS).
+- Backend quangtu.vn:
+  * `/api/health`: 200 OK (`{"ok":true,"service":"quangtu-worker","database":"sealed"}`).
+  * `/api/session` & `/api/auth/session`: 200 OK.
+  * `/api/content-updates`: 200 OK, phục vụ trơn tru 154 đầu sách, 64 pháp thoại và video AI Kinh Địa Tạng.
+- Route Audit: 17/17 đường dẫn nội bộ đều hợp lệ.
+
+3. Các phát hiện & Đã khắc phục:
+- Bổ sung các CSS variable còn thiếu vào `src/lib/styles/tokens.css` (--shadow-sm, --shadow-md, --radius-xs cho cả light/dark mode) để các component CommentsPanel, PersonalJournal, ReflectionGuide, NameCopying hiển thị đổ bóng và bo góc hoàn hảo.
+- Chuẩn hóa 7 vị trí chỉ dẫn số lần `(3 lần)`, `(1 lạy)` trong `src/lib/data/bundled-mantra-content.json` thành `<em>(...)</em>` theo đúng quy chuẩn AGENTS.md / GEMINI.md mục 4.4.
+- Khắc phục lỗi `isCrossOrigin` trong `src/lib/browser/session-csrf.ts` (không gán credentials 'include' ép buộc lên same-origin requests).
+- Chuẩn hóa `ModerationApiError` và gỡ bỏ credentials thừa trong `src/lib/browser/admin-community-moderation.ts`.
+
+4. Kết quả nghiệm thu & Đồng bộ Native:
+- `npm run check`: 0 errors, 0 warnings.
+- `npm run test:unit`: 344 files (3,248 tests) PASSED 100%.
+- `npm run build:mobile`: Static SPA build + Capacitor sync Android & iOS hoàn tất thành công (1029 tài nguyên, khớp SHA-256).
+- Mọi tính năng hoạt động ổn định, backend quangtu.vn kết nối thông suốt.
+

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản duyệt cỡ chữ giao diện — Tu tập</title>
+<link rel="stylesheet" href="../../src/lib/styles/tokens.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--bg2);color:var(--text);font-family:var(--font-app);font-size:var(--font-size-body);line-height:1.6;padding:var(--space-page)}
+main{max-width:1100px;margin:auto}h1{font-size:var(--font-size-section-title);margin:0}h2{font-size:var(--font-size-card-title);margin:0}p{margin:0;color:var(--text2)}.lead{margin-bottom:var(--space-page)}.board{display:grid;grid-template-columns:375px minmax(0,1fr);gap:var(--space-page);align-items:start}.frame{--preview-s:1;min-width:0;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-feature);overflow:hidden}.frame>header{padding:var(--space-page);border-bottom:1px solid var(--border)}.caption{font-size:var(--font-size-meta);color:var(--muted);margin-bottom:calc(var(--space-page)*.4)}.card{margin:var(--space-page);padding:0 var(--space-page);border:1px solid var(--border);border-radius:var(--radius-card);background:var(--card)}.row{padding:calc(var(--space-page)*.7) 0;border-bottom:1px dashed var(--border)}.row:last-child{border:0}.label{display:block;font-size:calc(var(--font-size-body)*var(--preview-s));font-weight:700}.help{display:block;color:var(--muted);font-size:calc(var(--font-size-meta)*var(--preview-s));margin-bottom:calc(var(--space-page)*.4)}button{min-width:44px;min-height:44px;cursor:pointer;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg2);color:var(--text);font-family:inherit;font-size:var(--font-size-label);padding:calc(var(--space-page)*.35) calc(var(--space-page)*.6)}button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}button[aria-pressed=true]{border-color:var(--gold);background:var(--gold-light);color:var(--brown);font-weight:700}button:disabled{opacity:.4;cursor:default}.controls{display:flex;gap:calc(var(--space-page)*.4);flex-wrap:wrap}.presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:calc(var(--space-page)*.4)}.presets button{padding:calc(var(--space-page)*.35) 0}.stepper{display:flex;gap:calc(var(--space-page)*.4);align-items:center;margin-top:calc(var(--space-page)*.4)}output{min-width:44px;text-align:center;font-weight:700;color:var(--brown)}.new-title{color:var(--brown)}.demo{margin-top:calc(var(--space-page)*.6);padding:calc(var(--space-page)*.6);background:var(--bg2);border:1px solid var(--border2);border-radius:var(--radius-control)}.demo strong{font-size:calc(var(--font-size-card-title)*var(--preview-s))}.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--radius-sm);margin:calc(var(--space-page)*.4) 0}.tabs span{font-size:calc(var(--font-size-meta)*var(--preview-s));text-align:center;white-space:nowrap;min-height:44px;display:grid;place-items:center;border-bottom:2px solid var(--border)}.demo-button{font-size:calc(var(--font-size-label)*var(--preview-s));width:100%;color:var(--brown);border-color:var(--gold);background:var(--card)}.bottom-nav{padding:calc(var(--space-page)*.6);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:calc(var(--space-page)*.2);text-align:center;background:var(--card)}.bottom-nav span{font-size:var(--font-size-nav);color:var(--muted);white-space:nowrap}.bottom-nav span:first-child{color:var(--brown);font-weight:700}.bottom-note{padding:0 var(--space-page) var(--space-page);font-size:var(--font-size-meta);color:var(--muted)}.topbar{display:flex;gap:var(--space-page);align-items:center;justify-content:space-between;margin-bottom:var(--space-page)}.read-label{font-size:var(--font-size-body)}@media(max-width:850px){.board{grid-template-columns:1fr}.frame{max-width:650px}.frame:first-child{max-width:375px}} 
+</style>
+<main>
+<div class="topbar"><div><h1>Cỡ chữ giao diện trong Cài đặt</h1><p>Bản xem trước tương tác • Chưa áp dụng vào app</p></div><button id="theme">Sáng / tối</button></div>
+<p class="lead">Đề xuất 90%–120%, mỗi lần tăng/giảm 10%. Mức 100% là bộ chữ mặc định vừa chỉnh.</p>
+<div class="board" id="board"></div>
+</main>
+<template id="frame">
+<section class="frame">
+<header><p class="caption"></p><h2>← Cài đặt ứng dụng</h2></header>
+<div class="card">
+<div class="row"><strong class="label">Giao diện ứng dụng</strong><small class="help">Chọn chế độ hiển thị</small><div class="controls"><button aria-pressed="true">Sáng</button><button>Tối</button><button>Tự động</button></div></div>
+<div class="row"><strong class="label">Ngôn ngữ ứng dụng</strong><div class="controls"><button aria-pressed="true">Tiếng Việt</button><button>English</button></div></div>
+<div class="row font-row"><strong class="label new-title">Cỡ chữ giao diện</strong><small class="help">Điều chỉnh chữ trên các màn hình và nút bấm.</small>
+
+<div class="stepper"><button data-step="-10" aria-label="Giảm cỡ chữ giao diện">A−</button><output aria-live="polite">100%</output><button data-step="10" aria-label="Tăng cỡ chữ giao diện">A+</button><button data-size="100">Mặc định</button></div>
+<p class="caption" style="margin-top:var(--space-page);font-weight:700">Khung minh họa cỡ chữ</p><p class="help">Chỉ để xem cỡ chữ; các mục và nút bên dưới không thực hiện chức năng.</p>
+<div class="demo" role="region" aria-label="Khung minh họa cỡ chữ"><strong>Thiền có hướng dẫn</strong><div class="tabs"><span>Thời gian</span><span>Nhạc thiền</span><span>Âm thanh</span><span>Ảnh nền</span></div><button class="demo-button" type="button">Tạo ảnh</button></div>
+<small class="help">Lưu tự động trên thiết bị. Thanh điều hướng dưới giữ nguyên.</small>
+</div>
+<div class="row"><strong class="label">Hiệu ứng chuyển động</strong><small class="help">Đang bật</small></div>
+<div class="row"><strong class="read-label">Cỡ chữ đọc sách / kinh</strong><small class="help">Giữ tùy chọn đọc riêng hiện có, không đổi theo cỡ giao diện.</small><div class="controls"><button>A−</button><button disabled>15px · ví dụ</button><button>A+</button></div></div>
+</div>
+<p class="bottom-note">Khung mẫu chỉ minh họa hàng cài đặt mới; các phần còn lại giữ giao diện app hiện tại.</p>
+<nav class="bottom-nav"><span>Trang chủ</span><span>Kinh sách</span><span>Tu tập</span><span>Pháp thoại</span><span>Cá nhân</span></nav>
+</section>
+</template>
+<script>
+for(const caption of ['Điện thoại • 375px','Desktop • cùng nhóm điều khiển']){
+ const frame=document.querySelector('#frame').content.firstElementChild.cloneNode(true);
+ frame.querySelector('.caption').textContent=caption;let percent=100;
+ frame.addEventListener('click',event=>{
+  const button=event.target.closest('button');if(!button)return;
+  if(button.dataset.size)percent=Number(button.dataset.size);
+  else if(button.dataset.step)percent=Math.max(90,Math.min(120,percent+Number(button.dataset.step)));
+  else return;
+  frame.style.setProperty('--preview-s',String(percent/100));
+  frame.querySelector('output').textContent=percent+'%';
+  for(const option of frame.querySelectorAll('.presets button'))option.setAttribute('aria-pressed',String(Number(option.dataset.size)===percent));
+  frame.querySelector('[data-step="-10"]').disabled=percent===90;
+  frame.querySelector('[data-step="10"]').disabled=percent===120;
+ });document.querySelector('#board').append(frame);
+}
+document.querySelector('#theme').onclick=()=>document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';
+</script>
+</html>

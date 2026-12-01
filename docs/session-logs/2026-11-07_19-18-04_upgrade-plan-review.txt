@@ -1,0 +1,6 @@
+Scope: Read user-supplied upgrade plan; identify unresolved decisions only. No app implementation authorized.
+Read: pasted plan, AGENTS.md, latest session log and related planning handoff; targeted source path lookup.
+Findings: background/lock-screen metronome semantics; automatic counts vs actual practice; public anonymity vs private ownership; moderation workflow and deletion; routine progress duplication/resume; source-exact dedication excerpts; missing visual approval references; API/D1 zero-cost claim excludes existing progress sync.
+Baseline: working tree has extensive pre-existing changes; preserved. Did not modify app or tutam-main. No daily main review required for plan-only review.
+Validation: no tests/build/sync run (review only). Prior plan PASS claims not independently verified.
+Next: agree foreground-only vs background requirement first, then resolve remaining behavior in mockups/technical plan. No dependency/schema/production changes.

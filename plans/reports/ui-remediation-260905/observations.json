@@ -1,0 +1,774 @@
+[
+  {
+    "mode": "desktop-light",
+    "route": "/",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "light",
+    "headings": [
+      "Gieo nhân lành, gặt quả thiện"
+    ],
+    "inputs": [],
+    "file": "desktop-light-home.png"
+  },
+  {
+    "mode": "desktop-light",
+    "route": "/phap-thoai",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "light",
+    "headings": [
+      "Kho Pháp Thoại"
+    ],
+    "inputs": [],
+    "file": "desktop-light-phap-thoai.png"
+  },
+  {
+    "mode": "desktop-light",
+    "route": "/tu-tap",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "light",
+    "headings": [
+      "Chế Độ Tu Tập"
+    ],
+    "inputs": [],
+    "file": "desktop-light-tu-tap.png"
+  },
+  {
+    "mode": "desktop-light",
+    "route": "/huong-dan",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "light",
+    "headings": [
+      "Hướng Dẫn Tu Tập"
+    ],
+    "inputs": [],
+    "file": "desktop-light-huong-dan.png"
+  },
+  {
+    "mode": "desktop-light",
+    "route": "/tien-do-tu-tap",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "light",
+    "headings": [
+      "Tiến độ tu tập"
+    ],
+    "inputs": [],
+    "file": "desktop-light-tien-do-tu-tap.png"
+  },
+  {
+    "mode": "desktop-light",
+    "route": "/trich-dan-cua-toi",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "light",
+    "headings": [
+      "Trích dẫn của tôi"
+    ],
+    "inputs": [],
+    "file": "desktop-light-trich-dan-cua-toi.png"
+  },
+  {
+    "mode": "desktop-light",
+    "route": "/admin",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "light",
+    "headings": [
+      "Giữ nội dung sáng rõ, hệ thống an ổn."
+    ],
+    "inputs": [],
+    "file": "desktop-light-admin.png"
+  },
+  {
+    "mode": "desktop-light",
+    "route": "/admin/settings",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "light",
+    "headings": [
+      "Cài đặt"
+    ],
+    "inputs": [
+      {
+        "label": "",
+        "color": "rgb(28, 26, 21)",
+        "background": "rgb(255, 255, 255)"
+      },
+      {
+        "label": "",
+        "color": "rgb(28, 26, 21)",
+        "background": "rgb(255, 255, 255)"
+      }
+    ],
+    "file": "desktop-light-admin-settings.png"
+  },
+  {
+    "mode": "desktop-light",
+    "route": "/admin/practice",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "light",
+    "headings": [
+      "Chiến dịch tu tập"
+    ],
+    "inputs": [],
+    "file": "desktop-light-admin-practice.png"
+  },
+  {
+    "mode": "desktop-light",
+    "route": "/admin/books",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "light",
+    "headings": [
+      "Sách & bài viết"
+    ],
+    "inputs": [],
+    "file": "desktop-light-admin-books.png"
+  },
+  {
+    "mode": "desktop-light",
+    "route": "/admin/analytics",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "light",
+    "headings": [
+      "Phân tích truy cập"
+    ],
+    "inputs": [],
+    "file": "desktop-light-admin-analytics.png"
+  },
+  {
+    "mode": "desktop-light",
+    "route": "/admin/community",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "light",
+    "headings": [
+      "Hoạt động cộng đồng"
+    ],
+    "inputs": [],
+    "file": "desktop-light-admin-community.png"
+  },
+  {
+    "mode": "desktop-light",
+    "route": "/admin/members",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "light",
+    "headings": [
+      "Thành viên"
+    ],
+    "inputs": [],
+    "file": "desktop-light-admin-members.png"
+  },
+  {
+    "mode": "mobile-light",
+    "route": "/",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "light",
+    "headings": [
+      "Gieo nhân lành, gặt quả thiện"
+    ],
+    "inputs": [],
+    "file": "mobile-light-home.png"
+  },
+  {
+    "mode": "mobile-light",
+    "route": "/phap-thoai",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "light",
+    "headings": [
+      "Kho Pháp Thoại"
+    ],
+    "inputs": [],
+    "file": "mobile-light-phap-thoai.png"
+  },
+  {
+    "mode": "mobile-light",
+    "route": "/tu-tap",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "light",
+    "headings": [
+      "Chế Độ Tu Tập"
+    ],
+    "inputs": [],
+    "file": "mobile-light-tu-tap.png"
+  },
+  {
+    "mode": "mobile-light",
+    "route": "/huong-dan",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "light",
+    "headings": [
+      "Hướng Dẫn Tu Tập"
+    ],
+    "inputs": [],
+    "file": "mobile-light-huong-dan.png"
+  },
+  {
+    "mode": "mobile-light",
+    "route": "/tien-do-tu-tap",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "light",
+    "headings": [
+      "Tiến độ tu tập"
+    ],
+    "inputs": [],
+    "file": "mobile-light-tien-do-tu-tap.png"
+  },
+  {
+    "mode": "mobile-light",
+    "route": "/trich-dan-cua-toi",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "light",
+    "headings": [
+      "Trích dẫn của tôi"
+    ],
+    "inputs": [],
+    "file": "mobile-light-trich-dan-cua-toi.png"
+  },
+  {
+    "mode": "mobile-light",
+    "route": "/admin",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "light",
+    "headings": [
+      "Giữ nội dung sáng rõ, hệ thống an ổn."
+    ],
+    "inputs": [],
+    "file": "mobile-light-admin.png"
+  },
+  {
+    "mode": "mobile-light",
+    "route": "/admin/settings",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "light",
+    "headings": [
+      "Cài đặt"
+    ],
+    "inputs": [
+      {
+        "label": "",
+        "color": "rgb(28, 26, 21)",
+        "background": "rgb(255, 255, 255)"
+      },
+      {
+        "label": "",
+        "color": "rgb(28, 26, 21)",
+        "background": "rgb(255, 255, 255)"
+      }
+    ],
+    "file": "mobile-light-admin-settings.png"
+  },
+  {
+    "mode": "mobile-light",
+    "route": "/admin/practice",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "light",
+    "headings": [
+      "Chiến dịch tu tập"
+    ],
+    "inputs": [],
+    "file": "mobile-light-admin-practice.png"
+  },
+  {
+    "mode": "mobile-light",
+    "route": "/admin/books",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "light",
+    "headings": [
+      "Sách & bài viết"
+    ],
+    "inputs": [],
+    "file": "mobile-light-admin-books.png"
+  },
+  {
+    "mode": "mobile-light",
+    "route": "/admin/analytics",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "light",
+    "headings": [
+      "Phân tích truy cập"
+    ],
+    "inputs": [],
+    "file": "mobile-light-admin-analytics.png"
+  },
+  {
+    "mode": "mobile-light",
+    "route": "/admin/community",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "light",
+    "headings": [
+      "Hoạt động cộng đồng"
+    ],
+    "inputs": [],
+    "file": "mobile-light-admin-community.png"
+  },
+  {
+    "mode": "mobile-light",
+    "route": "/admin/members",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "light",
+    "headings": [
+      "Thành viên"
+    ],
+    "inputs": [],
+    "file": "mobile-light-admin-members.png"
+  },
+  {
+    "mode": "mobile-dark",
+    "route": "/",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "dark",
+    "headings": [
+      "Gieo nhân lành, gặt quả thiện"
+    ],
+    "inputs": [],
+    "file": "mobile-dark-home.png"
+  },
+  {
+    "mode": "mobile-dark",
+    "route": "/phap-thoai",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "dark",
+    "headings": [
+      "Kho Pháp Thoại"
+    ],
+    "inputs": [],
+    "file": "mobile-dark-phap-thoai.png"
+  },
+  {
+    "mode": "mobile-dark",
+    "route": "/tu-tap",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "dark",
+    "headings": [
+      "Chế Độ Tu Tập"
+    ],
+    "inputs": [],
+    "file": "mobile-dark-tu-tap.png"
+  },
+  {
+    "mode": "mobile-dark",
+    "route": "/huong-dan",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "dark",
+    "headings": [
+      "Hướng Dẫn Tu Tập"
+    ],
+    "inputs": [],
+    "file": "mobile-dark-huong-dan.png"
+  },
+  {
+    "mode": "mobile-dark",
+    "route": "/tien-do-tu-tap",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "dark",
+    "headings": [
+      "Tiến độ tu tập"
+    ],
+    "inputs": [],
+    "file": "mobile-dark-tien-do-tu-tap.png"
+  },
+  {
+    "mode": "mobile-dark",
+    "route": "/trich-dan-cua-toi",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "dark",
+    "headings": [
+      "Trích dẫn của tôi"
+    ],
+    "inputs": [],
+    "file": "mobile-dark-trich-dan-cua-toi.png"
+  },
+  {
+    "mode": "mobile-dark",
+    "route": "/admin",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "dark",
+    "headings": [
+      "Giữ nội dung sáng rõ, hệ thống an ổn."
+    ],
+    "inputs": [],
+    "file": "mobile-dark-admin.png"
+  },
+  {
+    "mode": "mobile-dark",
+    "route": "/admin/settings",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "dark",
+    "headings": [
+      "Cài đặt"
+    ],
+    "inputs": [
+      {
+        "label": "",
+        "color": "rgb(237, 232, 223)",
+        "background": "rgb(28, 24, 18)"
+      },
+      {
+        "label": "",
+        "color": "rgb(237, 232, 223)",
+        "background": "rgb(28, 24, 18)"
+      }
+    ],
+    "file": "mobile-dark-admin-settings.png"
+  },
+  {
+    "mode": "mobile-dark",
+    "route": "/admin/practice",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "dark",
+    "headings": [
+      "Chiến dịch tu tập"
+    ],
+    "inputs": [],
+    "file": "mobile-dark-admin-practice.png"
+  },
+  {
+    "mode": "mobile-dark",
+    "route": "/admin/books",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "dark",
+    "headings": [
+      "Sách & bài viết"
+    ],
+    "inputs": [],
+    "file": "mobile-dark-admin-books.png"
+  },
+  {
+    "mode": "mobile-dark",
+    "route": "/admin/analytics",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "dark",
+    "headings": [
+      "Phân tích truy cập"
+    ],
+    "inputs": [],
+    "file": "mobile-dark-admin-analytics.png"
+  },
+  {
+    "mode": "mobile-dark",
+    "route": "/admin/community",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "dark",
+    "headings": [
+      "Hoạt động cộng đồng"
+    ],
+    "inputs": [],
+    "file": "mobile-dark-admin-community.png"
+  },
+  {
+    "mode": "mobile-dark",
+    "route": "/admin/members",
+    "status": 200,
+    "errors": [],
+    "width": 390,
+    "scrollWidth": 390,
+    "theme": "dark",
+    "headings": [
+      "Thành viên"
+    ],
+    "inputs": [],
+    "file": "mobile-dark-admin-members.png"
+  },
+  {
+    "mode": "desktop-dark",
+    "route": "/",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "dark",
+    "headings": [
+      "Gieo nhân lành, gặt quả thiện"
+    ],
+    "inputs": [],
+    "file": "desktop-dark-home.png"
+  },
+  {
+    "mode": "desktop-dark",
+    "route": "/phap-thoai",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "dark",
+    "headings": [
+      "Kho Pháp Thoại"
+    ],
+    "inputs": [],
+    "file": "desktop-dark-phap-thoai.png"
+  },
+  {
+    "mode": "desktop-dark",
+    "route": "/tu-tap",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "dark",
+    "headings": [
+      "Chế Độ Tu Tập"
+    ],
+    "inputs": [],
+    "file": "desktop-dark-tu-tap.png"
+  },
+  {
+    "mode": "desktop-dark",
+    "route": "/huong-dan",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "dark",
+    "headings": [
+      "Hướng Dẫn Tu Tập"
+    ],
+    "inputs": [],
+    "file": "desktop-dark-huong-dan.png"
+  },
+  {
+    "mode": "desktop-dark",
+    "route": "/tien-do-tu-tap",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "dark",
+    "headings": [
+      "Tiến độ tu tập"
+    ],
+    "inputs": [],
+    "file": "desktop-dark-tien-do-tu-tap.png"
+  },
+  {
+    "mode": "desktop-dark",
+    "route": "/trich-dan-cua-toi",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "dark",
+    "headings": [
+      "Trích dẫn của tôi"
+    ],
+    "inputs": [],
+    "file": "desktop-dark-trich-dan-cua-toi.png"
+  },
+  {
+    "mode": "desktop-dark",
+    "route": "/admin",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "dark",
+    "headings": [
+      "Giữ nội dung sáng rõ, hệ thống an ổn."
+    ],
+    "inputs": [],
+    "file": "desktop-dark-admin.png"
+  },
+  {
+    "mode": "desktop-dark",
+    "route": "/admin/settings",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "dark",
+    "headings": [
+      "Cài đặt"
+    ],
+    "inputs": [
+      {
+        "label": "",
+        "color": "rgb(237, 232, 223)",
+        "background": "rgb(28, 24, 18)"
+      },
+      {
+        "label": "",
+        "color": "rgb(237, 232, 223)",
+        "background": "rgb(28, 24, 18)"
+      }
+    ],
+    "file": "desktop-dark-admin-settings.png"
+  },
+  {
+    "mode": "desktop-dark",
+    "route": "/admin/practice",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "dark",
+    "headings": [
+      "Chiến dịch tu tập"
+    ],
+    "inputs": [],
+    "file": "desktop-dark-admin-practice.png"
+  },
+  {
+    "mode": "desktop-dark",
+    "route": "/admin/books",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "dark",
+    "headings": [
+      "Sách & bài viết"
+    ],
+    "inputs": [],
+    "file": "desktop-dark-admin-books.png"
+  },
+  {
+    "mode": "desktop-dark",
+    "route": "/admin/analytics",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "dark",
+    "headings": [
+      "Phân tích truy cập"
+    ],
+    "inputs": [],
+    "file": "desktop-dark-admin-analytics.png"
+  },
+  {
+    "mode": "desktop-dark",
+    "route": "/admin/community",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "dark",
+    "headings": [
+      "Hoạt động cộng đồng"
+    ],
+    "inputs": [],
+    "file": "desktop-dark-admin-community.png"
+  },
+  {
+    "mode": "desktop-dark",
+    "route": "/admin/members",
+    "status": 200,
+    "errors": [],
+    "width": 1440,
+    "scrollWidth": 1440,
+    "theme": "dark",
+    "headings": [
+      "Thành viên"
+    ],
+    "inputs": [],
+    "file": "desktop-dark-admin-members.png"
+  }
+]

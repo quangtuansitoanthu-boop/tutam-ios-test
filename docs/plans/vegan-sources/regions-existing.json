@@ -1,0 +1,402 @@
+{
+  "dish_210": {
+    "region": "multiple",
+    "regionSource": "https://www.dienmayxanh.com/vao-bep/cach-lam-banh-bao-nhan-dau-xanh-dua-thom-ngon-cang-mem-min-de-04810 — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_271": {
+    "region": "multiple",
+    "regionSource": "https://www.dienmayxanh.com/vao-bep/cach-lam-banh-bao-chay-co-nhan-thom-ngon-don-gian--02119 — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_275": {
+    "region": "central",
+    "regionSource": "https://vietnam.travel/things-to-do/how-eat-local-hue/ — Gắn vùng theo bánh bột lọc Huế. Củ dền và tempeh là biến tấu."
+  },
+  "dish_218": {
+    "region": "multiple",
+    "regionSource": "https://www.dienmayxanh.com/vao-bep/cach-lam-banh-canh-nam-chay-ngon-ngat-ngay-00799 — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_209": {
+    "region": "north",
+    "regionSource": "https://www.vietnamplus.vn/lang-nghe-truyen-thong-gin-giu-hon-tet-co-truyen-dan-toc-post842293.vnp — Bánh chưng tiêu biểu trong Tết miền Bắc, cũng có ở miền Trung."
+  },
+  "dish_274": {
+    "region": "south",
+    "regionSource": "https://vnexpress.net/banh-cong-dac-san-cua-nguoi-khmer-o-soc-trang-4523101.html — Biến thể chay của bánh cống Khmer ở Sóc Trăng."
+  },
+  "dish_277": {
+    "region": "north",
+    "regionSource": "https://antoanthucpham.hanoi.gov.vn/banh-duc-nong-thuc-qua-dac-biet-cua-ha-noi-nhung-ngay-troi-tro-lanh-239260916222523736.htm — Gắn vùng theo bánh đúc nóng Hà Nội."
+  },
+  "dish_276": {
+    "region": "north",
+    "regionSource": "https://antoanthucpham.hanoi.gov.vn/6-mon-banh-qua-chieu-dan-da-khien-thuc-khach-me-man-khi-den-ha-noi-239261015121305584.htm — Bánh giò là món quà chiều ở Hà Nội. Nhân bắp và hạt sen là biến tấu."
+  },
+  "dish_280": {
+    "region": "central",
+    "regionSource": "https://www.hoidaubepaau.com/banh-it-tran-chay/ — Nguồn công thức gắn biến thể này với miền Trung. Có các biến thể bánh ít trần ở miền Nam."
+  },
+  "dish_279": {
+    "region": "south",
+    "regionSource": "https://vietnam.travel/vi/things-to-do/essential-vung-tau-guide/ — Bánh khọt gắn với Vũng Tàu. Nhân nấm và đậu là biến tấu."
+  },
+  "dish_278": {
+    "region": "south",
+    "regionSource": "https://vnexpress.net/binh-di-banh-mi-hap-o-sai-gon-2411715.html — Gắn vùng theo bánh mì hấp ăn kèm bì ở Sài Gòn."
+  },
+  "dish_207": {
+    "region": "central",
+    "regionSource": "https://vietnam.travel/things-to-do/how-eat-local-hue/ — Bánh nậm gắn với Huế."
+  },
+  "dish_273": {
+    "region": "multiple",
+    "regionSource": "https://www.bluestone.com.vn/blogs/vao-bep/banh-xeo-chay — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_230": {
+    "region": "multiple",
+    "regionSource": "https://cookbeo.com/recipes/bap-cai-luoc — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_76": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/bong-cai-xao-nuoc-tuong/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_216": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/bi-bun-chay/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_212": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/bun-chay-la-chanh-2/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_282": {
+    "region": "multiple",
+    "regionSource": "https://www.dienmayxanh.com/vao-bep/cach-la-bun-xao-cai-chua-la-mieng-hap-dan-giai-ngay-cho-bua-07327 — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_285": {
+    "region": "multiple",
+    "regionSource": "https://www.dienmayxanh.com/vao-bep/cach-lam-mon-bun-xao-chay-thom-ngon-khong-dinh-chum-khong-nat-02066 — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_219": {
+    "region": "central",
+    "regionSource": "https://vietnam.travel/jp/node/1555 — Biến thể chay lấy cảm hứng từ bún bò Huế."
+  },
+  "dish_217": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/lac-xa-chay/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_215": {
+    "region": "multiple",
+    "regionSource": "https://nhahangvouy.com/bun-mang-chua-chay/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_211": {
+    "region": "south",
+    "regionSource": "https://vnexpress.net/bun-noi-tieng-mien-tay-du-nhap-sai-gon-2307183.html — Biến thể chay của món bún gắn với Sóc Trăng và miền Tây."
+  },
+  "dish_281": {
+    "region": "multiple",
+    "regionSource": "https://www.dienmayxanh.com/vao-bep/2-cach-lam-bun-tron-chay-thom-ngon-don-gian-thanh-dam-cho-bua-08509 — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_227": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/ca-tim-hap-nuoc-tuong-toi/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_265": {
+    "region": "south",
+    "regionSource": "https://monngonmoingay.com/tet-3-mien-mien-nam-cai-be-xanh-cuon-cu-hu-dua/ — Nguồn công thức xếp món vào nhóm Tết miền Nam."
+  },
+  "dish_256": {
+    "region": "multiple",
+    "regionSource": "https://www.bluestone.com.vn/blogs/vao-bep/canh-bi-dao-chay — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_259": {
+    "region": "multiple",
+    "regionSource": "https://www.bluestone.com.vn/blogs/vao-bep/canh-chay-thap-cam — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_252": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/canh-chan-nam-tao-do/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_254": {
+    "region": "south",
+    "regionSource": "https://vnexpress.net/doi-song-cooking-mam-com-dan-da-mien-tay-mua-nang-nong-4610442.html — Gắn vùng theo vị me và rau om của canh chua Nam Bộ."
+  },
+  "dish_253": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/canh-du-du-la-lot/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_258": {
+    "region": "multiple",
+    "regionSource": "https://www.bluestone.com.vn/blogs/vao-bep/canh-khoai-mo-chay — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_260": {
+    "region": "south",
+    "regionSource": "https://mega.vietnamplus.vn/mam-com-cung-tat-nien-cuoi-nam-6735.html — Biến thể chay của canh khổ qua nhồi truyền thống Nam Bộ."
+  },
+  "dish_257": {
+    "region": "south",
+    "regionSource": "https://www.hoidaubepaau.com/canh-kiem-chay/ — Nguồn mô tả canh kiểm chay là món Nam Bộ."
+  },
+  "dish_255": {
+    "region": "multiple",
+    "regionSource": "https://www.bluestone.com.vn/blogs/vao-bep/canh-rau-ngot-chay — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_251": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/canh-rong-bien-hat-sen/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_234": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/cha-lua-chay-kho-thom/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_208": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/chao-thap-cam/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_67": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/com-gao-lut-bi-do-hap/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_239": {
+    "region": "south",
+    "regionSource": "https://vnexpress.net/ban-cu-hu-dua-lai-hon-50-trieu-dong-moi-thang-3963387.html — Gắn vùng theo nguyên liệu củ hũ dừa, đặc sản Bến Tre. Đây là món kho biến tấu."
+  },
+  "dish_261": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/cuon-rau-dau-hu/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_229": {
+    "region": "multiple",
+    "regionSource": "https://ngoisao.vnexpress.net/dau-bap-luoc-cham-chao-2646081.html — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_225": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/dau-hu-hap-la-han/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_102": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/dau-hu-kho-nam-rom/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_223": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/dau-hu-nhoi-nam-bao-ngu/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_241": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/dau-hu-xao-lan/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_232": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/dau-kho-gung/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_246": {
+    "region": "multiple",
+    "regionSource": "https://www.dienmayxanh.com/vao-bep/cach-lam-rau-cu-xao-thap-cam-chay-tuoi-xanh-thanh-dam-cho-bua-09820 — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_224": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/dong-co-bach-hoa-chay/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_269": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/goi-bong-thien-ly-chay/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_263": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/goi-buoi-chay/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_267": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/goi-la-coc/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_264": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/mit-non-tron-tau-hu-ky/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_266": {
+    "region": "south",
+    "regionSource": "https://vnexpress.net/ban-cu-hu-dua-lai-hon-50-trieu-dong-moi-thang-3963387.html — Gắn vùng theo nguyên liệu củ hủ dừa, đặc sản Bến Tre. Đây là món gỏi biến tấu."
+  },
+  "dish_214": {
+    "region": "south",
+    "regionSource": "https://thanhnien.vn/chuc-mung-ban-doc-bao-thanh-nien-trai-nghiem-mien-phi-hu-tieu-nam-vang-thanh-dat-1851468144.htm — Gắn với cách ăn ở Sài Gòn. Món gốc du nhập từ Campuchia."
+  },
+  "dish_289": {
+    "region": "multiple",
+    "regionSource": "https://www.dienmayxanh.com/vao-bep/2-cach-lam-hu-tieu-xao-chay-thom-ngon-hap-dan-don-gian-doi-vi-13714 — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_238": {
+    "region": "south",
+    "regionSource": "https://vnexpress.net/doi-song-cooking-kho-quet-4298513.html — Kho quẹt là cách nấu gắn với Nam Bộ."
+  },
+  "dish_228": {
+    "region": "multiple",
+    "regionSource": "https://www.dienmayxanh.com/vao-bep/bo-tui-cach-luoc-khoai-lang-ngon-khong-bi-nut-vua-ngot-vua-07572 — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_233": {
+    "region": "south",
+    "regionSource": "https://mega.vietnamplus.vn/mam-com-cung-tat-nien-cuoi-nam-6735.html — Gắn vùng theo cách biến tấu từ khổ qua nhồi của mâm cỗ Nam Bộ, có dùng nước dừa."
+  },
+  "dish_242": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/kho-qua-xao-chay/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_103": {
+    "region": "south",
+    "regionSource": "https://www.hoidaubepaau.com/canh-kiem-chay/ — Đối chiếu canh kiểm chay Nam Bộ."
+  },
+  "dish_243": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/mi-can-xao-sa-ot/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_283": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/mi-nua-tron-suon-chay/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_247": {
+    "region": "central",
+    "regionSource": "https://vietnam.travel/jp/node/1555 — Gắn vùng theo món mì Quảng truyền thống. Bản này dùng cách xào."
+  },
+  "dish_213": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/mi-vit-tiem-chay/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_290": {
+    "region": "multiple",
+    "regionSource": "https://www.dienmayxanh.com/vao-bep/3-cach-lam-mi-tron-chay-thom-ngon-hap-dan-cho-bua-chay-thanh-11744 — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_287": {
+    "region": "multiple",
+    "regionSource": "https://www.dienmayxanh.com/vao-bep/3-cach-lam-mi-tron-chay-thom-ngon-hap-dan-cho-bua-chay-thanh-11744 — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_249": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/mi-efu-xao-nam-tra/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_286": {
+    "region": "multiple",
+    "regionSource": "https://www.dienmayxanh.com/vao-bep/3-cach-lam-mi-xao-thap-cam-chay-ngon-mieng-hap-dan-cho-bua-08589 — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_288": {
+    "region": "multiple",
+    "regionSource": "https://www.dienmayxanh.com/vao-bep/cach-lam-mien-xao-rau-cu-chay-thom-ngon-hap-dan-khong-thua-09474 — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_245": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/mien-xao-dau-ngu/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_235": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/mit-non-kho-nam/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_237": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/nam-kho-to/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_221": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/nam-dui-ga-hap-cai-xanh/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_222": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/nam-dui-ga-hap-tia-to/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_240": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/nam-dui-ga-kho-gung/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_101": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/nam-hap-sa/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_75": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/nam-mo-khia-nuoc-dua/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_77": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/nam-xao-bi-ngoi/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_220": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/pho-chay/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_284": {
+    "region": "multiple",
+    "regionSource": "https://cachnaungon.com/3-cach-lam-mi-xao-chay-va-pho-xao-chay-don-gian-thanh-dam-01884/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_231": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/rau-cu-kho-chay/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_244": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/rau-cu-xao-hy-lac/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_268": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/cuon-rong-bien-dau-hu/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_270": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/salad-dau/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_226": {
+    "region": "multiple",
+    "regionSource": "https://cookbeo.com/recipes/cach-lam-su-su-luoc — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_272": {
+    "region": "multiple",
+    "regionSource": "https://www.dienmayxanh.com/vao-bep/cach-lam-sui-cao-chay-nhan-rau-cu-thom-ngon-de-lam-05219 — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_87": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/sup-bat-tran-chay/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_236": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/suon-chay-kho-dau-hu/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_250": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/tau-hu-ky-xao-nam/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_74": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/tau-hu-ky-rim-nam/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_248": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/tom-xao-hanh-nhan-chay/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_262": {
+    "region": "multiple",
+    "regionSource": "https://monngonmoingay.com/salad-ngu-sac-chay/ — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_206": {
+    "region": "multiple",
+    "regionSource": "https://www.dienmayxanh.com/vao-bep/cach-nau-xoi-bap-ngo-dau-xanh-goi-la-sen-thom-ngon-gian-di-vi-10470 — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_204": {
+    "region": "multiple",
+    "regionSource": "https://www.dienmayxanh.com/vao-bep/cach-nau-xoi-dau-3-mau-an-cung-muoi-dau-phong-thom-ngon-cuc-12341 — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_202": {
+    "region": "multiple",
+    "regionSource": "https://www.dienmayxanh.com/vao-bep/4-cach-nau-xoi-bang-noi-ap-suat-dien-da-dung-sieu-toc-don-08941 — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_69": {
+    "region": "multiple",
+    "regionSource": "https://www.dienmayxanh.com/vao-bep/2-cach-nau-xoi-dau-xanh-nguyen-hat-don-gian-thom-ngon-ai-cung-11530 — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_201": {
+    "region": "multiple",
+    "regionSource": "https://vnexpress.net/doi-song-cooking-xoi-gac-4419686.html — Nguồn mô tả cách nêm xôi gấc ở cả ba miền."
+  },
+  "dish_203": {
+    "region": "multiple",
+    "regionSource": "https://www.dienmayxanh.com/vao-bep/4-cach-nau-xoi-bang-noi-ap-suat-dien-da-dung-sieu-toc-don-08941 — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  },
+  "dish_205": {
+    "region": "multiple",
+    "regionSource": "https://www.dienmayxanh.com/vao-bep/cach-lam-xoi-dau-xanh-sau-rieng-deo-thom-cung-ram-trung-thu-03788 — Nguồn công thức. Xếp nhóm dùng chung theo biên tập vì chưa có căn cứ đủ rõ để gắn riêng một miền."
+  }
+}

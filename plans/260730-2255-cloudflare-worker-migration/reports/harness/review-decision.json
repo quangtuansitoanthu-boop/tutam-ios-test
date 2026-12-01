@@ -1,0 +1,21 @@
+{
+  "decision": "PASS",
+  "score": 9.6,
+  "criticalCount": 0,
+  "acceptanceCoverage": [
+    "Deterministic D1/R2 migration and seal verification",
+    "Worker auth, CSRF, RBAC, session, data and media contracts",
+    "Frontend compatibility and retired-provider removal",
+    "Stored-XSS defenses for rich content, talk metadata and tracks",
+    "PWA old-worker mixed-version cutover",
+    "Media upload integrity, tombstone retention and scheduled reconciliation"
+  ],
+  "regressionProof": [
+    "47 automated tests passed",
+    "Build, syntax, runtime dry-run and no-legacy checks passed",
+    "Browser local desktop/mobile critical flows passed",
+    "Independent focused re-review closed every local blocker"
+  ],
+  "blockingReasons": [],
+  "contractStatus": "OK"
+}

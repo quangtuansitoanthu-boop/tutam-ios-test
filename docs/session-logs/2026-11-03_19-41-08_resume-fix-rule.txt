@@ -1,0 +1,6 @@
+HIỆN TRẠNG: Đang bổ sung quy tắc tự tiếp tục sửa lỗi sau gián đoạn vào tutam-mobile/AGENTS.md theo yêu cầu user; sao đúng mục tương ứng đã thêm ở tutam-main, không sửa main.
+Đã đọc AGENTS mobile, nhật ký phiên gần nhất và log đối chiếu main ngày03/11. AGENTS.md là untracked có sẵn; giữ toàn bộ nội dung/quy tắc của mobile. Tác vụ docs-only,1luồng,+0API/+0SQL,khôngbuild/test/cap sync/commit/push.
+
+HOÀN TẤT — Đã thêm mục10: Tự tiếp tục sửa lỗi sau khi bị gián đoạn, nguyên nội dung đã chốt ởmain. So sánh chươngtrình hai subsection sauchuẩnhóaxuốngdòngPASS. Giữquyềnduyệt/dừng vàgiớihạnruntime;khônghứaAGENTS.md tựrestartCodexđãtắt,khôngtạoautomation.
+Kiểmtra:sectionexactcomparisonPASS;git diff --check -- AGENTS.md vàlogPASS. VìAGENTS.mduntrackedcósẵn,nênkiểmtratrựctiếpnộidung+whitespace,nodeassertthêmđểxácnhậnthật. Khôngbuild/test/cap sync cho docs-only;+0API/+0SQL. Khôngsửa main/mobileapp/backend,khôngcommit/push/deploy.
+Đọclogmainngày03/11cósẵn theo0c;khôngquétlạimain/chạmchat/automationđangtheodõi. Khôngcònviệcđangdởtrongyêucầubổsungquytắc.

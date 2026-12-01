@@ -1,0 +1,22 @@
+2026-11-07 16:10 Asia/Ho_Chi_Minh:
+User request: lam ro them ve de xuat nang cap cac tinh nang nay (4 selected practice features).
+Daily main journal reused; zero main modifications.
+Analysis of 4 requested features:
+1. Khoa Le Hang Ngay Lien Mach (Custom Daily Practice Routine):
+   - Combines separate practice tools into a single uninterrupted sequence (e.g. Le Phat -> Toa thien -> Niem Phat -> Hoi huong).
+   - Local routine configuration, auto step transitions, single consolidated session log.
+   - Budget: 0 D1 HTTP requests / 0 SQL calls; runs completely offline via local storage.
+2. Le Phat Ranh Tay Bang Cam Bien Tiem Can (Hands-Free Proximity Bowing):
+   - Uses web/native Proximity API (window.ondeviceproximity or AmbientLight/UserMedia fallback) with a countdown/settle threshold (trán cách 5-10cm 1.5s).
+   - Emits gentle bell chime, increments bow counter, no hands needed.
+   - Fallback: Large tap surface for manual touch if proximity sensor is not present/denied.
+3. Nhip Mo Tung Tu Dong (Mindful Metronome / Auto Rhythm for Rosary):
+   - Timer ticker in Rosary screen that pulses at set BPM (40, 60, 80 bpm).
+   - Plays woodblock audio and haptic feedback per cycle, steps bead forward automatically.
+   - Preserves manual touch mode; auto-stops at goal (108, 1080).
+4. Nhat Ky Quan Chieu & Tu Soi Tam Hang Ngay (Daily Mindful Reflection & Repentance Journal):
+   - Ghi lại các việc thiện - ác trong ba nghiệp Thân, Khẩu, Ý trong ngày.
+   - Phần phát nguyện sám hối (chuyển hóa tâm bất thiện, nuôi dưỡng tâm thiện).
+   - Lưu trữ thuần cục bộ (encrypted local principal storage), bảo mật tuyệt đối, 0 D1 rows.
+
+Formulating detailed UX mockups, functional flow, and technical specifications for user approval prior to any code implementation.

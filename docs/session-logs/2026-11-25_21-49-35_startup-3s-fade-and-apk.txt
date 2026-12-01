@@ -1,0 +1,15 @@
+2026-11-25 21:49:35 ICT. Yêu cầu: màn hình khởi động load tối thiểu 3s đếm ngầm rồi mờ dần vào trang chủ; máy yếu sau 3s chưa vào được trang chủ thì tiếp tục hiển thị màn hình load; build lại APK thay thế file trên Desktop.
+Phạm vi thay đổi:
+- android/app/src/main/java/vn/quangtu/tutam/MainActivity.java: giữ STARTUP_MIN_READING_MS = 3000 và cơ chế chỉ ẩn sau khi WebView báo finishStartupScreen(); tăng STARTUP_FADE_MS từ 180 lên 280 để chuyển mờ dần mượt hơn; tăng STARTUP_FAILSAFE_MS từ 15000 lên 30000 cho thiết bị cấu hình yếu tải lâu.
+- src/app.html: giữ lớp phủ #app-startup + cơ chế đếm ngầm 3000ms (kết hợp src/routes/+layout.svelte) và chuyển mờ 220ms; tăng timeout dự phòng từ 15000 lên 30000.
+Kiểm tra thực tế:
+- npm run test:unit -- tests/unit/startup-branding.test.ts: PASS (3/3).
+- npm run check: PASS (0 errors, 0 warnings).
+- npm run build: PASS.
+- npx playwright test tests/e2e/startup-branding.spec.ts --config tests/e2e/playwright.config.ts: PASS (10/10, gồm fast >= 3s, slow boot giữ quá 3.4s tới khi sẵn sàng, delayed title, web thường, Android native dedup).
+- npm run build:mobile: PASS (đồng bộ Android & iOS, 1042 tài nguyên SHA-256 mỗi nền tảng).
+- Gradle :app:assembleRelease (JAVA_HOME=C:\Program Files\Android\Android Studio\jbr): BUILD SUCCESSFUL in 1m 42s.
+- apksigner verify --print-certs android\app\build\outputs\apk\release\app-release.apk: PASS (CN=Quang Tu, OU=Mobile, O=Tu Tam, L=Ho Chi Minh, ST=Ho Chi Minh, C=VN).
+Đầu ra Desktop: Đã thay thế C:\Users\Admin\Desktop\TuTap-1.2.29-build33.apk (141277138 byte, SHA-256 7DA9767CFE8CFDC579DBCE9C832BAF90077C04DF816D4DC4514CDD8A4C354F09).
+Chưa cài lên thiết bị thật trong lượt này; không phát hành Store.
+2026-11-25 21:57:12 ICT. Theo yêu cầu người dùng, đã xóa toàn bộ 3 file .apk trên Desktop (TuTap-1.2.29-build33-khoi-dong-2s.apk, TuTap-1.2.29-build33-khoi-dong-3s.apk, TuTap-1.2.29-build33.apk); Remaining on Desktop: 0.

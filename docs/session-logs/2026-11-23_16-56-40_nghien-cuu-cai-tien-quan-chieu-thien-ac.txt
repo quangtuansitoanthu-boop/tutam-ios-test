@@ -1,0 +1,77 @@
+THỜI GIAN: 2026-11-23 16:56:40 (Giờ Việt Nam - Asia/Ho_Chi_Minh)
+CHỦ ĐỀ: Nghiên cứu cải tiến giao diện phần quán chiếu thiện ác cho đẹp, gọn, rõ ràng và tự động lưu biệt danh.
+
+PHẠM VI CÔNG VIỆC:
+- Giao diện và trải nghiệm Quán Chiếu Thiện Ác trong TuTam Mobile:
+  + src/lib/components/practice/personal/PersonalJournal.svelte
+  + src/lib/i18n/personal-practice-copy.ts
+  + tests/unit/practice/personal-journal-nickname.test.ts
+  + tests/unit/practice/personal-journal-word-limit.test.ts
+- Bảo vệ tuyệt đối dự án tutam-main (Chỉ đọc, không can thiệp).
+
+RÀ SOÁT TUTAM-MAIN (RULE 0c):
+- Đã kiểm tra docs/journals/tutam-main/2026-11-23.txt: Rà soát chỉ đọc hoàn tất trong ngày, HEAD f3351a0905ad1f2272911a020366483023a10103 không có commit mới. Tutam-main được bảo vệ tuyệt đối.
+
+CÁC CẢI TIẾN ĐÃ THỰC HIỆN:
+1. Giao diện & Trải nghiệm Người dùng (PersonalJournal.svelte):
+   - Hồ sơ soi tâm tinh gọn (Top Meta-Strip): Gộp Ngày thực hành, Ô nhập Biệt danh có tiền tố dịu dàng (@) và Nút bật/tắt Hướng dẫn thành một thanh ngang thanh thoát phía trên cùng, tiết kiệm chiều cao màn hình.
+   - Segmented Switcher trên Mobile:
+     + Bổ sung bộ chuyển tab [ 🌿 Sám hối lỗi lầm ] ⟷ [ 🌸 Việc thiện lành ] trên màn hình hẹp (< 768px), giảm chiều cao cuộn từ ~2200px xuống ~900px, giúp người dùng tập trung sâu vào từng phần quán chiếu.
+     + Kèm huy hiệu đếm từ nhỏ gọn trên từng nút tab để biết ngay tiến độ đã ghi mà không cần chuyển qua lại.
+     + Trên màn hình rộng (Tablet/Desktop >= 768px): Tự động hiển thị song song 2 cột cân xứng trang nghiêm.
+   - Nhận diện trực quan phân biệt:
+     + Cột Sám Hối: Điểm nhấn viền màu Nâu/Trầm (Tịnh hóa tam nghiệp), tiêu đề có biểu tượng lá bồ đề 🌿.
+     + Cột Việc Thiện: Điểm nhấn viền màu Vàng nghệ/Saffron (Tăng trưởng công đức), tiêu đề có biểu tượng hoa sen 🌸.
+   - Thanh công cụ hỗ trợ (Mindful Quick Inserts): Gắn trực tiếp lên đầu khung soạn thảo với các tag nhanh (+ Thân nghiệp, + Khẩu nghiệp, + Ý nghiệp / + Cúng dường, + Trợ duyên, + Tùy hỷ).
+   - Thanh đếm từ chánh niệm (Mindful Progress Counter): Đạt từ 50 từ trở lên chuyển sang màu xanh ngọc dịu dàng, khích lệ tâm ý thay cho icon cảnh báo vàng.
+   - Thẻ Lời Nguyện Phát Lồ & Tán Thán Thiện Nghiệp: Đóng khung trang trọng với font chữ đọc cổ điển (Bookerly/Merriweather), tăng tính tôn nghiêm và định tâm.
+   - Phân cấp nút hành động (Button Hierarchy):
+     + Nút Lưu Riêng Tư: Nút chính (Primary) nổi bật, thể hiện đúng bản chất tu tập soi tâm hàng ngày.
+     + Nút Chia Sẻ Cộng Đồng: Nút phụ (Secondary) viền mảnh trang nhã, kèm icon chia sẻ.
+
+2. Tự động lưu và khôi phục Biệt danh (1 lần lưu là nhớ mãi):
+   - Lắng nghe sự kiện `oninput` với debounce 400ms để tự động lưu ngay khi đang gõ.
+   - Lưu tức thì khi rời ô (`onblur`) hoặc thay đổi giá trị (`onchange`).
+   - Tự động lưu biệt danh trong `preserveDraft()` và `saveManually()` mà không bị chặn bởi điều kiện kiểm tra 50 từ của bài quán chiếu.
+   - Cơ chế lưu kép (Dual Persistence): Lưu vào `storage.saveNickname()` (theo principal ID) VÀ đồng thời lưu vào `localStorage` (`tt_community_nickname_v1` & `tt_last_community_nickname`).
+   - Khôi phục tự động (Auto-Restore): Khi mở trang, nếu storage scoped chưa có biệt danh thì tự động lấy từ `localStorage` để điền sẵn vào ô, người dùng không bao giờ phải nhập lại lần thứ hai.
+
+3. Bản dịch i18n (personal-practice-copy.ts):
+   - Bổ sung đầy đủ nhãn phụ đề và tab mobile cho cả Tiếng Việt và Tiếng Anh: `repentanceSubtitle`, `goodDeedsSubtitle`, `repentanceMobileTab`, `goodDeedsMobileTab`, `vowTitle`, `meritTitle`.
+
+4. Cải tiến giai đoạn 2 (Canh lề màn hình & Tái thiết kế bảng tin Cộng đồng):
+   - Đệm lề an toàn hai mép (Safe Gutters):
+     + Bổ sung `padding-inline: max(16px, calc(var(--space-page) * 0.75))` và `max-width: var(--practice-dialog-width, 960px)` căn giữa trong `PersonalPracticePanel.svelte`.
+     + Giải quyết dứt điểm hiện tượng tràn viền sát mép kính màn hình ở cả Sổ quán chiếu và Bảng tin cộng đồng.
+     + Chỉnh sửa lề và kiểu chữ của lời nguyện (`quote-text`) sang `text-align: left`, font reader mềm mại, không bị kéo dãn biên.
+   - Nâng cấp thanh điều hướng chính (`PersonalPracticePanel.svelte`):
+     + Hai tab chính `[ 📖 Sổ quán chiếu ]` và `[ 🪷 Chia sẻ đại chúng ]` có biểu tượng trực quan, đệm lề chuẩn mực.
+   - Tái thiết kế Bảng Tin Cộng Đồng (`MindfulCommunity.svelte`):
+     + Header tinh gọn: Tiêu đề hoa sen `🪷` + Phụ đề bảo mật dịu nhẹ + Nút mở nhanh quy chuẩn duyệt bài `ℹ️ Quy chuẩn` (chỉ mở ra khi cần, không choán diện tích lướt bài).
+     + Bộ lọc 2 tầng tinh giản:
+       * Tầng 1: Segmented Tabs danh mục `[ 🌿 Sám hối ]  [ 🌸 Việc thiện ]  [ 📿 Bài của tôi ]`.
+       * Tầng 2: Bộ lọc thời gian dạng Pill bo tròn `[ Tất cả ] · [ Hôm nay ]`, thay thế hoàn toàn ô Select thô cồng kềnh.
+     + Thẻ bài viết (Post Card) trang nghiêm:
+       * Avatar đồng tu tròn (`🌿` / `🌸`) với màu nền dịu nhẹ tương ứng.
+       * Biệt danh tác giả màu nâu ấm (`var(--brown)`) + nhãn phụ `Đồng tu`.
+       * Chip phân loại bài viết rõ ràng (`🌿 Sám hối` / `🌸 Việc thiện`) bên cạnh thời gian đăng.
+       * Nội dung bài viết hiển thị theo font reader chánh niệm, khoảng cách dòng thoáng đãng (1.75).
+       * Dải tương tác (Action Bar) tinh tế: Nút phản hồi (`🙏 Cầu nguyện` / `🌸 Tùy hỷ`) dạng pill mềm mại, chuyển màu vàng kim chánh niệm khi đã phản hồi; chip đếm số lượt phản hồi (`💬 5 lời nguyện`); nút gỡ bài (`🗑️ Gỡ bài`) kín đáo ở góc phải.
+
+KIỂM TRA & XÁC MINH (VERIFICATION MATRIX):
+- Unit Test mới (tests/unit/practice/personal-journal-nickname.test.ts):
+  + 3/3 tests passed.
+- Toàn bộ suite kiểm thử tu tập (tests/unit/practice/):
+  + 100/100 test files passed (867 tests passed).
+- Kiểm tra kiểu dữ liệu (npm run check):
+  + svelte-check found 0 errors and 0 warnings.
+- Build và đóng gói ứng dụng:
+  + npm run build (Web Cloudflare Adapter): PASSED.
+  + npm run build:mobile (Static SPA & Native sync): PASSED.
+  + Native sync (android/app/src/main/assets/public & ios/App/App/public): Đã đồng bộ đầy đủ toàn bộ mã nguồn và assets mới nhất (mốc thời gian 19:41:00).
+- Ngân sách D1 & HTTP:
+  + 0 HTTP requests mới.
+  + 0 D1 database calls, 0 SQL, 0 row đọc/ghi (100% Client Local Storage / TanStack Query cache).
+
+TRẠNG THÁI:
+- Hoàn tất 100% cả giai đoạn 1 và giai đoạn 2. Code đã được kiểm thử, build và đồng bộ vào cả Web, Android và iOS.

@@ -1,0 +1,12 @@
+2026-11-07 18:31 Asia/Ho_Chi_Minh:
+User request: Phan gioi thieu tac gia viet lai theo ngoi thu nhat (Toi la cu si Ngo Quang Tu...), bo sung loi tri an:
+- Vo: On Nhat Nga dong hanh ho tro.
+- Anh Nguyen Anh Tuan (Giam doc Cong ty SMok....(gi cua apple) ho tro ky thuat va ha tang tai app.
+- Em Do Chan Duc cung cap ban quyen Su Menh Do Vong va Su Menh Thay Phap.
+- Cong dong Phat tu giup test loi, gop y.
+- Loi chuc phuc hoi huong.
+
+Action:
+- Located target file: src/lib/content/guide-doctrinal-content.ts (lines 1023-1075) and src/lib/content/guide-content.en.ts (lines 1172-1220).
+- Drafted first-person biography and heartfelt tribute section.
+- Formulated clear confirmation question to user to verify the exact company name for Mr. Nguyen Anh Tuan before writing changes to code.

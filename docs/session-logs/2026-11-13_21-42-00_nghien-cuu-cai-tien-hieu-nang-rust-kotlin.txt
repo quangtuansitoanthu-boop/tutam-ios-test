@@ -1,0 +1,44 @@
+================================================================================
+NHẬT KÝ PHIÊN LÀM VIỆC (SESSION LOG)
+Thời gian (Giờ VN - Asia/Ho_Chi_Minh): 2026-11-13 21:42:00
+Chủ đề: Nghiên cứu đề xuất cải tiến hiệu năng & tương tác native như Rust / Kotlin
+================================================================================
+
+1. BỐI CẢNH & YÊU CẦU:
+- Người dùng yêu cầu: "nghiên cứu đề xuất cải tiến app để app hoạt động như 1 app code bằng rust hoặc kotlin nhé lên kế hoạch trước", kèm gợi ý: "có thể nghiên cứu thêm cách tương tác với giao diện".
+- Phương thức phối hợp: Kích hoạt Swarm chuyên sâu (Native Swarm Coordinator) với 3 luồng nghiên cứu song song:
+  + runtime-arch: Tối ưu Runtime & Cold/Warm Startup, WebView tuning, khảo sát tích hợp Rust/Wasm.
+  + ui-gestures: Tương tác chạm, phản hồi xúc giác (Haptics), cử chỉ vuốt cạnh (Edge-Swipe Back / Android 14+ Predictive Back), 120fps ProMotion, Spring physics.
+  + offline-data: Kiến trúc dữ liệu cục bộ siêu tốc (<5ms), chuyển đổi từ blocking localStorage sang IndexedDB/OPFS, SWR caching và offline FTS search.
+
+2. PHẠM VI & KẾT QUẢ NGHIÊN CỨU:
+- Không can thiệp, không sửa đổi hay gây ảnh hưởng đến dự án `tutam-main`.
+- Đã khảo sát chi tiết hiện trạng mã nguồn trong `tutam-mobile`:
+  + Android Native: `MainActivity.java`, `StartupActivity.java`, `StartupArtworkView.java`, `PracticeSounds.java`.
+  + iOS Native: `AppDelegate.swift`, `TuTapBridgeViewController.swift`.
+  + Giao diện & Tương tác: `src/routes/+layout.svelte`, `global.css`, `tokens.css`, `interaction-performance.css`, `haptics.ts`, `native-back-button.ts`.
+  + Tầng Dữ liệu: `storage.ts`, `storage-contract.ts`, `principal-storage.ts`, `practice-session-outbox.ts`, `vietnamese-search.ts`, TanStack Query.
+- Tìm ra các điểm nghẽn chính:
+  + Trễ khởi động nhân tạo ~750ms trong chuỗi Activity Android.
+  + Thiếu Haptic Feedback chuẩn xác trên iOS (chỉ có navigator.vibrate bị vô hiệu hóa trên WKWebView).
+  + Thiếu cử chỉ Edge-Swipe Back native và chưa bật Android 14+ Predictive Back.
+  + `localStorage` chặn Main Thread đồng bộ, thiếu persistent query cache.
+  + Tìm kiếm kinh văn chạy tuyến tính trên Main Thread gây giật khi danh sách lớn.
+  + Sinh âm thanh chuông mõ bằng vòng lặp Java tiêu tốn CPU.
+
+3. KẾ HOẠCH & ĐỀ XUẤT ĐÃ LẬP:
+- Đã khởi tạo bản kế hoạch chi tiết chuẩn TDD & Agile tại:
+  `docs/superpowers/plans/2026-11-13-native-performance-rust-kotlin.md`
+- Bản kế hoạch chia làm 4 giai đoạn rõ ràng:
+  + Phase 1: Tương tác giao diện chuẩn Native (Zero touch latency, spring micro-press, native micro-haptics bridge, edge-swipe back, 120fps virtual rendering).
+  + Phase 2: Tối ưu khởi động & Runtime (Xóa delay nhân tạo, pre-warm Chromium/WebKit, in-memory asset cache).
+  + Phase 3: Dữ liệu cục bộ siêu tốc (IndexedDB async, TanStack Query persister, SWR zero layout shift).
+  + Phase 4: Động cơ Rust Wasm (Crate `tutam-core` cho thiên văn lịch âm, tìm kiếm toàn văn offline <3ms, Rust SIMD DSP âm thanh chuông mõ).
+
+4. NGÂN SÁCH BACKEND & TÍNH TƯƠNG THÍCH:
+- Tăng 0 request HTTP, 0 câu SQL D1, 0 rows đọc/ghi.
+- Đảm bảo an toàn 100% trên cả 3 nền tảng: Web, Android, iOS.
+
+5. BƯỚC TIẾP THEO:
+- Báo cáo kết quả nghiên cứu và trình duyệt bản kế hoạch với người dùng trước khi triển khai bất kỳ mã nguồn nào.
+================================================================================

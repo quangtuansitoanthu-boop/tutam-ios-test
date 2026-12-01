@@ -1,0 +1,44 @@
+21/11/2026, 18:03–18:17 ICT — Thay video bài trong tuyển tập Facebook Quang Từ.
+
+Yêu cầu: dùng https://youtu.be/gLs_-tXghUI thay clip cũ của bài “VONG LINH MIÊU TẢ CẢNH KHỔ NƠI ĐỊA NGỤC”, trên Android/iOS và quangtu.vn; nén theo chuẩn sách.
+
+Phạm vi và quyền:
+- Đọc AGENTS.md, log phiên mới nhất, log video 06/11 và nhật ký main 21/11 có sẵn; không quét lại main. Giữ WIP của checkout.
+- Người dùng đã xác nhận rõ cho phép thay đúng tài nguyên dùng chung quangtu/videos/fb-video-1593854504-6.mp4 và làm mới cache CDN của video đó; đã giải thích main cùng nhận video mới.
+- Không sửa source tutam-main, không deploy Worker, không ghi D1/schema/migration; không thêm dependency. UI/UX mới: N/A.
+
+Thay đổi:
+- static/videos/fb-video-1593854504-6.mp4: clip 63 giây, 304.128 byte -> bản đầy đủ 38:31, 12.598.348 byte (~12,0 MB theo giao diện).
+- src/lib/data/quang-tu-facebook-videos.json: cập nhật bytes, remoteBytes, SHA-256 của duy nhất chapter 13481/index 503; tổng 20 video thành 89.076.733 byte. Giữ URL, filename, poster, ID, thứ tự, nội dung bài và cache keys.
+- Cấu hình nén lấy từ scripts/compress-videos.mjs: H.264/yuv420p, tối đa rộng 360px, 15fps, CRF36, veryfast, AAC mono 20kbps, faststart. Không chạy script hàng loạt có nguồn main. Nguồn thực 320x240 nên giữ 320x240.
+- Dùng yt-dlp 2026.10.26 và FFmpeg có sẵn. TLS dùng CA hệ thống + no-certifi; không tắt xác minh chứng chỉ. Nguồn 81.332.889 byte -> 12.598.348 byte, giảm 84,51%.
+- SHA-256 mới: 560ca739a6c2ac38f9f5b9780902cbb3232999b954cf63b88039d707ea027ae4.
+
+Production đã hoàn tất:
+- Wrangler xác minh đúng account trong config; PUT đúng 1 object thành công. Không xóa trước khi ghi đè.
+- GET kiểm chứng khớp hash và dung lượng. Canonical CDN ban đầu còn bản 304.128 byte; đã purge prefix là nguyên tên file qua Cloudflare UI, có toast thành công và ảnh bằng chứng. Không purge thư mục hoặc toàn website.
+- Sau purge: full GET canonical HTTP200 khớp SHA-256/dung lượng; Range206 với Origin capacitor://localhost, https://localhost và https://quangtu.vn đều có total 12.598.348 byte, CORS đúng và prefix khớp.
+- API public quangtu.vn của sách, lọc so_thu_tu=eq.503, trả đúng 1 chapter 13481 và source trỏ đúng URL R2 trên. Không cần deploy web.
+
+Kiểm tra:
+- Baseline 9/9 unit video pass. File hoàn tất giải mã toàn bộ bằng FFmpeg exit0, faststart moov trước mdat. Một lần probe khi encode chưa xong báo thiếu moov; đã kiểm lại file hoàn chỉnh thành công.
+- Chromium và WebKit đều nhận duration2311s và phát tiếp sau khi tua tới20/1155/2307s. Đây là QA media trong browser, không phải test thiết bị thật.
+- npm test exit0: check0 lỗi/0 cảnh báo, build Cloudflare pass, 11 nhóm test tổng4.330 lượt pass/3 skip. API có lặp giữa auth/API nên không gọi đây là4.330 ca phân biệt. Không sửa/skip test để qua gate. Không chạy full E2E vì chỉ thay media/metadata; không sửa Svelte nên autofixer N/A.
+- npm run build:mobile tại D:/CA NHAN/A.WEB_HP/tutam-mobile exit0, sync cả Android và iOS. Script và kiểm độc lập đều xác minh SHA-2561.028 tài nguyên mỗi nền tảng; hash video mới nằm trong JS, chapter13481/index503/source được giữ, video vẫn tải theo nhu cầu.
+  Android: android/app/src/main/assets/public, bootstrap14k56ev, chunk DrWGEDIR2.js.
+  iOS: ios/App/App/public, bootstrapo3cg3g, chunk CSQGb5BF2.js.
+- Android Studio: menu Open Projects xác nhận đang mở D:/CA NHAN/A.WEB_HP/tutam-mobile/android. Không có Xcode để xác minh. Windows cap sync bỏ qua CocoaPods/xcodebuild; không tuyên bố native compile.
+
+Ngân sách runtime (ước tính từ owner và unit; không đo rows production):
+Hành động | API tăng | D1 calls/SQL tăng | rows đọc/ghi tăng | media/cache
+Mở bài, phát video |0 |0/0 |0/0 | Giữ request Range và HTTP cache hiện có.
+Tải video |0 |0/0 |0/0 | Cache miss1 media GET, hit0; giữ cache key.
+Đọc offline, quay lại |0 |0/0 |0/0 | Giữ blob và dữ liệu người dùng.
+Payload video đích tăng304.128 ->12.598.348 byte do thay clip63s bằng full38:31. Maintenance:1 R2 PUT, các GET/Range/hash và1 purge;0 D1 write. Build refresh3 HTTP/690.667 byte, changedArticles0, talks64, writesToServer0; thêm1 GET public chapter để xác minh. SQL/rows đọc của các API read chưa đo, không gộp vào con số0 tăng thêm của runtime.
+
+Bàn giao và giới hạn:
+- Hoàn tất thay video chung, metadata source và sync2 nền tảng. Không tạo APK/AAB/IPA, không cài app mới, không commit/push. Mã được sync không đồng nghĩa binary đang cài đã cập nhật metadata.
+- Người đã tải offline clip63s cần xóa riêng video đó rồi tải lại; không xóa cache/storage khác. HTTP cache cục bộ có thể giữ bản cũ theo TTL. Chưa test Android/iOS trên thiết bị thật.
+- Đã dọn file nguồn81MB, metadata có URL ký, CA tạm và bản nén trùng. Giữ asset chính, backup clip cũ/before-manifest.json và bằng chứng trong .artifacts/replace-facebook-video-20261121: prepared.json, canonical-verified.json, browser-media-qa.json, native-verified.json, web-chapter-verified.json, core.log, mobile-sync.log, cache-purge.jpg.
+- Rollback nếu cần: chỉ phục hồi đúng2 file source và1 object R2 từ backup rồi purge đúng URL và sync; giữ nguyên WIP khác. Không replay PUT mù vì upload đã thành công.
+- Skill đã dùng: wrangler (CLI/R2) và computer-use (purge cache/đường dẫn IDE). Tài liệu chính thức đã đối chiếu: developers.cloudflare.com/r2/objects/upload-objects/ và API cache purge. Không còn bước chặn trong phạm vi được giao.

@@ -1,0 +1,15 @@
+Yeu cau: tich hop giao viec Antigravity CLI cho tutam-main va tutam-mobile.
+Trang thai: dang kiem tra CLI, quy tac va nhat ky; chua sua runtime app.
+Pham vi: developer tooling/docs; UI/native N/A; +0 application API/+0 SQL D1.
+Git: hai repo co nhieu thay doi san co; giu nguyen. Chua commit/deploy/sync.
+
+Moc: Da doc day du 40 nhat ky main ban dau va quy tac mobile/log lien quan qua cac luong doc; tranh owner Tu tap/package/test/security dang co WIP.
+Nguoi dung da dong y cai Antigravity CLI chinh thuc. Da tai installer Google, doc source, cai agy1.4.10 tai %LOCALAPPDATA%/agy/bin/agy.exe; installer doi User PATH. Khong cai npm dependency, khong sua auth/settings hay lay token.
+Da them scripts/ai/antigravity.mjs, scripts/ai/antigravity.test.mjs, docs/antigravity-cli.md va muc14 AGENTS.md cho ca hai repo. Giu nguyen noi dung/thay doi san co.
+Runner: stdin NDJSON, review/plan, edit can worktree rieng sach cung Git repository; gui AGENTS theo repo. Ket qua local ignored .artifacts/antigravity; khong skip permission/auto commit/auto integrate/auto retry.
+Kiem tra: 4/4 Node tests PASS moi repo; doctor PASS moi repo; smoke task thuc voi tai khoan hien co PASS moi repo, response ANTIGRAVITY_CLI_OK. Da sua doctor doc help tu ca stdout/stderr; bo disable-slash-commands vi CLI can mode plan hoat dong.
+Dang cho: mobile npm test (muc6 AGENTS yeu cau), output .artifacts/antigravity-core-check.log. Khong chay build/core main vi tooling khong tac dong app runtime.
+Gioi han: review khong phai OS sandbox; edit voi model chua chay de tranh sua app ngoai yeu cau. Native QA N/A; +0 app API/+0 SQL D1. Chua commit/push/deploy/cap sync.
+Ket thuc: Tich hop CLI hoan tat trong pham vi developer tooling. Mobile npm test/core EXIT0 (bao gom check/build va cac suite core); Node runner4/4 PASS ca hai repo; doctor va smoke task that PASS ca hai repo. Co warning CSS trong app va test skip theo suite hien co; khong doi assertions/settings de lam pass. Review doc lap runner khong phat hien blocker.
+Nguoi dung hoi tai khoan CLI: CLI tu dung phien luu tren may, khong them API key/tai khoan moi; /usage va /credits hoat dong nhung khong tra email. Chua xac nhan email, khong ghi du lieu ca nhan/token vao log. TUI dung o onboarding va da thoat, khong chon thay doi settings.
+Da don task smoke va installer tam; giu artifacts local ignored va log ban giao. Khong commit/push/deploy/sync. Hoan tac: chi go muc14 da them va cac file antigravity moi, giu nguyen WIP khac; CLI he thong chi go neu nguoi dung yeu cau. Buoc tiep: giao task doc lap qua runner; edit can worktree rieng dung baseline.

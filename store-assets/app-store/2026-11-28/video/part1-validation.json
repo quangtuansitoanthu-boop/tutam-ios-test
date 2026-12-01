@@ -1,0 +1,26 @@
+{
+  "outputs": [
+    {
+      "file": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\store-assets\\app-store\\2026-11-28\\video\\tutam-app-preview-vi-part1.mp4",
+      "seconds": 29.9,
+      "bytes": 2139470,
+      "width": 886,
+      "height": 1920,
+      "fps": "30/1",
+      "video": "h264",
+      "audio": "aac",
+      "decode": "PASS"
+    },
+    {
+      "file": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\store-assets\\app-store\\2026-11-28\\video\\tutam-app-preview-en-part1.mp4",
+      "seconds": 29.9,
+      "bytes": 2140275,
+      "width": 886,
+      "height": 1920,
+      "fps": "30/1",
+      "video": "h264",
+      "audio": "aac",
+      "decode": "PASS"
+    }
+  ]
+}

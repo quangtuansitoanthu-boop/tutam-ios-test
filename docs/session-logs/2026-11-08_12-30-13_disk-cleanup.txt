@@ -1,0 +1,94 @@
+Scope: inspect tutam-mobile and tutam-main disk usage; delete only proven generated disposable outputs within authorized scope.
+Main protected by mobile AGENTS.md 0.9: exact paths and impact require approval before deletion. No main writes.
+Baseline: both repositories have extensive existing uncommitted/untracked changes; retain all source, tests, assets, history, secrets and local databases.
+Measured MiB mobile: .cache 40710.2; .artifacts 29198.8; output 9981.6; android 2504.1. Main: .cache 2722.2; .artifacts 2365.9; output 281.2.
+Inspecting largest children and active processes before cleanup. No API/D1/production operations. No code changes; build/test/sync N/A.
+User explicitly approved deleting main .svelte-kit, dist-sveltekit, .cache/.svelte-kit, .cache/release-dist, test-results.
+Validated those 5 absolute main paths: no tracked files, no reparse points. Total 866115258 bytes (~826 MiB).
+Automatic execution review rejected both the initial mobile cleanup and the narrower explicitly approved main deletion: blocked by policy. Commands did not execute; NO FILES DELETED in either project. Do not bypass by changing tools.
+Mobile candidates (not deleted): .cache/update-qa-avd-20261027 (~7050 MiB), .cache/practice-native-qa/avds (part of 6325 MiB parent), .artifacts/widget-avd (~7197 MiB), .artifacts/cover-reading-native/avd (part of 6110 MiB parent); deletion discards QA emulator state.
+Mobile additional candidates: .cache/android-release-25/gradle-home (~4473 MiB parent), .cache/android-upload/gradle-home (~4298 MiB parent); can require dependency downloads next build. Old copied web outputs ~333 MiB each: .cache/admin-web-output-before-final-20261027, bowing-dist-20261027103521, bowing-dist-sveltekit-20261027103930, content-card-dist-before-core-20261027, content-update-dist-before-build-20261026-2110, content-update-dist-before-final-gate-20261026-2124, content-update-dist-before-sync-gate-20261026-2130, d1-dist-before-core-20261026-2155, guide-dist-20261027105335, guide-recheck-dist-20261027105724, ritual-fallback-dist-before-core-20261027.
+Retain .wrangler (local DB), all source/untracked work, node_modules (working deps), Git history, logs, backups, ios-handoff/signing, APK/AAB and latest native web public assets. No code changes, no tests/build/sync needed or run; no commit/deploy/backend operation.
+Next step: user manually deletes approved generated outputs using Explorer, or resolves execution-policy blocker before agent can perform deletion. No main journal written because deletion was blocked and main scope authorized only the 5 outputs.
+Follow-up: user explicitly requested deleting old QA emulators, with manual instructions if blocked.
+Revalidated 4 mobile directories: contained within mobile, no links, no tracked files; no emulator/qemu/studio/adb processes found. Sizes GiB: update-qa-avd-20261027 6.89; practice-native-qa/avds 5.82; widget-avd 7.03; cover-reading-native/avd 5.96; total ~25.70 GiB.
+Exact scoped Remove-Item retry again rejected before execution: blocked by policy. No files deleted. Provide Explorer manual deletion instructions; retain all parent directories and evidence outside the named emulator subdirectories. No build/test/sync needed.
+Follow-up user asks retry QA deletion and clean unnecessary C drive files. Exact QA paths revalidated; Remove-Item again blocked before execution. No emulator removed.
+C scan: Temp 35466863032 bytes (4 errors, 1 link skipped); npm-cache 3820442858 bytes; pip cache 879199969 bytes; .gradle/caches 24185962197 bytes; CrashDumps 75930480 bytes. Windows Temp inaccessible.
+SUCCESS npm cache clean --force --cache C:/Users/Admin/AppData/Local/npm-cache exit0; retained npm _npx. SUCCESS py -m pip cache purge exit0,1628 HTTP files removed; pip cache info confirms0. Removed npm+pip bytes=
+4390641728
+; GiB=
+4,09
+Temp largest: tutam-mobile-build-review-20261105 12.51GiB; audit3.68GiB; stage3.54GiB; clean2.53GiB. Have source/config so preserved pending comparison, not proven trash. Gradle cache retained; user Downloads/documents/auth/private app data untouched.
+Scoped CrashDumps .dmp deletion also blocked by policy before execution; no bypass attempted. Manual Explorer/Windows Storage cleanup instructions needed for blocked deletion. No main modifications, code changes/build/test/sync/deploy.
+User follow-up: inventory all Android emulators, retain one shared AVD, delete excess QA AVDs, never auto-create extra emulators.
+Read-only conventional *.avd and avd/*.ini directory inventory across C,D: 366890 directories inspected; 62 cumulative inaccessible-directory errors; 247 links skipped; Windows, Recycle Bin, System Volume Information, WinSxS, node_modules, .git, Pods excluded. Cannot guarantee inaccessible/excluded/linked locations or archives contain no additional AVD copies. No non-Android VM deletion.
+Found6 AVD directories: default Pixel_7 and5QA copies. Keep C:/Users/Admin/.android/avd/Pixel_7.avd, recognized by local emulator -list-avds; android37.2 x86_64 playstore16k system image/kernel/ramdisk exist. Not boot-tested. No emulator/qemu processes.
+QA deletion targets: 
+C:\Users\Admin\AppData\Local\Temp\tutam-mobile-build-review-20261105\.artifacts\cover-reading-native\avd | D:\CA NHAN\A.WEB_HP\tutam-mobile\.artifacts\cover-reading-native\avd | D:\CA NHAN\A.WEB_HP\tutam-mobile\.artifacts\widget-avd | D:\CA NHAN\A.WEB_HP\tutam-mobile\.cache\practice-native-qa\avds | D:\CA NHAN\A.WEB_HP\tutam-mobile\.cache\update-qa-avd-20261027
+QA total bytes33985101056 (~31.65GiB); all5 resolved exact paths/no reparse links. Scoped5-directory deletion again rejected before execution: blocked by policy. Final existence verified: all6 still present.
+Updated mobile AGENTS.md section4.9: shared Pixel_7 only; no automatic create/clone/copy/download AVDs; no wipe/reset shared device; ask if missing/incompatible; exclude AVD images from project build/audit copies. No main modifications. Documentation-only change; test/build/sync N/A.
+Remaining: manual Explorer deletion of exactly5QA targets, preserving default Pixel_7 and all source/evidence outside the avd subdirectories. No deletion completed this turn.
+User ran manual deletion; requested verification.
+VERIFIED all5 exact QA directories now absent (Test-Path false for each). Default C:/Users/Admin/.android/avd contains only Pixel_7.avd and Pixel_7.ini; config.ini exists; emulator.exe -list-avds exit0 outputs only Pixel_7.
+Previously inventoried6AVDs now reduced to retainedPixel_7; no repeat full-disk scan this turn. Pixel_7 not boot-tested. Mobile AGENTS4.9 retains single sharedAVD/no automatic newAVDs rule. Task completed for all5 inventoried QA copies; no code/build/test/sync/deploy operations.
+User explicitly authorized emulator policy in both main and mobile. Updated mainAGENTS4.8 and mobileAGENTS4.9; both sharePixel7, no extraAVD, no clone/copy/wipe, ask for exceptions, coordinate sequential use. Verified text in both. Documentation-only; no build/test/sync. Main handoff log: D:\CA NHAN\A.WEB_HP\tutam-main\docs\journals\2026-11-08-1258-shared-avd-policy-session.txt
+APK cleanup requested. Main scan found no APK. Keep native outputs version1.2.26/code29 and node_modules. Read actual APK manifest via installed aapt36; select only versionCode<29 outside native/node_modules. Root tu-tap-android.apk is tracked; deletion explicitly requested by user.
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\tu-tap-android-1291.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\tu-tap-android-cap-nhat-giao-dien.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\tu-tap-android-chu-lang-nghiem-moi.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\tu-tap-android-dang-nhap-google-facebook.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\tu-tap-android-ngay-le-thu-gon.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\tu-tap-android-nghi-thuc-cap-nhat.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\tu-tap-android-sua-dang-nhap-308.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\tu-tap-android-sua-dang-nhap.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\tu-tap-android-ten-nghi-thuc-in-hoa.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\tu-tap-android.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\TuTap-1.2.19-bowing-counter-2026-10-27.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\TuTap-1.2.19-guide-refresh-2026-10-27.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\TuTap-1.2.19-update-fix-2026-10-27.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\.artifacts\android-studio-card-qa.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\.artifacts\le-phat-glass-qa.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\.artifacts\mobile-audit-content-offline-qa.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\.artifacts\mobile-audit-content-qa.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\.artifacts\mobile-audit-ghost-qa.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\.artifacts\rosary-approved-nativeglassqa.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\.artifacts\widget-receiver-fixed-qa.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\.artifacts\ios-android-qa\gradle-build\_app\outputs\apk\debug\app-debug.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\.artifacts\releases\1.2.20-23\TuTap-1.2.20-23-release.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\.artifacts\releases\1.2.22-25\TuTap-1.2.22-25-release.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\.artifacts\releases\1.2.23-26\TuTap-1.2.23-26.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\.artifacts\releases\1.2.24-27\TuTap-1.2.24-27.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\.artifacts\releases\1.2.24-27-rejected-sdk23\TuTap-1.2.24-27.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\.cache\emulator-before-update.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\.cache\practice-native-qa\practice-qa.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\.cache\practice-native-qa\le-phat-2026-10-28_09-32-26\practice-qa.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\.cache\security-data-mobile-qa\android\app\build\outputs\apk\debug\app-debug.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\.cache\security-data-mobile-qa\android\app\build\outputs\apk\release\app-release.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\output\android\tu-tap-library-fix-20261022.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\output\android\tu-tap-performance-20261022.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\output\android\tu-tap-ui-20261022.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\output\android-auth-qa-20261023\baseline-installed.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\output\apk\tu-tap-1.2.16-thong-bao-nen.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\output\apk\tu-tap-1.2.17-chep-kinh-dong-bo.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\output\apk\tu-tap-1.2.18-app-audit.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\output\apk\tu-tap-hoi-huong-20261023.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\output\apk\tu-tap-nghi-thuc-20261022.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\output\apk\tu-tap-phat-nen-20261023.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\output\app-audit-20261024\tu-tap-1.2.18-before-offline-fix.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\output\app-audit-20261024\tu-tap-copyingsyncqa-audit-debug.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\output\app-audit-20261024\tu-tap-copyingsyncqa-release-final-debug.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\output\audio-background-20261023\tu-tap-audioqa-final-debug.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\output\branding-v2\Tu-tap-1.2.13-sen-vang.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\output\copying-main-sync-20261024\baseline-release.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\output\copying-main-sync-20261024\tu-tap-copyingsyncqa-debug.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\output\copying-main-sync-20261024\tu-tap-copyingsyncqa-final-debug.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\output\reminder-background-20261024\baseline-release.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\output\reminder-background-20261024\baseline-securityqa.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\output\scripture-copying\tu-tap-copyingqa-debug.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\output\security-data-20261022\tu-tap-reminders-durable-1.2.13.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\output\security-data-20261022\tu-tap-security-data-1.2.13.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\output\security-data-20261022\tu-tap-security-data-notifications-1.2.13.apk
+OLD_APK|D:\CA NHAN\A.WEB_HP\tutam-mobile\tmp\background-audio\qa.apk
+OldAPK deletion rejected before execution: blocked by policy. No APK deleted. Verified remaining56/56; current release untouched. Preserve AAB, signing, source, offline bundles, local DB and other ambiguous caches. Provide manual PowerShell using recorded exact APK manifest with scope/version validation. No build/test/sync/deploy needed: binary artifact cleanup only.
+User requested no automatic APK creation. Updated both main/mobile AGENTS build sections: explicit APK/Android installer request required; no QA/debug/install/instrumentation/script indirect APK generation without approval; reuse suitable existing APK, no task duplicates. Clarified generic build is not native packaging authorization. Verified rule in both files; documentation only, no build/test/sync.

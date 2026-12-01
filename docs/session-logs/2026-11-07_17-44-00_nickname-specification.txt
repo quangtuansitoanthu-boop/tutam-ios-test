@@ -1,0 +1,11 @@
+2026-11-07 17:44 Asia/Ho_Chi_Minh:
+User request: khi vao muc So Quan Chieu & Sam Hoi Thien Ac Hang Ngay thi se yeu cau dat biet danh co the sua duoc, khi gui loi sam hoi len cong dong se hien biet danh moi nguoi se khong biet email va ten that.
+Specification:
+1. Nickname Onboarding & Editability:
+   - On first entrance to "So Quan Chieu & Sam Hoi", user is prompted to set an anonymous Nickname / Alias (biet danh/phap danh).
+   - The alias is stored in local principal storage (e.g., key 'practice_repentance_alias').
+   - Editable anytime via a clean edit button (pencil icon) at the top of the screen.
+2. Privacy & PII Boundary:
+   - When submitting a public confession or sending a prayer, the payload only transmits the chosen Nickname.
+   - Email, legal real name, or OAuth profile identifiers are strictly stripped / never transmitted.
+3. UI Flow & Mockup updated for user review and approval.

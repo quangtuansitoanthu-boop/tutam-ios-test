@@ -1,0 +1,110 @@
+Thời gian: 2026-11-24 21:16 (Asia/Ho_Chi_Minh)
+Phạm vi:
+1. Kiểm tra toàn diện luồng gửi bài và kiểm duyệt Quán chiếu thiện ác (backend + client) và xử lý thông báo lỗi rõ ràng khi máy chủ production chưa deploy hàng đợi `mindful` (`400 - invalid_queue`).
+2. Chuẩn hóa font chữ toàn bộ hộp thoại (`<dialog>`) đồng bộ kích cỡ theo token giao diện app (`--font-app`, `--font-size-dialog-title`, `--font-size-body`, `--font-size-label`, `--font-size-meta`).
+3. Đồng bộ font chữ và kích cỡ placeholder trong tất cả các ô tìm kiếm (Kinh sách, Pháp thoại, Tu tập và quy tắc toàn cục).
+4. Làm mượt giao diện bảng nút Công cụ khi mở ra trên mobile (`ReaderToolbar.svelte`, `PdfCanvasReader.svelte`): bỏ các khung chữ nhật góc cạnh bao quanh từng nhóm nút, dùng đường kẻ phân tách nhẹ và bo tròn mềm mại cho các nút thao tác.
+5. Đồng bộ tiêu đề tab Tu tập (`PracticeCatalog.svelte`): bổ sung icon `AppArtwork name="practice"` bên phải, căn trái eyebrow/title/subtitle và dùng đúng cỡ chữ `--font-size-section-title` tương đồng với Pháp thoại và Kinh sách.
+
+Quyết định đã chốt:
+- Không chỉnh sửa `tutam-main` (chỉ đọc đối chiếu theo nguyên tắc bảo vệ `tutam-main`).
+- Không tự ý chạy `wrangler deploy --remote` hay `migrate:production` khi chưa có lệnh triển khai production rõ ràng của người dùng (`CLOUDFLARE_PRODUCTION_APPROVED=yes`).
+- Xác nhận mã nguồn backend `tutam-mobile` đã đầy đủ cho việc tiếp nhận bài quán chiếu của mọi thành viên (status `hidden`, `review_state='pending'`, tự đăng sau 48h nếu hợp lệ hoặc admin duyệt ngay) và hàng đợi kiểm duyệt `kind=mindful`.
+
+File đã sửa:
+- src/lib/i18n/admin-community-moderation.ts
+- src/lib/components/admin/community/AdminModerationQueue.svelte
+- src/lib/styles/global.css
+- src/lib/styles/admin-community.css
+- src/lib/styles/admin-member-management.css
+- src/lib/components/layout/AppDialogHost.svelte
+- src/lib/components/library/TopTenDialog.svelte
+- src/lib/components/reader/ReaderMediaModal.svelte
+- src/lib/styles/library.css
+- src/routes/phap-thoai/+page.svelte
+- src/lib/components/reader/ReaderToolbar.svelte
+- src/lib/components/reader/PdfCanvasReader.svelte
+- src/lib/components/practice/catalog/PracticeCatalog.svelte
+
+Kết quả kiểm tra thực tế:
+- `npm run check`: PASS (0 errors, 0 warnings).
+- `npx vitest run --config tests/unit/vitest.config.ts tests/unit/styles/app-typography.test.ts tests/unit/ui-font-scale.test.ts tests/unit/admin-community-moderation.test.ts`: PASS (3 files, 52/52 tests).
+- `npx vitest run --config tests/api/vitest.config.js tests/api/mindful-review.test.js`: PASS (23/23 tests).
+- `npx vitest run --config tests/server/vitest.config.js tests/server/admin-mindful-moderation-routes.test.js`: PASS (7/7 tests).
+- `npm run build:mobile`: PASS (đóng gói SPA tĩnh và đồng bộ 1030 tài nguyên sang iOS).
+- `npx cap sync android`: PASS (đồng bộ tài nguyên web sang `android/app/src/main/assets/public`).
+
+Blocker / Lưu ý triển khai production:
+- Để hết lỗi `400 - invalid_queue` trên máy chủ thật (`quangtu.vn`) và duyệt được bài Quán chiếu thiện ác của các thành viên gửi về, cần người dùng xác nhận chạy deploy production backend (chạy migration `0047-mindful-review.sql` và `wrangler deploy` Worker mới).
+
+Bước tiếp theo:
+- Nếu người dùng muốn deploy ngay backend Quán chiếu lên Cloudflare production (`quangtu.vn`), xác nhận để chạy `npm run backup:production`, `npm run migrate:production` và deploy Worker.
+- Nếu muốn cài thử bản giao diện mới lên máy Android, báo để build APK mới.
+
+--- Cập nhật lúc 2026-11-24 21:20 (Asia/Ho_Chi_Minh) ---
+- Đã thử chạy `$env:CLOUDFLARE_PRODUCTION_APPROVED='yes'; npm run deploy:production` theo yêu cầu người dùng -> BỊ CHẶN do phiên đăng nhập Cloudflare (`wrangler`) đã hết hạn (`Not logged in. Your auth token has expired and could not be refreshed, and the environment is non-interactive.`). Cần người dùng chạy `npx wrangler login` trên terminal tương tác (hoặc cung cấp `CLOUDFLARE_API_TOKEN`) rồi chạy lại lệnh deploy.
+- Đã đóng gói thành công Android release APK (`.\gradlew.bat assembleRelease` -> BUILD SUCCESSFUL in 1m 4s) và xuất ra Desktop: `C:\Users\Admin\Desktop\TuTap-1.2.29-build33.apk` (139,277,132 bytes, 21:19:51 24/11/2026).
+
+--- Cập nhật lúc 2026-11-24 21:41 (Asia/Ho_Chi_Minh) ---
+- Sau khi người dùng đăng nhập `wrangler` (`quangtu.ansitoanthu@gmail.com`), đã chạy deploy production với `NODE_OPTIONS=--use-system-ca` (tránh lỗi proxy/system CA trên Windows):
+  1. `verify:production-ownership`: PASS (`quangtu-jobs` verified).
+  2. `migrate:production`: PASS — đã sao lưu D1 production (`database.sql`, 134,029,433 bytes, SHA-256 `e72c9893...178c`) và áp dụng thành công migration `0047-mindful-review.sql` lên `quangtu-db`.
+  3. `npm run build` + `npx wrangler deploy --config wrangler.sveltekit.jsonc --env production`: PASS — Deployed `quangtu-web` lên `https://quangtu.vn` và `https://quangtu-web.quangtu-ansitoanthu.workers.dev` (Version ID: `7d21a752-b65e-4eac-bc79-e4472d9bc213`, `PRACTICE_COMMUNITY_ENABLED=true`).
+  4. Xác minh trực tiếp API production:
+     - `GET https://quangtu.vn/api/practice/mindful-posts?kind=repentance`: HTTP 200.
+     - `GET https://quangtu.vn/api/practice/mindful-posts?kind=good_deed`: HTTP 200.
+     - `POST https://quangtu.vn/api/admin/community/moderation/mindful/approve-all/prepare`: HTTP 401 `authentication_required` (route kiểm duyệt mới đã hoạt động và được bảo vệ).
+
+--- Cập nhật lúc 2026-11-24 22:01 (Asia/Ho_Chi_Minh) ---
+- Điều tra lỗi lặp tiêu đề trong sách "Báo Ứng Hiện Đời":
+  - Phát hiện nguyên nhân gốc tại `src/lib/browser/reader-heading.ts`: `startsWithReaderHeading()` so khớp tuyệt đối giữa tiêu đề banner (`03. THIẾU NIÊN BẤT LƯƠNG`) và dòng tiêu đề đầu nội dung (`THIẾU NIÊN BẤT LƯƠNG` không có số thứ tự `03. `), dẫn đến `hasSourceChapterHeading = false` và hiển thị lặp 2 lần tiêu đề trên tất cả 26/26 chương của Tập 1 (`tt_1781081525279_1_t5eqk`) và 7/34 chương của Kinh Trường Bộ (`tt_kinh_truong_bo`).
+  - Áp dụng TDD: thêm test mới tại `tests/unit/reader/reader-heading.test.ts` (xác nhận FAIL trước), sau đó cập nhật `src/lib/browser/reader-heading.ts` nhận diện khớp tiêu đề khi banner có tiền tố số thứ tự `^\d+\.\s+` còn nội dung nguồn không lặp số thứ tự (vẫn bảo toàn hành vi cũ cho các trường hợp khác).
+- Kiểm tra & đồng bộ:
+  - `npx vitest run --config tests/unit/vitest.config.ts tests/unit/reader/reader-heading.test.ts`: PASS (7/7 tests).
+  - `npm run check`: PASS (0 errors, 0 warnings).
+  - `npm run build:mobile` + `npx cap sync android`: PASS (đã đồng bộ xong cả iOS và Android).
+
+--- Cập nhật lúc 2026-11-24 22:35 (Asia/Ho_Chi_Minh) ---
+- Điều tra & sửa nút FAB Tu tập không nhớ vị trí di chuyển:
+  - Nguyên nhân gốc: `PracticeFloatingControls.svelte` bind inline `style={fabPosition ? 'left:...;top:...;transform:none;' : ''}` nhưng thiếu `right:auto;bottom:auto;`. Mỗi khi lưu vị trí hoặc mở lại màn hình, Svelte ghi đè inline style làm xóa `right:auto;bottom:auto;`, khiến `.ttr-fabs` bị kéo giãn theo CSS mặc định (`right:14px;bottom:20px`) và `initialFrame` kẹp lại tọa độ sai đè lên `localStorage`.
+  - Đã sửa `PracticeFloatingControls.svelte` (thêm `right:auto;bottom:auto;`, bọc callback `onFabPositionSave` tránh reset controller khi re-render), sửa `practice-fab-controller.ts` (xóa `right`/`bottom` trước khi đo `getBoundingClientRect()` và chỉ lưu lại ở `initialFrame` khi tọa độ thực sự đổi), thêm unit test TDD tại `tests/unit/practice/practice-fab-controller.test.ts` (4/4 PASS).
+- Hoàn thiện các phần sửa dở từ báo cáo `docs/ke-hoach-ra-soat-sua-loi-toan-app-2026-11-24.md`:
+  - Sửa `ContentExperienceNotice.svelte`: đổi `{#if notice}` thành `{#if notice && remainingSeconds > 0}` để thông báo tự ẩn đúng sau 10 giây; giữ thẻ `<em>` và dấu `:` cho tiêu đề; đổi cỡ chữ đồng hồ `11px` sang `var(--font-size-meta)`.
+  - Xác nhận `native-app-links.test.ts` đã PASS 62/62 và `MindfulCommunity.svelte` đã có `role="group" aria-label={t.period}` cho bộ lọc thời gian.
+  - Cập nhật 2 test component cũ cho khớp giao diện mới (`notification-bell.browser.spec.ts` chuyển sang xem lịch sử sau khi đánh dấu đã đọc hết; `mindful-notification-target.browser.spec.ts` bấm `.period-pill`).
+- Kiểm tra & đồng bộ:
+  - `practice-fab-controller.test.ts`: 4/4 PASS.
+  - `native-app-links.test.ts`: 62/62 PASS.
+  - `audio-download-session.browser.spec.ts`: 22/22 PASS.
+  - `pdf-book-format.browser.spec.ts`: 12/12 PASS.
+  - `mindful-notification-target.browser.spec.ts`: 15/15 PASS.
+  - `notification-bell.browser.spec.ts`: 9/9 PASS.
+  - `npm run check`: PASS (0 errors, 0 warnings).
+  - `npm run build:mobile` + `npx cap sync android`: PASS (đã đồng bộ sang cả iOS và Android).
+
+--- Cập nhật lúc 2026-11-24 23:57 (Asia/Ho_Chi_Minh) ---
+- Phối hợp rà soát & sửa dứt điểm toàn bộ các lỗi kiểm thử còn tồn đọng trong dự án:
+  1. `src/lib/components/reader/ReaderToolbar.svelte`: thay toàn bộ mã màu hex hardcode trong `backgroundOptions` (`#fff`, `#f4ecd8`, `#e8e8e8`, `#15120d`...) sang biến token chuẩn (`--reading-paper-*` từ `tokens.css`).
+  2. `tests/component/reader/reader-phase5.test.ts`: đồng bộ 6 assertion cũ theo contract mới của `ReaderToolbar.svelte` (`36px`, `gap:18px`, Lucide `<X />`, `var(--radius-control)`, `var(--on-gold)`).
+  3. `tests/component/practice/le-phat-routine.browser.spec.ts`: đồng bộ assertion bộ đếm Lễ Phật với mặc định `goal = 21` (`1 / 21 lạy`).
+- Xác minh toàn dự án (`npm test` = `test:core`): PASS 100% toàn bộ 13 bước (`check`, `build`, `test:migration`, `test:parity`, `test:unit`, `test:copying-editor`, `test:auth`, `test:api` 234/234, `test:server` 164/164, `test:pwa` 26/26, `test:jobs` 14/14, `test:deployment` 152/152, `test:worker` 55/55).
+- Đồng bộ mobile: `npm run build:mobile` + `npx cap sync android` PASS (1030 tài nguyên iOS & Android đã đồng bộ).
+
+--- Cập nhật lúc 2026-11-25 08:11 (Asia/Ho_Chi_Minh) ---
+- Sửa lỗi con trỏ nhập ô "Biệt danh đồng tu" bị đẩy sang cuối dòng (bên phải) trên màn hình điện thoại:
+  - Nguyên nhân gốc: trong `@media (max-width: 767px)` tại `src/lib/components/practice/personal/PersonalJournal.svelte`, `.meta-input--text` bị gộp chung `text-align: end;` với `.meta-input--date`.
+  - Đã tách `.meta-input--text { text-align: start; }` và giữ `.meta-input--date { text-align: end; }`.
+- Xác minh & đồng bộ:
+  - `npm run check`: PASS (0 errors, 0 warnings).
+  - `npm run build:mobile` + `npx cap sync android`: PASS (đã đồng bộ sang cả iOS & Android).
+
+--- Cập nhật lúc 2026-11-25 08:20 (Asia/Ho_Chi_Minh) ---
+- Đồng bộ thanh đầu trang (SiteHeader) của tab Tu tập gốc với các tab còn lại:
+  - `src/lib/components/layout/SiteHeader.svelte`: thêm `showPracticeTopbar = $derived(isPractice && showPracticeBack)` để khi ở trang gốc `/tu-tap` hiển thị đúng thanh `.qts-nav` chuẩn (Logo + "Tu Tập Phật Pháp" bên trái, nút đổi giao diện + chuông thông báo bên phải) giống Trang chủ, Kinh sách, Pháp thoại, Cá nhân; khi đi vào trang con/bài thực hành mới hiện `.tt-topbar` kèm nút Quay lại.
+  - `src/routes/tu-tap/+page.svelte`: cập nhật `.tt-page` dùng `var(--practice-topbar-height, 0px)` để không bị khoảng trống thừa bên dưới `.qts-nav` sticky.
+- Phân tách bảng màu riêng biệt cho toàn bộ các thẻ trên tab Tu tập:
+  - `src/lib/components/practice/catalog/PracticeCatalog.svelte`: bỏ class trùng `tt-mode-card--copying` khỏi thẻ "Quán chiếu việc thiện ác trong ngày" (chỉ giữ `tt-mode-card--reflection`).
+  - `src/lib/styles/practice-theme.css` & `src/lib/styles/ui-refresh.css`: cấp màu riêng biệt cho `--reflection` (xanh ngọc lam dịu `#7ec8c8` → `#bce8e8` ở Light, `#112b33` → `#183d48` ở Dark), `--precepts` (xám xanh đá `#b8c7d9` → `#dce5f0`), và `--eight-precepts` (hồng sen phấn `#d8a7cb` → `#efd6e9`), không còn thẻ nào trùng màu với nhau hay với Chép kinh (`--copying`).
+- Xác minh & đồng bộ:
+  - `npm run check`: PASS (0 errors, 0 warnings).
+  - `npm run build:mobile` + `npx cap sync android`: PASS (đã đồng bộ sang cả iOS & Android).

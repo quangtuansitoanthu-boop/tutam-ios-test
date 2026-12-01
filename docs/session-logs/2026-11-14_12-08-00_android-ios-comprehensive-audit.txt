@@ -1,0 +1,46 @@
+# Nhật ký phiên: Tổng rà soát toàn diện ứng dụng Android và iOS (TuTam Mobile)
+Thời gian: 2026-11-14 12:08:00 (Asia/Ho_Chi_Minh)
+Người thực hiện: Antigravity Assistant
+
+## 1. Mục tiêu & Phạm vi
+- Thực hiện tổng rà soát (comprehensive audit) toàn bộ hệ thống ứng dụng di động trên cả hai nền tảng Android và iOS trong kho mã `tutam-mobile`.
+- Đánh giá tính toàn vẹn của mã nguồn TypeScript / Svelte 5 Runes, hệ thống kiểm thử tự động, cấu hình Capacitor 7, các plugin native (Android Java, iOS Swift), cơ chế đồng bộ tài nguyên ngoại tuyến, giao diện người dùng và bảo mật.
+
+## 2. Kết quả kiểm tra thực tế (Evidence)
+1. **Kiểm tra cú pháp & TypeScript (`npm run check`)**:
+   - Kết quả: `svelte-check found 0 errors and 0 warnings`.
+   - 100% cú pháp Svelte 5 Runes (`$state`, `$derived`, `$effect`, `$props`), không có lỗi kiểu TypeScript hay trộn cú pháp cũ Svelte 4.
+
+2. **Kiểm tra Suite kiểm thử cốt lõi**:
+   - `npm run test:auth`: PASS (20 test files, 248 tests pass).
+   - `npm run test:pwa`: PASS (4 test files, 23 tests pass).
+   - `npm run test:parity`: PASS (3 test files, 22 tests pass).
+   - `npm run test:copying-editor` (component tests): PASS (24 test files, 314 tests pass).
+   - `vitest run tests/unit/native-*`: PASS (29 test files, 477 tests pass).
+
+3. **Kiểm tra Đóng gói & Đồng bộ Mobile (`npm run build:mobile`)**:
+   - Kết quả: PASS (0 errors).
+   - Tự động tách thư mục video lớn (~73MB) theo cơ chế On-Demand streaming.
+   - Tối ưu định dạng âm thanh (.m4a/.aac) và ảnh mobile.
+   - Áp dụng chính sách lọc bản quyền kho sách (`ios-content-policy`): loại bỏ 7 ấn phẩm thương mại khỏi bộ cài mobile để tuân thủ quy định Google Play và Apple App Store.
+   - Xác minh SHA-256 asset manifest: Khớp 961 tài nguyên trên cả Android và iOS.
+   - Xác minh bootstrap index.html: Android (`hdqn21`), iOS (`wd9e8j`).
+   - `npx cap sync` thành công cho cả hai nền tảng.
+
+4. **Rà soát cấu hình Android**:
+   - `compileSdk: 36`, `targetSdk: 36`, `minSdk: 24` (tương thích tối đa chuẩn Android 16 mới nhất, đón đầu hạn định Google Play).
+   - Quản lý quyền hạn chặt chẽ: `POST_NOTIFICATIONS`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK`, `SCHEDULE_EXACT_ALARM`. Đã có cơ chế fallback mềm sang `setAndAllowWhileIdle` nếu người dùng từ chối quyền Exact Alarm.
+   - Gỡ bỏ cờ quảng cáo `AD_ID` bằng `tools:node="remove"`.
+   - Quản lý WindowInsets & bàn phím ảo (IME) tại `MainActivity.java` tự động co giãn theo `adjustResize` và `WindowInsetsCompat.Type.ime()`.
+   - Xử lý nút Back cứng đa tầng (`native-back-button.ts`): popover -> modal/dialog -> player sheet -> full screen mode -> route -> đúp chạm thoát app.
+
+5. **Rà soát cấu hình iOS**:
+   - Target iOS: 15.0+; có fallback thẻ `<dialog>` native cho WebKit dưới iOS 15.4 qua `modal-dialog.ts`.
+   - Khai báo đầy đủ `PrivacyInfo.xcprivacy` theo yêu cầu của Apple App Store.
+   - Entitlements: Khai báo Apple Sign-In (`com.apple.developer.applesignin`) và App Group (`group.vn.quangtu.tutam.calendar`) cho Widget.
+   - Background Audio: `UIBackgroundModes` = `audio` kết hợp `DharmaAudioPlugin.swift` và `MPNowPlayingInfoCenter` cho phép điều khiển âm thanh trên màn hình khóa / Dynamic Island.
+
+## 3. Các điểm lưu ý trước khi phát hành (Release Preflight)
+1. **Google Sign-In trên iOS**: Khi đóng gói phát hành trên macOS/Xcode, cần thiết lập biến môi trường `VITE_GOOGLE_IOS_CLIENT_ID` (script build đã có cơ chế cảnh báo nhắc nhở).
+2. **Signing Keystore Android**: Bản build release yêu cầu cấu hình `KEYSTORE_PASSWORD`, `KEY_PASSWORD` hoặc file `android/keystore.properties`.
+3. **Trạng thái Git**: Dự án đang có 952 file được cập nhật/bổ sung trong chu kỳ cải tiến tính năng; toàn bộ mã nguồn đều đã được kiểm tra và đồng bộ hoàn tất vào cả hai nền tảng native (`android/app/src/main/assets/public/` và `ios/App/App/public/`).

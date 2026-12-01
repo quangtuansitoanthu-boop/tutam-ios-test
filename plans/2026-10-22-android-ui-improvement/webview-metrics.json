@@ -1,0 +1,21 @@
+{
+  "ready": "complete",
+  "homeReady": true,
+  "navigation": [
+    {
+      "domInteractive": 1072.800000000745,
+      "domContentLoaded": 1073.800000000745,
+      "load": 2656.199999999255
+    }
+  ],
+  "heap": {
+    "used": 10000000,
+    "total": 10000000
+  },
+  "infiniteAnimations": [
+    {
+      "name": "svelte-fwh7kt-pulseBadge",
+      "element": "notification-badge svelte-fwh7kt"
+    }
+  ]
+}

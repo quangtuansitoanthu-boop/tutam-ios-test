@@ -1,0 +1,1 @@
+Android Pixel_7 app cài sẵn versionName 1.2.28, bundle 1794532954930 khác bundle v4 đã sync 1794537731244. Kiểm trực tiếp Menu món thấy 150. Mô phỏng mốc Chủ nhật không bắt được tải, timeout. Lệnh chuẩn bị chạy bundle v4 với app QA bị chính sách thực thi chặn. Không tạo APK. Dọn file QA tạm.

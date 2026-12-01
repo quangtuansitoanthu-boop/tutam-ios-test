@@ -1,0 +1,28 @@
+Thoi gian (Asia/Ho_Chi_Minh): 2026-11-25 16:45:00
+Pham vi:
+1. Phan nhom thong bao (NotificationBell) cho Quan tri (4 tab 1 hang) & Ca nhan (3 tab 1 hang), huy hieu do kieu iOS, chu den dam, bo vach doc trai, an thanh cuon nhung van vuot muot.
+2. Dong bo huy hieu so do cho phan Ngay Le ca nhan (HomeDailyReminders).
+3. Bo chan trang cu (SiteFooter) khoi cac trang huong dan (/huong-dan).
+4. Bo sung toc do "Nhap mon · 20 nhip/phut" (3000ms) cho tu dong go mo lan trang hat va dong bo the thong ke (.tt-rosary__meta) theo 3D Pha Le bo tron.
+
+File da them/sua:
+- src/lib/domain/notifications/notification-filters.ts (moi, pure classification & empty states)
+- src/lib/components/notifications/NotificationBell.svelte
+- src/lib/components/home/HomeDailyReminders.svelte
+- src/lib/components/layout/MasterShell.svelte
+- src/lib/domain/practice/rosary-rhythm.ts
+- src/lib/i18n/rosary-auto-copy.ts
+- src/lib/content/guide-content.en.ts
+- src/lib/components/practice/rosary/RosaryScreen.svelte
+- src/lib/styles/ui-refresh.css
+- tests/unit/notifications/notification-filters.test.ts (moi)
+- tests/unit/practice/rosary-rhythm.test.ts
+- tests/component/shell/master-shell.test.ts
+- tests/e2e/library.spec.ts
+
+Ket qua kiem tra thuc te:
+- npm run test:unit -- tests/unit/practice/rosary-rhythm.test.ts tests/unit/notifications/notification-filters.test.ts tests/component/shell/master-shell.test.ts: PASS (3 files, 22 tests)
+- npx vitest run --config tests/component/practice/vitest.config.ts tests/component/practice/rosary-auto-target.browser.spec.ts tests/component/notifications/notification-bell.browser.spec.ts: PASS (2 files, 17 tests)
+- npm run check: PASS (0 errors, 0 warnings)
+- npm run build:mobile (android + ios): PASS (SHA-256 verified 1042 assets tren ca android va ios)
+- Note truoc do: mindful-notification-bell.spec.ts:66 gap pre-existing mismatch ten nut theme ('Giao dien Sang/Toi' vs 'Chuyen sang che do toi' trong SiteHeader.svelte:198).

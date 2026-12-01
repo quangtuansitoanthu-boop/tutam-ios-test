@@ -1,0 +1,47 @@
+[
+  {
+    "kind": "thien",
+    "theme": "meditation",
+    "overflow": false
+  },
+  {
+    "kind": "chuoi",
+    "theme": "rosary",
+    "overflow": false
+  },
+  {
+    "kind": "le-phat",
+    "theme": "bowing",
+    "overflow": false
+  },
+  {
+    "kind": "thanh-tinh",
+    "theme": "clarity",
+    "overflow": false
+  },
+  {
+    "kind": "kinh",
+    "theme": "KINH PHẬT",
+    "overflow": false
+  },
+  {
+    "kind": "tri-chu",
+    "theme": "TRÌ CHÚ",
+    "overflow": false
+  },
+  {
+    "kind": "nghi-thuc",
+    "theme": "NGHI THỨC KHÁC",
+    "overflow": false
+  },
+  {
+    "kind": "rec",
+    "theme": "recommendations",
+    "overflow": false
+  },
+  {
+    "kind": "tracker",
+    "theme": "tracker",
+    "overflow": false
+  }
+]

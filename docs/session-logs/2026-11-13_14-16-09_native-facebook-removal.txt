@@ -1,0 +1,8 @@
+Gỡ SDK và callback Facebook trên Android/iOS, sửa tràn chữ Nhắc ngày lễ 320px. Rà lại nhật ký tutam-main ngày 13/11, không có thay đổi phù hợp.
+Phạm vi chỉ tutam-mobile. Giữ OAuth Facebook web và endpoint cũ để bản app đã cài tương thích. 0 request HTTP/D1, 0 SQL/rows tăng. Sửa CSS wrap trong component hiện có.
+Đã gỡ SDK qua npm uninstall, xóa native bridge và SDK/callback ở Android/iOS. Giữ app deep link và Google callback iOS khớp cấu hình Windows. Android Studio recentProjects xác nhận lastOpenedProject đúng thư mục chính.
+npm run build:mobile đạt Android/iOS; npm run build:android chạy lại sau guard nút Cá nhân. Hash 955 tài nguyên mỗi nền tảng. Windows bỏ qua pod install/xcodebuild.
+WebKit từ iOS public ở EN/tối/320px/chữ 120%: ô 106px, nội dung 106px, nút Facebook không hiển thị. Auth 92/92, deployment 132/132. Core và E2E chính đang chạy.
+Wrangler E2E local, cả CLI và Dev API, không khởi động do Node từ chối import mobile-image-variants.json thiếu type json. Kiểm tra trực tiếp bundle iOS bằng WebKit đã đạt ca tái hiện 320px; giữ nguyên phần import ngoài phạm vi.
+Core: check sạch, build web đạt, migration/parity đạt, unit 2894 pass (1 skip), component 312 pass. Không đóng gói hoặc phát hành.
+Kết quả cuối: npm run test:core exit 0, gồm auth 245, API 205 và deployment 132. Rà cấu hình generated và JS của hai nền tảng: không còn plugin/bridge Facebook. E2E Wrangler bị chặn như trên. Chưa cài Pods/biên dịch native trên Mac hay thử trên iPhone. Không APK/IPA/TestFlight.

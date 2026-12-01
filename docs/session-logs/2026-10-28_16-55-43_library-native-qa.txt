@@ -1,0 +1,4 @@
+Native QA Kinh sách: đã đọc AGENTS/skill/device loop/config, chỉ đọc môi trường. SDK/adb/emulator/JBR có sẵn. Người dùng emulator5554 giữ nguyên. Có AVD cached riêng .cache/practice-native-qa/avds/TutamPracticeQa (2GB) từ phiên trước; sẽ dùng readonly5556/offline và suffix.qa riêng sau khi root GO mobile sync. Chưa build/install/boot/source edit/backend access. Đang chờ root.
+GO bootonly: owncachedreadonly5556 headless; chưa build/install tới mobile sync. Chuẩn bị tắt mạng trước launch.
+Root yêu cầu tắt5556 để giải phóng RAM cho web/mobile gate; đã gửi emu kill chỉ5556, chưa build/install/launch app. NativeUI chưa xác minh.
+Bàn giao chuẩn bị: chưa có GO build/mobile sync; không chạy build/install/cap sync. Bootown5556 thành công offline, sau đó kill theo root do RAM; inventory cuối chỉ người dùng5554. Native UI chưa kiểm. PIDbuild31484/8 không phảiagent. Chờ followup nếu cần QA sau gates; không sourceedit/main/backend/commit.

@@ -1,0 +1,6 @@
+2026-11-07 19:03 Asia/Ho_Chi_Minh:
+User request: thay app bang ung dung trong loi tri an, hoac cac phan khac goi la ung dung.
+Action:
+- Standardized all occurrences of "app" to "ứng dụng" across the author biography, tributes, and plan details.
+- Updated interactive artifact and docs/plans/2026-11-07-ke-hoach-nang-cap-tu-tap.md.
+- Code files remain 100% clean, awaiting user approval to proceed.

@@ -13,7 +13,7 @@ vi.mock('@capacitor/status-bar', () => ({
   StatusBar: { setStyle: mocks.iosStyle, setBackgroundColor: mocks.iosBackground },
   Style: { Dark: 'DARK', Light: 'LIGHT' },
 }));
-import { watchNativeSystemAppearance, nativeSystemBarsSurface, overrideNativeSystemBars, syncNativeSystemBars } from '../../src/lib/browser/native-system-bars';
+import { watchNativeSystemAppearance, nativeSystemBarsSurface, overrideNativeSystemBars, syncNativeSystemBars, acquireNativeDialogDim } from '../../src/lib/browser/native-system-bars';
 
 afterEach(() => { vi.clearAllMocks(); vi.unstubAllGlobals(); mocks.native = false; mocks.platform = 'web'; });
 
@@ -229,4 +229,45 @@ it.each(['web', 'ios'])('keeps %s appearance on the existing media-query path', 
   watchNativeSystemAppearance(vi.fn())();
   expect(mocks.addListener).not.toHaveBeenCalled();
   expect(mocks.getAppearance).not.toHaveBeenCalled();
+});
+
+it('dims Android system bars to match dialog ::backdrop (45% black) and restores active theme on close', async () => {
+  mocks.native = true; mocks.platform = 'android';
+  await syncNativeSystemBars(false, '#FAF1E4');
+  const release = acquireNativeDialogDim();
+  // #FAF1E4 (250, 241, 228) * 0.55 => (138, 133, 125) => #8a857d; luminance > 0.179 -> dark: false
+  await vi.waitFor(() => expect(mocks.setStyle).toHaveBeenLastCalledWith({ dark: false, backgroundColor: '#8a857d' }));
+
+  // White paper (#ffffff * 0.55 = 140 => #8c8c8c)
+  await syncNativeSystemBars(false, '#ffffff');
+  await vi.waitFor(() => expect(mocks.setStyle).toHaveBeenLastCalledWith({ dark: false, backgroundColor: '#8c8c8c' }));
+
+  release();
+  await vi.waitFor(() => expect(mocks.setStyle).toHaveBeenLastCalledWith({ dark: false, backgroundColor: '#ffffff' }));
+});
+
+it('keeps Android bottom navigation bar matching bottom sheet background while dimming top status bar', async () => {
+  mocks.native = true; mocks.platform = 'android';
+  await syncNativeSystemBars(false, '#FAF1E4');
+  const release = acquireNativeDialogDim({ bottomBackgroundColor: '#faf6ee' });
+  await vi.waitFor(() => expect(mocks.setStyle).toHaveBeenLastCalledWith({
+    dark: false,
+    backgroundColor: '#8a857d',
+    navigationBackgroundColor: '#faf6ee',
+    navigationDark: false,
+  }));
+
+  release();
+  await vi.waitFor(() => expect(mocks.setStyle).toHaveBeenLastCalledWith({ dark: false, backgroundColor: '#FAF1E4' }));
+});
+
+it.each(['web', 'ios'])('does not dim system bars on %s when opening a dialog', async platform => {
+  mocks.native = platform !== 'web'; mocks.platform = platform;
+  if (mocks.native) await syncNativeSystemBars(false, '#FAF1E4');
+  const callsBefore = mocks.setStyle.mock.calls.length;
+  const release = acquireNativeDialogDim({ bottomBackgroundColor: '#faf6ee' });
+  await Promise.resolve();
+  release();
+  await Promise.resolve();
+  expect(mocks.setStyle).toHaveBeenCalledTimes(callsBefore);
 });

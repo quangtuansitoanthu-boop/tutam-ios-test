@@ -1,0 +1,6 @@
+2026-11-07 19:02 Asia/Ho_Chi_Minh:
+User request: Cong ty TNHH SMOB - SMOB Joint Stock Company.
+Action:
+- Updated author tribute draft with exact company name: "Công ty TNHH SMOB - SMOB Joint Stock Company".
+- Updated interactive artifact and docs/plans/2026-11-07-ke-hoach-nang-cap-tu-tap.md.
+- Code files remain untouched, awaiting user confirmation to proceed.

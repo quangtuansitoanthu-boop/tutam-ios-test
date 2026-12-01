@@ -1,0 +1,62 @@
+================================================================================
+NHẬT KÝ PHIÊN LÀM VIỆC: KHẮC PHỤC TRIỆT ĐỂ LỖI VIỀN VÀNG NÚT BẤM IOS, KIỂM THỬ ĐA NỀN TẢNG VÀ ĐÓNG GÓI BẢN PHÁT HÀNH 33 (1.2.29)
+================================================================================
+Thời gian: 23/11/2026 08:48:00 (Giờ Việt Nam - Asia/Ho_Chi_Minh)
+Môi trường: tutam-mobile (Capacitor 7, Android API 36, iOS SDK 27, Svelte 5 Runes)
+Chủ đề: Sửa lỗi bo viền vàng các nút bấm trên iOS/Android cảm ứng, kiểm thử toàn diện trên thiết bị thật và Playwright, đóng gói bản phát hành signed AAB versionCode 33 cho Google Play và chuẩn bị TestFlight/App Store.
+
+1. NGUYÊN NHÂN GỐC RỄ & BẢN SỬA LỖI VIỀN VÀNG NÚT BẤM (IOS/TOUCH FOCUS RING)
+--------------------------------------------------------------------------------
+- Hiện tượng: Khi người dùng chạm ngón tay vào bất kỳ nút bấm hoặc tab nào trên iOS (iPhone/iPad) và Android, xung quanh nút xuất hiện một khung viền vàng 3px dính chặt cho đến khi bấm ra ngoài.
+- Nguyên nhân gốc:
+  + Trong `src/lib/styles/master-shell.css` dòng 184:
+    `:where(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid color-mix(in srgb, var(--gold) 72%, white); outline-offset: 3px; }`
+  + WebKit trên iOS coi mọi tương tác chạm (touch tap) vào button/link là `:focus-visible`.
+  + File `src/lib/styles/global.css` trước đây chỉ loại bỏ `button:focus:not(:focus-visible)`, tức là vẫn giữ lại `:focus-visible`, khiến viền vàng 3px luôn luôn kích hoạt khi chạm.
+- Khắc phục triệt để:
+  + Trong `src/lib/styles/master-shell.css`: Bọc quy tắc `:focus-visible` trong `@media (hover: hover) and (pointer: fine)`, chỉ hiển thị viền focus hỗ trợ bàn phím Tab cho máy tính desktop.
+  + Trong `src/lib/styles/global.css`: Khai báo triệt để cho cả `:root[data-native-app='true']` và `@media (hover: none) and (pointer: coarse)`:
+    `outline: none !important; -webkit-tap-highlight-color: transparent !important;`
+  + Áp dụng `touch-action: manipulation; -webkit-touch-callout: none;` cho mọi thẻ tương tác, triệt tiêu 300ms tap delay trên iOS.
+
+2. KẾT QUẢ KIỂM THỬ THỰC TẾ TRƯỚC KHI BÀN GIAO
+--------------------------------------------------------------------------------
+- `npm run check`: 0 errors, 0 warnings.
+- `npm run build:mobile`: Biên dịch static SPA và đồng bộ Capacitor sang Android & iOS hoàn tất (1,029 tài nguyên, khớp SHA-256).
+- Playwright Multi-Device QA Audit (`scripts/test-mobile-comprehensive-qa.mjs`):
+  + Tổng số ca kiểm thử: 51 / 51 PASSED (100%).
+  + Đã test trên: iPhone 15 Pro (393px), iPhone SE (375px), Pixel 7 (412px).
+  + Kết quả: 0px tràn ngang (no overflow), thanh cuộn ẩn hoàn toàn (`scrollbar-width: none`), 5 tab BottomNav hiển thị hoàn hảo.
+- Máy ảo Android Pixel 7 Emulator (`emulator-5554`):
+  + Đã chạy `scripts/test-android-comprehensive.mjs` qua Chrome DevTools Protocol port 9223.
+  + Kết quả: 10/10 STEPS PASSED 100% (Trang chủ, Kinh sách & Reader, Back button native, Pháp thoại, Chuỗi hạt, Chép kinh, Cá nhân Dark Mode, Khởi động lạnh bền vững theme, Widget, Logcat 0 crash 0 ANR).
+
+3. ĐÓNG GÓI BẢN PHÁT HÀNH GOOGLE PLAY (ANDROID)
+--------------------------------------------------------------------------------
+- Lệnh chạy: `gradlew bundleRelease` (dùng Android Studio JBR OpenJDK 25.0.3).
+- Kết quả: BUILD SUCCESSFUL in 57s.
+- Tệp gói phát hành: `android/app/build/outputs/bundle/release/app-release.aab`.
+- Kích thước: 140,065,225 bytes (~133.5 MB).
+- Ký số: Đã ký tự động bằng keystore chính thức `tutam-release-key.jks`, Alias: `tutam`, Certificate SHA256: `21:0D:08:CF:01:E3:00:EE:FD:22:D3:C2:54:AF:95:AB:61:4C:50:6D:E6:A7:BD:46:D0:95:DD:5A:43:8A:B5:A8`.
+- Định danh phiên bản: `versionCode 33`, `versionName "1.2.29"`.
+
+4. PHÁT HÀNH APPLE APP STORE / TESTFLIGHT (IOS)
+--------------------------------------------------------------------------------
+- Mã nguồn và tài nguyên tĩnh native của iOS trong `ios/App/App/public/` đã được đồng bộ 100% tài nguyên mới nhất.
+- Workflow GitHub Actions `.github/workflows/ios-testflight.yml` sẵn sàng kích hoạt để archive, ký số và tự động tải lên TestFlight / App Store Connect.
+
+5. BỘ ẢNH GIAO DIỆN CỬA HÀNG ĐÃ SẴN SÀNG
+--------------------------------------------------------------------------------
+- Google Play Store:
+  + Ảnh điện thoại (8 ảnh): `store-assets/app-store/2026-11-19/google/vi/phone/`.
+  + Ảnh máy tính bảng 7" & 10": `store-assets/app-store/2026-11-19/google/vi/tablet7/` và `tablet10/`.
+  + Icon 512x512: `store-assets/google-play/app-icon-512x512.png`.
+  + Đồ họa tính năng (Feature Graphic 1024x500): `store-assets/google-play/feature-graphic-1024x500.png`.
+- Apple App Store:
+  + Ảnh iPhone 6.7" (1206x2622 - 8 ảnh): `store-assets/app-store/2026-11-19/apple/vi/iphone/`.
+  + Ảnh iPad 13" (2048x2732 - 8 ảnh): `store-assets/app-store/2026-11-19/apple/vi/ipad/`.
+
+6. BẢO VỆ DỰ ÁN CHÍNH
+--------------------------------------------------------------------------------
+- Dự án `tutam-main` được bảo vệ an toàn tuyệt đối 100%, không bị sửa đổi hay tác động.
+================================================================================

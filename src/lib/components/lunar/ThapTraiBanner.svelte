@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { CalendarDays, ChevronDown, TriangleAlert } from '@lucide/svelte';
+  import { Bell, CalendarDays, ChevronDown, TriangleAlert } from '@lucide/svelte';
   import PracticeEntryArtwork from '../guide/PracticeEntryArtwork.svelte';
   import { getPracticeEntryCopy } from '$lib/i18n/practice-entry-cards';
   import { createInterfaceTranslator } from '$lib/i18n/interface';
@@ -144,7 +144,7 @@
       </div>
       <div class="banner-actions">
         {#if !collapsed && canRequestNotification}
-          <button class="notification-icon-btn" type="button" aria-label={isEn ? 'Enable practice reminders' : localizeUi("Bật thông báo nhắc nhở tu tập")} title={isEn ? 'Enable practice and abstinence reminders' : localizeUi("Bật thông báo nhắc nhở tu tập & Thọ Khang Bảo Giám")} onclick={requestNotifications}>🔔</button>
+          <button class="notification-icon-btn" type="button" aria-label={isEn ? 'Enable practice reminders' : localizeUi("Bật thông báo nhắc nhở tu tập")} title={isEn ? 'Enable practice and abstinence reminders' : localizeUi("Bật thông báo nhắc nhở tu tập & Thọ Khang Bảo Giám")} onclick={requestNotifications}><Bell size={17} strokeWidth={2.1} aria-hidden="true" /></button>
         {/if}
         <div class="banner-chevron-btn" aria-hidden="true">
           <span class="chevron"><ChevronDown size={20} /></span>
@@ -340,12 +340,12 @@
     align-items: center;
     padding: 2px 8px;
     border-radius: 9999px;
-    background: rgba(220, 38, 38, 0.12);
-    color: var(--red, #dc2626);
+    background: color-mix(in srgb, var(--danger-text) 12%, transparent);
+    color: var(--danger-text);
     font-size: var(--font-size-meta);
     font-weight: 700;
     letter-spacing: 0.2px;
-    border: 1px solid rgba(220, 38, 38, 0.28);
+    border: 1px solid color-mix(in srgb, var(--danger-text) 32%, transparent);
     max-width: 100%;
     width: fit-content;
     white-space: normal;

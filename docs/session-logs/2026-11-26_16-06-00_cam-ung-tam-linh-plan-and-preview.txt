@@ -1,0 +1,22 @@
+2026-11-26 16:53 +07 (Asia/Ho_Chi_Minh) — Nâng cấp bố cục kết quả Mộc Luân & mở rộng chiều sâu phân tích cho cả 189 tướng.
+
+1. Thay đổi theo góp ý hình ảnh của người dùng:
+- Cải tiến bố cục #mlStageResult:
+  + Phần đầu phiếu dùng nền kem ấm tách lớp rõ với phiếu Kinh văn nổi bên trong và 3 chip điểm từng lần gieo (Lần 1, Lần 2, Lần 3).
+  + Bỏ các emoji nhỏ rối mắt trong tiêu đề, dùng thanh nhấn dọc màu vàng sa-frăng và khoảng cách chữ thoáng (leading-[1.75]).
+  + Tách mạch lạc 3 phần phân tích: (I) Lược giảng Kinh văn (HT. Thích Mộng Tham), (II) Phân tích chuyên sâu & Điều nên giữ / Điều cần thận trọng, (III) Pháp hành trì, Sám hối & Hoàn mãn.
+- Mở rộng chiều sâu phân tích trong resolveMocLuanEntry(): bổ sung luận giải chi tiết theo 7 cụm chuyên đề thực tế trong Kinh Chiêm Sát (1–12 căn cơ & tín tâm, 13–49 pháp tu & thầy bạn, 50–102 sở cầu & sinh kế, 103–135 chỗ ở – đi xa – mộng triệu, 136–160 bệnh tật – thọ mạng, 161–171 túc nhân đời quá khứ, 172–189 hướng chuyển sinh đời tương lai).
+- Không sửa code ứng dụng tutam-mobile hoặc tutam-main.
+
+
+2026-11-26 17:10 +07 (Asia/Ho_Chi_Minh) — Làm dài & đầy đủ phần Lược giảng HT. Thích Mộng Tham cho 189 tướng Mộc Luân và cập nhật kế hoạch.
+
+1. Thay đổi đã thực hiện:
+- Cập nhật kế hoạch [docs/plans/2026-11-26-ke-hoach-cam-ung-tam-linh.md] (mục 3.2 Phần 2.I): quy định bắt buộc trình bày Lược giảng HT. Thích Mộng Tham đầy đủ 3 đoạn tách dòng rõ ràng (lời trích Hán-Việt + Việt dịch và trọn đoạn giảng trực tiếp câu XX từ Tập 8–9; đoạn giảng mở rộng cùng cụm chủ đề liền kề khi Hòa thượng gộp giảng vắn tắt; lời căn dặn kết phần 189 tướng của Hòa thượng về lễ Chiêm Sát Sám & trì danh hiệu Đức Địa Tạng Bồ Tát).
+- Cập nhật [scratch/embed-189.mjs] và nhúng lại dữ liệu vào prototype [cam-ung-tam-linh-preview.html] (thêm whitespace-pre-line cho #mlResLecture).
+- Trích xuất 189/189 câu từ static/offline-data/chapters/tt_chiem_sat_thien_ac_nghiep_bao.json (Tập 8 & Tập 9), 23 cụm giảng mở rộng liền kề cùng lời kết Tập 9.
+
+2. Kết quả kiểm tra bằng Node sau chỉnh sửa:
+- resolveMocLuanEntry(1..189): 0 trường trống, độ dài mục lecture min/median/max = 1029 / 2549 / 5491 ký tự.
+- showMocLuanResult(126): render đầy đủ 3 đoạn trong #mlResLecture.
+- Không sửa code ứng dụng tutam-mobile hoặc tutam-main.

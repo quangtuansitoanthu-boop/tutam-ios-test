@@ -1,0 +1,6 @@
+Yeu cau: giai thich canh bao Play DEX obfuscation2%, hanthang2/2027.
+Chi doc screenshot/log va tai lieu Google chinhthuc. Khong sua source/build/deploy/upload.
+Anh chi release1.2.19; ban local phien truoc R8 metadata93.88%obfuscation, chua uploadPlay, version22giunguyen.
+Can phan biet metric local va PlayConsole; khong khangdinh warning dahet. Test/build khongapdung do chi giai thich; APIapp/D1/SQL tang0.
+User xacnhan screenshotla bancu, banmoichuaup. Followup: quahanthang2/2027 neu khongsua.
+Da doc GoogleHelp17492799 sectionDEX va FAQ: yeucau25% moi category enforced appsDEX>10MB; noncompliance can affectvisibility/publishing. Khongco thongtinkhangdinh gongoay/khoataikhoan hay appinstalledngungchay do canhbao. Chi tra cuuweb; khongsuasource/test/build/deploy.

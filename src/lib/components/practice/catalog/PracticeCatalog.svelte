@@ -731,6 +731,44 @@
     box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 2px 6px rgba(0,0,0,.28);
   }
   .tt-entry-cards :global(.banner-actions) { flex-direction:row; align-self:center; }
+  .tt-entry-cards :global(.thap-trai-banner:not(.collapsed)::before) {
+    bottom: auto;
+    height: calc(var(--space-page) * 3.4);
+  }
+  .tt-entry-cards :global(.thap-trai-banner .banner-sub-text) {
+    color: var(--entry-ink);
+    opacity: 0.84;
+  }
+  .tt-entry-cards :global(.thap-trai-banner .banner-kiengdam-chip) {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: color-mix(in srgb, var(--danger-text) 36%, transparent);
+    color: var(--danger-text);
+  }
+  :global([data-theme='dark']) .tt-entry-cards :global(.thap-trai-banner .banner-kiengdam-chip) {
+    background: rgba(24, 16, 28, 0.78);
+    border-color: color-mix(in srgb, var(--danger-text) 48%, transparent);
+    color: var(--danger-text);
+  }
+  .tt-entry-cards :global(.thap-trai-banner .content) {
+    box-sizing: border-box;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-top: 0;
+    border: 1px solid rgba(255, 255, 255, 0.88);
+    border-radius: var(--radius-control);
+    background: rgba(255, 255, 255, 0.88);
+    color: var(--entry-ink);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  }
+  .tt-entry-cards :global(.thap-trai-banner .content strong) {
+    color: var(--entry-ink);
+  }
+  :global([data-theme='dark']) .tt-entry-cards :global(.thap-trai-banner .content) {
+    border-color: rgba(255, 255, 255, 0.14);
+    background: rgba(18, 14, 26, 0.68);
+    color: var(--entry-ink);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
   .tt-entry-cards :global(.dharma-giving-main-action:focus-visible) { outline:3px solid var(--gold); outline-offset:3px; }
   .tt-entry-cards :global(:is(.tt-beginner-guide,.dharma-giving-prompt,.thap-trai-banner):active) {
     transform:translateY(2px) scale(.99);

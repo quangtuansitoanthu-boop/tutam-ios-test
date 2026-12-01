@@ -1,0 +1,1 @@
+Mẫu tách biệt: dùng xanh kem của mẫu người dùng chọn, icon và chữ căn giữa ở mobile, nút đóng góc phải. Kiểm tra Chromium 320/375 px, sáng/tối, lề chữ cân bằng, không tràn. Chờ duyệt bố cục mobile cập nhật theo mục 3b; chưa sửa app.

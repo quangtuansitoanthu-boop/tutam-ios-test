@@ -1,0 +1,48 @@
+================================================================================
+NHẬT KÝ PHIÊN LÀM VIỆC (SESSION LOG)
+Thời gian (GMT+7): 2026-11-23 03:06:00
+Chủ đề: Thêm banner cho Âm Luật Vô Tình 1 & 2 và cập nhật câu tôn trọng vào toàn bộ banner
+================================================================================
+
+1. YÊU CẦU NGƯỜI DÙNG:
+- "thêm banner cho 2 sách âm luật vô tình 1 và 2 nữa nhé: 'Sách này dựa trên các trải nghiệm cá nhân, không khẳng định tất cả đều là sự thực, quý vị tin thì suy ngẫm không tin xem giải trí, mong quý vị tôn trọng và không phỉ báng các nội dung có trong sách'"
+- "bổ sung thêm câu 'mong quý vị tôn trọng và không phỉ báng các nội dung có trong sách' vào các banner còn lại nhé"
+- "triển khai tiếp" (đồng bộ mobile và deploy lên quangtu.vn)
+
+2. PHẠM VI & THAY ĐỔI:
+- Nhận diện 2 sách Âm Luật Vô Tình:
+  + ÂM LUẬT VÔ TÌNH - TẬP 1 (id: `tt_1781604218473`, alias: `book_tt_1781604218473`)
+  + ÂM LUẬT VÔ TÌNH - TẬP 2 (id: `tt_1781604252515`, alias: `book_tt_1781604252515`)
+- Cấu hình banner trong `src/lib/i18n/content-experience-notice.ts`:
+  + Thêm nhóm `amLuatVoTinhIds` gồm các ID trên vào `hasContentExperienceNotice`.
+  + Thiết lập nội dung cho `amLuatVoTinh`:
+    "Sách này dựa trên các trải nghiệm cá nhân, không khẳng định tất cả đều là sự thực, quý vị tin thì suy ngẫm không tin xem giải trí, mong quý vị tôn trọng và không phỉ báng các nội dung có trong sách"
+  + Bổ sung mệnh đề "mong quý vị tôn trọng và không phỉ báng các nội dung có trong sách" vào tất cả các nhóm banner còn lại:
+    * `journeys` (Địa Ngục Du Ký, Thiên Đường Du Kí, Luân Hồi Du Ký...)
+    * `buddhistDreams` (Phật Tử Thiên Địa Du Ký 1 & 2)
+    * `spiritDreams` (Album & Sách Sứ Mệnh Độ Vong)
+    * `hueHienDreams` (Giấc mơ Huệ Hiền)
+    * `facebookCollection` (Tuyển tập pháp Facebook Quang Tử)
+  + Cập nhật câu tiếng Anh tương ứng (`en`): "Please be respectful and refrain from disparaging the contents of this book."
+
+3. BẢO VỆ DỰ ÁN TUTAM-MAIN & QUY TRÌNH:
+- Đồng bộ file mã nguồn sang cả 3 vị trí:
+  + `tutam-mobile/src/lib/i18n/content-experience-notice.ts`
+  + `tutam-main/src/lib/i18n/content-experience-notice.ts`
+  + `tutam-main/.artifacts/thien-duong-du-ki-release-20261121/src/lib/i18n/content-experience-notice.ts`
+- Sử dụng workspace release cô lập của `tutam-main`, không đụng vào WIP sự kiện Thỉnh Tượng hay chạy migration `0047-0049`.
+
+4. KIỂM THỬ & XÁC MINH (VERIFICATION):
+- Mobile:
+  + Unit test `tests/unit/content-experience-notice.test.ts`: PASS 7/7 tests (xác nhận Âm Luật Vô Tình 1 & 2, Du Ký, Facebook Anthology, và câu tôn trọng).
+  + `npm run check`: 0 errors, 0 warnings.
+  + `npm run build:mobile`: Biên dịch SPA tĩnh và đồng bộ vào `android/app/src/main/assets/public/` và `ios/App/App/public/`.
+- Web Production (`quangtu.vn`):
+  + Candidate `npm run build`: Exit code 0.
+  + Deploy Cloudflare Worker `quangtu-web`: Thành công (`Current Version ID: cdf37e85-7000-4533-bfca-7dd79f7f604b`).
+  + Kiểm thử thực tế trên `https://quangtu.vn` qua Playwright:
+    * Âm Luật Vô Tình 1 (`tt_1781604218473`): Banner hiển thị chính xác (`Visible: true`).
+    * Âm Luật Vô Tình 2 (`tt_1781604252515`): Banner hiển thị chính xác (`Visible: true`).
+    * Thiên Đường Du Kí (`thien-duong-du-ki`): Banner hiển thị đầy đủ câu mới (`Visible: true`).
+    * Địa Ngục Du Ký (`tt_1781452671270`): Banner hiển thị đầy đủ câu mới (`Visible: true`).
+================================================================================

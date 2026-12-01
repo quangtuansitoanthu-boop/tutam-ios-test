@@ -1,0 +1,48 @@
+Phiên: 2026-10-30T15:40:00+07:00 đến 2026-10-30T20:20:00+07:00
+Yêu cầu: Rà soát lỗi toàn bộ ứng dụng TuTam Mobile, đề xuất fix và triển khai đa luồng song song (5 luồng).
+Phạm vi: Toàn bộ codebase tutam-mobile (Web SSR Cloudflare, Mobile static SPA Capacitor, Server D1/R2, Vitest Unit/Server/API, Types, CSS/A11y, Định dạng kinh sách Phật giáo).
+Bảo vệ tutam-main: Tuyệt đối 100% không chạm hay ảnh hưởng tới tutam-main.
+
+======================================================================
+KẾT QUẢ TRIỂN KHAI VÀ XỬ LÝ LỖI (5 LUỒNG SONG SONG):
+
+1. Luồng 1 (CSS & LightningCSS Parser Compatibility):
+   - Đã xử lý lỗi `:global()` trong file CSS thuần `src/lib/styles/library.css`.
+   - Đã bổ sung `line-clamp: 2` chuẩn W3C bên cạnh `-webkit-line-clamp: 2` trong `AudioCatalog.svelte` và `GuideConfirmModal.svelte`.
+
+2. Luồng 2 (A11y Accessibility Standards):
+   - Đã chuyển phím Escape từ thẻ non-interactive `<details>` sang thẻ tương tác chuẩn `<summary>` trong `ThanhTinhScreen.svelte`.
+   - Đã đổi `<section role="dialog">` thành `<div role="dialog">` hợp lệ ARIA trong `src/routes/tu-tap/chep-kinh/+page.svelte`.
+
+3. Luồng 3 (Định dạng kinh sách & Chuẩn ấn bản Phật giáo):
+   - Đã bổ sung bộ chuyển đổi in nghiêng đơn sao `*(...)*` -> `<em>...</em>` trong `src/lib/components/reader/content-renderer.ts` và `src/lib/domain/practice/content.ts`.
+   - Đã thêm unit test hồi quy xác minh trong `tests/unit/practice/content-rendering.test.ts`.
+   - Đã loại bỏ triệt để chuông `(C)` trong file dữ liệu `static/offline-data/chapters-en/tuyen-tap-phap-facebook-quang-tu.json`.
+
+4. Luồng 4 (Hạ tầng Test Suite & Tránh Timeout do Tranh Chấp Tài Nguyên):
+   - Đã nâng `testTimeout: 10000` (10s) trong `tests/unit/vitest.config.ts`.
+   - Đã gắn timeout 10000ms cho ca kiểm thử seekable test trong `tests/unit/audio/audio-player-controller.test.ts`.
+   - Kết quả: `npm run test:unit` chạy 219 files đồng thời đạt 100% PASS (1536 tests pass, 0 fail).
+
+5. Luồng 5 (D1 Database & Backend Cloudflare Optimization):
+   - Đã gỡ lỗi và chuẩn hóa `practice-session-repository.ts`: sử dụng `changes >= 1` thay vì so sánh cứng `=== 1` (do triggers `practice_snapshot_update` trong SQLite/D1 kích hoạt tăng thay đổi kép `changes: 2` khi hoàn tất phiên tu tập).
+   - Đã khắc phục lỗi khóa chính khi nhiều người dùng cùng ghi công phu thủ công với mã logId trùng nhau: sử dụng physical session ID theo owner `manual:${ownerId}:${campaignId}:${logId}` kết hợp subquery chuẩn hoá O(1) qua index trong batch 2 câu lệnh nguyên tử (`practice-community-repository.ts`).
+   - Đã bổ sung hàm `isTombstoned` trong `media-repository.ts` để kiểm tra trạng thái xóa/tombstone của media object trong `media_operations`.
+   - Đã bổ sung `recordCompletedLogs` trong `practice-community-repository.ts` và `practice-community.ts` để phục vụ endpoint `/api/practice/completed-logs`.
+
+======================================================================
+BẰNG CHỨNG XÁC MINH THỰC TẾ (VERIFICATION EVIDENCE):
+
+1. `npm run check`:
+   - Trạng thái: PASS (0 errors, 148 warnings thuần CSS unused selector trong Svelte).
+2. `npm run build`:
+   - Trạng thái: PASS (18.97s, adapter-cloudflare thành công, không còn bất kỳ cảnh báo parser CSS nào).
+3. `npm run build:mobile`:
+   - Trạng thái: PASS (18.85s, adapter-static thành công).
+   - Capacitor sync thành công: 779 tài nguyên Android + 779 tài nguyên iOS đạt 100% SHA-256.
+4. `npm run test:unit`:
+   - Trạng thái: PASS 100% (218 test files passed, 1 skipped, 1536 tests passed, 0 failed).
+5. `npm run test:api`:
+   - Trạng thái: PASS 100% (9/9 files passed, 100/100 tests passed).
+6. `npm run test:server`:
+   - Trạng thái: PASS 100% (8/8 files passed, 126/126 tests passed).

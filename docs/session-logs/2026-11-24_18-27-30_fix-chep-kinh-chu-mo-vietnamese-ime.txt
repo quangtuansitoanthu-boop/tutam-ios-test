@@ -1,0 +1,37 @@
+Thời gian: 2026-11-24 18:27:30 ICT (Asia/Ho_Chi_Minh)
+Phạm vi: Sửa lỗi gõ tiếng Việt, nhảy chữ, phải nhấn dấu cách mới khớp định dạng và dính chữ khi xuống dòng ở chế độ Chép kinh chữ mờ (ghost text mode).
+Tham khảo tutam-main: Đã đọc nhật ký rà soát cùng ngày `docs/journals/tutam-main/2026-11-24.txt` (HEAD f3351a0905ad1f2272911a020366483023a10103, không có commit mới liên quan). Không đụng tới tutam-main.
+
+Nguyên nhân gốc (Root Causes) đã xác định:
+1. Lỗi dấu tổ hợp tiếng Việt NFD (iOS/macOS/bộ gõ di động): `reconcileGhostInput` lặp từng code point mà chưa chuẩn hóa NFC và không bỏ qua combining marks (`\p{M}`), khiến ký tự dấu rời gây `mismatch: true` và xóa mất từ vừa gõ.
+2. Chữ mờ nhảy loạn xạ khi đang gõ tiếng Việt (IME composing): Trong lúc `composing === true`, `alignedGhost` liên tục lật qua lại giữa `canonicalGhostSource` (chữ hoa/in đậm rộng hơn) và `alignGhostRuns` (độ rộng chữ đang gõ) mỗi khi bộ gõ Telex/VNI/Gboard xử lý dấu, làm lớp chữ mờ dịch chuyển qua lại.
+3. Khó gõ & phải nhấn dấu cách / lệch đồng bộ khi gõ nhanh:
+   - `changed()` chỉ reconcile khi `next.startsWith(previous) && next.length > previous.length`, nên khi bộ gõ di động re-compose, đổi chữ hoa/thường, khác NFC/NFD hoặc gõ nối tiếp từ nhanh trước khi `setTimeout(0)` kết thúc, quá trình khớp mẫu bị bỏ qua hoàn toàn.
+   - `startComposition()` và `before()` lấy selection/value cũ thay vì `lastCommitted` / `pendingSelection` sau khi flush composition trước đó.
+4. Dính chữ khi xuống dòng và sau dấu câu:
+   - `nextGhostTraceText` khi nhấn Enter (`insertParagraph`/`insertLineBreak`/`\n`) chỉ khớp `/^(\r?\n|\s)+/u`, không vượt qua dấu câu cuối câu trước `\n` (ví dụ `".\n"`), làm phím Enter bị bỏ qua và câu mới dính liền vào cuối dòng cũ.
+   - Khi nhấn Enter ngay sau `compositionend` (trước khi `compositionCommitTimer` chạy), `before()` bỏ qua `insertParagraph` vì `composing` vẫn đang `true`.
+   - Khi nhấn phím cách ở vị trí dấu câu + khoảng trắng/xuống dòng (ví dụ `", "` hoặc `".\n"`), chỉ đi qua 1 ký tự dấu câu nên từ tiếp theo bị dính sát vào dấu câu.
+
+Thay đổi đã thực hiện (ngân sách D1: 0 HTTP API, 0 D1, 0 SQL, 0 rows):
+- `src/lib/domain/practice/copying-ghost-format.ts`:
+  - Chuẩn hóa `normalizeChar` dùng `\p{M}`, chuẩn hóa `incoming.normalize('NFC')` và bỏ qua combining mark rời trong `reconcileGhostInput`.
+  - Mở rộng `nextGhostTraceText`: Enter vượt qua dấu câu cuối câu + xuống dòng (`^([ \t\p{P}]*\r?\n+[ \t]*)`); phím cách ở vị trí dấu câu + khoảng trắng/xuống dòng vượt trọn cụm để không dính chữ (gõ trực tiếp dấu câu vẫn tiến từng ký tự).
+- `src/lib/components/RichCopyEditor.svelte`:
+  - Giữ `alignedGhost` luôn dùng `alignGhostRuns(canonicalGhostSource, value)` khi `composing === true` để lớp chữ mờ bám đúng chữ đang gõ, không nhảy qua lại; khi kết thúc composition mới khớp về `canonicalGhostSource`.
+  - Thêm `flushPendingComposition()`, gọi ngay khi nhận `insertParagraph`/`insertLineBreak`/`deleteContentBackward` hoặc `startComposition` mới, dùng `lastCommitted` và `pendingSelection` để không lệch trạng thái/con trỏ.
+  - Bổ sung nhánh fallback `canonicalizeGhostPrefix(canonicalGhost, nextNfc)` trong `changed()` khi `atEnd` để xử lý NFD/NFC, re-compose và gõ nhanh nối tiếp từ trên mobile/desktop.
+  - Reset `lastCommitted = undefined` khi đổi `editingContext`.
+- Tests:
+  - `tests/unit/practice/copying-ghost-trace.test.ts`: thêm 3 test cho NFD tiếng Việt, Enter qua dấu câu+xuống dòng, Space qua dấu câu+khoảng trắng/xuống dòng.
+  - `tests/unit/practice/copying-ghost-format.test.ts`: cập nhật kỳ vọng Space/dấu phẩy cho `nextGhostTraceText`.
+  - `tests/component/practice/copying-editor.browser.spec.ts`: cập nhật 2 kỳ vọng khớp chuẩn và thêm 3 test browser/component cho Enter ngay sau `compositionend`, gõ nhanh nối tiếp nhiều từ IME, và giữ ổn định lớp chữ mờ khi đang composing.
+
+Kết quả kiểm tra thực tế:
+- `npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/copying-*.test.ts tests/unit/practice/scripture-copying.test.ts` -> PASS (12 files, 86/86 tests).
+- `npx vitest run --config tests/component/practice/vitest.config.ts tests/component/practice/copying-editor.browser.spec.ts` -> PASS (1 file, 37/37 tests).
+- `npm run check` -> PASS (0 errors, 0 warnings).
+- `npm run build:mobile` -> PASS (build static + đồng bộ Capacitor Android & iOS, SHA-256 verified).
+
+Blocker / Bước tiếp theo:
+- Không có blocker. Khuyến nghị người dùng test thực tế gõ tiếng Việt (Telex/VNI trên Web, Gboard trên Android, bàn phím tiếng Việt trên iOS) ở chế độ Chữ mờ để xác nhận trải nghiệm gõ mượt và xuống dòng tự nhiên.

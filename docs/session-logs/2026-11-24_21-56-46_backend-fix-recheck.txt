@@ -1,0 +1,9 @@
+Bắt đầu 21:56:46 ICT ngày 24/11/2026.
+Yêu cầu: rà lại những sửa chữa backend tối nay sau báo cáo audit. Đối chiếu các checkout, mốc phát hành và ba vấn đề đã nêu.
+Phạm vi chỉ đọc mã, Git và nhật ký các repo liên quan. Dùng lại hướng dẫn workers-best-practices của lượt vừa rồi. Không thay đổi code hay backend dùng chung.
+
+Bàn giao 21:58:21 ICT.
+Đã đọc bổ sung mốc 21:41 của nhật ký 21-16: bản phát hành web quangtu-web 7d21a752-b65e-4eac-bc79-e4472d9bc213 đã deploy sau khi áp dụng 0047-mindful-review.sql. Nhật ký ghi API cộng đồng 200, route duyệt mới trả 401 khi chưa đăng nhập. Báo cáo trước chưa phản ánh mốc deploy này.
+Xác minh trực tiếp 1 GET công khai không gửi cookie tới quangtu.vn/api/practice/mindful-posts?kind=repentance: HTTP 200, enabled=true, 11 mục có publishedAt, không trả reviewReason/reviewState. Chỉ ghi metadata, không lưu dữ liệu từng mục. Không ghi production; không kiểm thao tác admin đã đăng nhập.
+Rà lại nguồn: mobile HEAD 7aa95e99, main HEAD f3351a0. Main vẫn thiếu 0047 và nhánh queue mindful. Mã content-updates service và repo ghi chương vẫn khớp hai checkout, không tìm thấy sửa cho hai lỗi version chương hoặc giới hạn tham số D1. Kết luận hai lỗi còn trong source theo cả probe cục bộ lượt trước; chưa chạy thao tác ghi production để tái hiện.
+Test cục bộ trên tutam-mobile: mindful-review + content-updates 30/30 pass, admin-mindful-moderation-routes 7/7 pass. Không build mới, deploy, migration, sync, sửa code hoặc ghi vào tutam-main. Bước sau nếu cần sửa: tránh đưa backend main lùi phiên bản kiểm duyệt và bổ sung hồi quy cho hai lỗi chương.

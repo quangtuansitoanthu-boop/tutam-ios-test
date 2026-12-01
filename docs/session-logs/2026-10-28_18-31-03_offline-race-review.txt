@@ -1,0 +1,90 @@
+Luồng offline trong rà soát 10 luồng; parent giao sửa 2 race. Phạm vi chỉ tutam-mobile, không main/production/schema/dependency.
+Đã snapshot các file dirty trước sửa vào .cache/review-offline-before.json.
+1. article-views-outbox.ts: flush lấy snapshot rồi ghi remaining làm mất view mới được enqueue khi chờ mạng. Hồi quy trước sửa FAIL đúng queue mới biến mất. Sửa giữ tập ID được acknowledge rồi lọc trên queue mới nhất; giữ nguyên lượt gọi của snapshot và không replay view đã ack.
+2. offline-pdf-database.ts: checksum await rồi put record cũ hồi sinh file đã xóa/ghi đè bản mới; checksum lỗi còn xóa nhầm replacement. Sửa compare phiên bản + conditional touch/delete trong callback của một readwrite transaction mới sau checksum. Không giữ transaction qua await crypto. Cleanup invalid của list dùng cùng điều kiện. Lỗi ghi access metadata vẫn cho đọc bản vừa xác minh.
+Tests: trước sửa 4 FAIL/10 PASS ở 2 file; sau sửa focused 4 files/44 tests PASS, gồm reader/pdf-offline-storage và reading/offline-pdf-library. diff --check PASS. Không chạy build/fullcore theo phân công parent; parent chạy gate chung. Unit mock chứng minh race/transaction sequencing, không chứng minh hiệu năng IndexedDB thật hoặc native.
+File sửa: src/lib/browser/article-views-outbox.ts; src/lib/browser/offline-pdf-database.ts; tests/unit/popularity-parity.test.ts; mới tests/unit/reader/pdf-offline-database-races.test.ts.
+Ngân sách: PDF hoàn toàn local, tăng0HTTP/0D1/0SQL; giữ 1 readonly + 1 readwrite, thêm get so sánh trong readwrite. Outbox snapshot N giữ tối đaN POST, mỗi view vẫn contract cũ. View enqueue giữa flush trước đây bị mất0 lần gửi -> nay giữ để gửi1 lần trong flush sau; đây là khôi phục ghi nhận bắt buộc, không thêm retry/refresh. Số SQL/D1 và rows cho POST hiện có chưa đo; endpoint/schema/DTO không đổi.
+Finding thứ3 chưa sửa: offline-content-packages.ts42-48 read-modify-write index CacheStorage có race giữa2tab/2save. In-memory nạp source thực Promise.all2save đều resolve nhưng index chỉ[B], cache có cả2 package. UI busy chỉ trong component instance, không khóa cross-tab. Cần khóa origin/atomic storage riêng; không tự thêm schema/dependency/khóa trong lượt này.
+Không commit/deploy/sync/thiết bị. Các test logs .cache/review-offline-before-tests.log và review-offline-final-tests.log. Bước tiếp theo: parent kiểm type/core/E2E chung; chỉ sửa tiếp theo phân công, không claim native hoặc production pass.
+Nghiên cứu tiếp finding3 theo parent (không được thêm schema/localDB, đổi storageformat/key hoặc fail-closed giảm chức năng):
+- Đã đối chiếu node_modules/typescript/lib/lib.dom.d.ts (Cache, LockManager.request, IDBTransaction) và nguồn W3C https://www.w3.org/TR/web-locks/ cùng https://www.w3.org/TR/IndexedDB/ . WebLocks giữ lock theo promise, scope storage bucket qua các agent. Cache API không có compare-and-swap/transaction. IndexedDB transaction tự commit khi hết pending requests, không được giả định tồn tại qua await Cache API.
+- Đã xét derived index từ Cache.keys. Package payload có article/chapters, key cho kind/id/version nên đủ phục hồi danh tính, nhưng KHÔNG có dấu đã commit. Reproducer source thực hai lịch sử: (1) saveA/saveB đồng thời đều success, index cuối[B]; (2) saveA ghi package nhưng commit index lỗiQuota, rồi saveB success. Cả2 cho Cache keys+bodies giống hệt packagesA+B,index[B], nhưng trạng thái commit củaA khác nhau. Đọc keys không phân biệt được để giữ contract quota/indexcommit và delete/noresurrection, nhất là nhiều phiên bản cùngID.
+- Vì vậy không sửa offline-content-packages.ts và không thêm fallback mutex/lease thiếu đảm bảo. Không coi modulePromise mutex hoặc localStorage lease là cross-tab atomic.
+- Phương án cần được duyệt riêng: thêm commit pointer theo từngitem (Cache key mới, globalindex thành projection tương thích), hoặc metadata index IndexedDB với transaction atomic (schema local mới); có quy trình giữ đọc cache cũ và chuyển tiếp, không reset. WebLocks có thể giảm xung đột trên browser hỗ trợ nhưng không tự giải quyết fallback cũ (iOS app target14).
+- Không chạy build/fullcore, không thêm dependency/DB/key. Finding3 vẫn còn, cần parent nêu giới hạn thật và xin scope storage/schema nếu quyết định sửa triệt để.
+PHƯƠNG ÁN CẦN DUYỆT — INDEX OFFLINE LÀ AUTHORITY TRONG INDEXEDDB (CHƯA IMPLEMENT)
+
+Phạm vi xin phép: tạo database local mới tutam_content_package_index, version1; store items keyPath=itemKey (giá trị article:<id>/talk:<id> hiện dùng), store meta keyPath=key. Không có index phụ. Không đổi database PDF, D1, Cache name tutam-content-packages-v1, key /content-packages/index, key package kind/id/version, payload {article,chapters}, endpoint hoặc DTO server.
+
+Record items: {itemKey, kind, group, mode, version, row, packageKey, revision, committedAt, previousPackageKeys}. Các field SavedItem hiện có giữ nguyên nghĩa. revision là số tăng theo từngitem; previousPackageKeys chỉ giữ tham chiếu phiên bản từng commit để rollback/không xóa nhầm blob. meta có {key:'state',revision,legacyImportedAt}. DB này là nguồn commit CHÍNH THỨC cho client mới; Cache /index chỉ còn projection tương thích cho reader cũ, không được mô tả ngược lại.
+
+Khởi tạo/chuyển tiếp:
+1. Mở/validate index Cache cũ và xác minh package được tham chiếu có payload hợp lệ. Không enumerate candidate ngoài index để coi là đã commit. Không xóa/chữa byte cache hỏng tự động.
+2. Sau các await Cache hoàn tất, mở transaction readwrite trên items+meta; trong callback request đọc meta, nếu chưaimport thì put các entry đãvalidate và đánh dấuimported. Chỉ các callback IDB đặt request get/put đồng bộ; không await Cache/crypto/network trong transaction. Hai tab khởi tạo sẽ bị IDB serialize, tab sau thấyimported nên không ghi đè dữ liệu mới.
+3. Nếu legacy index hỏng hoặc IndexedDB bị chặn, giữ nguyên byte cũ, đọc theo fallback hiện có và hiển thị lỗi rõ; không reset. Cần chốt UX khi storage bịchặn trước khi implement (không âm thầm giả thành công).
+
+Trình tự lưu/commit:
+1. Chụp baseRevision của item trước thao tác tải đang được người dùng xác nhận; tải/validate toàn bộ như owner hiện có. Không giữ transaction trong thời gian tải.
+2. Ghi payload đầy đủ vào packageKey Cache hiện có; await put thành công. Lỗi/quota ở đây không đổi pointer đãcommit.
+3. Mở transaction IDB readwrite items+meta. get(itemKey) và state; trong callbacks so sánh baseRevision với revision hiện tại. Nếu đã có chính version này thì idempotent success. Nếu revision đãđổi sang version khác thì abort conflict, giữ pointer đãcommit; không tự replay network/mutation. Người dùng kiểm tra lại theo luồng sẵn có. Nếu khớp thì put item mới, giữ key cũ vào previousPackageKeys, tăng revision item/state. Chỉ công nhận thành công sau oncomplete của transaction.
+4. Sau commit, dựng lại mảng SavedItem theo format Cache cũ và put /index. Có thể thêm header revision vào Response (body giữ nguyên array) để client mới nhận biết projection cũ; old reader bỏ qua header. Projection lỗi không làm mất commit IDB; cần trạng thái riêng 'đã lưu nhưng chỉ mục tương thích cần phục hồi', không báo đãrollback. Client mới đọc IDB và có thể sửa projection khi mở lại.
+5. Không xóa package cũ/candidate trong lượt commit. Không tự dọn theo TTL hay clear Cache; garbage collection là phạm vi riêng, chỉ xóa key đãchứngminh khôngcònthamchiếu current/previous/legacy và không đang tải. Tránh nối cơ chế lease thiếu fencing vào commit.
+
+Death/recovery:
+- Chết trước Cache.put: pointer cũ nguyên vẹn.
+- Chết sau Cache.put nhưng trước IDB.oncomplete: package chỉ là candidate, khôngvisible. Khi mở lại không import candidate chỉ vì thấy Cache.keys.
+- IDB transaction abort: pointer cũ nguyên vẹn; không mất package cũ. Candidate có thể chiếm quota cho đến quy trình dọn được duyệt.
+- Chết sau IDB.oncomplete nhưng trước Cache projection: client mới đọc version đãcommit từ IDB, sửa projection từ metadata đãcommit; không cần đoán từ payload.
+- Xóa nội dung (nếu bổ sung/đụng luồng xóa): phải atomically ghi tombstone metadata/revision trong items trước khi xóa blob, không xóa trống metadata rồi cho legacy-import hồi sinh. Cần thêm state tombstone vào record và test rollback theo đúng nghiệp vụ. Không tự thêm tính năng xóa trong fix này.
+
+Tương thích client cũ — giới hạn bắt buộc phải duyệt:
+- Reader cũ vẫn đọc Cache array/key/payload cũ; giữ blob phiên bản cũ để tab đang mở không bị404 chỉ vì client mới lưu update.
+- Không thể bảo đảm mọi writer cũ cùngorigin tự tuân giao thức IDB mà code cũ không biết. Writer cũ vẫn có race index ban đầu; hai projector Cache cũng có thể tạm làm projection cũ cho đến lần repair. Vì vậy không được hứa old multi-writer cross-version nhất quán tuyệt đối.
+- Khi chuyển authority, cần triển khai chuyển tiếp/cập nhật các tab ghi offline trước khi bật, hoặc người dùng chấp nhận rõ giới hạn mixed-version. Không ép reload giữa playback/draft; không vô hiệu hóa endpoint/bản app cũ để né vấn đề. Với native cùngapp, nâng phiên bản không chạy đồng thời hai bundle trongmộtWebView, nhưng vẫn phải test dữ liệu persisted của bản trước.
+
+Chi phí localIO/quota:
+- Mỗi commit thêm1 IDBtransaction nhỏ (get item/state +put item/state), không tăngHTTP/D1/SQL. Không có IDBkeepalive loop, không giữ lock quaawaitCacheAPI. WebLocks có thể là tối ưu projection khi hỗ trợ, không là điều kiện đúng của authority mới.
+- Tăng metadata theo tổng SavedItem; row hiện chứa bài viết nên cân nhắc không nhân đôi body lớn ở IDB: có thể chỉ giữ field item/group/mode/version/packageKey/revision và đọc row từ payload Cache khi cần. Đây là tradeoff cần đo theo catalogthật trướcchốt DTOlocal. Số byte thực/chỉmục/latency chưađo.
+- Giữ blob cũ và candidate tăngquota; quota-thấtbại phải giữ phiênbản đãcommit. Không hứa chi phí bằng0, không tự xóa dữ liệu để giảmquota.
+
+Rollback:
+- Rollback code không xóa DB mới hoặc Cache. Trước khi rollback reader cũ, dựng/validate projection array từ các commit hiện tại và xác nhận các blobthamchiếu tồn tại; giữ previousPackageKeys.
+- Nếu chỉ revert code mà projection chưarepair, readercũ cóthể thấy bảncũ/thiếumục; đây là rủi ro phải nêu, không coi rollbackcode là rollbackdữliệu.
+- Để bỏ authority IDB hoàn toàn cần exportprojection được kiểm tra + kếhoạch riêng, không deleteDatabase/clearCache tựđộng.
+
+Test cần trước implementation: 2context realbrowser khôngWebLocks lưu2item; concurrent2version cóCAS conflict; crash từngđiểm trước/saucommit/projection; quotaCache/IDB; legacyindexv1hỏng/thiếu/cóentry; khôngimportuncommitted; tombstone khôngresurrect; rollbackprojection; nativeAndroid/iOSvà storagebịchặn. Unitmockchỉchứngminhsequencing, khôngthay testcross-tab thực.
+
+Cơ sở API: W3C WebLocks https://www.w3.org/TR/web-locks/ và IndexedDB https://www.w3.org/TR/IndexedDB/; typing thực node_modules/typescript/lib/lib.dom.d.ts. Chưa tạo DB/store/key/schema/code cho phươngán này.
+USER ĐÃ DUYỆT SCHEMA LOCAL — TRIỂN KHAI FINDING3, SOURCE ĐÃ FREEZE
+Parent truyền xác nhận rõ của user: cho phép thiết kế/chuyển đổi schema local DB tutam_content_package_index v1, stores items/meta. Không tự mở rộng D1/dependency hoặc DB/store khác.
+
+Source:
+- Mới src/lib/browser/offline-content-index.ts: DB v1 items keyPath=itemKey, meta keyPath=key; item gồm SavedItem row/article + chapterData Blob(JSON array) + revision. Catalog getAll không gọi Blob.text/parse chapters; chỉ đọc chương một item mới parse Blob. Meta state revision/legacyFingerprint.
+- src/lib/browser/offline-content-packages.ts: authority chuyển sang IDB; Cache name/key/payload và SavedItem shape cũ giữ nguyên. Không dùng WebLocks/localStorage lease/mutex một tab, nên correctness không phụ thuộc navigator.locks.
+
+Commit/quota/crash:
+1. Validate/import legacy committed index trước khi ghi projection mới; await IDB.oncomplete. Import chỉ lấy package được legacy index thật (không header mới) tham chiếu và payload hợp lệ/public; không enumerate orphan. Canonical packageKey và chapter khôngnull/nonobject được kiểm tra. Nếu migration thiếu/corrupt payload: giữ byte index cũ, read merge dữ liệu còn có, strict write từ chối thay vì âm thầm bỏ reference. Readempty chưasave/import không tạo Cache/index.
+2. Cache.put package đầy đủ; Cache.put index với header x-tutam-content-index=pending; cả2 phải thành công trước IDB commit. Vì vậy lỗi/quota Cache /index vẫn reject save và OLD authority còn đọc được như test cũ.
+3. Transaction IDB readwrite items+meta đọc current/state, CAS revision và put Blob/row/meta trong callbacks. Không await Cache/crypto trong transaction. Cùngversion idempotent; timestamp mới hơn thắng, timestamp cũ hơn bị chặn; thiếu/bằng timestamp thì CAS conservative khi có concurrent update, không replay network.
+4. Sau oncomplete, repair projection Cache header=committed + revision từ latest IDB snapshot, tối đa2round khi revision thay đổi. Lỗi repair sau commit không báo giả rằng dữ liệu vừa commit bị mất; lần đọc/reopen tiếp repair từ authority. Marked pending/stale projection không được import làm commit; crash giữa2storage giữ OLD, không promote orphan.
+5. Payload IDB giữ nguyên khi oldwriter xóa Cache blob đang tham chiếu. Cache blocked/corrupt không che committed IDB reads. IDB abort/quota giữ record cũ; mọi transaction done được observe cùng requests để tránh unhandled rejection. Open bịblocked rồi success muộn đóng connection để không rò.
+
+Transition/giới hạn:
+- Legacy unmarked index mới được nhận diện bằng fingerprint; add unknown item hoặc replace known khi updated_at strictly mới hơn, không xóa omissions/stale snapshot. Oldwriter thiếu/bằng timestamp khácversion không thể được thứ tự hóa tuyệt đối: giữ IDB current, lần kiểm tra/tải thủ công qua client mới có thể nhận serverversion đúng. Không hứa linearizability giữa old/new writer.
+- Cache projection có thể tạm stale/pending khi crash/race; modern reads vẫn dùng IDB và repair. Reader cũ chỉ biết Cache có thể thấy tạm version khác trước repair; không ép reload giữa thao tác để che giới hạn.
+- Giữ toàn bộ Cache version/candidate cũ trong giai đoạn chuyển tiếp theo chỉ đạo parent; chưa GC. Dung lượng tăng theo lần update, không gọi đây là tối ưu quota hoàn chỉnh. Không xóa cache mù hoặc đổi storage key để giảm quota.
+- Rollback code phải repair/validate legacy Cache projection từ IDB trước; không xóa DB mới/blob cũ. Chỉ revert code có thể khiến reader cũ thấy projection stale; rollback data là bước riêng cần review.
+
+Ngân sách local:
+- Tăng0HTTP/0D1calls/0SQL từ storage; endpoint/cache/session Query không đổi. Migration/repair hoàn toàn local.
+- Normal save khoảng4 readonly IDB transactions đọc metadata +1 readwrite commit items/meta, ngoài Cache package put và Cache index thường2puts(pending+committed), tối đa3puts nếu repair cầnround2. Legacy import thêm1readwrite +đọc/verify từngpackage đượcindexthamchiếu; fingerprint tránh import lại cùng snapshot. Blob payload thêm1bản nội dung local (article row+chapters Blob), các Cache version cũ vẫngiữ; sốbyte/quota/latency catalogthật CHƯA ĐO. Unit/browser fixture không chứng minh production performance.
+
+Bằng chứng:
+- Snapshot .cache/review-offline-index-before.json giữ owner +unit2files trước thay đổi. Helper/test mới không có before. Node source repro hai lịch sử giống Cache nhưng trạng thái commit khác là căn cứ không auto recover orphan.
+- Actual Chromium thinHTTP server dùng TSsource thật, origin+BrowserContext riêng, không node mocksIndexedDB/CacheStorage. Baseline browser concurrency FAIL trước fix. Agent review_api sở hữu tests/e2e/offline-content-index.spec.ts, đã thêm barrier để2writer đọc cùngbase trướcput, 2orders sameitem, crash/quota/import/oldwriterdelete/Cacheblocked/stale repair/[null]. Báo cuối 11/11 PASS trên source cuối, noWebLocks. Không chạm userDB/thiết bị.
+- Unit3files16/16PASS: offline-content-packages, content-update-catalogs, content-update-client. Existing quota OLD invariant giữ nguyên; unit DB boundary mock ở tests/unit/helpers/content-index-memory.ts, không trình bày mock là actualbrowser.
+- git diff --check PASS trong phạmvi file mới/sửa. Parent chạy check/core/mobile/E2E chung sau freeze; agent này không build/fullcore/mobile. Không commit/deploy/schema D1/mainwrite.
+- SOURCE FREEZE: không sửa thêm owner/helper/unit sau mốc gửi parent; E2E ownedreview_api đãfrozen sau11PASS. Những giới hạn transition/quota ởtrên cần xuất hiện trong bàn giao cuối.
+
+Final UI regression: actual downloads exposed nested Svelte state Proxy metadata rejected by IndexedDB structured clone (shell PDF/talk). Actual Chromium regression baseline 2/2 FAIL recorded by review_api. indexedItem now detaches SavedContentItem via JSON parse/stringify, preserving legacy Cache JSON semantics; chapters remain lazy Blob. Source frozen for root gate; reviewer runs actual 13-case suite. HTTP/D1 delta remains 0. Quota tests inject Cache put failure / IDB abort; physical disk quota exhaustion has not been measured. Rollback requires exporting authoritative IDB payloads into legacy Cache package keys and validating rebuilt index before reverting code; never clear storage. Retained Cache versions plus IDB Blob copies increase local bytes, unmeasured; no GC added.

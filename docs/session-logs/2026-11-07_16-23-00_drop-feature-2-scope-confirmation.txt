@@ -1,0 +1,16 @@
+2026-11-07 16:23 Asia/Ho_Chi_Minh:
+User request: tinh nang 2 bo di nhe (Remove feature 2 Proximity Bowing).
+Confirmed final scope of 3 practice features:
+1. Nhip Mo Tung Tu Dong Cho Chuoi Hat Niem Phat (Mindful Metronome / Auto Rhythm for Rosary):
+   - Scope: RosaryScreen.svelte & practice audio controller.
+   - Modes: Manual touch vs Auto Metronome (40, 60, 80 bpm).
+   - Auto stop when goal reached (108 beads / session target).
+2. So Quan Chieu & Sam Hoi Thien Ac Hang Ngay (Daily Mindful Journal & Repentance):
+   - Daily reflection on 3 karmas (Body, Speech, Mind).
+   - Recording unwholesome deeds to repent & transform, wholesome deeds to rejoice & dedicate.
+   - 100% offline local encrypted storage, 0 D1 calls.
+3. Khoa Le Hang Ngay Lien Mach (Custom Daily Practice Routine):
+   - Sequenced practice pipeline (Le Phat -> Toa thien -> Niem Phat -> Hoi huong).
+   - Smooth transition chimes, unified completion log.
+
+Waiting for user confirmation on which feature to implement first, or starting with Feature 1 (Nhip Mo Tung Tu Dong).

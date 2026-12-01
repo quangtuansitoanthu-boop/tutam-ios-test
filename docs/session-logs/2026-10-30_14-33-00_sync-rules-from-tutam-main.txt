@@ -1,0 +1,42 @@
+Phiên làm việc: Đồng bộ bộ quy tắc lập trình từ tutam-main sang tutam-mobile cho Antigravity / Gemini
+Thời gian: 2026-10-30 14:33:00 (Asia/Ho_Chi_Minh)
+Mục tiêu: Lấy và tích hợp toàn bộ quy tắc code từ dự án chính tutam-main (docs/code-standards.md & AGENTS.md) đưa vào làm quy tắc chính thức cho tutam-mobile (GEMINI.md, AGENTS.md, .cursorrules, CLAUDE.md).
+
+1. Bối cảnh & Yêu cầu:
+- Người dùng yêu cầu lấy quy tắc code bên tutam-main sang làm quy tắc cho dự án tutam-mobile.
+- Đã xác nhận rõ nguồn: docs/code-standards.md và AGENTS.md của tutam-main.
+- Ranh giới quan trọng: Giữ nguyên vẹn dự án tutam-main, không sửa đổi hay ghi đè tutam-main. Chỉ đọc tham khảo từ tutam-main và cập nhật vào tutam-mobile.
+
+2. Các thay đổi thực hiện trong tutam-mobile:
+- Cập nhật GEMINI.md: Trở thành tài liệu quy tắc chuẩn mực và đầy đủ nhất (Single Source of Truth) cho Antigravity / Gemini với đầy đủ 10 phần lớn:
+  * 0. Nguyên tắc vàng & Điều răn tối thượng (Systematic Debugging, TDD, Verification before assertion, Minimal diff, Anti-regression, Bảo vệ tutam-main).
+  * 1. Tech stack chuẩn (Svelte 5 Runes, Capacitor 7, Cloudflare D1/R2/Workers, Node 24, npm).
+  * 2. Cấu trúc thư mục & Ranh giới trách nhiệm (Client không import server, UI không import capacitor trực tiếp, pure domain, MasterShell).
+  * 3. Quy tắc Svelte 5 (Runes only, cấm Svelte 4, <200 lines, $derived > $effect, cleanup, keyed each, browser check, không {@html}).
+  * 4. Thiết kế UI/UX & Duyệt thiết kế: Bắt buộc duyệt UI/UX trước khi code (mockup/prototype tách biệt); bám sát bản duyệt; tokens.css; Anti-AI Slop; chuẩn Mobile first (Safe area, touch target >= 44px, bàn phím ảo, không hover); quy chuẩn trình bày kinh kệ, thơ, văn xuôi; trích dẫn kinh điển Phật giáo nguyên văn (HT Thích Trí Tịnh).
+  * 5. Capacitor & Nền tảng Hybrid (isNativePlatform, fallback web, permission JIT, backButton, appId).
+  * 6. Backend Cloudflare & Ngân sách D1: UI thuần túy tăng 0 request/0 SQL; prepared statements .bind(); cấm SELECT *; chống N+1; bắt buộc phân trang; cache TTL; single QueryClient; initialData tránh refetch hydrate; không lưu secret trong localStorage.
+  * 7. Bảo mật hệ thống & Quản lý lỗi: Cookie HttpOnly, CSRF token cho mutations, Zod schema validation, ownership check, 4xx vs 5xx, dọn console.log.
+  * 8. Ma trận kiểm tra theo phạm vi & rủi ro (Verification Matrix).
+  * 9. Quy trình phân luồng (1 chính + tối đa 19 phụ) & nhật ký phiên bắt buộc.
+  * 10. Những điều tuyệt đối không tự ý làm khi chưa hỏi.
+- Đồng bộ AGENTS.md:
+  * Bổ sung mục Duyệt UI/UX trước khi code (mục 3b).
+  * Bổ sung mục 7b: Trích dẫn kinh điển Phật giáo.
+- Đồng bộ .cursorrules:
+  * Bổ sung mục Duyệt UI/UX trước khi code (mục 6).
+  * Bổ sung mục Trích dẫn kinh điển Phật giáo & trình bày kinh kệ.
+- Đồng bộ CLAUDE.md:
+  * Bổ sung tham chiếu tuân thủ GEMINI.md bên cạnh .cursorrules và AGENTS.md.
+
+3. Kiểm tra & Đánh giá:
+- Kiểm tra diff và nội dung: Tất cả file quy tắc đều hợp lệ, không gây xung đột cú pháp, giữ nguyên toàn bộ các thay đổi có sẵn của người dùng trên workspace.
+- Dự án tutam-main được bảo vệ an toàn 100%, không bị sửa đổi hay tác động ngoài phạm vi.
+
+4. Cập nhật bổ sung (theo yêu cầu người dùng đưa quy tắc vào tutam-main):
+- Đã xin xác nhận và được người dùng đồng ý phạm vi thao tác vào tutam-main.
+- Đã tạo mới D:\CA NHAN\A.WEB_HP\tutam-main\GEMINI.md: Nguồn sự thật cho Antigravity / Gemini bên tutam-main, chuẩn hóa đầy đủ 10 điều khoản cốt lõi, tinh chỉnh phù hợp ngữ cảnh Web/PWA Cloudflare Workers.
+- Đã tạo mới D:\CA NHAN\A.WEB_HP\tutam-main\.cursorrules: Bộ quy tắc toàn diện cho Cursor / Windsurf / Copilot bên tutam-main.
+- Toàn bộ source code, logic, component và các file WIP của tutam-main hoàn toàn không bị ảnh hưởng.
+
+5. Trạng thái: Hoàn tất 100%.

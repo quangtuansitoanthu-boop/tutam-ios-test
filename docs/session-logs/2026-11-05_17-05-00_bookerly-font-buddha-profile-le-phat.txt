@@ -1,0 +1,49 @@
+NHẬT KÝ BÀN GIAO PHIÊN LÀM VIỆC (SESSION LOG)
+Thời gian: 2026-11-05 17:05:00 (Giờ Việt Nam - Asia/Ho_Chi_Minh)
+Chủ đề: Đổi font chữ phần đọc tiểu sử / hạnh nguyện Phật & Bồ Tát trong Lễ Phật sang mặc định Bookerly
+
+1. YÊU CẦU & BỐI CẢNH
+- Người dùng yêu cầu: Trong phần tìm hiểu các vị Phật & Bồ Tát trong Lễ Phật, đổi font chữ các phần đọc (như sự tích Trương Chung Quỳ trong ảnh đính kèm) thành mặc định Bookerly.
+- Phạm vi tác động:
+  + Giao diện đọc `BuddhaProfileDialog.svelte` thuộc tính năng Lễ Phật (`src/lib/components/practice/le-phat/`).
+  + Hệ thống CSS đọc toàn cục tại `src/lib/styles/global.css`.
+  + Giữ nguyên font hệ thống UI (`var(--font-app)`) cho các nút điều hướng, header, mục lục (TOC), select dropdown trên mobile.
+
+2. CÁC THAY ĐỔI ĐÃ THỰC HIỆN
+- Tuân thủ nghiêm ngặt chu trình TDD (Red -> Green -> Refactor):
+  + Viết unit test xác thực tại `tests/unit/mobile-architecture-integrity.test.ts`: kiểm tra `.reader` trong `BuddhaProfileDialog.svelte` bắt buộc định nghĩa `font-family: var(--font-reader)`.
+  + Chạy test lần 1 (Red phase): Thất bại chính xác như kỳ vọng.
+  + Cập nhật code (Green phase):
+    * `src/lib/components/practice/le-phat/BuddhaProfileDialog.svelte`: Thêm `font-family: var(--font-reader);` vào selector `.reader` để tất cả các đoạn văn bản đọc (`<p>`, `<h2>`, `.profile-summary-text`, `.refs p`) hiển thị bằng font Bookerly cổ kính, trang nhã.
+    * `src/lib/styles/global.css`: Khai báo thêm `.profile-dialog .reader` vào nhóm font đọc kinh sách (`var(--font-reader)`).
+  + Chạy test lần 2 (Pass): Test suite `mobile-architecture-integrity.test.ts` pass 3/3 tests.
+
+3. KẾT QUẢ KIỂM TRA THỰC TẾ (VERIFICATION MATRIX)
+- Unit tests:
+  + `npx vitest run tests/unit/mobile-architecture-integrity.test.ts`: PASS (3/3 tests).
+  + `npx vitest run tests/unit/practice/buddha-profiles.test.ts`: PASS (11/11 tests).
+- Type checking:
+  + `npm run check`: PASS (0 errors, 121 warnings cũ).
+- Build Web SSR Cloudflare:
+  + `npm run build`: PASS (hoàn tất trong 25.88s).
+- Build & Sync Mobile Static SPA (Capacitor):
+  + `npm run build:mobile`: PASS (836 tài nguyên Android, 828 tài nguyên iOS đã đồng bộ vào `android/` và `ios/`).
+
+4. DANH SÁCH FILE THAY ĐỔI
+- `src/lib/components/practice/le-phat/BuddhaProfileDialog.svelte`
+- `src/lib/styles/global.css`
+- `tests/unit/mobile-architecture-integrity.test.ts`
+
+5. TRẠNG THÁI & BƯỚC TIẾP THEO
+- Hoàn tất 100% yêu cầu. Toàn bộ nội dung đọc về các vị Phật & Bồ Tát trong Lễ Phật đã hiển thị mặc định bằng font Bookerly chuẩn nhận diện Tu Tâm.
+- Tuyệt đối bảo toàn thư mục `tutam-main` (không đọc/ghi hay tác động).
+
+--------------------------------------------------------------------------------
+CẬP NHẬT: 2026-11-05 17:15:30 (Build Gói Native Android Release AAB & APK)
+- Đã chạy `.\gradlew.bat assembleRelease`: BUILD SUCCESSFUL (1m 8s)
+  + Output APK: `android/app/build/outputs/apk/release/app-release.apk` (183,319,693 bytes ~183.3MB)
+- Đã chạy `.\gradlew.bat bundleRelease`: BUILD SUCCESSFUL (28s)
+  + Output AAB: `android/app/build/outputs/bundle/release/app-release.aab` (176,315,863 bytes ~176.3MB)
+- Tình trạng iOS:
+  + Bộ mã nguồn web, assets (828 files) và plugins đã đồng bộ hoàn tất vào `ios/App/App/public` qua `npm run build:mobile`.
+  + Dự án Xcode `ios/App/App.xcworkspace` đã sẵn sàng để Archive/Export trên máy Mac có Xcode.

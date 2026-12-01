@@ -1,0 +1,22 @@
+Phiên làm việc: 2026-11-22 23:11:00 (Asia/Ho_Chi_Minh)
+Chủ đề: Cập nhật shortcut tab Cá nhân cho tài khoản Quản trị viên (Quản trị hệ thống)
+
+1. Yêu cầu & Mục tiêu:
+- Đối với tab Cá nhân, tài khoản Quản trị viên (Admin / CTV): Thay nút "Trích dẫn đã lưu" bằng "Quản trị hệ thống" dẫn trực tiếp vào mục Quản trị (`/admin`).
+- Đối với tài khoản thành viên thông thường hoặc khách: Giữ nguyên "Trích dẫn đã lưu" (`/trich-dan-cua-toi`).
+
+2. Quy chuẩn tuân thủ:
+- Tuân thủ AGENTS.md (mục 3b) & GEMINI.md (mục 4.1): Trình mockup trực quan và được người dùng xác nhận "ok" trước khi triển khai code.
+- Bảo vệ tuyệt đối tutam-main: Không sửa đổi hoặc ảnh hưởng tới dự án tutam-main.
+- Ngân sách Cloudflare / D1: 0 HTTP request, 0 câu SQL D1, 0 rows đọc/ghi (xử lý client-side conditional link trong SPA).
+
+3. File thay đổi:
+- `src/routes/ca-nhan/+page.svelte`: Thêm điều kiện `{#if isAdminOrCtv}` tại khối `.cn-personal-shortcuts`, hiển thị "Quản trị hệ thống" (`/admin`) cho Admin/CTV và "Trích dẫn đã lưu" (`/trich-dan-cua-toi`) cho người dùng thường. Hỗ trợ song ngữ VI/EN (`"System Admin"`).
+
+4. Kết quả kiểm tra thực tế:
+- `npm run check`: svelte-check found 0 errors and 0 warnings.
+- `npm run build:mobile`: Biên dịch static build và đồng bộ sang Capacitor Android (`android/app/src/main/assets/public/`) & iOS (`ios/App/App/public/`).
+
+5. Trạng thái & Bước tiếp theo:
+- Hoàn thành yêu cầu của người dùng.
+- Sẵn sàng phục vụ các yêu cầu tiếp theo.

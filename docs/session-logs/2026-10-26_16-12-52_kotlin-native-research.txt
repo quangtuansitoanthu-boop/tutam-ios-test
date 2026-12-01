@@ -1,0 +1,20 @@
+Phạm vi: nghiên cứu Android Kotlin/Jetpack Compose, iOS Swift/SwiftUI sau này; không chuyển code, không deploy. Đã đọc AGENTS.md và log mới nhất talk-covers. Repo có nhiều thay đổi sẵn; giữ nguyên. Bắt đầu kiểm tra kiến trúc/API/native/offline hiện có và tài liệu chính thức. Chưa chạy test/build vì chỉ điều tra. Chưa thay đổi runtime, API/D1 tăng 0.
+Mốc nghiên cứu hoàn tất:
+- Đã đọc package.json, capacitor.config.ts; docs/codebase-summary.md, system-architecture.md (native/API/offline), api-contract.md (session/native auth), code-standards.md (state/security).
+- Source hiện tại: MainActivity.java extends BridgeActivity; DharmaPlaybackService.java dùng MediaSessionService/ExoPlayer; ReminderScheduler.java dùng AlarmManager; ReaderSpeechPlugin.java, ImageExportPlugin.java có thể làm nền tảng native nhưng wrapper Capacitor phải tách khi triển khai.
+- Native API hiện trỏ backend remote qua native-backend-origin.ts/native-api.ts, cookie jar + CSRF qua native-auth-transport.ts. Sibling tutam-main có API native-verify tạo session cookie; hai repo có backend source nhưng chưa kiểm toán toàn bộ độ tương đương/production.
+- Offline audio/PDF đang ở IndexedDB; practice/preferences có localStorage; draft chép kinh native dùng app-private files, hai slot + checksum. Không thể coi thay UI là tự chuyển dữ liệu. Reader renderer xử lý HTML/custom tags/markdown; vị trí đọc/annotation/chép kinh cần giữ ngữ nghĩa khi đổi renderer.
+- Khuyến nghị có điều kiện: web tutam-main; Android Kotlin + Compose; iOS Swift + SwiftUI; backend Cloudflare/D1/R2 chung, một owner canonical, không fork backend theo nền tảng. Android Java có thể dùng từ Kotlin; không cần viết lại chỉ vì đổi ngôn ngữ.
+- Lộ trình đề xuất: POC Android đăng nhập + Pháp thoại phát nền/offline; đo cold/warm start, memory/jank, nền/kill/reopen, request cache hit/miss, đổi tài khoản; tiếp đến reader/progress rồi practice/chép kinh; kiểm thử nâng cấp APK không gỡ app trước phát hành.
+- Giữ applicationId vn.quangtu.tutam, signing tương thích, tăng versionCode khi release. Cần migration có kiểm chứng từ WebView storage; cùng appId không tự chuyển IndexedDB sang storage native. Giữ dữ liệu cũ đến khi xác minh migration và phục hồi/rollback.
+- D1: phiên nghiên cứu HTTP tới API app = 0, D1/SQL/rows ghi/đọc tăng = 0; chỉ đọc source và tài liệu web công khai. Ngân sách native tương lai là mục tiêu không tăng so cùng hành động/cache; chưa đo baseline HTTP/SQL/rows/payload, không có số hiệu năng hoặc lịch triển khai chắc chắn.
+Nguồn chính thức đã tra:
+https://developer.android.com/topic/architecture/recommendations
+https://developer.android.com/media/media3/session/background-playback
+https://developer.android.com/topic/architecture/data-layer/offline-first
+https://developer.android.com/kotlin/interop
+https://developer.android.com/studio/publish/app-signing
+https://developer.apple.com/swiftui/
+https://kotlinlang.org/docs/multiplatform/get-started.html
+Xác minh: source/docs inspection đã làm; git diff --check -- <log phiên> PASS (file mới chưa tracked, chỉ là kiểm tra hỗ trợ; đọc lại log UTF-8 riêng). Chưa chạy npm test/check/build hoặc emulator/thiết bị vì không sửa code; chưa benchmark, chưa kiểm tra đầy đủ API parity hoặc backend production. Không nạp skill chuyên biệt vì tác vụ nghiên cứu kiến trúc, không triển khai/chỉnh UI/deploy.
+Thay đổi duy nhất do phiên này: log này. Không commit/push/deploy/cap sync; giữ nguyên các thay đổi sẵn có. Bước tiếp theo nếu được giao triển khai: chốt phạm vi POC và tiêu chí đo, duyệt dependency mới, thiết kế migration; chưa có yêu cầu chuyển stack nên chưa sửa kiến trúc.

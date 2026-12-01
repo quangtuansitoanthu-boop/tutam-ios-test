@@ -1,0 +1,5 @@
+2026-11-26 13:30:20 +07:00 — Người dùng hỏi bản iOS đã kiểm thử đến đâu trước khi gửi.
+Phạm vi đọc: docs/session-logs/2026-11-26_09-23-33_startup-language-anniversary-feedback.txt, nhật ký gần nhất và .artifacts/appstore-1.0.3/ipa-inspection-1222.json, apple-upload-1222.json, TuTap-1.0.3-1222.ipa.
+Trước submit: E2E WebKit cuối 6/6 cho hộp thoại tải pháp thoại và xác nhận thêm ngày lễ. Đã sửa lỗi trả focus về nút Tải Offline rồi chạy lại. Đã thử màn khởi động vi/en trên WebKit và thao tác hai ngón trong profile mô phỏng, có kiểm tra hồi quy PDF. Chưa cài/chạy đúng IPA 1222 trên iPhone/iPad thật.
+Lượt đối chiếu này dùng Python zipfile/plistlib/hashlib: CRC archive pass, 1047/1047 tài nguyên khớp kích thước và SHA-256; version 1.0.3, build 1222, SDK iphoneos27.1, SHA-256 8d838b88876e548b33f40153b9cc19f9ab06037f0c7c23dae6eb96d64c6c5583 khớp biên nhận upload. Nhật ký lúc upload ghi COMPLETE/VALID, 0 cảnh báo/lỗi.
+Không sửa mã nguồn, build lại hoặc thay hồ sơ Apple. Kết thúc yêu cầu xác minh QA trước submit.

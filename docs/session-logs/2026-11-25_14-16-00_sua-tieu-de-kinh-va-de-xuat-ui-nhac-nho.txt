@@ -1,0 +1,38 @@
+25/11/2026 15:10 ICT — Hoàn tất toàn bộ cải tiến UI & đồng bộ Android/iOS
+
+1. Đối chiếu tutam-main trong ngày:
+- Đã đọc lại docs/journals/tutam-main/2026-11-25.txt (không quét lại main). Không có điểm liên quan tới các chỉnh sửa UI cục bộ này.
+
+2. Các thay đổi đã triển khai & đồng bộ Android/iOS (0 HTTP request, 0 D1, 0 SQL, 0 rows tăng thêm):
+- Tiêu đề kinh (src/lib/components/practice/reader/PracticePreview.svelte):
+  - Căn giữa đồng bộ .tt-preview__header, .tt-preview__meta và bổ sung text-wrap: balance; overflow-wrap: anywhere cho .tt-preview__header h1.
+- Lịch Nhắc Nhở Trong Ngày trên trang chủ (src/lib/components/home/HomeDailyReminders.svelte):
+  - Ô ngày Âm lịch mini (.thaptrai-lunar-pill) + dải nhấn trái var(--gold).
+  - Đổi tiêu đề khối thành "Ngày Lễ của [Tên hiển thị]" (lấy từ sessionStore qua formatVietnameseFullName khi đã đăng nhập, mặc định "bạn" khi chưa đăng nhập; bọc try/catch cho getSessionContext), badge đếm số tông vàng ấm var(--gold-light)/var(--brown) (nổi bật var(--gold) khi trùng Hôm nay).
+  - Ẩn nhãn loại sự kiện (giữ icon tương ứng mỗi loại), bỏ nút xóa trên trang chủ (giữ xóa trong hộp thoại Quản lý).
+  - Nâng tương phản dòng ghi chú (.personal-item-note) sang color: var(--text2) với border-left: 2px solid var(--gold).
+  - Nút + Thêm nổi bật bằng nền var(--gold), chữ var(--on-gold), min-height 44px.
+- Hộp thoại Quản lý Ngày Lễ Cá Nhân (src/lib/components/practice/reminder/PersonalEventsModal.svelte, đồng bộ PracticeReminderCard.svelte & src/lib/i18n/personal-events-ui.ts):
+  - Bỏ khối công tắc thông báo thừa (.pem-notify-toggle-card / .pem-switch) vì đã có trong Cài đặt và mặc định luôn bật; vẫn kiểm tra isPersonalEventsNotificationEnabled() khi lên lịch thông báo native.
+  - Bọc .pem-body và .pem-footer trong <form class="pem-form"> để ghim cặp nút Đóng + Lưu ngày lễ ở footer, thêm thanh cuộn mảnh (scrollbar-width: thin).
+  - Đồng bộ 2 thanh chọn Âm/Dương và Lặp lại (bỏ viền đen thô, phân biệt rõ trạng thái chọn) trên cả PersonalEventsModal.svelte và .personal-inline-editor trong PracticeReminderCard.svelte.
+  - Đổi dòng quy đổi lịch thành 1 hàng gọn bỏ chữ "tương ứng" / "tự quy đổi theo" (Dương lịch năm ..., Âm lịch năm ...).
+- Cụm cuối Trang chủ (src/lib/components/guide/FixedPracticeGuideBanners.svelte, src/lib/components/home/ContentUpdateControl.svelte, src/routes/+page.svelte):
+  - Mở rộng tiêu đề & mô tả 2 thẻ hướng dẫn hết bề ngang dưới hàng top icon+tag+mũi tên; xếp 2 cột trên màn hình >= 720px.
+  - Thu gọn ContentUpdateControl thành 1 thanh công cụ ngang với nút Cập nhật (giữ aria-label={t.title}).
+  - Giảm padding-bottom dư của .home-container (24px desktop, 12px mobile).
+- Các chỉnh sửa UI đã thực hiện trước đó trong phiên:
+  - src/routes/ca-nhan/+page.svelte: tăng .cn-author-p lên var(--font-size-ritual-reading); làm gọn .cn-app-theme-choice thành lưới 2 cột ngang 44px giống Màu nền đọc sách mặc định.
+  - src/lib/components/audio/AudioMiniPlayer.svelte: nâng tương phản .pt-fp-track-item.active.
+  - src/lib/components/reader/QuoteCardModal.svelte: 3 nút hành động trên 1 hàng gọn.
+- Kiểm thử cập nhật:
+  - tests/unit/styles/practice-card-palette.test.ts
+  - tests/component/practice/personal-events-storage.browser.spec.ts
+  - tests/e2e/personal-anniversary-layout.spec.ts
+
+3. Kết quả kiểm tra thực tế sau lần sửa cuối:
+- npx vitest run --config tests/unit/vitest.config.ts tests/unit/styles/practice-card-palette.test.ts tests/unit/styles/app-typography.test.ts tests/component/guide/dharma-giving-guide-prompt.test.ts tests/component/lunar/thap-trai-banner-message.test.ts: PASS (4 files, 43 tests).
+- npx vitest run --config tests/component/practice/vitest.config.ts tests/component/practice/personal-events-storage.browser.spec.ts: PASS (1 file, 42 tests).
+- npm run check: PASS (0 errors, 0 warnings).
+- npm run build:mobile: PASS (đã build static và sync đầy đủ tài nguyên sang Android & iOS).
+- Chưa chạy: Playwright E2E (personal-anniversary-layout.spec.ts, content-updates-mobile-layout.spec.ts) và chưa đóng gói APK/AAB Gradle.

@@ -1,0 +1,11 @@
+Điểm mới
+• Làm mới biểu tượng và tranh mở ứng dụng. Các công cụ Tu tập có màu riêng để dễ nhận ra, kể cả ở chế độ tối.
+• Bổ sung mục Quán chiếu thiện ác để ghi lại việc thiện và điều cần sửa. Khi chọn chia sẻ, bạn có thể xem trạng thái xét duyệt và rút bài đang chờ.
+• Phân nhóm thông báo để dễ tìm lời nhắc và cập nhật. Thêm nút tăng giảm cỡ chữ ở phần Hướng dẫn.
+• Làm rõ các lựa chọn thời lượng, nhạc, âm thanh và ảnh nền trong Thiền. Thêm nhịp 20 lần/phút cho người mới khi dùng chế độ tự động gõ mõ.
+• Cập nhật thực đơn chay theo vùng và biên tập lại hướng dẫn nấu từng bước.
+
+Sửa lỗi
+• Trong Tu tập, kinh và nghi thức nhiều phần mở ở mục lục. Nút Quay lại hiển thị đúng và ứng dụng tiếp tục tại phần bạn đã chọn.
+• Chép kinh hiển thị đúng chữ mờ khi gõ tiếng Việt có dấu. Kinh mẫu tiếp tục cuộn theo vị trí gõ khi bật hoặc tắt Chữ mờ.
+• Sửa một số lỗi nhỏ, cải thiện độ ổn định và tinh chỉnh giao diện để thao tác mượt hơn.

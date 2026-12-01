@@ -1,0 +1,22 @@
+Yêu cầu: tiếp tục rà soát/fix phần chưa kiểm; không build, sync hoặc npm test vì core có build.
+Đã đọc log gần nhất ThanhTinh revision (chỉ mockup, không đụng code), log popularity parity và báo cáo audit trước.
+Đang lập phạm vi chưa có bằng chứng, giữ nguyên checkout dirty. Chưa sửa source, chưa chạy kiểm tra.
+Tiếp: chọn luồng nhỏ còn thiếu, đọc owner/caller/contract và baseline trước sửa.
+Mốc ZIP:
+- Chưa thấy bằng chứng audit tên Unicode ZIP; bỏ qua phần download/quota đã kiểm, chỉ kiểm file ZIP đầu ra. Owner src/lib/browser/audio-zip.ts, caller audio-downloads.ts downloadAlbumAsZip. Không sửa caller dirty.
+- Test baseline mới: 2fail/1pass. Thiếu bit11 UTF-8 ở cả local/central header; tên có .MP3 bị thêm .mp3 lần nữa.
+- Sửa cờ UTF8_NAME_FLAG=0x0800 cả hai header; chỉ bỏ suffix trùng không phân biệt hoa/thường, không đổi định dạng khi suffix thực khác. Giữ CRC,payload,thứ tự,giới hạn tải và archive-direct.
+- Ngân sách Hành động | HTTP trước->sau | SQL trước->sau | rows đọc/ghi | cache/invalidation | bằng chứng: tạo ZIP local | +0->+0 | +0->+0 | 0/0 tăng thêm | không cache/invalidate | source+unit. Tải track vẫn request cũ mỗi file hoặc Archive direct; auth/D1/media route không đổi, rows thực không đo.
+- Test liên quan PASS13/3file (audio-zip,audio-downloads,audio-download-control-state). Chưa check toàn bộ,không build.
+- Đối chiếu đặc tả chính chủ PKWARE APPNOTE6.3.10: https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT (bit11 Language encoding flag). Không dependency mới.
+Mốc xác minh:
+- npm run check PASS:0 lỗi,105 warnings/10file (như baseline phiên trước). Không sửa lan CSS warning.
+- Kiểm độc lập: Node24 tạo ZIP từ source TypeScript, pipe bộ nhớ qua Python zipfile (py -3). Giải nén2file tên Việt chính xác, payload bytes đúng và testzip CRC PASS; không file tạm/dependency. Lệnh python đầu không chạy do Windows resolve python thành file không thực thi; dùng launcher py.exe cài sẵn rồi PASS. Không xem lần lỗi là pass.
+- npm run test:unit đang chạy, chưa kết luận. git diff --check PASS. Bổ sung39 dòng/xóa3 dòng trong2file owner+test; không đổi source download/native/server.
+- Đọc thêm book-translator.ts,gestures.ts để xác định coverage/caller; không thấy consumer source trong tìm kiếm,không sửa code không được dùng. Phần lịch cá nhân có test safety/audit sẵn nên bỏ qua.
+KẾT THÚC LƯỢT RÀ SOÁT
+- npm run test:unit PASS exit0:179file pass/1 skipped;1148test pass/1 skipped theo cấu hình cũ. Không thêm skip,không hạ assertion. Test ZIP mới xác nhận header UTF-8,payload/offset/CRC và suffix đúng,baseline bắt được2 lỗi.
+- Phạm vi sửa: src/lib/browser/audio-zip.ts; tests/unit/audio/audio-zip.test.ts. Log TXT này giữ làm bàn giao. Không sửa UI,token,API,storage,quyền hoặc native files. Không skill mới cần thiết cho sửa ZIP thuần local.
+- Không build,không npm test/test:core/test:release (có build),không cap sync/Gradle/deploy/push/commit. Checkout có nhiều thay đổi khác,không gom commit. Native/APK chưa cập nhật mã sửa này.
+- Rủi ro/chưa kiểm: chưa thử trình giải nén trên Android/iOS thật hoặc tải album thật; đã dùng parser Python độc lập kiểm tên và CRC. Không tuyên bố toàn app hết lỗi; chỉ kết luận hai lỗi trong ZIP được bắt bằng test và sửa. Các phần đã rà trước không audit lại; unit toàn bộ chỉ là gate chống hồi quy.
+- Hoàn tác chỉ hunk UTF8_NAME_FLAG và tránh suffix trùng cùng test mới; không cần rollback dữ liệu vì không đổi lưu trữ/backend. Tăng0HTTP/0D1call/0SQL/0rows mới; payload âm thanh giữ nguyên. Tiếp theo nếu có phản hồi: kiểm app tải ZIP với tiêu đề tiếng Việt và .mp3 sẵn khi người dùng build bản mới; không tự build.

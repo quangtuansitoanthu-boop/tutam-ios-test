@@ -1,0 +1,6 @@
+Built-in image_gen; background plate only. Authentic app screenshots and exact captions are composed deterministically by compose.mjs/finalize.mjs; the app UI is not generated or repainted.
+
+Prompt:
+Use case: ads-marketing. Generate one high-resolution portrait 9:16 background plate for Google Play feature screenshot cards for the Vietnamese Buddhist app Tu tập phật pháp. Background ONLY, no text, no logo, no UI, no phones, no frames, no Buddha figure. Existing brand palette: warm ivory #fbf4e6, saffron gold #c8963e, muted pale gold #f5e9cc, very faint warm brown #6b4c2a. Elegant restrained fine-paper texture, very subtle gold lotus-petal line art tucked in bottom corners only, gentle warm ambient glow toward top, calm spacious premium editorial aesthetic. Center upper 80% must be clean pale ivory to allow insertion of an authentic app screenshot. Bottom 20% similarly pale with extremely subtle corner motifs so large dark-brown caption remains readable. Avoid dark forest, dramatic scenery, other brands, invented symbols or decorative text. Output a single full-bleed portrait background.
+
+Sources, exact captions, output sizes and provenance: final-manifest.json.

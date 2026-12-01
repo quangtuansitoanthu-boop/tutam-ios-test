@@ -1,0 +1,45 @@
+Thoi gian: 2026-12-01 14:51:30 +07:00 (Asia/Ho_Chi_Minh)
+Pham vi: Ra soat toan dien cau hinh, ma nguon native, dong bo va toi uu hoa Android & iOS trong tutam-mobile (chi doc, khong sua code ung dung).
+
+Ket qua kiem tra thuc te:
+1. npm run check (svelte-kit sync && svelte-check): PASS (0 errors, 0 warnings).
+2. Dong bo build: build/, android/app/src/main/assets/public/, ios/App/App/public/ cung version.json (1796093235695).
+3. Khong co component/route import truc tiep @capacitor/*, khong dung navigator.userAgent.
+4. Khong co thay doi nao trong tutam-main.
+
+Cac loi va rui ro phat hien:
+- [LOI - Android] MainActivity.java getMimeType() thieu ".wav" ("audio/wav") trong khi shouldInterceptRequest() chan duong dan /assets/ va co 3 file .wav (divination-coins.wav, divination-moc.wav, divination-shake.wav) -> tra ve application/octet-stream.
+- [RUI RO - Git/Repo] Thu muc tam .divination-mobile-build-20261127-090704 (387.25 MB, 2128 file) dang nam trong git staging (A).
+- [RUI RO - Android Lint] android/app/build.gradle tat checkReleaseBuilds false va abortOnError false nen loi lint Android khi build release bi bo qua am tham.
+- [RUI RO - iOS/Android Parity] DivinationHistoryPlugin.swift (iOS) chua co fallback SHA-256 khi key UTF-8 dai (>255 bytes sau base64) nhu Android (DivinationHistoryPlugin.java).
+- [RUI RO - Store URL] ExternalLinksPlugin (ca Android & iOS) so khop cung 1 chuoi URL Store tuyet doi; neu URL co query/locale se bi reject.
+
+Cac diem chua toi uu:
+- [TOI UU DUNG LUONG - QUAN TRONG] public/ tren ca Android va iOS nang 199.06 MB chua nen (sat nguong 200 MB base AAB cua Google Play & nguong canh bao 200 MB cua App Store). Trong do media/anh da nen san ~110 MB (khong nen them duoc trong APK/IPA):
+  + .webp: 54.46 MB (co 1 anh 7.3 MB: assets/book-content/converted/268725c9641f94df2a94218a5103efe185f5229fdc7f7b4879624020ea9562ab.webp)
+  + .m4a + .mp3: 35.58 MB (nhac-thien-01.m4a 9.4 MB, nhac-thien-03.m4a 9.36 MB, chu-lang-nghiem 7.74 MB)
+  + .png: 15.91 MB (82 file, co file 1.42 MB chua doi sang WebP)
+  + .jpg/.jpeg: 4.33 MB (30 file, co anh bia 1.67 MB: covers/3df64fd2-1177-4181-8d70-b061e9c41051-Bia-truoc.jpg)
+  + Chunk JS _app/immutable/chunks/fSu1jrNv2.js nang 1.68 MB.
+- [TOI UU KHOI DONG - Android] STARTUP_MIN_READING_MS = 3000 trong MainActivity.java giu man hinh cho toi thieu 3 giay moi lan cold start; styles.xml dung windowDisablePreview=true.
+- [TOI UU CACHE - Android] MainActivity.java shouldInterceptRequest() chua dua /fonts/, /vegan/, /practice-badges/ vao fast-path cache immutable.
+- [NO KY THUAT - Android] android/build.gradle ep play-services-auth:18.1.0 (cu tu 2020) do @codetrix-studio/capacitor-google-auth: ^3.4.0-rc.4.
+
+Buoc tiep theo:
+- Cho nguoi dung xac nhan muon xu ly cac muc nao (fix MIME .wav, unstage/xoa thu muc tam 387 MB, toi uu anh/media giam dung luong bo cai, hoac tinh chinh fast-path/iOS parity).
+
+
+---
+Cap nhat 14:56: Ra soat toi uu nhiet do & pin khi doc kinh / tri chu lau:
+- Da toi uu tot (~80-85%):
+  + Tat backdrop-filter va hang loat animation infinite tren native app (global.css, interaction-performance.css).
+  + WakeLock (wake-lock.ts) tu nha khi visibilitychange=hidden hoac roi man tu-tap.
+  + Auto-scroll (practice-auto-scroll.ts) chi chay rAF khi bat va dung ngay khi cham/an app.
+  + WebGL song nuoc lan chuoi (rosary-water.ts) gioi han 30fps, DPR <= 1.5, tu dung rAF sau 1.35s khi het song, tat theo uiMotion.effective.
+  + Practice cues (practice-audio.ts) dong AudioContext ngay khi ket thuc am thanh.
+- Cac diem con gay am may/hao pin neu dung 30-60+ phut lien tuc:
+  1. WebGL RosaryWater (RosaryScreen.svelte) van bat mac dinh khi lan chuoi lien tuc tren native; moi lan vuot/cham goi getBoundingClientRect() + getComputedStyle() + ve lai canvas 2D + upload texture WebGL o 30fps.
+  2. PracticeFloatingControls.svelte: .tt-music-bars .bar co animation infinite khong nam trong danh sach tat cua interaction-performance.css (van chay khi mo menu nhac).
+  3. Man doc kinh dai (kinh-sach, PracticeSession) chua dung content-visibility: auto cho tung doan van ban (moi chi dung o AudioCatalog.svelte).
+  4. DharmaPlaybackService.java dung C.WAKE_MODE_NETWORK ngay ca khi phat file offline/nhac thien cuc bo (giu Wi-Fi lock khong can thiet).
+  5. PracticeAutoScroll chay rAF 60-120fps lien tuc (moi frame tinh lai scroll) khi bat tu dong cuon lau; tren man hinh 120Hz (ProMotion / Android 120Hz) tieu ton GPU/CPU gap doi so voi 30-60fps.

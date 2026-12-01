@@ -1,0 +1,23 @@
+Bắt đầu 21:59:17 ICT ngày 24/11/2026.
+Yêu cầu: rà lại toàn bộ app một lần sau đợt fix backend tối nay. Phạm vi: các luồng chính, năm lỗi đã nêu, thay đổi mới và trạng thái backend liên quan. Chỉ rà soát và kiểm tra, không sửa code.
+Đã đọc log audit toàn app, audit backend và xác minh deploy Quán chiếu. Dùng lại log tutam-main ngày 24/11. Baseline mobile HEAD 7aa95e99 có WIP, gồm thêm reader-heading và test mới sửa sau lượt audit trước. Dùng lại hướng dẫn capacitor-testing cho test logic và browser.
+
+Mốc 22:02:29 ICT.
+Mã tiêu đề chương mới so khớp tiêu đề hiển thị có tiền tố số với đầu nội dung sách không có tiền tố. Các owner của năm vấn đề app trước vẫn có đường code liên quan. Hai vấn đề phiên bản chương/giới hạn tham số D1 chưa có bản sửa trong nguồn vừa đối chiếu; kiểm duyệt Quán chiếu đã được xác minh ở lượt riêng 21:58.
+Có tiến trình build:mobile của phiên khác, đã chờ xong trước khi chạy kiểm tra. Bootstrap build/Android/iOS mới lúc 22:00 khớp SHA-256. Pixel_7 đang có app 1.2.29 build 33 cài lúc 11:51, cũ hơn tệp APK Desktop; không điều khiển hay cài đè thiết bị dùng chung.
+npm run check: PASS 0 lỗi và cảnh báo. Web build với manifest hiện có và --ignore-scripts: PASS. Playwright đang dùng runtime cục bộ với D1 fixture và proxy chặn kết nối ngoài.
+
+Mốc 22:04:17 ICT.
+Playwright: 20/24 qua. Đã kiểm tra khởi động, giữ phiên, PDF offline và công cụ đọc, chuyển sách warm link, nghe/điều khiển audio, thiền, chép kinh/bản nháp, chuỗi hạt, tải lại preview, chuông và đường đi catalog offline.
+Ba ca fail tái hiện lỗi người dùng: nút nổi không lưu khi kéo nhanh; hai ca Nhật ký WebKit 375px sáng/tối cho thấy dòng cuối bị che khoảng 46px. Ca kiểm duyệt fail vì còn chờ tên và tab mặc định cũ; snapshot có đủ nút Quán chiếu/Bình luận, mặc định Quán chiếu.
+Probe Chromium riêng: mở chuông bằng Enter, focus không vào bảng ở lúc mở và cả ba lần Tab; Escape đóng bình thường. Lượt trước có lỗi hộp thoại xin quyền hiện trước cập nhật, code thứ tự vẫn y nguyên. Ca PDF và smoke offline đợt này qua, không tái hiện việc hộp thoại chặn thao tác ở hai ca đó.
+Đang chờ tổng kết unit, component và PWA. Không gọi API production trong lượt này; dùng lại lượt GET công khai và 37/37 test backend lúc 21:58.
+Unit: 3331 qua, 8 fail, 1 skip. Test tiêu đề chương có số qua. Một test deep link xác nhận URL khởi động cũ phát lại sau warm event; test thứ hai chỉ so giá trị cờ. Sáu ca toolbar khớp CSS cũ fail; E2E thao tác ebook/PDF đã qua trong lượt này.
+Thử bổ sung thao tác đổi tab admin ngoài E2E không hoàn tất do fixture cục bộ đã tắt. Dựa vào snapshot browser cho màn admin và suite API/routes ở lượt 21:58, không khẳng định đã thao tác duyệt production.
+
+Bàn giao 22:05:38 ICT.
+Kiểm tra cuối: npm run check 0 lỗi/cảnh báo, build web pass với manifest hiện có, Playwright 20 qua/4 fail (3 lỗi hành vi, 1 kỳ vọng UI cũ), unit 3331 qua/8 fail/1 skip, component 349 qua/14 fail, PWA 26/26 qua. Các fail component đã đối chiếu cùng 5 file/same assertion như lượt trước, gồm banner/selector, bộ lọc, đọc hết, định dạng Lễ Phật.
+Kết luận: FAB, deep link, focus chuông, dòng cuối Nhật ký tái hiện ngay lượt này. Thứ tự ưu tiên Store và quyền thông báo chưa thấy sửa trong code; dùng bằng chứng mô phỏng Android lượt trước. Che thao tác PDF và offline không lặp lại trong các ca vừa chạy. Tiêu đề chương có số đã qua test mới.
+Backend: kiểm duyệt Quán chiếu đã lên production lúc 21:41, bằng chứng ở lượt 21:58. Hai lỗi chương offline/D1 còn trong nguồn, đã kiểm tra bằng fixture trước. Không dùng thao tác ghi production.
+Giới hạn: duyệt từng luồng chính, chưa test hết mọi tổ hợp. Pixel_7 đang chạy bản cài cũ hơn APK Desktop; chưa thử bản code hiện tại trên Android/iOS thật. Chỉ thêm nhật ký; không sửa app/test, không tạo hoặc cài APK, không deploy, không sync ở phiên này. Playwright giữ ảnh/biên bản local trong thư mục tạm tutam-app-recheck-20261124-215917.
+Bước tiếp theo nếu yêu cầu sửa lỗi: xử lý điều hướng, hộp thoại khởi động, nút nổi trước; sau đó focus chuông và vùng Nhật ký. Xác nhận hành vi đã duyệt trước khi cập nhật các assertion giao diện.

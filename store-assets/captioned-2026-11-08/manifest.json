@@ -1,0 +1,290 @@
+[
+  {
+    "file": "vi\\phone\\vi-phone-01-home-calendar.png",
+    "source": "store-assets\\native-2026-11-04\\google-phone\\01-home-calendar.png",
+    "title": "Lịch Phật giáo mỗi ngày",
+    "subtitle": "Tra cứu lịch âm, ngày trai và ngày lễ",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 2035962
+  },
+  {
+    "file": "vi\\phone\\vi-phone-02-library.png",
+    "source": "store-assets\\native-2026-11-04\\google-phone\\02-library.png",
+    "title": "Kho kinh sách",
+    "subtitle": "Tìm đọc kinh điển và sách Phật pháp",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 2322070
+  },
+  {
+    "file": "vi\\phone\\vi-phone-03-practice.png",
+    "source": "store-assets\\native-2026-11-04\\google-phone\\03-practice.png",
+    "title": "Đồng hành tu tập",
+    "subtitle": "Nghi thức và hướng dẫn thực hành hằng ngày",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 2572746
+  },
+  {
+    "file": "vi\\phone\\vi-phone-04-talks.png",
+    "source": "store-assets\\native-2026-11-04\\google-phone\\04-talks.png",
+    "title": "Nghe pháp thoại",
+    "subtitle": "Chọn bài giảng và âm thanh tu tập",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 1820143
+  },
+  {
+    "file": "vi\\phone\\vi-phone-05-practice-tools.png",
+    "source": "store-assets\\native-2026-11-04\\google-phone\\05-practice-tools.png",
+    "title": "Công cụ tu tập",
+    "subtitle": "Thiền định, lễ Phật, chép kinh và danh hiệu",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 1797640
+  },
+  {
+    "file": "vi\\phone\\vi-phone-06-rosary.png",
+    "source": "store-assets\\native-2026-11-04\\google-phone\\06-rosary.png",
+    "title": "Lần tràng hạt",
+    "subtitle": "Đếm câu niệm Phật theo từng hạt",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 1670700
+  },
+  {
+    "file": "vi\\phone\\vi-phone-07-personal.png",
+    "source": "store-assets\\native-2026-11-04\\google-phone\\07-personal.png",
+    "title": "Góc cá nhân",
+    "subtitle": "Theo dõi công phu và tiếp tục nội dung đang đọc",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 1438791
+  },
+  {
+    "file": "vi\\phone\\vi-phone-08-guide.png",
+    "source": "store-assets\\native-2026-11-04\\google-phone\\08-guide.png",
+    "title": "Hướng dẫn thực hành",
+    "subtitle": "Tìm hiểu tụng kinh, trì chú và niệm Phật",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 1451484
+  },
+  {
+    "file": "vi\\tablet\\vi-tablet-01-home-calendar.png",
+    "source": "store-assets\\native-2026-11-04\\google-tablet\\tablet-01-home-calendar.png",
+    "title": "Lịch Phật giáo mỗi ngày",
+    "subtitle": "Tra cứu lịch âm, ngày trai và ngày lễ",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 2159989
+  },
+  {
+    "file": "vi\\tablet\\vi-tablet-02-library.png",
+    "source": "store-assets\\native-2026-11-04\\google-tablet\\tablet-02-library.png",
+    "title": "Kho kinh sách",
+    "subtitle": "Tìm đọc kinh điển và sách Phật pháp",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 2268275
+  },
+  {
+    "file": "vi\\tablet\\vi-tablet-03-practice.png",
+    "source": "store-assets\\native-2026-11-04\\google-tablet\\tablet-03-practice.png",
+    "title": "Đồng hành tu tập",
+    "subtitle": "Nghi thức và hướng dẫn thực hành hằng ngày",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 2582998
+  },
+  {
+    "file": "vi\\tablet\\vi-tablet-04-talks.png",
+    "source": "store-assets\\native-2026-11-04\\google-tablet\\tablet-04-talks.png",
+    "title": "Nghe pháp thoại",
+    "subtitle": "Chọn bài giảng và âm thanh tu tập",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 1656816
+  },
+  {
+    "file": "vi\\tablet\\vi-tablet-05-practice-tools.png",
+    "source": "store-assets\\native-2026-11-04\\google-tablet\\tablet-05-practice-tools.png",
+    "title": "Công cụ tu tập",
+    "subtitle": "Thiền định, lễ Phật, chép kinh và danh hiệu",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 1708576
+  },
+  {
+    "file": "vi\\tablet\\vi-tablet-06-rosary.png",
+    "source": "store-assets\\native-2026-11-04\\google-tablet\\tablet-06-rosary.png",
+    "title": "Lần tràng hạt",
+    "subtitle": "Đếm câu niệm Phật theo từng hạt",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 1505316
+  },
+  {
+    "file": "vi\\tablet\\vi-tablet-07-personal.png",
+    "source": "store-assets\\native-2026-11-04\\google-tablet\\tablet-07-personal.png",
+    "title": "Góc cá nhân",
+    "subtitle": "Theo dõi công phu và tiếp tục nội dung đang đọc",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 1454233
+  },
+  {
+    "file": "vi\\tablet\\vi-tablet-08-guide.png",
+    "source": "store-assets\\native-2026-11-04\\google-tablet\\tablet-08-guide.png",
+    "title": "Hướng dẫn thực hành",
+    "subtitle": "Tìm hiểu tụng kinh, trì chú và niệm Phật",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 1442249
+  },
+  {
+    "file": "en\\phone\\en-phone-01-home-calendar.png",
+    "source": "store-assets\\english-2026-11-07\\source-iphone\\01-home-calendar.jpg",
+    "title": "Your Buddhist calendar",
+    "subtitle": "Explore lunar dates, fasting days and festivals",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 2397041
+  },
+  {
+    "file": "en\\phone\\en-phone-02-library.png",
+    "source": "store-assets\\english-2026-11-07\\source-iphone\\02-library.jpg",
+    "title": "Sutras and books",
+    "subtitle": "Find Buddhist scriptures and Dharma readings",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 2606868
+  },
+  {
+    "file": "en\\phone\\en-phone-03-practice.png",
+    "source": "store-assets\\english-2026-11-07\\source-iphone\\03-practice.jpg",
+    "title": "Daily Dharma practice",
+    "subtitle": "Rituals and guidance for your daily practice",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 2008716
+  },
+  {
+    "file": "en\\phone\\en-phone-04-talks.png",
+    "source": "store-assets\\english-2026-11-07\\source-iphone\\04-talks.jpg",
+    "title": "Listen to Dharma talks",
+    "subtitle": "Explore teachings and practice audio",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 2419326
+  },
+  {
+    "file": "en\\phone\\en-phone-05-practice-tools.png",
+    "source": "store-assets\\english-2026-11-07\\source-iphone\\05-practice-tools.jpg",
+    "title": "Tools for your practice",
+    "subtitle": "Meditation, prostrations and mindful copying",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 2239824
+  },
+  {
+    "file": "en\\phone\\en-phone-06-rosary.png",
+    "source": "store-assets\\english-2026-11-07\\source-iphone\\06-rosary.jpg",
+    "title": "Digital rosary beads",
+    "subtitle": "Count Buddha recitations bead by bead",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 1993176
+  },
+  {
+    "file": "en\\phone\\en-phone-07-personal.png",
+    "source": "store-assets\\english-2026-11-07\\source-iphone\\07-personal.jpg",
+    "title": "Your personal space",
+    "subtitle": "Follow your practice and continue reading",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 1929536
+  },
+  {
+    "file": "en\\phone\\en-phone-08-guide.png",
+    "source": "store-assets\\english-2026-11-07\\source-iphone\\08-guide.jpg",
+    "title": "Practical guidance",
+    "subtitle": "Learn sutra chanting, mantras and recitation",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 1906988
+  },
+  {
+    "file": "en\\tablet\\en-tablet-01-home-calendar.png",
+    "source": "store-assets\\english-2026-11-07\\source-ipad\\01-home-calendar.jpg",
+    "title": "Your Buddhist calendar",
+    "subtitle": "Explore lunar dates, fasting days and festivals",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 1862615
+  },
+  {
+    "file": "en\\tablet\\en-tablet-02-library.png",
+    "source": "store-assets\\english-2026-11-07\\source-ipad\\02-library.jpg",
+    "title": "Sutras and books",
+    "subtitle": "Find Buddhist scriptures and Dharma readings",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 2993502
+  },
+  {
+    "file": "en\\tablet\\en-tablet-03-practice.png",
+    "source": "store-assets\\english-2026-11-07\\source-ipad\\03-practice.jpg",
+    "title": "Daily Dharma practice",
+    "subtitle": "Rituals and guidance for your daily practice",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 1697000
+  },
+  {
+    "file": "en\\tablet\\en-tablet-04-talks.png",
+    "source": "store-assets\\english-2026-11-07\\source-ipad\\04-talks.jpg",
+    "title": "Listen to Dharma talks",
+    "subtitle": "Explore teachings and practice audio",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 1766643
+  },
+  {
+    "file": "en\\tablet\\en-tablet-05-practice-tools.png",
+    "source": "store-assets\\english-2026-11-07\\source-ipad\\05-practice-tools.jpg",
+    "title": "Tools for your practice",
+    "subtitle": "Meditation, prostrations and mindful copying",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 1950665
+  },
+  {
+    "file": "en\\tablet\\en-tablet-06-rosary.png",
+    "source": "store-assets\\english-2026-11-07\\source-ipad\\06-rosary.jpg",
+    "title": "Digital rosary beads",
+    "subtitle": "Count Buddha recitations bead by bead",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 1534744
+  },
+  {
+    "file": "en\\tablet\\en-tablet-07-personal.png",
+    "source": "store-assets\\english-2026-11-07\\source-ipad\\07-personal.jpg",
+    "title": "Your personal space",
+    "subtitle": "Follow your practice and continue reading",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 1485610
+  },
+  {
+    "file": "en\\tablet\\en-tablet-08-guide.png",
+    "source": "store-assets\\english-2026-11-07\\source-ipad\\08-guide.jpg",
+    "title": "Practical guidance",
+    "subtitle": "Learn sutra chanting, mantras and recitation",
+    "width": 1080,
+    "height": 1920,
+    "bytes": 1529838
+  }
+]

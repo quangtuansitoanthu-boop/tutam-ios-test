@@ -1,0 +1,8 @@
+Phạm vi: thử tiếng mõ Lần tràng hạt trên iPhone thật bằng IPA QA 1.0 (1011), Sauce Labs Trial.
+IPA SHA-256: c2a941e87d534e5806cb29b6a4dd470cd5a626c27ee7802816f729740bfc81f5
+Kết quả: https://app.eu-central-1.saucelabs.com/tests/4665922986fc99308f12aae19f121d2d
+Thiết bị: iPhone 15, iOS 27.2. Đã kết thúc phiên và ghi Failed.
+Thủ công: bật Âm thanh trong app. 5 lượt bấm có khoảng nghỉ tăng số hạt từ 5 lên 10.
+Tự động: 60 BPM, 108 tiếng. Ba lần bấm Bắt đầu đều đóng tùy chọn và trở về trạng thái sẵn sàng, số hạt vẫn 10.
+Giới hạn: trình duyệt báo lỗi phát đa phương tiện; thông tin phiên ghi audioSupportEnabled=false. Chưa xác minh tiếng mõ thủ công hoặc nguyên nhân chế độ tự động không khởi động. Không đo nhiệt độ. Cần phiên iPhone có đường tiếng đã xác nhận để kiểm tra lại.
+Không sửa mã ứng dụng. Chỉ dùng Trial, không dùng TestFlight.

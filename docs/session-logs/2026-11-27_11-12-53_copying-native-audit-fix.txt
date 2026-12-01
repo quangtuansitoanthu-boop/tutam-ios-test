@@ -1,0 +1,88 @@
+Yêu cầu: rà kỹ và sửa lỗi Chép kinh Android/iOS, ưu tiên iOS.
+Phạm vi: tutam-mobile; không ghi tutam-main, không Antigravity, không APK/AAB/IPA/deploy.
+Đã đọc AGENTS.md, getdesign.md, log gần nhất và log chép kinh 24/11,25/11. Dùng lại rà main 27/11 (không có commit mới liên quan; phạm vi rà trước giới hạn ở Quan Âm).
+WIP có sẵn rất nhiều, gồm RichCopyEditor, route và tests chép kinh. Giữ nguyên và đối chiếu trước sửa.
+Skill: debugging-capacitor + capacitor-testing (local .claude/skills, đã đọc đầy đủ; giữ API Capacitor 7).
+Đang rà: IME/selection/keyboard/WebKit; lưu nháp/restore/chuyển trang; baseline tests hiện có. Hai subagent chỉ đọc, coordinator duy nhất sửa và chạy gate.
+UI/UX: chỉ sửa lỗi hành vi hiện có, không thiết kế/chức năng mới. D1: dự kiến tăng 0 HTTP/0 D1/0 SQL/0 rows; chốt theo owner sau khảo sát.
+Chưa sửa code/chạy tests/build/sync; chưa commit/deploy. Môi trường Windows chưa có Xcode để xác minh native iOS.
+11:15 ICT — Hai lỗi được xác nhận bằng test fail trước sửa:
+- Editor Enter/LineBreak cùng lượt ngay sau IME NFC/NFD: text không mất (reactive prop đọc đồng bộ), nhưng caret sau newline thứ 2 lùi 1 ký tự do bỏ pendingSelection. Sửa nhánh Enter dùng currentValue và selection đã tính.
+- Native slot seq2 còn nguyên nhưng readFile lỗi: readEnvelope trả seq1 cũ. Sửa ném lỗi bridge đọc slot tồn tại; chỉ fallback JSON/checksum hỏng thực. Không đổi format/key/sequence/API.
+File đã sửa: src/lib/components/RichCopyEditor.svelte; src/lib/browser/scripture-copying-storage.ts; tests/component/practice/copying-editor.browser.spec.ts; tests/unit/practice/scripture-copying-native-storage.test.ts.
+Baseline editor 43/43 pass. Test mới trước sửa: Enter NFC/NFD 2 fail caret; native 1 fail read (stat case + 12 cũ pass). Sau sửa: 24 files/165 unit pass; editor 45/45 pass với COPYING_GEOMETRY_WEBKIT=1 (geometry Chromium+WebKit).
+Lệnh glob unit đầu không có test do PowerShell giữ glob literal; chạy lại bằng prefix Vitest thành công.
+Delta mỗi mở/chuyển/gõ/restore/save: 0 HTTP,0 D1,0 SQL,0 rows (đọc source, không đo D1 production). Lưu nháp local; giữ cloud Save/CSRF/sync hiện tại.
+Còn: E2E/runtime local, core gate, build:mobile Android+iOS, review diff. Không có Xcode/iOS native trên Windows; cần thiết bị thật.
+11:19 ICT — Core gate bị chặn ngoài phạm vi:
+- npm test dừng tại check: spiritual-tools-storage.ts:29 Promise<T>/Promise<Promise<T>> type error (file thuộc công việc Giải Mộng khác, không sửa).
+- npm run build thất bại vì thiếu src/lib/data/dream-symbols.json và src/lib/styles/dream-interpretation.css tại thời điểm chạy. CSS đã xuất hiện sau đó: source đang có cập nhật từ phiên khác; không ghi đè/đụng owner đó.
+- Đã chạy riêng remaining gates do core dừng trước chúng: migration 9 pass/2 skip, parity22 pass; unit3454 pass/1fail/1skip (localized-article), component gate pass. Auth/API/... đang chạy tuần tự.
+- Dev web thông thường bị chậm tối ưu; dừng đúng tiến trình dev của phiên để giảm RAM, không đụng tiến trình khác. Chưa có E2E/runtime pass.
+- Đang thêm regression selection-only caret: RichCopyEditor thiếu selectionchange trong khi followTextareaCaret owner cũ có; test harness quan sát callback và E2E giữ dữ liệu/0cloud. Chưa sửa production cho điểm này, cần test fail trước.
+11:22 ICT — Lỗi thứ ba đã có test fail trước sửa: selectionchange không gọi oncaret (11 thay vì3), nên vị trí Kinh mẫu không theo khi native selection controls di chuyển caret mà không input/keyup/click. Thêm listener scoped focus+selection thuộc editor, cleanup on unmount. Test outside selection và cleanup giữ không callback.
+Sau sửa editor46/46 pass với geometry Chromium+WebKit. Harness+tests E2E chỉ thêm kiểm tra, không thêm chức năng UI.
+Source ngoài nhiệm vụ vừa cập nhật đủ Dream JSON/CSS và fix type; npm run check cuối pass0error/0warning. Sẽ thử lại build/gate phụ thuộc output mới.
+Các dev Vite cold optimizer chưa listen; đã dừng đúng process mình và xóa config optimizer tạm. Không báo E2E pass khi chưa chạy.
+11:23 ICT — Build web Cloudflare cuối PASS sau khi phiên khác bổ sung Dream data/CSS. Không sửa các file đó.
+Remaining gates lần đầu: migration/parity/component(398)/PWA/jobs/deployment pass. Auth/API/server/worker fail khởi tạo do build trước fail để thiếu .svelte-kit/output/server/index.js, không phải assertion domain; sẽ chạy lại sau build mới.
+Unit full:3454 pass/1fail/1skip; lỗi localized-article.test.ts:227 missing English metadata cho luong-hoang-sam và tu-bi-thuy-sam-phap, ngoài phạm vi (không hạ assertion).
+E2E Chromium 3suite chép kinh đang chạy local isolated seeded DB, chặn mạng ngoài, prebuilt web output; chưa kết luận kết quả.
+11:26 ICT — E2E Chromium 39/39 PASS (3.1m), cả3file copying-layout/copying-preparation/scripture-copying. Có source selection-only, layout375/1440 sáng/tối, simulate native safe area/keyboard, draft reload, admin paste, IME composition, automatic advance, archived runs, completion credit, guest→account adoption và explicit cloud save local seeded API. Đã xem screenshot phone dark + desktop light. Mạng ngoài chặn proxy.
+Đang chạy matrix touch375 Chromium+WebKit cho các ca chính, thêm Enter NFC/NFD thực DOM browser (gõ tiếp sau 2newlines), selection-only, safe area, preparation, undo/context và Enter advance. Config tests/e2e/copying-qa.config.ts tạm sẽ xóa cuối. Chưa coi browser WebKit là iOS WKWebView/keyboard native thật.
+11:28 ICT — Matrix engines lượt1 bị ngắt: tiến trình Vite build khác của workspace thay .svelte-kit/dist trong lúc runtime đang chạy, logs404 /chunks và /entries. Đã Ctrl-C session41800 đúng runtime của mình; không đụng tiến trình người khác. Kiểm tra không còn Vite build trong process list; outputserverindex tồn tại. Khởi động lại fresh runtime và testmatrix, không sửa/lowerassertion/retryconfig.
+11:31 ICT — Matrix lượt2 cũng bị output thay (có tiến trình Vite build khác12244). Đã Ctrl-C đúng session64030.
+Đã tạo snapshot runtime tạm trong .cache/copying-runtime từ output web sẵn có: verify SHA256 cả nguồn sau copy và bản sao332serverfiles+1832distfiles. Chỉ copy output, không copy repository/native/AVD. Config/runtime test tạm dùng lại start-local-runtime gốc, đổi duy nhất main/assets sang snapshot và giữ D1local/persistencefresh/fixtures/proxy chặn mạng ngoài. Đọc skillwrangler đầy đủ + schema local + https://developers.cloudflare.com/workers/local-development/ để kiểm --local/resources. Không đổi cấu hình app/production.
+Matrix isolated đang chạy WebKit trước rồi Chromium,22cases. Các file/script/config/snapshot tạm sẽ xóa sau kiểm tra.
+11:34 ICT — Người dùng yêu cầu mở Sauce Labs trong Tích hợp để chuẩn bị test iOS kỹ.
+Đã đọc plugin-management và search provider Sauce Labs/SauceLabs: không trả plugin phù hợp (kết quả khác Lovable bỏ qua, không suggest/cài sai). Đã mở danh mục https://chatgpt.com/plugins qua open_in_codex. Chưa xác nhận kết nối Sauce Labs, chưa upload app/chạy phiên cloud/IPA.
+Đã đọc computer-use skill+guidance+API+confirmation, chỉ list_apps; app hiện nhận diện ChatGPT. Không thao tác UI vì guidance cấm tự động ChatGPT desktop UI. Không tự cài software/MCP.
+Matrix isolated WebKit đầu bị disabled Start do chưa hydrate; đã dừng session70541 để xử lý yêu cầu tích hợp. Cần điều tra trace hydration/network trước khi kết luận iOS bug; chưa có WebKit E2E pass. Chromium39pass và editor46pass/geometryWebKit vẫn hợp lệ. Các tempfile/snapshot còn chưa dọn; native sync và rerun core dependent gate còn thiếu.
+11:35 ICT — Đọc trace WebKit: Start disabled vì hydration lỗi globalThis.__sveltekit_*.data và404immutablechunks; chưa chứng minh lỗi riêng feature/iOS. Snapshot server/dist/cloudflare manifest lấy ở các thời điểm khác khi phiên khác build nên không đồng nhất. Sẽ build web lại lúc không có tiến trình build khác, capture cả3directory trong một baseline với checksum trước/sau toàn bộ. Không sửa code app để né lỗi môi trường.
+
+11:38 ICT — Người dùng yêu cầu tự test máy ảo iOS sau fix và chỉ dùng dịch vụ free cho web. Đã chốt không dùng dịch vụ trả phí; công cụ hiện không có SauceLabs/Xcode/simulator/iOS cloud. Windows không chạy iOS Simulator cục bộ. Chưa kết nối Sauce, chưa tạo/submit IPA. Test Chromium/WebKit miễn phí tiếp tục. Snapshot coherent đã capture cả3dirs sau ownwebbuild PASS, checksums trước/sau toàn snapshot OK. Hai lần Remove-Item -Recurse vào temp snapshot bị auto-review blocked by policy; dùng cập nhật snapshot tại chỗ cho công việc, còn cleanup cuối cần cách không recursive an toàn. Không dùng shell khác để bypass.
+11:42 ICT — Cần sửa kết luận môi trường: trace các lượt snapshot cũ vẫn404entry vì server/client các output thuộc web/mobile khác generation. Đã build web và copy snapshot ngay trong cùng command, verify toàn bộ checksum trước/sau và đối chiếu mọi entry start/app referenced ở servermanifest+Cloudflaremanifest tồn tại trong snapshotdist. Capture cuối PASS332+1+1832files, server/client entry verified. Chạy E2E bằng runtimeAPI sẵn có để tránh WranglerCLI fatal ProxyWorker Network connection lost đã xác nhận log. Các lượt bị chặn/abort không được tính pass.
+Ngân sách theo owner (đọc source trước/sau, số rows D1 thật chưa đo):
+Hành động | HTTP trước→sau | D1/SQL trước→sau | Rows | Cache/invalidation/bằng chứng
+Mở màn/chuyển đoạn/phẩm | 0→0 | 0→0 |0 | JSON bundle và localstore; không thêm fetch
+Gõ/Enter/chọn caret/chữ mờ |0→0 |0→0 |0 | local DOM/state; E2E selection-only không có cloudrequests
+Lưu nháp/khôi phục native |0→0 |0→0 |0 | Filesystem2slots giữ path/checksum/sequence, lỗi đọc không fallback về cũ; native mocks pass
+Mở lại/foreground |không thay→không thay |không thay→không thay |Δ0 | không thêm listener lifecycle/session/network; selectionlistener cleanup
+Lưu/xem/khôi phục tài khoản |cơ chế hiện có→giữ nguyên, Δ0 |cơ chế hiện có→giữ nguyên, Δ0 |không đổi/chưa đo | không sửa API/service; E2EexplicitSave/ack/adopt/archivespass
+Không thay key/format persisted draft, endpoint/DTO/auth/schema/migration/practice credit. Consumer RichCopyEditor duy nhất routechepkinh; native store dùng chung workspace và book-run atomic, các test cũ torn-journal/quota/uncertainwrite/scope/oldreceipts giữ pass.
+Hoàn tác: bỏ đúng các hunk thêm selectionchange và Enter pending-selection trong RichCopyEditor cùng readEnvelope bridge-error hunk; không reset file WIP và không xóa dữ liệu. Build/sync lại2nền tảng sau rollback. Không có migration dữ liệu cần rollback.
+11:46 ICT — Matrix coherent runtimeAPI:18/22PASS. Bốn fail là contract test mới khi mở rộng viewport/engine: disclosurefocus(2WebKit), savedstatusvisibility(2mobile). Đã tái hiện buttonHTML độc lập: click Chrome activeBUTTON, WebKit activeBODY (không đổi app để ép browserfocus). Prep test nay dùng focus+Enter để kiểm focusretention như assertion gốc; các vòng click/layout vẫn còn. CSS app hiện có line1591 giấu save-status:not(.error) trên mobile; không đổi UI. Enteradvance test nay poll bản chép IndexedDB đã bền vững (mạnh hơn nhãn trạng thái) + giữ status text và giữ visibleassert ởdesktop; reload/context/0cloudassert vẫn giữ. Rerun6cases liên quan cả2engine đang chạy, không skip hoặc tăng retry/timeout.
+11:48 ICT — Prep rerun cả2locale/2engine4/4PASS sau kiểm focuskeyboard. Enteradvance mobile đã qua durable-save/reload/block1 nhưng phát hiện test desktop cuối còn giả định editor hiển thị trọn block0; mobile chia trang đúngcontract nên chỉ thấytrang cuối. Giữ full-textvisibleassertdesktop, bổ sung full draft storedassert và mobile-visible-page là substringkhôngrỗng của đoạn đã lưu. Không đổi logicphântrang/app, không bỏtest. Rerun Entermobile WebKit+Chromium vàdesktopChromium3cases, đangchạy.
+11:50 ICT — Enter final3/3PASS: WebKit375touch, Chromium375touch, Chromium1440desktop. Full draftblock0 vàblock1/Enteradvanceonce/reload/scope/0cloud giữpass. Prep4/4PASS;18ca khác matrixđãpass, gồm2newEnterNFC/NFD+selection-only+safearea+undo/context trêncả2engine. Tổngcase trọngđiểm22đãcópass sau sửa testcontractphùhợpmobile/Safari; không có thêm productionbug ngoài3lỗi đã sửa. Source appkhông đổi sau editor46pass/check0. Đangrerun cácgate phụ thuộcweboutput mới; dùngmaxWorkers4 đểgiảmRAM, không thay assertion/timeout/retry.
+11:52 ICT — Final dependent gates: auth275PASS, API đang/đãexit0, server164PASS; worker cuối đangchạy. Localized-article13tests còn1FAIL missingENmetadata luong-hoang-sam/tu-bi-thuy-sam-phap, không sửa ngoài scope. SourceSvelteapp finalcheck0errors/0warnings vàeditor46/46 (geometryWebKit+Chromium); svelte-autofixer không có trong tools, không cólintscript, không tự cài. Snapshotcleanup .cache/copying-runtime (~499.9MiB) bị auto-review từ chối cảpathliteral-Recurse và cáchxóatừngfile saucheck no-reparse/in-workspace; lýdo trả vềblocked by policy, không thực thi. Không thử bypassbằngshell/toolkhác. Đã xóa config/runtime/snapshot-authoring script tạmngoài directorynày. Snapshotoutput còn lại đểngườidùngdọn thủ công nếu muốn; không chứaAVD, không thaymain.
+11:52 ICT — Final API/server/auth/worker đều exit0; chỉ localized-article outside-scope fail. Đang build:mobile tách --platform android rồi ios, chung BUILD_VERSION, TUTAM_BUNDLE_SYNCED=1 để dùng source/offlinebundle đangcó vàkhông kéo nội dung production ngoài yêu cầu. Script mỗi nền tảng tự capsync đúngoutput; không chạyassemble/APK/AAB/IPA hoặc capsync lặp.
+11:54 ICT — Android build:mobile --platform android PASS, capsync SHA2561072resources và bootstrap j0ools OK. iOS lượtđầu fail ENOENT .svelte-kit/output/server/manifest-full.js; processlist cùngthờicó build-mobile/iOS36772→32456 vàVite37424 của phiênkhác. Không sửa source cho raceoutput, chờhoànthànhrồi chạyriêngiOS. Không cóAPK/IPA/AAB.
+KẾT QUẢ CUỐI — 2026-11-27 11:57:02 +07:00
+Source app đã sửa3lỗi: EnterIME caret sai khi có pendingSelection; reference không theo selection-only; native readFile transient không được fallback/overwrite newest draft.
+File nhiệm vụ (giữ WIP trước đó):
+- src/lib/components/RichCopyEditor.svelte
+- src/lib/browser/scripture-copying-storage.ts
+- tests/component/practice/copying-editor-harness.svelte
+- tests/component/practice/copying-editor.browser.spec.ts
+- tests/unit/practice/scripture-copying-native-storage.test.ts
+- tests/e2e/copying-layout.spec.ts
+- tests/e2e/copying-preparation.spec.ts
+- tests/e2e/scripture-copying.spec.ts
+Kiểm tra hợp lệ cuối:
+- Unit chép kinh24files/165tests PASS.
+- Editor46/46PASS; geometry Chromium+WebKit, native IME/input/selection synthetic events đúng phạm vi.
+- Check0errors/0warnings; web Cloudflare build PASS.
+- E2E Chromium3file39/39PASS. Matrix mobile WebKit/Chromium:18casesPASS đầu; prep4/4PASS sau explicit keyboard focus; Enteradvance mobile2engine+desktop3/3PASS sau kiểm durability và đúngcontract phântrang; mọi case của matrix22đã có lượtpass với test hiện tại. Không báo là22/22trong một command; log run đầu18/22 và run lại4/4+3/3 có trùng2case.
+- Migration9pass/2skip, parity22, component gate398 (lượt trước testselection mới; editor46final ở trên), PWA26, jobs14, deployment154PASS.
+- Final auth275/API234/server164/worker55PASS sau fresh webbuild.
+- Full unit3454pass/1fail/1skip; final localized-article12pass/1fail thiếuENmetadata Lương Hoàng Sám/Từ Bi Thủy Sám. Core gate chưa xanh toàn bộ. Không sửa/hạassertion ngoài scope.
+- git diff --check trong8file nhiệm vụ PASS (chỉ cảnhbáo LF/CRLF hiện có).
+- Android static build+cap sync PASS1072assets SHA256/bootstrap j0ools.
+- iOS static build+cap sync PASS1072assets SHA256/bootstrap pp7jyx sau chờ hết build cạnhtranh. Windows skip podinstall/xcodebuild: chưa compile/test native iOS.
+Không tạo APK/AAB/IPA, không chạy emulator/thiết bị native, không upload app, không deploy/commit/push hoặc sửa tutam-main. D1/API/SQL/rows delta0 do chỉ sửa owner DOM/local storage; rowsproduction chưa đo. Không đổi key/format/API/schema/brand/dependency.
+Skills: debugging-capacitor, capacitor-testing, wrangler; plugin-management cho tìm/mở tích hợp, computer-use chỉ đọc hướng dẫn và list_apps (không thao tác UI bị cấm). Không Antigravity. Không cài skill/MCP/plugin/dependency.
+Tất cả test đã chạy dùng công cụ local miễn phí. Đã tìm Sauce Labs/SauceLabs trong plugin search nhưng không có kết quả phù hợp; đã gửi mở https://chatgpt.com/plugins qua open_in_codex (queued). Chưa xác nhận kết nối Sauce Labs.
+Còn thiếu/điều kiện tiếp tục:
+- User đã yêu cầu agent tự test máy ảo iOS sau fix; cần kết nối Mac+iOSSimulator hoặc dịch vụ native iOS phù hợp được phép dùng miễn phí. Tools phiên này không có môi trường đó, Windows không có xcodebuild; chưa được coi WebKit là iOSSimulator. Khi có môi trường, dùng build chứa các sửa này và kiểm bộgõ Việt NFC/NFD/chữmờ↔thường/Enter/caret/keyboard/background/restore/offline và lỗiFilesystem; không cần hỏi lại quyền kiểm thử đã giao. Không tự push/góiIPA/dùngdịchvụ trảphí.
+- Snapshot test tạm .cache/copying-runtime (~499.9MiB) còn vì auto-review từ chối thao tác dọn, trả blocked by policy cả cách recursive literal và cách xóa từng file có kiểm đường dẫn. Không bypass. Các script/config tạm ở tests/e2e và .cache/copying-qa-snapshot.mjs đã xóa. Chỉ output đã sinh, không cóAVD. Log diagnostic .cache/copying-native-*.log giữ làm bằngchứng kiểm tra.
+- Source fix hoàn tất trong phạm vi đã kiểm; native iOS/Android thật còn cần xác minh và core còn lỗi metadata nêu trên. Không hứa tuyệt đối không hồi quy.

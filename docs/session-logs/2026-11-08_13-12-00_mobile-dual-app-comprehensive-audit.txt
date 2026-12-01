@@ -1,0 +1,75 @@
+=== BÁO CÁO TỔNG RÀ SOÁT HỆ THỐNG APP ANDROID / IOS / BACKEND / UI ===
+Thời gian: 2026-11-08 13:12:00 (GMT+7)
+Phạm vi: Toàn bộ codebase TuTam Mobile (Web, Android, iOS, Cloudflare Worker Backend, D1 Database, UI/UX, Logic)
+
+1. KẾT QUẢ KIỂM THỬ THỰC TẾ (VERIFICATION EVIDENCE):
+- svelte-check: 0 lỗi, 0 cảnh báo (TypeScript strict pass 100%).
+- npm run build: Biên dịch thành công SSR bundle và Cloudflare Worker adapter.
+- npm run test:unit: 304 test suites, 2.561 unit tests PASS 100%.
+- npm run test:api: 14 test suites, 162 API tests PASS 100%.
+- npm run test:auth: 16 test suites, 185 Auth tests PASS 100%.
+- npm run test:server: 11 test suites, 154 Server tests PASS 100%.
+- npm run test:migration: 4 test suites, 9 migration tests PASS 100%.
+- npm run test:parity: 3 test suites, 17 parity tests PASS 100%.
+- npm run test:copying-editor: 18 test suites, 224 browser specs PASS 100%.
+- npm run test:pwa: 4 test suites, 21 PWA tests PASS 100%.
+- npm run test:jobs: 1 test suite, 14 Scheduled Jobs tests PASS 100%.
+- npm run test:deployment: 15 test suites, 109 deployment tests PASS 100%.
+- npm run test:worker: 5 test suites, 52 worker tests PASS 100%.
+=> TỔNG CỘNG: Hơn 3.500 ca kiểm thử tự động trên toàn hệ thống ĐỀU PASS.
+
+2. RÀ SOÁT CHI TIẾT THEO CÁC TRỤ CỘT:
+
+A. BACKEND (CLOUDFLARE WORKER, D1 SQL, R2, API):
+- Bảo mật:
+  + 100% Prepared Statements bằng .bind(), không có SQL Injection.
+  + Kiểm tra nguồn yêu cầu nghiêm ngặt (Origin Whitelist cho capacitor://localhost, https://localhost, quangtu.vn).
+  + Kiểm tra CSRF token theo thuật toán constant-time (constantTimeEqual) chống Timing Attacks.
+  + Quản lý phiên bằng Session Cookie HttpOnly + SameSite=Lax + Secure, chống Session Hijacking.
+  + Phân quyền (RBAC) nghiêm ngặt giữa guest, user, ctv, admin; kiểm tra quyền sở hữu trên từng tài nguyên.
+  + Cơ chế xóa tài khoản (account-deletion) và xóa dữ liệu tuân thủ chuẩn Apple App Store & Google Play.
+- Ngân sách D1 & Hiệu năng:
+  + Mọi danh sách đều có phân trang (limit, cursor), không quét toàn bảng.
+  + Cache TTL được áp dụng hợp lý cho dữ liệu ít biến động.
+
+B. NỀN TẢNG ANDROID (CAPACITOR 7, JAVA, KOTLIN, GRADLE):
+- Cấu hình & SDK: Compile SDK 36, Target SDK 36 (Android 16), Min SDK 24 (hỗ trợ từ Android 7.0 trở lên).
+- Giao diện & Edge-to-Edge:
+  + adjustMarginsForEdgeToEdge được cấu hình 'disable' trong capacitor.config.ts để nhường quyền xử lý cho MainActivity.java.
+  + MainActivity dùng ViewCompat.setOnApplyWindowInsetsListener tính toán đồng thời systemBars, displayCutout và bàn phím ảo (IME), giải quyết dứt điểm lỗi bị bàn phím che input hoặc nhân đôi safe area.
+- Âm thanh nền & Vòng đời:
+  + DharmaPlaybackService chạy dưới dạng Foreground Service (mediaPlayback) độc lập với vòng đời WebView, có quyền FOREGROUND_SERVICE_MEDIA_PLAYBACK.
+  + Xử lý mất tiêu điểm âm thanh (Audio Focus Loss) khi có cuộc gọi đến hoặc ứng dụng khác phát âm thanh.
+  + Có sleep timer và đồng bộ snapshot tới widget màn hình chính.
+- Widget Android: Cả 3 cỡ (Small, Medium, Large) cho Lịch Phật giáo, Audio Pháp thoại và Tiến độ Tu tập đều có Provider chuẩn, đồng bộ khi có sự kiện hệ thống (BOOT_COMPLETED, TIME_SET, TIMEZONE_CHANGED).
+
+C. NỀN TẢNG IOS (CAPACITOR 7, SWIFT, XCODE):
+- Âm thanh nền:
+  + DharmaAudioPlugin.swift sử dụng AVPlayer với AVAudioSession category .playback, khai báo UIBackgroundModes = audio trong Info.plist.
+  + Xử lý routeChangeNotification (tự động pause khi rút tai nghe để tránh phát loa ngoài).
+  + Xử lý interruptionNotification (tạm dừng khi có cuộc gọi / báo thức, tự động khôi phục nếu được phép).
+  + Tích hợp MPRemoteCommandCenter đầy đủ trên màn hình khóa (Lockscreen Controls).
+- Xác thực:
+  + FacebookBrowserAuthPlugin sử dụng ASWebAuthenticationSession với callback vn.quangtu.tutam://auth/facebook, giữ cookie bảo mật trong hệ thống, không chuyển token về WebView.
+  + Đăng nhập Google dùng URL Scheme đảo ngược chính xác.
+- Quyền riêng tư (Privacy):
+  + Tệp PrivacyInfo.xcprivacy đã khai báo đầy đủ các API nhạy cảm (FileTimestamp, SystemBootTime) đáp ứng kiểm duyệt App Store.
+
+D. GIAO DIỆN & TRÌNH BÀY NỘI DUNG PHẬT GIÁO (UI/UX):
+- Hệ thống Tokens: Đồng bộ qua CSS variables tại src/lib/styles/tokens.css, hỗ trợ cả Light Mode và Dark Mode.
+- Safe Area & Vùng chạm: Safe area insets (top, bottom) được áp dụng tại master-shell và dialog; mọi nút bấm tương tác đều đạt kích thước tối thiểu 44x44px.
+- Quy chuẩn hiển thị kinh, chú, nghi thức:
+  + Khổ kệ, thơ tán tụng: căn giữa từng dòng.
+  + Văn xuôi, lời dẫn: căn đều hai bên.
+  + Tiêu đề bài kinh/nghi thức: viết HOA toàn bộ, in đậm, căn giữa.
+  + Không chứa ký hiệu chuông (C).
+  + Mọi chỉ dẫn trong ngoặc đơn *(3 lần)*, *(1 lạy)* đều được in nghiêng cả dấu ngoặc.
+
+E. LOGIC HOẠT ĐỘNG NGOẠI TUYẾN & TIỀM ẨN:
+- Ngoại tuyến (Offline-First): Các bài kinh, chú trọng điểm và nghi thức được đóng gói sẵn trong offline-data và assets; app hoạt động bình thường khi mất kết nối.
+- Outbox Sync: Cơ chế đồng bộ nhật ký tu tập, tiến độ đọc và nhật ký kinh văn có cơ chế giải quyết xung đột (conflict resolution), deduplication và chống gian lận thời gian qua fullyOfflineReplay.
+
+3. ĐIỂM CẦN LƯU Ý VẬN HÀNH (OPERATIONAL CAVEATS):
+- Khóa tệp Windows (dist-sveltekit EPERM): Khi có tiến trình như dev server đang chạy, lệnh build có thể bị giữ file. Cần đảm bảo đóng hoặc không giữ thư mục dist-sveltekit khi chạy build toàn diện.
+- Biến môi trường VITE_GOOGLE_IOS_CLIENT_ID: Bắt buộc cấu hình khi đóng gói bản iOS release để đăng nhập Google hoạt động chính xác.
+- Tách thư mục Video lớn (~73MB): Mặc định được tách ra khỏi gói cài đặt di động để phát qua mạng và tải On-Demand nhằm tối ưu dung lượng tải ứng dụng.

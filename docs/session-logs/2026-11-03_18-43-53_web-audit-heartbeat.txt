@@ -1,0 +1,4 @@
+Heartbeat a-ch-m-v-l-i-web-v-o-app, 2026-11-03 18:43:53 Asia/Saigon.
+Readonly wait_threads: web active/inProgress; assistant message không đổi, vẫn xử lý regression desktop reader toolbar do dropdown chung. Chưa có kết luận/gate cuối, chưa cần user xử lý.
+Cursor tiếp theo b0f0c264-0957-4d13-83cb-2170d7b7c15e:11.
+Không sửa app/main/backend, không port Chữ mờ, không quét main hay chạy build/test/sync. Chỉ ghi nhật ký, giữ automation ACTIVE; DONT_NOTIFY.

@@ -1,0 +1,23 @@
+Yêu cầu: tiếp tục kiểm/fix phần chưa rà,không build/sync.
+Đọc log chia sẻ native gần nhất và coverage audit trước; chưa sửa mã,chưa test. Giữ checkout dirty.
+Đang tìm owner/caller còn thiếu; không npm test/core/release vì có build.
+MỐC ẢNH BÌA NGOÀI
+- Chọn trường hợp URL ảnh ngoài namespace/covers chưa có test/bằng chứng audit trước; không lặp kiểm bìa đóng gói,reader hoặccache đã sửa. Owner src/lib/domain/cover-url.ts; caller content-catalogs.ts,ArticleCard.svelte,AudioCatalog.svelte; renderer session-cover.ts dùng fetch blob cache/lazy-load. Đã đọc source/import/caller,design/tokens,architecture/code standards/APIcontract.
+- Baseline test mới fail: https://archive.org/download/album/cover.jpg bị đổi thành /covers/cover.jpg. Mã cũ suy file đã đóng gói chỉ từ đuôi ảnh,mất host/query và có thể đổi ảnh ngoài trùng tên override sang ảnh khác.
+- Sửa guard URL tuyệt đối: chỉ tiếp tục cơ chế legacycovers nếu pathname thuộc /covers/ hoặc hậu tố -blob cũ; URL khác giữ nguyên. ParseURL lỗi giữ chuỗi gốc,không ném. Không đổi fallbackCDN,override,tokens hay markup.
+- tests/unit/cover-url.test.ts bổ sung remoteURL/query/pos và trùngtênbìa; tests/unit/session-cover.test.ts kiểm pipeline normalize->parsepos->getSessionCover,tải đúnghost/credentialsomit,cacheRAMhit khôngfetchlại. Source session-cover không sửa.
+- Targeted PASS36test/4file:cover-url,session-cover,content-catalogs,audio-catalog-parity. Giữ regressions cũ. Sourcecover-url dirty có sẵn,chỉ thêmguard10dòng; không ghi đè thay đổi trước.
+- Hành động | HTTP trước->sau | D1calls/SQL trước->sau | rows đọc/ghi | cache/invalidation | bằng chứng
+- Hiển thị ảnh ngoài cachemiss | thường1local+1CDN sai ->1GETURLgốc |0/0->0/0|0/0 thêm| giữ cache owner/key theo URL; không xóa cache cũ|unit integration mock1GET,không đo mạng thật
+- Hiển thị lại cacheRAMhit |0->0|0/0->0/0|0/0|coalescing/TTL/LRU giữ nguyên|test
+- Bìa legacy/covers/override |không đổi|0/0->0/0|0/0 thêm|local/CDN cũ|regression
+- Mở catalog/theme/route |APIkhông đổi|SQLkhông đổi|rows backendchưađo|khônginvalidate/querymới|source
+- Không thêm proxy/request session;payloadảnh không đo,số rows DTO không được dùng thay rows_read. Chỉ source ngoài được fetch đúng URL đã cấu hình,cần CORS như pipelineảnh hiện có;không nới CORS/CSP.
+- Không skill mới cho helperthuần;không UI mới/dependency/schema/storage. Chuẩn bị check/unitfull,khôngbuild.
+Mốc check: npm run check PASS exit0,0errors/105warnings10file;git diff --check PASS. Unitfull còn chạy. Làm rõ ngân sách ảnh: local trong bảng là lượt fetch asset WebView,không phải HTTP remote; đường cũ có thể thử local rồiCDN,đó là suy source chưa đo. Testmock đườngmới1GETảnh,cachehit0;API/D1 tăng0. Không có cachemigration/xóa namespace. Không build/sync.
+KẾT THÚC
+- npm run test:unit PASS exit0:179file pass/1skipped,1160test pass/1skipped giữ cấu hình cũ. Không thêm skip/hạ assertion. Check0lỗi/105warnings;targeted36testpass;diffcheckpass. Không tuyên bố toàn app hết lỗi.
+- Sửa đúng1owner cover-url.ts:giữURLảnhngoài không có namespace/covers hoặc hậu tốbloblegacy;không suy từđuôiảnh.Tránh URL/query/pos mất vàoverride nhầm ảnhngoài trùngtên. Testmới cover-url và session-cover2case;không sửa fetch/cacheowner/native/markup hoặc overrideJSON.
+- Không build,npm test/core/release,sync,Gradle,deploy,push,commit. Sourceowner có thay đổi sẵn không gom commit. Không file tạm;giữ logTXT. Native/APK chưa nhận bản sửa này.
+- Giới hạn:chưa browser/E2E ảnhremote/livehost hay Android/iOS thật;testmock chứng minh host/query/pos vàcache,không chứng minh CORS mọiwebsite. Không nới CORS/CSP hoặc thêm proxy. Chỉ kết luận trong phạmvi ảnhbìangoài chưa được audit trước.
+- Hoàn tác chỉguardURLmới và2case test,không reset toànfile dirty hoặcclearcache.Tăng0API/0D1/0SQL/0rows mới;không schema/dữ liệu cần phục hồi. Tiếp theo nếu cần:thửbìangoài vàcacheoffline trênthiếtbị khi userbuildbảnmới;không tựbuild.

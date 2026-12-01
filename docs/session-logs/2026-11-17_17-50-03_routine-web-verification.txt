@@ -1,0 +1,3 @@
+Kiểm tra thời khoá trong tutam-mobile trên web cục bộ 8897. Không sửa mã ứng dụng. Bổ sung hai bài minh họa Trì chú và Nghi thức khác vào D1 tạm của máy chủ kiểm thử, không chạm backend dùng chung.
+Tạo Thời khoá sáng (kiểm thử) với Lễ Phật 3 lạy → Tụng kinh → Trì chú, giữ thời khoá sẵn có. Đủ lạy mở ngay màn tu tập bước 2. FAB Kết thúc → Tiếp tục tu giữ nguyên bước; FAB Kết thúc → Hồi hướng & Thoát mở ngay màn tu tập bước 3, không có preview. Quay lại → xác nhận ở bước cuối hiện hoàn thành. Bản lưu còn trong trình duyệt Codex.
+Playwright routine-activities.spec.ts desktop-1440-light 10/10, có kiểm tra 375px và 1100px, chuyển tự động sang Nghi thức khác, Back, sám hối offline, chép kinh, chép danh hiệu, giữ giới, bát quan trai và tiết dục. Lượt này chỉ kiểm tra web.

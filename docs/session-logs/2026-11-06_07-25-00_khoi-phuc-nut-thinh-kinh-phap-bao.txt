@@ -1,0 +1,74 @@
+# NHẬT KÝ PHIÊN LÀM VIỆC (SESSION LOG)
+Thời gian: 2026-11-06 07:25:00 (Giờ Việt Nam - Asia/Ho_Chi_Minh)
+Chủ đề: Khôi phục nút Thỉnh Kinh & Pháp Bảo trên app mobile đồng bộ với web
+
+---
+
+## 1. Bối cảnh & Yêu cầu
+- Người dùng phản ánh: "trên app mất nút thỉnh kinh và pháp bảo như web rồi".
+- Mục tiêu:
+  1. Điều tra đối chiếu vị trí hiển thị nút Thỉnh Kinh & Pháp Bảo giữa Web (tutam-main) và Mobile (tutam-mobile).
+  2. Tìm nguyên nhân gốc khiến nút bị thiếu trên app.
+  3. Khôi phục nút bấm tại Trang chủ (`+page.svelte`) và bổ sung nút tương ứng tại Kho Kinh Sách (`kinh-sach/+page.svelte`).
+  4. Tuân thủ chuẩn UI mobile: Vùng chạm touch target >= 44x44px, safe-area-inset, hiệu ứng rung phản hồi (haptics), hỗ trợ cả chế độ Sáng / Tối.
+  5. Tuân thủ Rule 0c (nhật ký tutam-main ngày 2026-11-06) và Rule 0.9 (bảo vệ tuyệt đối tutam-main).
+
+---
+
+## 2. Nguyên nhân gốc (Root Cause)
+1. **Tại Trang chủ (`src/routes/+page.svelte`)**:
+   - Trên bản Web (`tutam-main`), ngay dưới header chào mừng (`HomeGreetingHeader`) có component `<PhapBaoBanner compact />` hiển thị nút gọn `🌸 Thỉnh Kinh và Pháp Bảo →`.
+   - Trên mobile (`tutam-mobile`), trang chủ sau đợt tái cấu trúc giao diện đã thiếu import và thiếu thẻ `<PhapBaoBanner compact />`.
+   - Đồng thời, component `PhapBaoBanner.svelte` trong mobile trước đó chỉ có phiên bản banner lớn (`pbb-banner`), chưa có prop `compact` và chưa có nút bấm thu gọn.
+2. **Tại Kho Kinh Sách (`src/routes/kinh-sach/+page.svelte`)**:
+   - CSS cho thanh Thỉnh Kinh & Pháp Bảo (`.ks-phap-bao-wrap`, `.ks-phap-bao-bar`, `.ks-pbb-*`) đã được định nghĩa sẵn trong thẻ `<style>`, nhưng thẻ HTML tương ứng bị khuyết trước thanh toolbar tìm kiếm.
+
+---
+
+## 3. Các thay đổi đã thực hiện
+1. **`src/lib/components/phap-bao/PhapBaoBanner.svelte`**:
+   - Thêm prop `compact = false` (`$props()`).
+   - Tạo nhánh `{#if compact}` hiển thị nút dạng gradient sang trọng, bo góc 18px, touch target chuẩn (chiều cao 56-64px >= 44px), có icon hoa sen 🌸 và nhãn "Thỉnh Kinh và Pháp Bảo".
+   - Tích hợp `triggerHaptic('light')` khi bấm nút trước khi phát sự kiện CustomEvent `quangtu:open-phap-bao` mở `PhapBaoModal`.
+   - Giữ nguyên nhánh `{:else}` cho banner chi tiết nhằm đảm bảo tương thích 100% với các test component cũ.
+2. **`src/routes/+page.svelte`**:
+   - Import `PhapBaoBanner` từ `$lib/components/phap-bao/PhapBaoBanner.svelte`.
+   - Đặt `<PhapBaoBanner compact />` ngay dưới `<HomeGreetingHeader />` và phía trên lịch Phật giáo `<section id="home-calendar">`, hoàn toàn đồng nhất với giao diện web.
+3. **`src/routes/kinh-sach/+page.svelte`**:
+   - Bổ sung khối HTML `.ks-phap-bao-wrap` với nút `.ks-phap-bao-bar` vào vị trí trước thanh toolbar danh mục.
+   - Khi bấm, nút kích hoạt haptic và mở hộp thoại Thỉnh Kinh & Pháp Bảo (`quangtu:open-phap-bao`).
+4. **`tests/component/phap-bao/phap-bao-components.test.ts`**:
+   - Thêm 2 test case TDD kiểm tra contract:
+     - `renders PhapBaoBanner compact on the homepage`
+     - `renders Thỉnh Kinh & Pháp Bảo button in Kho Kinh Sách`
+5. **`docs/journals/tutam-main/2026-11-06.txt`**:
+   - Tạo nhật ký rà soát `tutam-main` theo đúng Rule 0c.
+
+---
+
+## 4. Bằng chứng kiểm thử thực tế (Verification)
+1. **Test-Driven Development (TDD)**:
+   - Pha RED: 2 test mới FAIL đúng dự kiến khi chưa sửa code (`renders PhapBaoBanner compact on the homepage` và `renders Thỉnh Kinh & Pháp Bảo button in Kho Kinh Sách`).
+   - Pha GREEN: Sửa code và chạy lại `npx vitest run --config tests/unit/vitest.config.ts phap-bao`: 41/41 tests PASS (100%).
+2. **TypeScript & Svelte 5 Typecheck**:
+   - Chạy `npm run check`: **0 errors**, 104 warnings (chỉ là CSS unused selectors thông thường).
+3. **Build Web (Cloudflare SSR)**:
+   - Chạy `npm run build`: Hoàn thành trong 16.52s, không có lỗi.
+4. **Build Mobile (Static SPA + Capacitor Sync)**:
+   - Chạy `npm run build:mobile`: Đóng gói thành công vào thư mục `build/` và đồng bộ Capacitor sang Android/iOS thành công.
+5. **Toàn bộ Unit Test Suite**:
+   - Chạy `npm run test:unit`: **280 test files passed (2362 tests passed, 1 skipped)**.
+
+---
+
+## 5. Đánh giá tác động ngân sách D1 & Bảo vệ tutam-main
+- **Ngân sách Cloudflare / D1**: Tăng 0 HTTP request, 0 câu SQL D1, 0 rows đọc/ghi (hành động mở modal diễn ra ở client thông qua sự kiện `quangtu:open-phap-bao`).
+- **tutam-main**: Hoàn toàn tuân thủ Rule 0.9, chỉ thực hiện thao tác kiểm tra đọc (`git --no-optional-locks`), không có bất kỳ thao tác ghi hay sửa đổi nào vào `tutam-main`.
+
+
+---
+
+## 6. Bổ sung Quy tắc Dự án theo yêu cầu Người Dùng (2026-11-06 07:50:00)
+- **Quy tắc mới đã cập nhật vào `AGENTS.md` (Mục 5) và `GEMINI.md` (Mục 0 & Mục 5):**
+  - **Không cần lúc nào cũng build:** Chỉ chạy lệnh đóng gói native Gradle (`bundleRelease`, `assembleRelease`) sinh file APK/AAB hoặc IPA khi người dùng nói rõ "build" hoặc yêu cầu tạo file cài đặt/phát hành.
+  - **Luôn luôn sync Android & iOS sau khi sửa xong lỗi:** Sau khi hoàn thành sửa bất kỳ lỗi nào (bugfix, UI, tính năng), BẮT BUỘC phải chạy `npm run build:mobile` (hoặc `npx cap sync`) để đồng bộ ngay lập tức toàn bộ mã nguồn web đã sửa vào hai thư mục native (`android/app/src/main/assets/public/` và `ios/App/App/public/`). Đảm bảo code native luôn ở trạng thái mới nhất.

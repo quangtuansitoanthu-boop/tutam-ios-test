@@ -1,0 +1,36 @@
+NHẬT KÝ BÀN GIAO PHIÊN LÀM VIỆC
+Thời gian: 2026-10-25 12:11 (Asia/Ho_Chi_Minh).
+Phạm vi: D:\CA NHAN\A.WEB_HP\tutam-mobile.
+Đây là log đầu tiên tại docs/session-logs/; quy tắc được bổ sung theo yêu cầu trực tiếp của người dùng trong cuộc trò chuyện này.
+
+YÊU CẦU VÀ QUYẾT ĐỊNH
+- Tất cả các phiên phải lưu log TXT để phiên tiếp theo biết đã làm đến đâu.
+- Log UTF-8 lưu tại docs/session-logs/, tên có thời gian Việt Nam và chủ đề.
+- Phiên mới đọc log mới nhất/log liên quan; phiên đang làm cập nhật theo mốc và trước khi bàn giao. Giữ lại log, không lưu dữ liệu nhạy cảm.
+
+ĐÃ THỰC HIỆN
+- Bổ sung mục nhật ký bàn giao trong mục 10 của AGENTS.md và một mục kiểm tra cuối phiên trong mục 13.
+- Tạo file log này. AGENTS.md đã ở trạng thái untracked trước khi chỉnh sửa; giữ nguyên các quy tắc khác và thay đổi có sẵn.
+
+TIẾN ĐỘ TÁC VỤ TRƯỚC TRONG CÙNG CUỘC TRÒ CHUYỆN
+- Đã sửa kết thúc thiền thành ba tiếng chuông cách nhau 2,5 giây, sau đó đọc lời kết Việt/Anh theo ngôn ngữ app; đóng phiên hoặc chuyển nền sẽ hủy âm thanh chờ.
+- File liên quan: src/lib/browser/practice-audio.ts; src/routes/tu-tap/+page.svelte; src/lib/i18n/translations.ts; tests/unit/practice/practice-audio.test.ts; tests/e2e/meditation-completion.spec.ts.
+- Theo kết quả đã chạy ở tác vụ trước: 27 test liên quan pass; npm test pass khi chạy lại sau lần timeout repository; npm run check có 0 lỗi và 105 cảnh báo; npm run build:mobile và cap sync pass; 2/2 E2E Việt/Anh trên runtime local của repo pass. E2E mô phỏng giọng đọc, đã xem ảnh ở 375px và màn hình rộng.
+- Chưa nghe thử trên thiết bị Android/iOS thật. Máy Windows thiếu CocoaPods và Xcode nên build mobile đã bỏ qua pod install/xcodebuild. Cần kiểm tra iOS trên Mac.
+- Phần âm thanh thêm 0 request API và 0 SQL D1 theo code; không đo rows D1 thực tế. Chưa commit hoặc deploy các thay đổi thiền; repo có nhiều thay đổi sẵn của người dùng.
+
+KIỂM TRA CHO TÁC VỤ QUY TẮC/LOG
+- Đã đọc phần quy tắc liên quan và kiểm tra vị trí lưu log so với .gitignore.
+- Chờ kiểm tra cuối nội dung, khoảng trắng và khả năng Git nhận file log; sẽ thêm kết quả ở mốc tiếp theo.
+- Không chạy lại test/build/cap sync cho thay đổi chỉ gồm tài liệu và log; không thay đổi UI, dữ liệu, API hoặc D1.
+
+VIỆC CÒN LẠI VÀ HƯỚNG TIẾP TỤC
+- Từ phiên sau: đọc log này và log mới hơn, kiểm tra source/diff hiện tại trước khi tiếp tục. Lập log riêng ngay đầu phiên.
+- Nếu tiếp tục tác vụ thiền: build/cài app và nghe đủ ba chuông cùng toàn bộ lời kết Việt/Anh trên thiết bị thật; kiểm tra đóng phiên/chuyển nền và xử lý thiếu giọng đọc.
+- Không commit chung các thay đổi có sẵn của người dùng hoặc tự deploy production.
+
+MỐC HOÀN TẤT TÁC VỤ QUY TẮC/LOG
+- Đã kiểm tra nội dung và các tham chiếu tại mục 10, mục 13 của AGENTS.md.
+- git diff --no-index --check với NUL cho cả AGENTS.md và file log: không có lỗi khoảng trắng; Git chỉ cảnh báo chuyển LF sang CRLF theo cấu hình hiện có.
+- git status nhận cả hai file; git check-ignore không có kết quả cho file log, xác nhận log không bị ignore.
+- Trạng thái: hoàn tất bổ sung quy tắc và lưu log bàn giao. Chưa commit hoặc deploy. Không có blocker cho tác vụ tài liệu này.

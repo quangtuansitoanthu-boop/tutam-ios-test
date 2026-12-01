@@ -1,0 +1,34 @@
+Thời gian bắt đầu: 2026-11-24 21:16:58 ICT.
+Yêu cầu: rà soát mã nguồn và kiểm tra cục bộ các luồng chính trên web, Android và iOS. Phạm vi phiên này là điều tra và báo cáo.
+Điểm bắt đầu: master 7aa95e99, có nhiều thay đổi chưa commit trước phiên này. Đã đọc log rà soát trước, log gần nhất và dùng lại nhật ký tutam-main ngày 2026-11-24.
+Skill: capacitor-testing trong repo. Dùng test hiện có, runtime và dữ liệu giả lập cục bộ để đối chiếu với mã nguồn đang làm việc.
+
+Mốc 21:20:17 ICT
+npm run check: PASS, 0 lỗi/cảnh báo. Build web adapter Cloudflare: PASS với npm --ignore-scripts run build, dùng manifest đang có để bảo toàn WIP.
+Deep link: một test phát hiện cold URL bị phát lại sau khi warm event đã thắng rồi remount. Test thứ hai chỉ lệch giá trị lưu cờ; không suy diễn thành lỗi riêng.
+Banner nội dung: đọc owner ReaderBoundary và AudioCatalog thấy cả hai có timer 10 giây độc lập; test cũ chọn thẻ em không còn trong component. Cần xem kiểm tra hành vi browser trước khi kết luận lỗi timer.
+Android: Pixel_7 đang có app vn.quangtu.tutam mở trên bản cài 1.2.29 build 33. Bản đã cài trước APK hiện có trên Desktop, nên không dùng làm bằng chứng cho source hiện tại. Chỉ kiểm tra thông tin máy, không điều khiển/cài đè.
+
+Mốc 21:26:52 ICT
+Unit/component Node: 3330 pass, 8 fail, 1 skip. Component jsdom: 349 pass, 14 fail. 11 assertion banner fail tại selector em, trước khi chạm tới mốc timer; ca riêng về clamp tiến độ khi banner ẩn đã pass. Browser tại 390px xác nhận album vẫn mở sau khi banner tự ẩn; font-style normal.
+Nhấn Enter mở chuông rồi Tab bốn lần giữ focus ngoài dialog; Escape đóng và trả lại chuông. Đây là lỗi bàn phím đã tái hiện trực tiếp trên Chromium.
+Đối chiếu FAB bằng Chromium và chính code controller: kéo nhanh ở HEAD snap x=8 và lưu, working tree đứng x=790, class dragging bị giữ, không lưu. Giữ 180 ms rồi kéo vẫn hoạt động ở cả hai.
+Đọc hết: browser đã ghi read IDs rồi ẩn các mục ở tab Chưa đọc; assertion cũ chờ chúng hiện lại mà chưa chuyển sang Tất cả. Bộ lọc Cộng đồng hiện là nhóm có nhãn và các nút aria-pressed; test còn tìm combobox. Lễ Phật vẫn tăng đúng một lần khi giữ Enter; khác kỳ vọng format do mặc định mục tiêu 21.
+
+Mốc 21:29:13 ICT
+Hộp thoại khởi động: giả lập Android trên Chromium, một GET app-version trả bản mới; app mở hộp xin quyền trước và chỉ mở cập nhật Store sau khi bấm để sau. Log quyết định 08:25 ghi thứ tự đã chốt là Store trước. Nhánh iOS chưa đi hết do local navigation timeout.
+E2E PDF: hộp xin quyền Thông báo tu tập chặn click Đọc online. E2E offline mock thấy hộp này cũng chặn điều hướng khi đang nghe Pháp thoại; luồng khác không thay đổi theo audit.
+Bootstrap/version tĩnh đã có của build, android/app/src/main/assets/public và ios/App/App/public khớp; đây là kiểm tra file đầu ra có sẵn, không chứng minh bản native đang cài.
+Đang chờ tổng kết 51 E2E đã chọn và chạy lại suite Auth/API với một worker do lần đầu có timeout/reset trong pool Cloudflare local. Không gọi backend production hoặc thay đổi dữ liệu thật.
+
+Kết quả cuối 21:30:28 ICT
+Kiểm tra kiểu PASS 0 lỗi/cảnh báo. Build web Cloudflare PASS, dùng manifest hiện có và bỏ bước sinh manifest trước build. git diff --check PASS.
+Unit: 3330 pass, 8 fail, 1 skip. Component: 349 pass, 14 fail. Server 164/164, PWA 26/26, jobs 14/14, deployment 152/152, worker 55/55, parity 22/22, migration 9 pass và 2 skip.
+Auth/API: lượt đầu timeout case nhập 2.000 chương; API riêng gặp 14 lỗi ECONNRESET lúc khởi tạo pool. Chạy lại config Auth bao gồm toàn bộ API với --maxWorkers=1: 273/273 test PASS, 21 file. Không sửa timeout hay assertion.
+Playwright local-only, runtime Wrangler cục bộ với D1/R2 giả lập: 26 pass, 25 fail trên 51 ca đã chọn. Lỗi gồm hồi quy có thể tái hiện, kỳ vọng UI cũ và timeout local. Kiểm tra xác nhận khởi động, khôi phục phiên, chép kinh, thiền, PDF tải/xóa bản offline, vùng bấm tìm kiếm và một số luồng native giả lập. Kết quả chưa đạt gate phát hành.
+E2E nút nổi Tu tập fail do không lưu vị trí khi kéo nhanh (nhận null). So sánh riêng Chromium với HEAD đã xác nhận hồi quy. Deep link test xác nhận URL khởi động cũ phát lại sau ý định mới và remount; chưa kiểm tra bridge thật. Một ca warm shortcut tới Pháp thoại không chuyển route trong harness, chưa khẳng định cùng nguyên nhân.
+Nhật ký Quán chiếu: WebKit rút chiều cao viewport để mô phỏng bàn phím. Sáu ca tại 375/667/768px (sáng/tối) cho thấy dòng cuối nằm khoảng 46 px bên dưới mép trên của thanh điều hướng. Ca 900px có bật nhánh CSS native pass. Chưa kiểm trên bàn phím iPhone thật.
+Chuông thông báo: đã xác nhận focus không chuyển vào bảng bằng bàn phím. Mục Chưa đọc sau Đọc hết hoạt động theo bộ lọc; test cũ cần chọn Tất cả. Bộ lọc nhóm nút Cộng đồng và kiểu chữ banner cần so lại bản đã duyệt trước khi cập nhật test. Timer sách có ca clamp pass; audio xác minh tự ẩn và vẫn mở album.
+Việc còn lại: ưu tiên sửa thứ tự hộp thoại khởi động/che luồng đang thao tác, deep link cũ, kéo nút nổi, che dòng cuối Nhật ký và focus chuông. Chạy test hành vi tương ứng, rồi core/E2E và xác minh trên bản cài Android/iOS hiện hành khi triển khai sửa lỗi.
+Bàn giao: chỉ tạo nhật ký. Không thay đổi code, test, contract, dữ liệu, ngân sách HTTP/SQL/D1, hoặc tutam-main. Không commit, không deploy, không tạo/cài APK, không sync native. Các test dùng fixture cục bộ. Giới hạn: chưa kiểm trực tiếp trên bản cài Android/iOS tương ứng với source, Store/OAuth thật và thiết bị thật.
+Trace và log thô của kiểm thử còn trong C:\Users\Admin\AppData\Local\Temp\tutam-audit-20261124-211658 vì môi trường chặn lệnh dọn đệ quy thư mục tạm.

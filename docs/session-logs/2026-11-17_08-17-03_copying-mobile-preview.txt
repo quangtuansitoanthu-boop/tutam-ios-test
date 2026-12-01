@@ -1,0 +1,4 @@
+17/11/2026 ICT. Phạm vi: duyệt UI/UX Chép kinh trước khi sửa app.
+Đọc log ngày tutam-main và log bàn giao Chép kinh. Nhật ký ngày không ghi nhận thay đổi phù hợp để áp dụng. Đọc getdesign.md, design guidelines, tokens, route và owner so khớp/chữ mờ. Read You commit d2b979ccad9a3e54b9499929a9dc2824578b0fd9, ArticleListReadingPage.kt: tham khảo cách giới hạn vùng đọc theo bề rộng.
+Route đã có lùi đoạn ở thanh điều hướng và bộ so khớp đã bỏ qua ngoặc. Chữ mờ hiện nhận toàn bộ parts. Mockup chep-kinh.html ngoài repo mô phỏng chuyển đoạn, giữ bản nháp trong phiên, bỏ chữ mờ ngoặc, rà soát, thu gọn, sáng/tối và responsive. Dự kiến tăng 0 HTTP, D1, SQL, rows. Chờ duyệt trước khi sửa source. Chưa build/sync/deploy hay chạy native.
+Chromium mockup đạt 320/375/1100 px, không tràn ngang, kiểm tra lùi, giữ bản nháp, bỏ ngoặc khi rà soát, thu gọn và chuyển tối. Chưa thử bàn phím/native thực tế.

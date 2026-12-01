@@ -1,0 +1,48 @@
+Thời gian: 2026-11-26 13:36:00 +07:00 (Asia/Ho_Chi_Minh)
+Phạm vi: Kiểm tra toàn diện app Android và iOS trong tutam-mobile (chỉ kiểm tra, chưa sửa code).
+
+1. Kết quả các lệnh kiểm tra thực tế
+- npm run check (`svelte-kit sync && svelte-check`): PASS — 0 errors, 0 warnings.
+- npm run test:deployment: PASS — 19 files, 152 tests passed.
+- npm run test:parity: PASS — 3 files, 22 tests passed.
+- npm run test:pwa: PASS — 4 files, 26 tests passed.
+- npm run test:unit: PASS — 359 passed | 1 skipped (360 files), 3423 passed | 1 skipped (3424 tests).
+- npm run test:copying-editor: PASS — 28 files, 391 tests passed.
+- Android Gradle (`JAVA_HOME=C:\Users\Admin\.jdks\jbr-21.0.11`, `.\android\gradlew.bat -p android :app:testDebugUnitTest :app:compileDebugAndroidTestJavaWithJavac :app:lintDebug --no-daemon`): BUILD SUCCESSFUL.
+  - JVM unit tests: 5 suites, 25 passed, 0 failed, 0 skipped.
+  - Android Lint: 7 errors, 184 warnings (build vẫn pass do `abortOnError false` trong `android/app/build.gradle`).
+- Kiểm tra asset & bootstrap mobile (`scripts/lib/mobile-assets.mjs`):
+  - `build`: 1047 files OK, bootstrap `h1hfqy` OK.
+  - `android/app/src/main/assets/public`: 1047 files OK, bootstrap `h1hfqy` OK.
+  - `ios/App/App/public`: 1047 files OK, bootstrap `kvytlc` OK.
+  - Diff file ngoài `_app/` giữa Android và iOS: khớp toàn bộ dữ liệu sách/nhạc/ảnh; chỉ khác phần có chủ đích (`chu-lang-nghiem-dieu-am-tinh-tuan-20261023.mp3` vs `chu-lang-nghiem.mp3`, `index.html`, `mobile-assets-manifest.json`, `service-worker.js`).
+- Kiểm tra dự án iOS trên Windows (đọc cấu hình & asset):
+  - Toàn bộ file `.swift` nằm trong `ios/App/App`, `CalendarWidget`, `CalendarShared`, `Shared`, `AppUITests` đều có mặt trong `ios/App/App.xcodeproj/project.pbxproj`.
+  - 4 icon shortcut trong `ios/App/App/Info.plist` đều tồn tại trong `ios/App/App/Assets.xcassets`.
+- Chưa chạy được trên máy Windows: `xcodebuild` / XCTest iOS Simulator (cần macOS) và instrumentation test trên thiết bị/emulator Android thật.
+
+2. Lỗi và vấn đề phát hiện
+- [Nghiêm trọng - Android API 24/25 crash khi mở app]: `android/app/src/main/java/vn/quangtu/tutam/StartupArtworkView.java:212` gọi `ValueAnimator.areAnimatorsEnabled()` vốn chỉ có từ API 26 (Android 8.0), trong khi `minSdkVersion = 24` (`android/variables.gradle:2`). Cần bọc `Build.VERSION.SDK_INT < 26 || ValueAnimator.areAnimatorsEnabled()`.
+- [Trung bình - Android Lint]:
+  - 6 lỗi `MissingTranslation` trong `android/app/src/main/res/values/strings.xml` (thiếu `translatable="false"` hoặc bản dịch trong `res/values-en/`).
+  - 1 cảnh báo `DefaultLocale` trong `android/app/src/main/java/vn/quangtu/tutam/MainActivity.java:302` (`path.toLowerCase()` nên dùng `Locale.ROOT`).
+- [Nhẹ - Kiến trúc & Đồng bộ]:
+  - `src/lib/components/notifications/NotificationPromptModal.svelte:206` import trực tiếp `@capacitor/app` thay vì qua wrapper tại `src/lib/browser/`.
+  - `ios/App/App/public` sync lần cuối lúc 10:23:06 +07:00 (trước lần chạy `sync-offline-content.mjs` lúc 10:30:11 +07:00), tuy các asset lọc hiện vẫn khớp hash với Android nhưng nên sync lại iOS trước khi build IPA mới.
+  - Lưu ý môi trường dev: JBR mặc định của Android Studio (Java 25.0.3) không chạy được Gradle 8.11.1 (`Type T not present`), cần JDK 21 (`jbr-21.0.11`).
+
+3. Sửa lỗi đã thực hiện (sau khi người dùng xác nhận "ok")
+- `android/app/src/main/java/vn/quangtu/tutam/StartupArtworkView.java`: bọc `android.os.Build.VERSION.SDK_INT < 26 || ValueAnimator.areAnimatorsEnabled()` tránh `NoSuchMethodError` trên Android 7.0/7.1 (API 24–25).
+- `android/app/src/main/java/vn/quangtu/tutam/MainActivity.java`: dùng `path.toLowerCase(java.util.Locale.ROOT)` trong `getMimeType`.
+- `android/app/src/main/res/values/strings.xml`: thêm `translatable="false"` cho 7 chuỗi trong `strings.xml` để xử lý dứt điểm 6 lỗi Lint `MissingTranslation`.
+- `src/lib/browser/native-app-lifecycle.ts` & `src/lib/components/notifications/NotificationPromptModal.svelte`: tách listener `@capacitor/app` (`appStateChange`) sang wrapper `addAppActiveListener` trong `$lib/browser/native-app-lifecycle.ts`.
+- Kiểm thử bổ sung: `tests/unit/startup-branding.test.ts`, `tests/unit/native-notifications-compatibility.test.ts`, `tests/deployment/android-release-security.test.ts` (đều đã xác nhận Red trước khi sửa và Green sau khi sửa).
+
+4. Kết quả xác minh sau chỉnh sửa cuối cùng (2026-11-26 13:45 +07:00)
+- `npm run check`: PASS — 0 errors, 0 warnings.
+- `tests/unit/startup-branding.test.ts` + `tests/unit/native-notifications-compatibility.test.ts`: PASS — 2 files, 21 tests passed.
+- `tests/deployment/android-release-security.test.ts`: PASS — 1 file, 14 tests passed.
+- `tests/component/notifications/startup-editing.browser.spec.ts` + `tests/component/practice/ios-reminder-permission.browser.spec.ts`: PASS — 2 files, 21 tests passed, 0 unhandled errors.
+- Android Gradle (`JAVA_HOME=C:\Users\Admin\.jdks\jbr-21.0.11`, `:app:testDebugUnitTest :app:lintDebug`): BUILD SUCCESSFUL — 25/25 JVM tests passed; Android Lint giảm từ 7 errors + 184 warnings xuống **0 errors, 182 warnings**.
+- `npm run build:mobile`: PASS — đồng bộ cả Android (1048 tài nguyên, bootstrap `me9ml4`) và iOS (1048 tài nguyên, bootstrap `me9ml4`).
+

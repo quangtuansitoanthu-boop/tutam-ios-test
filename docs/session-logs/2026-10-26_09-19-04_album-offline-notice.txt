@@ -1,0 +1,23 @@
+Yêu cầu: lời nhắc tải offline ở mọi album audio, trừ video; nút dẫn đến control tải sẵn có.
+Đã đọc log mới nhất và docs/source ban đầu, checkout dirty giữ nguyên. getdesign.md không tồn tại qua tìm kiếm repo; đang hỏi người dùng cho phép dùng design-guidelines + tokens theo quy tắc 3b, chưa sửa UI.
+Người dùng chọn chờ bổ sung getdesign.md. Dừng sửa UI theo yêu cầu, chưa thay source/chưa test/build/sync cho tác vụ này. Đã xác định AudioCatalog.svelte sở hữu offline controls; AudioMiniPlayer là player dùng chung. Tiếp tục khi getdesign.md được bổ sung: đọc tài liệu, thêm lời nhắc audio-only + nút hướng tới offline control hiện có; UI không thêm API/SQL; chạy gate và kiểm mobile/desktop/sáng/tối. Không commit/deploy.
+
+Tiếp tục theo yêu cầu truy cập web getdesign.md và tự bổ sung:
+- Đã đọc website và repo chính thức VoltAgent/awesome-design-md. Website là catalog nhiều mẫu, không có một quy chuẩn chung. Tạo getdesign.md riêng dự án theo cấu trúc mẫu, ghi nguồn rõ và giữ tokens/brand hiện tại; không tải mẫu thương hiệu khác, không cài CLI/dependency.
+- Đã đọc getdesign.md vừa bổ sung, design-guidelines và tokens. Dùng token space-page hiện có theo tỉ lệ cho notice; vùng chạm 44px theo quy tắc mobile. File UI: AudioCatalog.svelte và translations.ts; không sửa player/download owner hoặc quyền.
+- Ngân sách trước code (UI thuần): Hành động | API trước→sau | SQL trước→sau | rows đọc/ghi | cache | bằng chứng.
+  Hiện lời nhắc khi mở album | tăng 0→0 | tăng 0→0 | tăng 0/0 | giữ nguyên | chỉ DOM/i18n.
+  Bấm dẫn tới control | 0→0 | 0→0 | 0/0 | giữ nguyên | focus nút tải, không gọi download.
+  Bấm nút tải thật | luồng cũ→giữ nguyên | luồng cũ→giữ nguyên | chưa đo thực | owner download cũ | không sửa API/download logic.
+- Chỉ đặt notice trong audio catalog có offline control; album online-only giữ policy cũ, album đã tải hoặc đang tải không bị thúc tải lại. Video/library không sửa. Đang kiểm tra UI và core, chưa kết luận pass.
+
+Mốc kiểm tra:
+- npm test exit 0 (.cache/album-offline-core.log): check 0 lỗi/105 cảnh báo, web build và toàn bộ core suite PASS; unit 1207 PASS/1 skip. Không sửa backend/SQL/native owner.
+- E2E mới kiểm lời nhắc, focus nút tải, không tự tải và không request downloads/access/audio/drive khi bấm hướng dẫn. Lượt đầu locator tiêu đề bị nút card-body chặn (đúng cấu trúc hiện có); đổi fixture sang nút Xem chi tiết album, không force click/nới timeout/hạ assertion. Đang chạy lại 4 viewport/theme.
+
+Bàn giao:
+- E2E chạy lại 4/4 PASS (.cache/album-offline-e2e-fixed.log), mobile 390px/desktop1440 sáng+tối. Đã xem screenshot mobile tối và desktop sáng, chữ rõ và không tràn ngang. Test chứng minh focus đúng nút, không mở download modal hoặc request tải; không phải phép đo D1 rows.
+- npm run build:mobile exit 0 (.cache/album-offline-mobile.log); sync Android/iOS, xác minh lại 1277 SHA-256 assets mỗi nền tảng và không server.url. Android Studio có thể Run bản mới. Chưa chạy native thật; iOS chưa build do môi trường Windows thiếu Xcode/CocoaPods.
+- getdesign.md đã bổ sung riêng cho app, có nguồn web, giữ font/palette/tokens; không tải mẫu thương hiệu hay chạy CLI cài mới.
+- UI có Việt/Anh, chỉ chuyển focus tới nút offline sẵn có. Album đã tải/đang tải hoặc policy online-only không hiện lời nhắc; khu vực video không thay đổi. Không đổi API/SQL/quyền/cache/storage. Không tăng HTTP/SQL cho lời nhắc và thao tác dẫn nút; luồng tải thực giữ nguyên.
+- Diff whitespace trong phạm vi PASS. Không deploy/commit/push, không tạo APK/AAB. Hoàn tác bằng phần diff nhỏ của notice/bản dịch/test, không reset checkout hoặc xóa dữ liệu. Còn cần test native trên thiết bị thật khi phát hành.

@@ -1,0 +1,11 @@
+What's new
+• Refreshed the app icon, launch artwork, and practice tool colors, including in Dark Mode.
+• Added Daily Reflection for recording good deeds and things to improve. When you share an entry, you can check its review status and withdraw it while it is pending.
+• Grouped notifications and added text size controls to the guides.
+• Made meditation time, music, sounds, and background settings easier to find. Added a 20-beats-per-minute option for beginners using the automatic wooden bell.
+• Updated regional vegan menus and revised the step-by-step recipes.
+
+Fixes
+• Sutras and rituals with multiple sections now open at the table of contents. Back navigation and resuming the selected section work as expected.
+• Fixed guide text when typing Vietnamese in Sutra Copying. The reference now follows the cursor when guide text is turned on or off.
+• Fixed minor bugs, improved stability, and refined the interface for smoother interactions.

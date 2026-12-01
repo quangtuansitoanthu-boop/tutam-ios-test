@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bản xem trước UI: Món tráng miệng & Bữa sáng nhanh · Ăn Chay Thanh Tịnh</title>
+<link rel="stylesheet" href="../../src/lib/styles/tokens.css">
+<style>
+  :root {
+    --app-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--app-font);
+    font-size: 15px;
+    line-height: 1.5;
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+
+  /* Control bar top */
+  .preview-control-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .preview-control-bar .title-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .preview-badge {
+    background: var(--gold-light);
+    color: var(--reading-paper-light-accent);
+    border: 1px solid var(--gold);
+    border-radius: var(--radius-sm);
+    padding: 2px 8px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .controls-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  button, select {
+    font: inherit;
+    color: inherit;
+    min-height: 44px;
+    min-width: 44px;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border2);
+    background: var(--card);
+    padding: 6px 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  button:hover {
+    border-color: var(--gold);
+  }
+  button[aria-pressed="true"] {
+    background: var(--gold-light);
+    border-color: var(--gold);
+    color: var(--reading-paper-light-accent);
+    font-weight: 700;
+  }
+
+  /* Preview Container */
+  .stage {
+    max-width: 860px;
+    margin: 20px auto;
+    padding: 0 16px;
+    transition: max-width 0.3s ease;
+  }
+  .stage.mobile-view {
+    max-width: 390px;
+  }
+  .mobile-frame-wrapper {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: 0 12px 36px rgba(0,0,0,0.08);
+  }
+
+  /* Vegan screen layout */
+  .vegan-shell {
+    padding: 16px;
+    background:
+      radial-gradient(ellipse at 95% 4%, color-mix(in srgb, var(--green-ok, #2e7d32) 20%, transparent), transparent 48%),
+      radial-gradient(ellipse at 0% 56%, color-mix(in srgb, var(--gold) 18%, transparent), transparent 57%),
+      var(--bg);
+  }
+  .vegan-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .vegan-header h1 {
+    font-size: 1.35rem;
+    color: var(--text);
+  }
+  .back-btn {
+    color: var(--text2);
+    text-decoration: none;
+    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Navigation Tabs */
+  .vegan-nav {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 1fr;
+    gap: 4px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 4px;
+    margin-bottom: 16px;
+  }
+  .vegan-nav button {
+    border: 0;
+    font-size: 13px;
+    min-height: 40px;
+    border-radius: var(--radius-sm);
+  }
+  .vegan-nav button[aria-pressed="true"] {
+    background: linear-gradient(150deg, var(--vegan-green), var(--vegan-green-deep));
+    color: var(--vegan-on-green);
+    font-weight: 700;
+  }
+
+  /* Notice Bar */
+  .highlight-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: var(--radius-control);
+    background: color-mix(in srgb, var(--green-ok, #2e7d32) 12%, var(--card));
+    border: 1px solid color-mix(in srgb, var(--green-ok, #2e7d32) 35%, transparent);
+    font-size: 13px;
+    margin-bottom: 16px;
+    color: var(--text);
+    line-height: 1.45;
+  }
+  .highlight-notice .icon {
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  /* Day Type Selector (Demo control inside app) */
+  .day-type-switcher {
+    display: flex;
+    gap: 6px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    padding: 4px;
+    margin-bottom: 16px;
+  }
+  .day-type-switcher button {
+    flex: 1;
+    font-size: 13px;
+    min-height: 38px;
+    border: 0;
+    border-radius: calc(var(--radius-control) - 2px);
+  }
+  .day-type-switcher button[aria-pressed="true"] {
+    background: var(--gold-light);
+    border: 1px solid var(--gold);
+    color: var(--reading-paper-light-accent);
+    font-weight: 700;
+  }
+
+  /* Servings & Calendar header */
+  .tool-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .tool-row strong {
+    font-size: 15px;
+  }
+  .serving-stepper {
+    display: flex;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-control);
+    overflow: hidden;
+  }
+  .serving-stepper button {
+    border: 0;
+    min-width: 40px;
+    min-height: 38px;
+    background: transparent;
+    font-size: 18px;
+    font-weight: 700;
+  }
+  .serving-stepper span {
+    padding: 0 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  /* Meal Cards */
+  .meals-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .meal-block {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+  }
+  .meal-header {
+    padding: 10px 14px;
+    background: color-mix(in srgb, var(--gold) 15%, var(--card));
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .meal-header h2 {
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .meal-tag {
+    font-size: 11.5px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text2);
+    font-weight: 500;
+  }
+
+  /* Dish row inside meal */
+  .dish-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .dish-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    background: transparent;
+    border-left: 0;
+    border-right: 0;
+    border-top: 0;
+    width: 100%;
+    text-align: left;
+    min-height: 48px;
+  }
+  .dish-item:last-child {
+    border-bottom: 0;
+  }
+  .dish-item:hover {
+    background: color-mix(in srgb, var(--gold-light) 40%, transparent);
+  }
+  .dish-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .dish-name-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .dish-title {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .dish-badge-role {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--text2) 15%, var(--card));
+    color: var(--text2);
+  }
+  .dish-badge-dessert {
+    background: color-mix(in srgb, var(--reading-paper-purple-ink, #8e44ad) 15%, var(--card));
+    color: var(--reading-paper-purple-ink, #8e44ad);
+    font-weight: 700;
+    border: 1px solid color-mix(in srgb, var(--reading-paper-purple-ink, #8e44ad) 30%, transparent);
+  }
+  .dish-badge-quick {
+    background: color-mix(in srgb, var(--green-ok, #2e7d32) 15%, var(--card));
+    color: var(--green-ok, #2e7d32);
+    font-weight: 700;
+    border: 1px solid color-mix(in srgb, var(--green-ok, #2e7d32) 30%, transparent);
+  }
+  .dish-meta {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .dish-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--gold-light);
+    border: 1px solid var(--border);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--reading-paper-light-accent);
+    flex-shrink: 0;
+  }
+
+  /* Distinct visual callout for Dessert Slot */
+  .dish-item.is-dessert-row {
+    background: color-mix(in srgb, var(--reading-paper-purple) 25%, transparent);
+    border-left: 3px solid var(--reading-paper-purple-ink);
+  }
+  .dish-item.is-dessert-row:hover {
+    background: color-mix(in srgb, var(--reading-paper-purple) 45%, transparent);
+  }
+
+  /* Recipe dialog preview */
+  dialog.recipe-modal {
+    position: fixed;
+    inset: 0;
+    width: min(540px, calc(100% - 24px));
+    max-height: calc(100dvh - 36px);
+    margin: auto;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border2);
+    background: var(--card);
+    color: var(--text);
+    padding: 0;
+    box-shadow: 0 20px 48px rgba(0,0,0,0.2);
+    overflow: hidden;
+  }
+  dialog::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+  }
+  .modal-header {
+    position: sticky;
+    top: 0;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 2;
+  }
+  .modal-header h3 {
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .modal-close-btn {
+    border: 0;
+    background: transparent;
+    font-size: 20px;
+    cursor: pointer;
+    min-width: 36px;
+    min-height: 36px;
+  }
+  .modal-body {
+    padding: 16px;
+    overflow-y: auto;
+    max-height: calc(100dvh - 120px);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .modal-section {
+    background: color-mix(in srgb, var(--bg) 60%, var(--card));
+    border: 1px solid var(--border);
+    border-radius: var(--radius-control);
+    padding: 12px 14px;
+  }
+  .modal-section h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--reading-paper-light-accent);
+  }
+  .modal-section ul, .modal-section ol {
+    padding-left: 20px;
+    font-size: 13.5px;
+    line-height: 1.6;
+  }
+  .modal-section li {
+    margin-bottom: 6px;
+  }
+
+  /* Comparison Grid */
+  .comparison-table-wrapper {
+    margin-top: 24px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 16px;
+  }
+  .comparison-table-wrapper h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: var(--vegan-green);
+  }
+  table.comp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.comp-table th, table.comp-table td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+  }
+  table.comp-table th {
+    background: var(--gold-light);
+    color: var(--reading-paper-light-accent);
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<!-- Preview Toolbar -->
+<div class="preview-control-bar">
+  <div class="title-group">
+    <span class="preview-badge">BẢN XEM TRƯỚC DUYỆT UI/UX</span>
+    <strong>Ăn Chay Thanh Tịnh: Món tráng miệng & Bữa sáng nhanh</strong>
+  </div>
+  <div class="controls-group">
+    <button type="button" id="toggleThemeBtn" onclick="toggleTheme()">☀️ Sáng / 🌙 Tối</button>
+    <button type="button" id="toggleViewportBtn" onclick="toggleViewport()">📱 Khổ điện thoại (390px)</button>
+  </div>
+</div>
+
+<!-- Main Mockup Viewport -->
+<div class="stage" id="stage">
+  <div class="mobile-frame-wrapper">
+    <div class="vegan-shell">
+      
+      <!-- Screen Header -->
+      <header class="vegan-header">
+        <a href="#back" class="back-btn" onclick="alert('Trở về màn hình Đồng hành tu tập'); return false;">
+          ← Tu tập
+        </a>
+        <h1>Ăn Chay Thanh Tịnh</h1>
+      </header>
+
+      <!-- Main Tabs -->
+      <nav class="vegan-nav" aria-label="Tab ăn chay">
+        <button type="button" aria-pressed="true" id="tabToday">Hôm nay</button>
+        <button type="button" aria-pressed="false" id="tabWeek">Lịch tuần & Đi chợ</button>
+        <button type="button" aria-pressed="false" id="tabMenu">Menu món</button>
+      </nav>
+
+      <!-- Day Type Switcher (Minh họa các ngày trong tuần vs Cuối tuần) -->
+      <div class="day-type-switcher">
+        <button type="button" id="btnWeekday" aria-pressed="true" onclick="setDayType('weekday')">
+          ⚡ Thứ 2 – Thứ 6 (Sáng nấu nhanh 10-20p)
+        </button>
+        <button type="button" id="btnWeekend" aria-pressed="false" onclick="setDayType('weekend')">
+          🍲 Thứ 7 – CN (Thong thả cuối tuần)
+        </button>
+      </div>
+
+      <!-- Feature Highlight Alert -->
+      <aside class="highlight-notice">
+        <span class="icon">✨</span>
+        <div>
+          <strong id="noticeTitle">Bữa sáng ngày trong tuần tối ưu thời gian:</strong>
+          <span id="noticeDesc">Ưu tiên khoai lang mật, khoai sọ hấp muối mè đen, bánh bao chay, bánh ít và sữa đậu nành lá dứa thơm ấm (10–20 phút). Mỗi bữa ăn đều có món tráng miệng / thức uống thanh tịnh.</span>
+        </div>
+      </aside>
+
+      <!-- Servings & Calendar indicator -->
+      <div class="tool-row">
+        <div>
+          <strong id="currentDayLabel">Thứ Hai, 16/11</strong>
+          <small style="color:var(--muted); display:block;">(Thực đơn 3 bữa + Món tráng miệng)</small>
+        </div>
+        <div class="serving-stepper">
+          <button type="button" onclick="adjustServings(-1)" aria-label="Giảm số người">−</button>
+          <span id="servingsDisplay">2 người</span>
+          <button type="button" onclick="adjustServings(1)" aria-label="Tăng số người">+</button>
+        </div>
+      </div>
+
+      <!-- Meals Container (Each with 4 items: Món chính, Món xào/rau, Canh/súp, MÓN TRÁNG MIỆNG) -->
+      <div class="meals-container" id="mealsContainer">
+        <!-- Rendered via JavaScript below -->
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Comparison and Analysis Card below mockup -->
+  <div class="comparison-table-wrapper">
+    <h3>📋 Bảng tổng hợp đối chiếu cải tiến</h3>
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th>Hạng mục</th>
+          <th>Hiện tại (Trước cải tiến)</th>
+          <th>Đề xuất mới (Theo yêu cầu)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Món tráng miệng</strong></td>
+          <td>Chưa có (Mỗi bữa chỉ có 3 món mặn/chính).</td>
+          <td><strong>Bổ sung 1 món tráng miệng/thức uống thanh dưỡng cho MỖI BỮA</strong> (Sáng: Sữa đậu nành/Sữa hạt/Trái cây; Trưa: Chè đậu xanh phổ tai/Thạch rau câu; Tối: Chè sen an thần/Lê hấp kỷ tử).</td>
+        </tr>
+        <tr>
+          <td><strong>Bữa sáng Thứ 2 – Thứ 6</strong></td>
+          <td>Xếp ngẫu nhiên cả món mất 50–75 phút (bánh xèo, sủi cảo, xôi ngâm nở lâu).</td>
+          <td><strong>Ưu tiên 100% món làm nhanh 10–20 phút</strong>: Khoai lang mật hấp mè rang, Khoai sọ hấp muối vừng mè đen, Bánh bao chay hấp nóng, Bánh ít trần chay, Sữa đậu nành lá dứa ấm.</td>
+        </tr>
+        <tr>
+          <td><strong>Bữa sáng Thứ 7 – CN</strong></td>
+          <td>Giống ngày thường.</td>
+          <td>Thực đơn món nước, xôi sen, bánh truyền thống đượm vị cho gia đình quây quần thong thả (30–60 phút).</td>
+        </tr>
+        <tr>
+          <td><strong>Chi phí mạng & D1</strong></td>
+          <td>0 D1, 0 SQL (offline bundle).</td>
+          <td><strong>Vẫn 0 D1, 0 SQL, 0 HTTP API mới</strong>. Tính toán và quay vòng offline an toàn.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal xem công thức chi tiết -->
+<dialog class="recipe-modal" id="recipeModal">
+  <div class="modal-header">
+    <h3 id="modalDishTitle">Tên món</h3>
+    <button class="modal-close-btn" type="button" onclick="closeRecipeModal()">✕</button>
+  </div>
+  <div class="modal-body" id="modalDishBody">
+    <!-- Populated by JS -->
+  </div>
+</dialog>
+
+<script>
+  let isDarkMode = false;
+  let isMobileView = false;
+  let currentDayType = 'weekday'; // 'weekday' | 'weekend'
+  let servings = 2;
+
+  // Recipe Database for Preview
+  const previewRecipes = {
+    // Weekday Breakfast
+    khoai_lang_hap: {
+      name: 'Khoai lang mật hấp mè rang',
+      time: 20,
+      group: 'Luộc & hấp',
+      badge: 'Nấu nhanh 20p',
+      role: 'Món chính sáng',
+      ingredients: [
+        { name: 'Khoai lang mật Đà Lạt', base: 400, unit: 'g' },
+        { name: 'Mè trắng rang thơm', base: 20, unit: 'g' },
+        { name: 'Muối hầm', base: 2, unit: 'g' }
+      ],
+      steps: [
+        'Khoai lang mật rửa sạch nhẹ nhàng lớp vỏ ngoài, cắt khúc vừa ăn hoặc để nguyên củ nếu củ thon nhỏ.',
+        'Xếp khoai vào xửng hấp (hoặc đặt vào khay hấp nồi cơm điện khi cắm cơm). Hấp trong 15–20 phút ở lửa vừa.',
+        'Dùng tăm xiên thử thấy khoai mềm tơi, tươm mật ngọt là khoai chín. Gắp ra đĩa, rắc mè trắng rang vàng thơm lên trên và dùng nóng.'
+      ]
+    },
+    khoai_so_hap: {
+      name: 'Khoai sọ hấp chấm muối vừng mè đen',
+      time: 20,
+      group: 'Luộc & hấp',
+      badge: 'Nấu nhanh 20p',
+      role: 'Món chính sáng',
+      ingredients: [
+        { name: 'Khoai sọ (khoai môn sọ)', base: 450, unit: 'g' },
+        { name: 'Mè đen rang thơm', base: 30, unit: 'g' },
+        { name: 'Đậu phộng rang giã dập', base: 20, unit: 'g' },
+        { name: 'Muối hạt rang khô giã mịn', base: 5, unit: 'g' }
+      ],
+      steps: [
+        'Khoai sọ rửa sạch bùn đất, luộc hoặc hấp cả vỏ trong 20 phút cho chín bở dẻo quánh (hấp cả vỏ giúp giữ nguyên vị ngọt đậm đà và khoai không bị nhão nước).',
+        'Làm muối vừng: Mè đen rang thơm giã nhỏ, trộn cùng đậu phộng rang giã dập và muối hạt rang mịn theo tỷ lệ thanh nhẹ.',
+        'Khi ăn bóc nhẹ lớp vỏ mỏng, chấm từng miếng khoai nóng hổi vào chén muối vừng mè đen bùi béo, ấm tỳ vị.'
+      ]
+    },
+    banh_bao_chay: {
+      name: 'Bánh bao chay nhân nấm hạt sen',
+      time: 12,
+      group: 'Bánh mì & bữa sáng',
+      badge: 'Hấp nóng 12p',
+      role: 'Món chính sáng',
+      ingredients: [
+        { name: 'Bánh bao chay nhân nấm chuẩn bị sẵn', base: 2, unit: 'cái' },
+        { name: 'Nước lọc hấp bánh', base: 300, unit: 'ml' }
+      ],
+      steps: [
+        'Chuẩn bị xửng hấp nước sôi lăn tăn, lót giấy nến dưới đáy bánh bao.',
+        'Đặt bánh bao vào xửng, đậy vung kín và hấp trên lửa vừa trong 10–12 phút cho vỏ bánh nở phồng xốp mềm, nhân nấm hạt sen nóng hổi tỏa hương.',
+        'Lấy bánh ra dùng nóng ngay đầu ngày, vỏ bánh thơm nhẹ vị sữa thực vật, nhân nấm mộc nhĩ giòn ngọt thanh tịnh.'
+      ]
+    },
+    banh_it_chay: {
+      name: 'Bánh ít trần chay nhân đậu xanh nấm',
+      time: 15,
+      group: 'Bánh mì & bữa sáng',
+      badge: 'Hấp nóng 15p',
+      role: 'Món chính sáng',
+      ingredients: [
+        { name: 'Bánh ít trần chay viên sẵn', base: 4, unit: 'cái' },
+        { name: 'Dầu mè xoa mặt bánh', base: 5, unit: 'ml' },
+        { name: 'Nước tương gừng thanh đạm', base: 15, unit: 'ml' }
+      ],
+      steps: [
+        'Đặt bánh ít trần lên từng miếng lá chuối nhỏ đã thoa chút dầu mè.',
+        'Cho vào xửng hấp trong 12–15 phút cho bột nếp chín trong, dẻo quánh mềm mịn.',
+        'Thoa nhẹ chút dầu mè bóng mặt, dùng kèm chén nước tương gừng chua ngọt thanh tao.'
+      ]
+    },
+    sua_dau_nanh: {
+      name: 'Sữa đậu nành tươi lá dứa ấm',
+      time: 10,
+      group: 'Tráng miệng & Thức uống',
+      badge: 'Tráng miệng / Thức uống',
+      role: 'Tráng miệng sáng',
+      isDessert: true,
+      ingredients: [
+        { name: 'Đậu nành hạt hữu cơ', base: 80, unit: 'g' },
+        { name: 'Lá dứa tươi (lá nếp)', base: 3, unit: 'nhánh' },
+        { name: 'Đường phèn kết tinh tự nhiên', base: 25, unit: 'g' },
+        { name: 'Nước lọc tinh khiết', base: 600, unit: 'ml' }
+      ],
+      steps: [
+        'Đậu nành ngâm nở đãi sạch vỏ, nấu cùng 600ml nước bằng máy sữa hạt hẹn giờ hoặc hâm nóng sữa đậu nành tươi đã nấu.',
+        'Thả 3 nhánh lá dứa cuộn tròn vào nồi sữa đun sôi lăn tăn ở lửa nhỏ trong 5 phút để tinh dầu lá dứa hòa quyện thơm ngát.',
+        'Khuấy tan đường phèn dịu ngọt. Rót ra ly thưởng thức ấm nóng cùng khoai hấp hoặc bánh bao, cung cấp protein thực vật và năng lượng lành sạch.'
+      ]
+    },
+    che_dau_xanh_pho_tai: {
+      name: 'Chè đậu xanh phổ tai hạt sen',
+      time: 25,
+      group: 'Tráng miệng & Thức uống',
+      badge: 'Tráng miệng trưa',
+      role: 'Tráng miệng trưa',
+      isDessert: true,
+      ingredients: [
+        { name: 'Đậu xanh nguyên hạt', base: 70, unit: 'g' },
+        { name: 'Hạt sen tươi', base: 50, unit: 'g' },
+        { name: 'Phổ tai biển thái sợi', base: 10, unit: 'g' },
+        { name: 'Đường phèn thanh mát', base: 35, unit: 'g' }
+      ],
+      steps: [
+        'Phổ tai ngâm nước ấm 10 phút cho nở mềm, xả sạch nhớt và để ráo.',
+        'Ninh đậu xanh cùng hạt sen đến khi hạt chín nở búp bở mềm tự nhiên.',
+        'Cho đường phèn vào nấu tan dịu, cuối cùng thả sợi phổ tai vào khuấy đều trong 2 phút rồi tắt bếp. Thưởng thức mát lành, giải độc và mát gan.'
+      ]
+    },
+    che_hat_sen_duong_phen: {
+      name: 'Chè hạt sen long nhãn đường phèn',
+      time: 20,
+      group: 'Tráng miệng & Thức uống',
+      badge: 'Tráng miệng tối',
+      role: 'Tráng miệng tối',
+      isDessert: true,
+      ingredients: [
+        { name: 'Hạt sen tươi Huế', base: 80, unit: 'g' },
+        { name: 'Long nhãn Hưng Yên', base: 30, unit: 'g' },
+        { name: 'Đường phèn mật mía', base: 30, unit: 'g' },
+        { name: 'Lá dứa thơm', base: 2, unit: 'nhánh' }
+      ],
+      steps: [
+        'Hạt sen thông tâm, hấp hoặc ninh chín mềm bở nhưng giữ nguyên hạt không vỡ.',
+        'Long nhãn rửa nhanh nước ấm. Khéo léo lồng từng hạt sen chín mềm vào lòng cùi nhãn giòn ngọt.',
+        'Đun nước đường phèn cùng lá dứa cho thơm thanh, thả sen lồng nhãn vào đun sôi nhẹ 2 phút rồi tắt bếp. Dùng ấm trước giờ tọa thiền giúp an thần, dưỡng tâm, ngủ ngon.'
+      ]
+    },
+    thach_suong_sam_suong_sao: {
+      name: 'Thạch sương sâm sương sáo hạt é nước đường gừng',
+      time: 15,
+      group: 'Tráng miệng & Thức uống',
+      badge: 'Tráng miệng thanh nhiệt',
+      role: 'Tráng miệng',
+      isDessert: true,
+      ingredients: [
+        { name: 'Thạch sương sâm vò lá tươi', base: 100, unit: 'g' },
+        { name: 'Thạch sương sáo đen dẻo', base: 100, unit: 'g' },
+        { name: 'Hạt é ngâm nở', base: 10, unit: 'g' },
+        { name: 'Nước đường thốt nốt gừng tươi', base: 40, unit: 'ml' }
+      ],
+      steps: [
+        'Cắt thạch sương sâm và sương sáo đen thành từng khối vuông vừa ăn.',
+        'Đun nước đường thốt nốt với vài lát gừng non đập dập cho thơm dịu, để nguội.',
+        'Cho thạch vào bát, rắc hạt é nở bung lên trên, rưới nước đường gừng mát lành.'
+      ]
+    }
+  };
+
+  const mealPlans = {
+    weekday: [
+      {
+        name: 'Bữa sáng',
+        icon: '🌅',
+        desc: 'Nhanh gọn 15-20p · Nhẹ bụng · Tinh bột tốt & Protein',
+        dishes: [
+          { key: 'khoai_lang_hap', role: 'Món chính', badgeClass: 'dish-badge-quick' },
+          { key: 'khoai_so_hap', role: 'Món củ hấp kèm', badgeClass: 'dish-badge-quick' },
+          { name: 'Đậu que hấp chấm tương gừng', time: 15, role: 'Rau luộc thanh nhẹ' },
+          { key: 'sua_dau_nanh', role: 'Món tráng miệng / Thức uống', isDessert: true }
+        ]
+      },
+      {
+        name: 'Bữa trưa',
+        icon: '☀️',
+        desc: 'Đầy đủ 4 nhóm chất · Năng lượng dồi dào',
+        dishes: [
+          { name: 'Bún riêu cua chay đậu hũ cà chua', time: 30, role: 'Món chính' },
+          { name: 'Đậu hũ áp chảo sốt tương mè sả', time: 20, role: 'Món kèm' },
+          { name: 'Canh mướp hương nấu nấm rơm', time: 15, role: 'Món canh' },
+          { key: 'che_dau_xanh_pho_tai', role: 'Món tráng miệng trưa', isDessert: true }
+        ]
+      },
+      {
+        name: 'Bữa tối',
+        icon: '🌙',
+        desc: 'Thanh đạm dưỡng sinh · An thần dễ tiêu',
+        dishes: [
+          { name: 'Cơm gạo lứt rong biển hạt sen', time: 35, role: 'Món chính' },
+          { name: 'Nấm đùi gà áp chảo sốt tương gừng', time: 20, role: 'Món kho/áp chảo' },
+          { name: 'Canh bí đao nấu gừng non thanh nhiệt', time: 20, role: 'Món canh' },
+          { key: 'che_hat_sen_duong_phen', role: 'Món tráng miệng tối', isDessert: true }
+        ]
+      }
+    ],
+    weekend: [
+      {
+        name: 'Bữa sáng cuối tuần',
+        icon: '✨',
+        desc: 'Thong thả 35-45p · Đậm đà sum họp gia đình',
+        dishes: [
+          { name: 'Phở chay nấm hương hoa hồi quế', time: 45, role: 'Món chính nước' },
+          { key: 'banh_bao_chay', role: 'Bánh điểm tâm', badgeClass: 'dish-badge-quick' },
+          { name: 'Gỏi cuốn nấm và đậu hũ xốt tương đậu phộng', time: 25, role: 'Món khai vị' },
+          { key: 'sua_dau_nanh', role: 'Tráng miệng & Thức uống sáng', isDessert: true }
+        ]
+      },
+      {
+        name: 'Bữa trưa cuối tuần',
+        icon: '☀️',
+        desc: 'Bữa cơm sum vầy thanh tịnh',
+        dishes: [
+          { name: 'Cơm chiên hoàng bào hạt sen hạt điều', time: 35, role: 'Món chính' },
+          { name: 'Khổ qua kho nước dừa tiêu xanh', time: 30, role: 'Món kho' },
+          { name: 'Canh củ sen hầm táo đỏ nấm hương', time: 35, role: 'Món canh bổ dưỡng' },
+          { key: 'thach_suong_sam_suong_sao', role: 'Món tráng miệng trưa', isDessert: true }
+        ]
+      },
+      {
+        name: 'Bữa tối cuối tuần',
+        icon: '🌙',
+        desc: 'Nhẹ nhàng thanh lọc cuối tuần',
+        dishes: [
+          { name: 'Cháo nấm tràm hạt kê bổ huyết', time: 30, role: 'Món chính' },
+          { key: 'banh_it_chay', role: 'Món bánh kèm' },
+          { name: 'Bầu hấp chấm kho quẹt chay nấm hương', time: 20, role: 'Món luộc' },
+          { key: 'che_hat_sen_duong_phen', role: 'Món tráng miệng tối', isDessert: true }
+        ]
+      }
+    ]
+  };
+
+  function renderMeals() {
+    const container = document.getElementById('mealsContainer');
+    const plan = mealPlans[currentDayType];
+    container.innerHTML = '';
+
+    plan.forEach(meal => {
+      const block = document.createElement('section');
+      block.className = 'meal-block';
+
+      const header = document.createElement('div');
+      header.className = 'meal-header';
+      header.innerHTML = `
+        <h2><span>${meal.icon}</span> ${meal.name}</h2>
+        <span class="meal-tag">${meal.desc}</span>
+      `;
+      block.appendChild(header);
+
+      const list = document.createElement('div');
+      list.className = 'dish-list';
+
+      meal.dishes.forEach(dishRef => {
+        let dish = null;
+        let role = dishRef.role;
+        let isDessert = dishRef.isDessert;
+        let badgeClass = dishRef.badgeClass || '';
+
+        if (dishRef.key && previewRecipes[dishRef.key]) {
+          dish = previewRecipes[dishRef.key];
+          if (dish.isDessert) isDessert = true;
+        } else {
+          dish = {
+            name: dishRef.name,
+            time: dishRef.time || 20,
+            group: 'Món chay',
+            steps: ['Các bước nấu món chuẩn mực thanh tịnh theo phong cách truyền thống.'],
+            ingredients: [
+              { name: 'Nguyên liệu sạch tự nhiên', base: 200, unit: 'g' },
+              { name: 'Gia vị chay thuần khiết', base: 5, unit: 'ml' }
+            ]
+          };
+        }
+
+        const itemBtn = document.createElement('button');
+        itemBtn.type = 'button';
+        itemBtn.className = `dish-item ${isDessert ? 'is-dessert-row' : ''}`;
+        itemBtn.onclick = () => openRecipeModal(dish);
+
+        itemBtn.innerHTML = `
+          <div class="dish-info">
+            <div class="dish-name-row">
+              <span class="dish-title">${dish.name}</span>
+              ${isDessert ? '<span class="dish-badge-role dish-badge-dessert">🍨 Món tráng miệng</span>' : ''}
+              ${badgeClass ? `<span class="dish-badge-role ${badgeClass}">⚡ Nấu nhanh</span>` : ''}
+            </div>
+            <span class="dish-meta">${role} · ${dish.time} phút</span>
+          </div>
+          <span class="dish-action">Xem cách nấu →</span>
+        `;
+        list.appendChild(itemBtn);
+      });
+
+      block.appendChild(list);
+      container.appendChild(block);
+    });
+  }
+
+  function setDayType(type) {
+    currentDayType = type;
+    document.getElementById('btnWeekday').setAttribute('aria-pressed', type === 'weekday');
+    document.getElementById('btnWeekend').setAttribute('aria-pressed', type === 'weekend');
+
+    const noticeTitle = document.getElementById('noticeTitle');
+    const noticeDesc = document.getElementById('noticeDesc');
+    const currentDayLabel = document.getElementById('currentDayLabel');
+
+    if (type === 'weekday') {
+      currentDayLabel.textContent = 'Thứ Hai, 16/11 (Ngày trong tuần)';
+      noticeTitle.textContent = 'Bữa sáng ngày trong tuần tối ưu thời gian:';
+      noticeDesc.textContent = 'Ưu tiên khoai lang mật, khoai sọ hấp muối mè đen, bánh bao chay, bánh ít và sữa đậu nành lá dứa thơm ấm (10–20 phút). Mỗi bữa ăn đều có món tráng miệng / thức uống thanh tịnh.';
+    } else {
+      currentDayLabel.textContent = 'Chủ Nhật, 22/11 (Cuối tuần)';
+      noticeTitle.textContent = 'Bữa ăn cuối tuần thong thả & đượm vị:';
+      noticeDesc.textContent = 'Thời gian thảnh thơi dành cho các món bún nước, phở, món kho đậm vị, kết hợp cùng các món chè thanh mát dưỡng tâm cho cả nhà.';
+    }
+    renderMeals();
+  }
+
+  function adjustServings(delta) {
+    servings = Math.max(1, Math.min(12, servings + delta));
+    document.getElementById('servingsDisplay').textContent = servings + ' người';
+  }
+
+  function toggleTheme() {
+    isDarkMode = !isDarkMode;
+    document.documentElement.setAttribute('data-theme', isDarkMode ? 'dark' : 'light');
+  }
+
+  function toggleViewport() {
+    isMobileView = !isMobileView;
+    const stage = document.getElementById('stage');
+    const btn = document.getElementById('toggleViewportBtn');
+    if (isMobileView) {
+      stage.classList.add('mobile-view');
+      btn.textContent = '💻 Khổ rộng màn hình';
+    } else {
+      stage.classList.remove('mobile-view');
+      btn.textContent = '📱 Khổ điện thoại (390px)';
+    }
+  }
+
+  function openRecipeModal(dish) {
+    document.getElementById('modalDishTitle').textContent = dish.name;
+    const body = document.getElementById('modalDishBody');
+    body.innerHTML = `
+      <div class="modal-section">
+        <h4>⏱️ Thời gian & Khẩu phần</h4>
+        <p>Thời gian thực hiện: <strong>${dish.time} phút</strong> · Khẩu phần tính cho: <strong>${servings} người</strong></p>
+      </div>
+      <div class="modal-section">
+        <h4>🥗 Nguyên liệu cần chuẩn bị</h4>
+        <ul>
+          ${dish.ingredients.map(i => `
+            <li>
+              <strong>${i.name}</strong>: 
+              ${Math.round((i.base * servings) / 2)} ${i.unit}
+            </li>
+          `).join('')}
+        </ul>
+      </div>
+      <div class="modal-section">
+        <h4>🍲 Các bước nấu</h4>
+        <ol>
+          ${dish.steps.map(s => `<li>${s}</li>`).join('')}
+        </ol>
+      </div>
+    `;
+    document.getElementById('recipeModal').showModal();
+  }
+
+  function closeRecipeModal() {
+    document.getElementById('recipeModal').close();
+  }
+
+  // Initialize
+  renderMeals();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+Rà soát GitHub Actions theo yêu cầu người dùng; chỉ đọc, chưa sửa code/chưa chạy lại.
+Repo: D:/CA NHAN/A.WEB_HP/tutam-mobile. Giữ WIP2178 entries.
+Đã đọc log bàn giao và journal tutam-main hôm nay; không quét main lại.
+Đang kiểm tra run mới nhất44873208436, PNG18/27, Personal CRUD, source hash so với checkout hiện tại.
+Không dùng Sauce/production/backend ghi trong lượt này.
+
+15:35 ICT — Đã đọc trực tiếp 12 run GitHub gần nhất; không có run mới sau44873208436 (12:56 ICT). Run mới nhất vẫn FAILURE, không có job đang chạy.
+Log job136752116155 xác nhận1test/0pass/1fail/0skip; failure ởNativeGuestSmokeTests.swift:630 khi settledEditor.value truy vấn AX, Interrupted by waiter; không phải build fail. Các bước compile/checksum trước đó đạt. Không đủ bằng chứng gọi đây là lỗi mất dữ liệu app.
+PNG27 job136746801499 SUCCESS134.138s, gate1pass0fail0skip, persistedPNGCount1/scanErrors[]. PNG18 job136738590576 SUCCESS; Personal CRUD job136734325981 SUCCESS. Red PNG cũ đã được thay bằng bằng chứng pass; các run cancelled không tính là test fail.
+Độ khớp nguồn:125file trong manifest+delta cuối chỉ1byteSHA khác (offline-album-plays.json, dữ liệu mới). Phép so sánh này KHÔNG bao phủ file trước đây không có trong patch: cập nhật notice Thiên Đường Du Kí, test notice mới và nội dung/media mới sau13:25 cần đối chiếu riêng. Native assets hiện1028/bên thay vì1010 trong audit cũ.
+Đã đọc log nhiệm vụ sách: core local sau cập nhật đạt4330pass/3baselineSkip; các suite summaries hiện trong .artifacts/thien-duong-du-ki-mobile-core.log khớp. Đây là kết quả local có sẵn, không phải lượt GitHub mới.
+Lượt này chỉ đọc GitHub/source/log và ghi nhật ký; không sửa app/harness, không rerun lại lỗi AX cũ, không build/sync/APK/deploy hoặc ghi production. Tăng0APIapp/0D1/0SQL/0rows; chỉ request GitHub để rà soát.
+Đối chiếu bổ sung ngoài125file: notice hiện tại GitBlob adcb8d4e2796b1062b02e178267cba0e31564041 khác baseline324acfc3be184a426cb1fd43bf964763ecba775f; test notice mới không tồn tại trong baseline/patch GitHub đã chạy. Vì vậy không gọi lượt native audit cũ là kiểm chứng đầy đủ snapshot mobile sau cập nhật sách.
+Kết luận rà soát: CI chưa xanh do1ca CopyAX; PNG đã có ca pass mới thay thế lỗi cũ; không phát hiện thêm failure sản phẩm từ log đã đọc. Chưa chạy workflow mới hoặc sửa code trong phiên rà soát này.
+Kiểm thêm repo app r-8f31b6c2: run gần nhất44567565505 Upload iOS to TestFlight ngày20/11ICT SUCCESS, nhưng là pipeline upload bản cũ, không phải kiểm thử chức năng source mobile hiện tại. Không dùng kết quả upload làm bằng chứng hết lỗi. Danh sách workflow simulator-checks không đọc được qua endpoint connector trong lượt này; không suy đoán toàn bộ cấu hình CI Android. Các12run QA gần nhất đã đọc đều thuộc iOS; chưa xác minh lượt GitHub Android mới.

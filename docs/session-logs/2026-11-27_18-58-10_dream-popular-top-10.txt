@@ -1,0 +1,21 @@
+2026-11-27 18:58:10 +07:00
+Phạm vi:
+- Giới hạn mục "Giấc mơ được tra cứu nhiều" (chế độ mặc định chưa lọc chủ đề, chưa nhập từ khóa) chỉ hiển thị Top 10 giấc mơ tiêu biểu thay vì toàn bộ 120+ bài.
+- Giữ nguyên tìm kiếm theo từ khóa và lọc theo chủ đề trên toàn bộ kho 120+ giấc mơ.
+- Không sửa/xóa dự án tutam-main; 0 HTTP API / 0 D1 / 0 SQL mới.
+
+Thay đổi đã thực hiện:
+- src/lib/domain/practice/dream-interpretation.ts: thêm POPULAR_DREAM_IDS (10 ID tiêu biểu) và getPopularDreamEntries(limit = 10).
+- src/lib/components/practice/divination/DreamInterpretationScreen.svelte: hiển thị displayedEntries (Top 10 khi !selectedTopic && !hasQuery, đầy đủ filtered khi đang lọc/tìm kiếm) kèm số đếm và bài chọn mặc định đồng bộ.
+- tests/unit/practice/dream-interpretation.test.ts: thêm unit test kiểm tra getPopularDreamEntries() (Red -> Green).
+- tests/component/practice/dream-screen.browser.spec.ts: cập nhật mock getPopularDreamEntries.
+- tests/e2e/spiritual-tools.spec.ts: cập nhật kỳ vọng danh sách mặc định từ >=120 về đúng 10 mục.
+
+Kết quả kiểm tra sau chỉnh sửa cuối:
+- npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/dream-interpretation.test.ts: PASS (7/7)
+- npx vitest run --config tests/component/practice/vitest.config.ts tests/component/practice/dream-screen.browser.spec.ts: PASS (9/9)
+- npm run check: PASS (0 errors, 0 warnings)
+- npm run build:mobile: PASS (sync Android & iOS, 1071 tài nguyên, bootstrap kmpkno)
+
+Chưa kiểm chứng:
+- Chưa chạy lại Playwright E2E spiritual-tools.spec.ts và chưa kiểm tra trực tiếp trên thiết bị Android/iOS thật.

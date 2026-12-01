@@ -1,0 +1,13 @@
+2026-11-25 22:33:40 ICT. Yêu cầu: khắc phục màn hình khởi động dưới 3s trên Xiaomi 17T Pro (HyperOS 4), gồm cả khi mở lại từ icon lúc app chạy nền, và build lại APK mới ra Desktop.
+Thay đổi trong android/app/src/main/java/vn/quangtu/tutam/MainActivity.java:
+- Đặt STARTUP_MIN_READING_MS = 3800ms (~3000ms đọc rõ sau khi qua hiệu ứng mở cửa sổ ~0,8s của HyperOS 4), kết hợp awaitReadableStartupFrame() (chờ frame commit của compositor + hasWindowFocus() + onEnterAnimationComplete()).
+- Trong onNewIntent(): khi mở lại từ launcher/shortcut (có EXTRA_INDEX), gọi showStartupScreen(true) để giữ đủ thời gian màn khởi động thay vì bỏ qua 0ms; giữ nguyên deep link / notification (không có EXTRA_INDEX) đi thẳng vào nội dung.
+- Vẫn giữ cổng startupReady và STARTUP_FAILSAFE_MS = 30000ms nên máy yếu tiếp tục hiển thị màn load cho tới khi trang chủ sẵn sàng, rồi mờ dần STARTUP_FADE_MS = 280ms.
+Kiểm tra thực tế:
+- npm run test:unit -- tests/unit/startup-branding.test.ts: PASS (3/3).
+- npm run check: PASS (0 errors, 0 warnings).
+- npm run build:mobile: PASS (đồng bộ Android & iOS, 1045 tài nguyên SHA-256 mỗi nền tảng).
+- Gradle :app:assembleRelease (JAVA_HOME=C:\Program Files\Android\Android Studio\jbr): BUILD SUCCESSFUL in 56s.
+- apksigner verify --print-certs android\app\build\outputs\apk\release\app-release.apk: PASS (CN=Quang Tu, OU=Mobile, O=Tu Tam, L=Ho Chi Minh, ST=Ho Chi Minh, C=VN).
+Đầu ra Desktop: C:\Users\Admin\Desktop\TuTap-1.2.29-build33.apk (143850638 byte, SHA-256 93CE97B624CC9B6E1C64A1C32A58000B18FCB8DFC3BC9E8450F6416DF5D44231).
+Chưa cài trực tiếp lên Xiaomi 17T Pro trong phiên này; chờ người dùng cài thử xác nhận thực tế.

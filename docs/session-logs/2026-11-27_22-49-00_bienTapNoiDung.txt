@@ -1,0 +1,23 @@
+Thời gian: 2026-11-27 22:49:00 +07:00 (Asia/Ho_Chi_Minh)
+Phạm vi: Biên tập lại văn phong tự nhiên, dễ hiểu, có chiều sâu cho 3 bộ dữ liệu tu tập và đồng bộ mobile:
+- Quan Âm Linh Xăm (`src/lib/data/quan-am-linh-xam.json`): 100 quẻ (viết lại `analysis` 3 đoạn và `cultivationAdvice` 2 đoạn; sửa lỗi chính tả gốc và tách `omen` bị gộp ở quẻ 2, 21).
+- Mộc Luân Chiêm Sát (`src/lib/data/moc-luan-chiem-sat.json`): 189 tướng (viết lại `lectureSummary`, `analysis` 3 đoạn, `guidance`, `practice`).
+- Giải Mộng (`src/lib/data/dream-symbols.json`, `src/lib/domain/practice/dream-interpretation.ts`): 120 mục (viết lại `short`, `overview`, `paragraphs`, `buddhist`, `advice` và đoạn diễn ý Phẩm 6/7 Kinh Địa Tạng).
+
+Quyết định đã chốt:
+- Áp dụng phương án A: giọng văn tự nhiên, gần gũi như người viết, tránh cụm từ máy viết ("chứng từ", "dữ kiện", "truyền bản", "cổ bản", "lối liên tưởng", "nhân viên y tế", "Ghi lại...").
+- Không động đến `tutam-main`, không thêm dependency mới.
+
+File đã sửa:
+- `src/lib/data/quan-am-linh-xam.json`
+- `src/lib/data/moc-luan-chiem-sat.json`
+- `src/lib/data/dream-symbols.json`
+- `src/lib/domain/practice/dream-interpretation.ts`
+
+Kết quả kiểm tra thực tế:
+- `npm run check` (`svelte-kit sync && svelte-check --tsconfig ./tsconfig.json`): PASS (0 errors, 0 warnings).
+- `npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/`: PASS (111/111 test files, 1026/1026 tests).
+- `npm run build:mobile`: PASS (đã build và sync cả Android & iOS).
+
+Blocker: Không có.
+Bước tiếp theo: Nếu người dùng muốn kiểm tra trực tiếp trên thiết bị thật hoặc build APK/AAB/IPA phát hành thì chạy lệnh tương ứng khi có yêu cầu.

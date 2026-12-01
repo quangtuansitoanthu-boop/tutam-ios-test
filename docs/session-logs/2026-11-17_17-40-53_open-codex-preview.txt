@@ -1,0 +1,1 @@
+Mở ứng dụng để người dùng tự kiểm. Khởi động bản web từ checkout chính bằng runtime kiểm thử cục bộ, D1 cục bộ riêng. Xác minh tab IAB trang Thời khóa đã tải và nút Tạo thời khóa mới hiện. Giữ tab và server tại http://localhost:8897/tu-tap?action=thoi-khoa.

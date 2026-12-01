@@ -1,0 +1,17 @@
+2026-11-27 16:49 +07:00 — Kiểm tra trạng thái Chép kinh và lỗi core gate tiếng Anh.
+Yêu cầu: người dùng hỏi lỗi hai sách đã sửa chưa và Chép kinh đã ổn chưa. Phạm vi phiên này là kiểm tra/báo cáo, không sửa ứng dụng.
+Đã đọc nhật ký liên quan 11-13 spiritual-tools, 13-57 copying-latest-save và 15-14 copying-vietnamese-ime-qa (mốc cuối 16:41), đối chiếu trạng thái/source và kiểm tra hiện tại. Tái dùng nhật ký main ngày 2026-11-27, không quét hoặc ghi tutam-main.
+
+Kiểm tra vừa chạy trên source hiện tại:
+- npm run test:unit -- tests/unit/localized-article.test.ts -t 'provides English metadata and reading content for every non-comic': FAIL 1, skip 12. Vẫn thiếu metadata tiếng Anh luong-hoang-sam và tu-bi-thuy-sam-phap, assertion tại dòng 227. Assertion nội dung phía sau chưa chạy; không khẳng định nội dung tiếng Anh đã đầy đủ. Core gate chưa xanh.
+- npm run test:unit -- 12 file copying-access/progress/pages/notes/local-transition/completion và scripture-copying/storage/server/native-storage/api/book-runs: PASS 120/120, 12/12 file. Không phải chạy lại toàn bộ core hoặc E2E.
+
+Bằng chứng từ phiên QA trước (không trình bày là chạy lại ở phiên này):
+- Log 15-14 kết luận Android Pixel_7 headless, APK cuối khớp assets đã sync, Gboard Telex thực tế/Enter/Chữ mờ/localdraft/coldstart mở lại đúng. Geometry delta 0 ở viewport đã thử. Chưa thiết bị Android thật.
+- Log 15-14: component 406/406, WebKit geometry 46/46, E2E scripture-copying + copying-account-save 26/26; build mobile/sync Android+iOS 1072 assets/nền. Không giữ sửa Enter thử nghiệm vì lỗi harness Ctrl đã được xác định và sửa harness.
+- Log 13-57: Safari iPhone16Simulator iOS18.6 đã xác minh nhập ASCII, Save ACK, Stay, LeaveWithoutSave, fresh session tải đúng latest, SaveAndLeave; fixture local. Chưa chứng minh Capacitor WKWebView/iPhone thật.
+- Log 15-14: iOS Telex và Chữ mờ chưa xác minh do giới hạn môi trường miễn phí 180s. Không coi setup keyboard hoặc WebKit automated là native iOS pass.
+- Hai E2E điều hướng cũ ở phiên spiritual-tools chỉ được chạy lại đạt, chưa có bản sửa nguyên nhân dao động và không chạy lại ở phiên này.
+
+Trạng thái bàn giao: Chép kinh có bằng chứng đạt các ca web/Android emulator nêu trên; không kết luận hoàn tất kiểm chứng mọi nền tảng. Source đã triển khai/sync ở phiên trước, chưa deploy production; migration/index48 của tính năng lưu máy chủ mới chỉ áp local fixture theo log trước. Không sửa code, không build/sync lại, không tạo APK/AAB/IPA, không commit/push/deploy hoặc truy cập D1/backend production ở phiên kiểm tra này. Chỉ thêm nhật ký này, 0 HTTP nghiệp vụ/D1/SQL/rows mới.
+Phần còn thiếu: xác minh IME tiếng Việt/Chữ mờ trên iOS trong môi trường đủ thời gian, native iPhone và Android thật; sửa dữ liệu tiếng Anh hai sách nếu được giao; tìm nguyên nhân E2E điều hướng dao động nếu tiếp tục phạm vi đó. Không có tiến trình QA nền do phiên này tạo.

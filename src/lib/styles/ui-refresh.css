@@ -672,5 +672,5 @@ html:root body :is(
 }
 
 /* Keep editable native/touch fields above the iOS focus-zoom threshold. */
-:root[data-native-app='true'] body :is(input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='button']):not([type='submit']):not([type='reset']):not([type='hidden']),select,textarea){font-size:var(--font-size-input)!important}
-@media (pointer:coarse){:root body :is(input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='button']):not([type='submit']):not([type='reset']):not([type='hidden']),select,textarea){font-size:var(--font-size-input)!important}}
+:root[data-native-app='true'] body :is(input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='button']):not([type='submit']):not([type='reset']):not([type='hidden']),textarea){font-size:var(--font-size-input)!important}
+@media (pointer:coarse){:root body :is(input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='button']):not([type='submit']):not([type='reset']):not([type='hidden']),textarea){font-size:var(--font-size-input)!important}}

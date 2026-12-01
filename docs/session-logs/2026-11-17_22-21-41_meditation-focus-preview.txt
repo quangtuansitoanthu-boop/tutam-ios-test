@@ -1,0 +1,2 @@
+17/11/2026 ICT. Yêu cầu đổi Toàn màn hình thành Tập trung ở phiên thiền, chỉ hiện hoa sen và Hít vào / Thở ra. Đã đọc AGENTS, getdesign, hướng dẫn thiết kế, log rà tutam-main trong ngày và code MeditationScreen.
+Dựng mockup mobile 375px và desktop trên nền tím phiên thiền. Đề xuất hoa sen giữa màn, Hít vào / Thở ra luân phiên, bấm màn hình hoặc Back/Esc để về bảng điều khiển, phiên thiền tiếp tục. Khi hết giờ trở lại màn hoàn tất. 0 request HTTP, D1, R2 mới. Chờ duyệt UI theo AGENTS 3b; chưa sửa code ứng dụng.

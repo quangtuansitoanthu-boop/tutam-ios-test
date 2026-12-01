@@ -1,0 +1,10 @@
+Scope: subagent summary_locale owns new i18n helper and tests only. stats.ts owned date_stats; route owned route_fix.
+Baseline: stats.buildSummarySentence always Vietnamese and tracker renders stats.summary directly. Existing Vietnamese outputs must stay compatible; optional locale defaults vi.
+Plan: move summary text/unit handling to i18n/practice-summary.ts; date_stats integrates wrappers and route_fix passes locale dependency. 0 additional API/D1/SQL/rows/payload; pure local formatting, persisted data unchanged.
+No main writes, dependency changes, UI layout edits, global gates/build/sync. Read inherited audit log and relevant source/AGENTS. Targeted regression tests only.
+Completed helper src/lib/i18n/practice-summary.ts and17targeted unit tests in tests/unit/practice/summary-locale.test.ts. Pure formatting by locale; combines same activity type, preserves mixed units and saved records. English singular/plural quantities included.
+Root decision: weekly summary now says Trong7ngày gần nhất / Over the past7days, matching existing rolling7day calculation; other Vietnamese outputs exact.
+Coordinated with date_stats: stats.ts wrapper buildSummarySentence optionallocale arg3; summarizePracticeStats optionallocale arg4; wrappers integrated by its owner. route_fix notified to pass localeStore.current arg4 with reactive currentdate arg3.
+PASS npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/summary-locale.test.ts =>17tests. PASS combined helper+stats =>25tests (17+8). No full build/check/native sync by this agent; coordinator owns. git diff --check own files clean.
+No new API/D1/SQL/rows, storage/ID/API changes or dependencies. No main writes. No globalgate/sync/deploy/commit. Locale reviewer checking helper read-only; root notified files ready.
+Read-only locale_review completed: no blocker; all10types English, mixed units separated, vi day/month/year preserved, weekly authorized correction; route dependency localeStore.current observed. Browser locale-switch runtime still unverified, root owns visual/gates.

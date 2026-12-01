@@ -1,0 +1,105 @@
+NHẬT KÝ PHIÊN: BỔ SUNG HƯỚNG DẪN CHÉP KINH
+Thời gian bắt đầu: 2026-10-25 12:31:47, Asia/Ho_Chi_Minh.
+Repo: tutam-mobile. Tham chiếu chỉ đọc: ../tutam-main.
+
+YÊU CẦU
+- Bổ sung bước hướng dẫn chép kinh giống tutam-main.
+- Đã đọc log bàn giao trước và kiểm tra git status. Repo có nhiều thay đổi/untracked sẵn, gồm trang chép kinh, i18n và test; giữ nguyên ngoài phạm vi.
+
+PHÁT HIỆN VÀ PHẠM VI
+- Main có CopyingPreparation và luồng choose → guide → write; mobile hiện có choose → write.
+- Chỉ chuyển phần hướng dẫn, điều hướng ba bước và bản dịch; giữ wrapper scroll-lock, nhận diện bàn phím/safe area hiện tại của mobile.
+- Trang chép kinh có cloud query enabled:false; chỉ đọc/lưu server khi thao tác tương ứng. Bước hướng dẫn thêm 0 API/0 D1/0 SQL/0 rows theo thiết kế; chưa đo runtime.
+- Dùng lại skill capacitor-app-development đã đọc trong cuộc trò chuyện, tài liệu thiết kế và owner i18n/copying hiện có. Không thêm dependency, không sửa backend/schema hoặc deploy.
+
+ĐANG LÀM
+- Đối chiếu component/route/main và các caller/test hiện có, chuẩn bị baseline và regression test trước khi thay hành vi.
+- Dự kiến sửa trang src/routes/tu-tap/chep-kinh/+page.svelte; thêm component và nội dung hướng dẫn; bổ sung từ điển tiếng Anh; cập nhật test E2E vào bước xác nhận mới.
+
+KIỂM TRA
+- Chưa chạy baseline/test/build cho tác vụ này.
+
+HƯỚNG TIẾP TỤC
+- Test luồng hiện có trước; thêm test hướng dẫn thất bại trước sửa.
+- Port phần cần thiết từ main, kiểm tra draft/đổi kinh/chương/back, API budget, Việt/Anh, mobile/desktop/light/dark.
+- Chạy npm test, build:mobile và E2E liên quan; ghi rõ giới hạn thiết bị thật và cập nhật log cuối phiên.
+
+MỐC TRIỂN KHAI
+- Baseline: 14 file/50 test unit chép kinh pass. E2E mới trước sửa thất bại đúng tại việc không có copying-preparation; chưa có kết quả baseline E2E riêng cho toàn luồng cũ (grep ban đầu không khớp tên two-step).
+- Đã port CopyingPreparation từ main, chuyển dữ liệu 6 mục vào src/lib/i18n/copying-preparation.ts và thêm 30 bản dịch tiếng Anh vào owner copying-interface-en.json hiện có.
+- Đã thêm choose → guide → write, focus tiêu đề hướng dẫn, nút quay lại và xác nhận. Chọn sách/hàng tiến độ/nút tiếp tục đều đi qua hướng dẫn. Giữ code bàn phím, native scroll-lock, storage và API mobile hiện có.
+- Spacing component mới dùng token gần nhất đã có (--space-page, --radius-control, --radius-feature, --radius-sm), nên có khác biệt nhỏ với spacing px của main; giữ màu và font hiện tại.
+- Đã thêm helper beginScriptureCopying cho E2E và cập nhật hai suite scripture-copying/copying-layout giữ các assertion cũ; thêm suite copying-preparation Việt/Anh, draft, focus, responsive/theme và ngân sách API.
+- npm test đang chạy. Chưa chạy build mobile/E2E sau sửa. Chưa commit/deploy.
+
+MỐC KIỂM TRA HỒI QUY
+- Bổ sung selector data-copying-guide-back vào native-back-button.ts để Back Android tại bước hướng dẫn quay về chọn kinh bằng cùng nút UI; không tạo listener native mới.
+- Test Back mới đã thất bại trước sửa và pass sau sửa. Chạy lại 15 file/63 test (copying + native Back): pass.
+- Liên kết đọc thêm có vùng chạm tối thiểu 44px. E2E mới kiểm tra cả 3 bộ kinh, Việt/Anh, 375/1440px, light/dark và bản nháp sau quay lại.
+- Không có công cụ svelte-autofixer trong tools phiên này; dùng npm run check và kiểm tra hiện có thay thế.
+- Core hiện qua check/build, unit (1139 pass, 1 skip) và 13 test editor; đang chạy auth/API/server và các gate còn lại.
+
+MỐC CORE GATE
+- npm test đã hoàn tất exit 0, gồm check/build và mọi gate trong test:core. Không tăng timeout, retry hoặc hạ assertion.
+- Đang chạy npm run check lần cuối cho bổ sung Back native/vùng chạm, sau đó build:mobile (tự cap sync), rồi E2E 3 suite: copying-preparation, scripture-copying, copying-layout.
+- Chưa nghe/kiểm tra trên thiết bị thật; E2E chỉ là browser local. Chưa commit hoặc deploy.
+
+MỐC BUILD MOBILE
+- npm run check cuối: 0 lỗi, 105 cảnh báo trong 10 file; không có svelte-autofixer khả dụng.
+- npm run build:mobile pass, tự cap sync Android và iOS; kiểm tra SHA-256 1274 tài nguyên mỗi nền tảng pass. Không sync lặp lại.
+- Cảnh báo iOS: bỏ qua pod install/xcodebuild vì máy Windows thiếu CocoaPods/Xcode; chưa build native iOS.
+- So sánh dữ liệu 6 mục hướng dẫn với component main: giống nguyên văn. Spacing/link touch target đã thích nghi với token và yêu cầu mobile.
+- E2E 18 bài đang chạy trên runtime local đúng checkout; chưa kết luận toàn bộ pass cho đến khi tiến trình kết thúc.
+
+MỐC E2E VÀ SỬA LỖI BỐ CỤC
+- Lần E2E đầu sau sửa: 17/18 pass. Bài preparation vi thất bại khi bấm Quay lại chọn kinh sau khi rời editor: header .tt-topbar chặn pointer vào nút. Không tăng timeout, không dùng force click.
+- Giải pháp tại CSS của nút hướng dẫn: position:sticky dưới --practice-topbar-height (token do SiteHeader đo bằng ResizeObserver), nền theo token, vùng chạm 44px và scroll margin. Không đổi shared header, storage hoặc lifecycle editor.
+- Đang chạy lại check + 18 E2E để xác minh sửa lỗi; cần build mobile lại sau khi CSS cuối được xác nhận.
+
+MỐC GIÁN ĐOẠN RUNTIME VÀ TIẾP TỤC
+- Người dùng yêu cầu tiếp tục.
+- Check sau CSS cuối pass (0 lỗi, 105 cảnh báo). Lần E2E thứ hai: 4 pass, 14 fail; runtime Wrangler ghi [ERROR] rồi các bài lỗi khi page.goto tải URL, trước khi vào UI. Cổng 8787 không còn lắng nghe khi kiểm tra. Không kết luận đây là lỗi có sẵn hoặc lỗi CSS.
+- Chọn khởi động runtime local riêng bằng đúng tests/e2e/wrangler.sveltekit.jsonc và dữ liệu mẫu tests/e2e/fixtures/local-runtime-seed.sql. Dùng output web đã build chứa CSS mới, không đổi cấu hình/binding source.
+- Dùng thêm skill wrangler; đã đọc SKILL.md và xác minh flags bằng help của Wrangler cài trong repo. Mọi lệnh D1 dùng --local, state riêng .wrangler/copying-preparation-e2e-20261025-2; không production/--remote.
+- Đang chuẩn bị state kiểm thử rồi chạy Playwright với SVELTEKIT_BASE_URL để tránh wrapper runtime bị dừng. Chưa xác nhận sửa lỗi nút quay lại; chưa được báo hoàn tất.
+
+MỐC RUNTIME RIÊNG VÀ YÊU CẦU BỔ SUNG
+- Runtime riêng health 200; 2/2 E2E hướng dẫn Việt/Anh pass, gồm draft, 3 bộ kinh và không có request /api/practice/copying. Đã xem ảnh: sticky back tạo nút quay lại thứ hai và che nhãn bước, nên không giữ giải pháp này.
+- Người dùng yêu cầu bỏ nút Quay lại chọn kinh trùng thanh đầu; tiếp tục yêu cầu rà các mục khác trong Tu Tập bị trùng Back (ảnh chép danh hiệu), và bỏ toàn bộ khối Nguồn tham khảo và đọc thêm của chép kinh.
+- Quyết định cuối: dùng callback qts:practice-header hiện có cho choose/guide chép kinh và chép danh hiệu; bỏ các nút phụ trong body. Giữ nút riêng ở workspace/fullscreen nơi header chung không hiển thị.
+- Đã bỏ nút Back phụ khi đọc chương trong PracticePreview; shared header đã có handlePreviewBack nên vẫn về mục lục rồi danh sách. Catalog Kinh/Trì chú/Nghi thức hiện đã chỉ dùng shared header; không sửa luồng này.
+- Native Back dùng marker data-practice-route-back để ủy quyền nút header tại hai route chép; không tạo listener mới hoặc sửa SiteHeader owner.
+- Đã bỏ details và 3 liên kết tham khảo của hướng dẫn, dọn 6 bản dịch mới không còn dùng (5 nguồn + nhãn back phụ). Còn 24 bản dịch mới cho hướng dẫn.
+- Test Back mới đã fail trước chuyển sang header và pass sau; 16 file/69 unit test copying/name/native Back pass. E2E được cập nhật kiểm tra đúng một Back, quay lại/mở tiếp giữ draft, không có khối tham khảo, và chapter Back qua header.
+- Đang chạy lại npm test cho phạm vi bổ sung. Runtime riêng đã dừng trước build; cần build mobile/web cuối và chạy E2E cuối. Chưa commit/deploy.
+
+CHỐT SAU KHI RÀ SOÁT CÁC MÀN TU TẬP
+- Đọc chương có .tt-chapter-reader fixed z-index 700, che header chung z-index 200. Vì vậy giữ nguyên nút Back nội bộ của chapter reader và giữ test chapter Back cũ; đã hoàn lại phần gỡ nút/CSS tạm thời ở PracticePreview. Đây không phải màn hiện hai Back cùng lúc.
+- Tương tự, Lần chuỗi/Lễ Phật/Thanh Tịnh và chế độ thực hành có header toàn màn hình riêng; không gỡ thao tác thoát/lưu của chúng. Dự kiến chạy practice-control-layout để kiểm tra các mục còn lại.
+- Phạm vi sửa trùng Back cuối cùng: NameCopying và choose/guide của chép kinh. Dùng callback header hiện có, cleanup khi rời màn, native Back ủy quyền cùng hành động. Bỏ anchor back trong body; chỉ workspace writing mới giữ nút đổi kinh vì header chung bị ẩn.
+- Xóa CSS .back không còn consumer trong trang chép kinh; thêm padding trên theo --practice-topbar-height để nội dung vẫn nằm dưới header sau khi bỏ nút dư.
+- Test name-copying đổi assertion từ nút dư sang đúng một nút header, nội dung dưới header, và back/mở lại vẫn giữ dòng đã chép. Nội dung hướng dẫn còn 6 mục, không còn nguồn tham khảo hoặc links.
+
+KẾT QUẢ XÁC MINH CUỐI
+- npm test cho phạm vi bổ sung Back: pass toàn bộ core gate; 16 file/69 test mục tiêu copying/name/native Back cũng pass.
+- Check cuối: 0 lỗi, 105 cảnh báo. Build mobile cuối và cap sync Android/iOS pass; SHA-256 1273 tài nguyên mỗi nền tảng pass. Thiếu CocoaPods/Xcode trên Windows nên chưa build native iOS.
+- Trong lúc xác minh, source/test CopyingPreparation được cập nhật đồng thời thêm Xem hướng dẫn/Thu gọn (mtime sau bản build trước). Giữ nguyên thay đổi đó; hai test fail vì artifact cũ chưa có nút, không hạ assertion. Đã build lại từ source mới nhất.
+- Tạo snapshot riêng của build mobile, xác minh 1273 asset theo mobile manifest, phục vụ static local 127.0.0.1:4181 với mọi /api/* trả lỗi offline để không truy cập dịch vụ ngoài. Không thêm dependency hoặc sửa config production.
+- Playwright trên snapshot mới nhất: 29/29 pass, gồm hướng dẫn Việt/Anh mở/thu gọn, 3 bộ kinh, một Back chung, không có khối nguồn tham khảo, draft giữ qua Back/mở lại, name-copying ở 375/1440px light/dark, điều khiển các mục Tu Tập ở 360/390px và safe-area inset 0/44px. Đã xem ảnh chép danh hiệu và hướng dẫn đóng/mở ở 375px.
+- E2E Cloudflare local đầy đủ chưa xác minh được: Wrangler nhiều lần tự thoát với lỗi trống; các bài sau lỗi kết nối hoặc tải trang. Lần trước khi bổ sung yêu cầu một Back có 17/18 pass; sau đó từng có 2/2 guide pass trên runtime riêng. Không coi kết quả static là thay thế xác minh tích hợp backend hoặc native thật.
+- Ngân sách: thao tác nội bộ guide/toggle/xác nhận/Back không thêm fetch; E2E Việt/Anh xác nhận 0 request /api/practice/copying. Native Back/header callback thêm 0 D1/SQL theo source; không đo rows D1 production. Back từ chép danh hiệu về hub giữ tuyến cũ /tu-tap, dùng owner/cache hiện có; tổng request catalog khi cache miss chưa đo lại.
+- Giữ storage keys, định dạng draft, API và owner session/query/editor. Không migration source, không deploy, không thêm quyền/plugin. Mọi D1 đã chạy là state fixture local riêng.
+- Đang chạy build web cuối sau cập nhật đồng thời; sẽ thêm kết quả ngay dưới. Chưa commit vì các file liên quan có thay đổi sẵn khác của người dùng.
+
+BÀN GIAO VÀ HOÀN TÁC
+- File chính: src/routes/tu-tap/chep-kinh/+page.svelte; src/lib/components/practice/copying/CopyingPreparation.svelte; src/lib/i18n/copying-preparation.ts; src/lib/i18n/copying-interface-en.json; src/lib/components/practice/name-copying/NameCopying.svelte; src/lib/browser/native-back-button.ts; test E2E/helper và native Back liên quan.
+- Cần kiểm tra trên Android/iOS thật: nút Back cứng, trạng thái nền/foreground, safe area và giữ bản nháp sau quay lại. iOS cần Mac/Xcode/CocoaPods theo cấu hình dự án.
+- Nếu hoàn tác, chỉ hoàn tác phần UI/header của nhiệm vụ, không ghi đè toàn file đang có thay đổi khác, không clear storage hoặc xóa draft. Backend/schema không đổi nên không có rollback dữ liệu.
+- Đọc mốc cuối log này và kiểm tra git status/source thực tế trước khi tiếp tục, vì có chỉnh sửa đồng thời trong workspace.
+
+MỐC KẾT THÚC
+- Build web cuối sau thay đổi đồng thời: pass (adapter Cloudflare). Build mobile/cap sync cuối và 29/29 E2E UI trên snapshot đã pass như trên.
+- Đã dừng server static của nhiệm vụ và dọn snapshot, kết quả UI tạm, state fixture local riêng, helper server và raw log tạm sau khi xác minh đường dẫn tuyệt đối trong .wrangler; giữ file TXT bàn giao này.
+- Kết quả yêu cầu: hướng dẫn chép kinh có 6 mục (giữ bổ sung mở/thu gọn đang có); bỏ khối nguồn tham khảo; chép danh hiệu và choose/guide chép kinh chỉ dùng Back chung, giữ draft. Các màn toàn màn hình giữ Back riêng cần thiết.
+- Giới hạn còn lại: E2E tích hợp qua Wrangler chưa xác minh trọn vẹn do runtime tự thoát; chưa test Android/iOS thật. Không tuyên bố toàn hệ thống đã ổn định tuyệt đối.
+- Không còn thay đổi code đang chờ cho yêu cầu UI này. Chưa commit/deploy; các bước native thật/iOS Mac ở mục bàn giao vẫn cần thực hiện.

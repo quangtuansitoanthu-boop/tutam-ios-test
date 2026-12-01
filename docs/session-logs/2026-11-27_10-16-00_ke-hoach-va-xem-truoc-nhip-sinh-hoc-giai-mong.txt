@@ -1,0 +1,44 @@
+Thời gian (Asia/Ho_Chi_Minh): 2026-11-27 10:16:00 +07:00
+Chủ đề: Lập kế hoạch Markdown và bản xem trước HTML cho 2 tính năng Nhịp Sinh Học & Giải Mộng (nhóm Cảm ứng tâm linh).
+
+Phạm vi & Quyết định đã chốt:
+- Chưa sửa mã nguồn ứng dụng (tuân thủ quy tắc duyệt UI/UX trước khi code tại AGENTS.md mục 3b và GEMINI.md mục 4.1).
+- Đã đối chiếu nhật ký rà tutam-main ngày 2026-11-27 tại docs/journals/tutam-main/2026-11-27.txt; không tác động tutam-main.
+- Tạo kế hoạch triển khai chi tiết tại docs/plans/2026-11-27-ke-hoach-nhip-sinh-hoc-va-giai-mong.md:
+  + Đặt 2 thẻ mới (Nhịp Sinh Học, Giải Mộng) ngay dưới 2 thẻ gieo quẻ trong mục Cảm ứng tâm linh ở Trang chủ (HomeDivinationLinks.svelte) và đồng bộ vào Nhóm 5 trong Hub Tu Tập (PracticeCatalog.svelte).
+  + Thiết kế bộ 2 icon 3D pha lê mới đồng bộ phong cách với static/images/icons/divination-crystal-v1.webp (cầu sóng pha lê ngọc lam cho Nhịp Sinh Học; trăng khuyết thạch anh tím nâng ngọc sen cho Giải Mộng).
+  + Thiết kế kiến trúc 100% offline/client-side cho cả 2 màn hình (/tu-tap/nhip-sinh-hoc và /tu-tap/giai-mong), lưu trữ cục bộ theo principalStorage, ngân sách 0 HTTP API / 0 D1 / 0 SQL.
+- Tạo bản xem trước HTML tự chứa tại C:/Users/Admin/.gemini/antigravity/brain/0df516f3-debf-40bd-9eec-50a46e92c5eb/cam-ung-tam-linh-preview.html hỗ trợ chuyển đổi Trang chủ & Tu Tập / Nhịp Sinh Học / Giải Mộng, Mobile 375px / Desktop 960px, Sáng / Tối, kèm tương tác sóng sin & tìm kiếm giải mộng không dấu.
+- Ghi nhận giới hạn công cụ sinh ảnh AI: image-generator (generate_image) báo lỗi quota (HTTP 429 RESOURCE_EXHAUSTED) nên bản xem trước HTML dùng SVG pha lê 3D đa lớp sắc nét; ảnh WebP sprite chính thức sẽ tạo khi triển khai.
+- Bổ sung lưu ý theo ảnh góp ý của người dùng (27/11/2026 10:17): thanh công cụ / thanh tiêu đề trên cùng (như phần khoanh đỏ trên màn đọc sách và subbar của 2 tính năng mới) bo tròn dạng thanh viên thuốc 3D pha lê (`border-radius: 999px`, lề thoáng hai bên); đã cập nhật vào cả file kế hoạch `.md` và bản xem trước HTML.
+- Nghiên cứu và nâng cấp sâu giao diện Nhịp Sinh Học & Giải Mộng (27/11/2026 10:22):
+  + Nhịp Sinh Học: thu gọn thanh ngày sinh để nội dung chính hiện ngay trên mobile, bổ sung thẻ Tổng quan Hòa hợp + stepper chuyển ngày, đổi thanh chỉ số sang thước đo lưỡng cực tâm 0% (-100%..+100%), cho phép chạm trực tiếp lên cột ngày của biểu đồ SVG, và chia gợi ý thành 3 thẻ Thân – Tâm – Tuệ.
+  + Giải Mộng: áp dụng mẫu danh sách–chi tiết thích ứng (tham khảo Read You trong AGENTS.md mục 3b) — Mobile 375px tách màn danh sách và phiếu đọc tập trung có nút quay lại danh sách; Desktop 960px hiển thị song song 2 cột danh sách & phiếu giải mộng, bổ sung 12 giấc mơ mẫu thuộc đủ 8 nhóm và mở lại phiếu từ nhật ký cục bộ.
+- Cập nhật theo ảnh góp ý (27/11/2026 10:33): bỏ thanh chip lọc chủ đề cuộn ngang ở màn Giải Mộng (tránh cắt chữ và thanh cuộn ngang), giữ thanh tìm kiếm tiếng Việt không dấu đi thẳng vào danh sách.
+- Cập nhật theo góp ý Nhịp Sinh Học (27/11/2026 10:34): đổi toàn bộ hiển thị, thanh tiến độ và biểu đồ SVG sang thang 0% – 100% trực quan (không ghi dấu + / -, lấy mốc 50% làm điểm cân bằng chuyển pha); đồng thời bổ sung đầy đủ số liệu: 3 chỉ số tổng hợp (Hành động, Học tập, Minh triết), ngày thứ x/chu kỳ, số vòng, đếm ngược tới đỉnh 100%, mở rộng 6 chu kỳ (23/28/33/38/43/53 ngày) và bảng số liệu 7 ngày tới.
+- Cập nhật theo góp ý thêm (27/11/2026 10:36):
+  + Nhịp Sinh Học: thay khung hồ sơ cũ bằng khối nhập Họ tên + Ngày sinh và tự động tính tuổi chính xác (năm/tháng/ngày + tổng ngày sống), bỏ câu kỹ thuật thừa.
+  + Giải Mộng: tổng hợp dữ liệu giấc mơ phổ biến từ nguồn Internet (tâm lý giấc ngủ, dân gian đã lọc bỏ số đề, góc nhìn Phật giáo) và ghi rõ trong Hướng dẫn Giải Mộng rằng tất cả nội dung chỉ mang tính tham khảo, không khẳng định bất kỳ điều gì.
+- Cập nhật tiếp (27/11/2026 10:40):
+  + Ghi nhận nguồn tổng hợp Giải Mộng chính từ `https://giaimagiacmo.vn/` trong kế hoạch (lưu tham khảo nội bộ, không chèn link/số đề vào màn hình hiển thị).
+  + Đối chiếu nguyên văn **Kinh Địa Tạng Bồ Tát Bổn Nguyện — Phẩm Thứ Sáu: Như Lai Tán Thán** (bản dịch HT. Thích Trí Tịnh) và đồng bộ với `src/lib/content/guide-doctrinal-content.ts` để đưa trực tiếp đoạn kinh về *chiêm bao thấy cha mẹ/quyến thuộc đã mất* và hướng dẫn tụng 3 biến hoặc 7 biến hồi hướng vào mục *Mộng thấy người thân đã mất* trong bản xem trước HTML và kế hoạch.
+- Cập nhật bố cục Giải Mộng theo cấu trúc `https://giaimagiacmo.vn/` (27/11/2026 10:44):
+  + Thay thế hoàn toàn thanh trượt ngang bằng lưới 2 cột (mobile) / 3 cột (desktop) *"Tra cứu giấc mơ theo chủ đề"* (lọc bỏ phần lô đề/xổ số).
+  + Bên trong mỗi Phiếu Giải Mộng liệt kê nhiều trường hợp cụ thể theo bối cảnh, hành động, màu sắc, vị trí (ví dụ: *Mơ thấy người đã mất* có 6 trường hợp + khung trích dẫn Phẩm 6 Kinh Địa Tạng; *Mơ thấy rắn / bị rắn cắn* có 8 trường hợp theo vị trí & màu rắn).
+- Chuẩn hóa riêng mục "Mộng thấy người thân đã mất" hoàn toàn theo Kinh Địa Tạng (27/11/2026 10:48):
+  + Loại bỏ các suy diễn dân gian thế tục (như cho tiền là tài lộc) khỏi mục Mộng thấy người thân đã mất.
+  + Trình bày đầy đủ các trường hợp và trích dẫn nguyên văn cả **Phẩm Thứ Sáu (Như Lai Tán Thán)** lẫn **Phẩm Thứ Bảy (Lợi Ích Kẻ Còn Người Mất — 49 ngày & 7 phần công đức)** theo bản dịch HT. Thích Trí Tịnh.
+- Cập nhật tiêu chuẩn độ sâu nội dung Giải Mộng (27/11/2026 10:52):
+  + Theo góp ý ảnh chụp mẫu từ `giaimagiacmo.vn`: mỗi trường hợp cụ thể phải lấy đầy đủ thông tin nhiều đoạn văn (`paragraphs[]`: quan niệm dân gian/lý giải bối cảnh + phân tích thực tế, tâm lý & hướng dẫn xử lý cụ thể), tuyệt đối không tóm tắt sơ sài 1 câu.
+  + Bổ sung mẫu *Làm vỡ gương* vào nhóm *Điềm báo & Hiện tượng* và nâng cấp toàn bộ các trường hợp trong bản xem trước HTML sang dạng đa đoạn đầy đủ.
+
+File đã tạo / sửa:
+- docs/plans/2026-11-27-ke-hoach-nhip-sinh-hoc-va-giai-mong.md (mới)
+- C:/Users/Admin/.gemini/antigravity/brain/0df516f3-debf-40bd-9eec-50a46e92c5eb/cam-ung-tam-linh-preview.html (mới)
+- docs/session-logs/2026-11-27_10-16-00_ke-hoach-va-xem-truoc-nhip-sinh-hoc-giai-mong.txt (mới)
+
+Kiểm tra thực tế:
+- Tài liệu & prototype xem trước độc lập, không sửa code ứng dụng (Svelte/TS/native).
+
+Blocker: Quota công cụ generate_image tạm cạn (HTTP 429) cho ảnh raster; không ảnh hưởng bản xem trước SVG 3D pha lê.
+Bước tiếp theo: Chờ người dùng xem bản HTML và duyệt kế hoạch để tiến hành triển khai theo TDD.

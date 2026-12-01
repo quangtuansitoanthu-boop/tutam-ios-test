@@ -1,0 +1,23 @@
+Thời gian (Asia/Ho_Chi_Minh): 2026-11-27 08:17:11 +07:00
+Chủ đề: Cập nhật 2 icon Cảm ứng tâm linh (Quan Âm Linh Xăm & Mộc Luân Chiêm Sát) theo phong cách 3D pha lê màu sắc.
+
+Phạm vi & Quyết định đã chốt:
+- Tạo bản xem trước (artifact divination-crystal-icons-preview.md + divination-crystal-preview.png) thể hiện cả Trang chủ (36px) và mục Tu Tập (48px) ở chế độ Sáng/Tối trước khi chỉnh sửa code.
+- Sau khi người dùng xác nhận "ok chốt", đóng gói 2 icon nền trong suốt thành 1 WebP sprite atlas 1024x512 (92.020 bytes) tại static/images/icons/divination-crystal-v1.webp (tự động được precache qua rule /images/icons/ trong service-worker-policy.ts; 0 request D1, 0 SQL).
+- Cập nhật src/lib/components/practice/divination/DivinationArtwork.svelte để hiển thị frame 'quan-am' ('0 0 512 512') và 'moc-luan' ('512 0 512 512'), giữ nguyên props kind/size và áp dụng đồng bộ cho HomeDivinationLinks.svelte cùng PracticeCatalog.svelte.
+- Ghi nhận nhật ký rà tutam-main ngày 2026-11-27 đã có sẵn tại docs/journals/tutam-main/2026-11-27.txt (chỉ đọc, không sửa tutam-main).
+
+File đã tạo / sửa:
+- static/images/icons/divination-crystal-v1.webp (mới)
+- src/lib/components/practice/divination/DivinationArtwork.svelte (cập nhật)
+- tests/unit/practice/divination-artwork.test.ts (mới)
+- docs/session-logs/2026-11-27_08-17-11_divination-3d-crystal-icons.txt (mới)
+
+Kết quả kiểm tra thực tế (sau chỉnh sửa cuối):
+- TDD Red: npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/divination-artwork.test.ts -> FAIL như kỳ vọng trước khi tạo atlas & sửa component.
+- TDD Green & Unit tests: npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/divination-artwork.test.ts tests/unit/pwa/service-worker-policy.test.ts tests/unit/styles/practice-card-palette.test.ts -> PASS (3 test files, 24 tests passed).
+- Type/Svelte check: npm run check -> PASS (0 errors, 0 warnings).
+- Mobile build & native sync: npm run build:mobile -> PASS (Vite SSR+client + adapter-static build + Capacitor sync sang android/app/src/main/assets/public và ios/App/App/public; SHA-256 verification passed cho 1061 tài nguyên iOS).
+
+Blocker: Không có.
+Bước tiếp theo: Nếu cần kiểm tra trên thiết bị thật hoặc trình giả lập Android/iOS, build hoặc mở app từ android/ hoặc ios/ (không tự chạy Gradle release khi chưa có yêu cầu).

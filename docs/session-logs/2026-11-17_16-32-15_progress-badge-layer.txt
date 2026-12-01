@@ -1,0 +1,25 @@
+Sửa hồi quy huy hiệu bị avatar che ở Tiến độ tu tập. Đọc nhật ký main trong ngày, đối chiếu chỉ đọc main PracticeProgressDashboard.svelte: huy hiệu dùng z-index 3, avatar core z-index 2. Áp dụng đúng một thuộc tính CSS và mở rộng ca E2E hiện có kiểm giao điểm avatar/huy hiệu ở 375 và 1440px, gồm quy tắc bậc cao nhất. 0 request/API/D1/SQL/rows phát sinh ở app.
+Core exit: 0.
+E2E dashboard exit: 0.
+android/app/src/main/assets/public 1002 18biae3
+ios/App/App/public 1002 kb7it0
+Huy hiệu đã đạt E2E 375px tối và 1440px sáng. Đã xem hai ảnh badge-375-dark.png và badge-1440-light.png trong .artifacts/e2e-progress-badge-layer. Android/iOS sync 1.002 tệp cho phần sửa huy hiệu.
+Yêu cầu tiếp theo cùng phiên: thẻ Lịch ăn chay đủ dinh dưỡng trong Tu tập dùng ba token màu có sẵn của banner Trang chủ. Thẻ giữ góc gradient của nhóm thẻ. Không phát sinh API/D1/SQL/rows. Kiểm E2E so sánh màu chữ, hai đầu gradient với banner thật ở mỗi cấu hình viewport và theme.
+Core sau sửa màu thẻ: 0.
+E2E màu banner/thẻ: 0.
+android/app/src/main/assets/public 1002 12pdtsi
+ios/App/App/public 1002 150k00q
+Màu thẻ đã đạt cả sáng/tối và 375/1440px; màu chữ và hai đầu gradient khớp banner. Android/iOS sync đã xác thực. Yêu cầu tiếp theo: chỉ hiện nút tạo khi chưa có thời khóa, mặc định Thời khoá sáng/Morning Practice, bấm lưu dưới 2 bước báo lỗi. Kiểm tra trước gọi storage, không thêm HTTP/D1/SQL/rows. Lịch một bước đã lưu trên bản cũ chạy trực tiếp nếu bản hiện tại chưa sửa, không ghi lại dữ liệu. Giữ contract dữ liệu 1–20 bước dùng cho dữ liệu đã lưu và đồng bộ cũ.
+Core sau sửa thời khóa: 1.
+Core sau khi cập nhật fixture quy tắc hai bước: 0.
+E2E thời khóa sau khi cập nhật fixture: 0.
+android/app/src/main/assets/public 1002 1xqf2gk
+ios/App/App/public 1002 xcg97b
+Đã duyệt ảnh trang Thời khóa riêng và luồng công phu, bổ sung tiêu đề thanh đầu như người dùng chọn. Giữ URL trực tiếp ?action=thoi-khoa và handler Back hiện có. Mở/sửa danh sách không thêm HTTP/D1. Xóa ghi một snapshot local của principal hiện tại, dùng lịch đồng bộ đã có (tối đa một PUT settings ở kỳ ghi, dùng cùng truy vấn/row settings). Tự mở phiên đọc dùng cùng nguồn dữ liệu và owner evidence của thao tác mở rồi bắt đầu, không thêm request riêng. Rà Back song song: tổng 3 điểm trùng là Lịch ăn chay, lời giới thiệu Tiết dục và trạng thái PDF ngoại tuyến.
+Gate core bản trang Thời khóa: 0.
+Gate E2E bản trang Thời khóa và Back: 1.
+E2E đợt 1: 27/28, xác nhận FAB/Back đều chuyển bước; ca Lịch ăn chay phát hiện nút Back còn lại chỉ 38px. Dùng token 44px cho vùng chạm thanh đầu Tu tập.
+E2E sau khi nâng vùng chạm Back: 0.
+android/app/src/main/assets/public 1003 u9tfdc
+ios/App/App/public 1003 18kitua
+Bàn giao 17:26 ICT. Core 4.129 pass, 3 skipped, Svelte check 0/0. Đợt E2E 27 pass trước chỉnh vùng chạm và 9/9 pass sau chỉnh, xác minh lại luồng Lễ Phật → đọc trực tiếp → xác nhận từ FAB/Back, trang Thời khóa, cả hai lối vào Lịch ăn chay, Tiết dục và PDF offline. Hai thư mục native của checkout chính được xác minh 1.003 tài nguyên mỗi bên. Không cài bản chạy mới lên máy ảo trong lượt này.

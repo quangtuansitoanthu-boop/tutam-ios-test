@@ -1,0 +1,13 @@
+Thời gian: 2026-11-24 20:04 ICT
+Phạm vi: Tổng rà soát lỗi app Android/iOS, lập kế hoạch đề xuất. Chỉ đọc + chạy test, KHÔNG sửa code src.
+tutam-main: dùng lại log ngày 2026-11-24 (không có thay đổi mới).
+Kiểm tra đã chạy:
+- npm run check: PASS 0/0
+- test:unit: FAIL 8 (native-app-links 2, reader-phase5 6) / 3330 pass
+- test:copying-editor: FAIL 14 (pdf-book-format 5, audio-download-session 6, notification-bell 1, le-phat-routine 1, mindful-notification-target 1)
+- parity/pwa/auth/api/server/jobs/deployment/worker: PASS
+- build:mobile: PASS (phiên trước, 18:27)
+Phát hiện chính: ContentExperienceNotice không tự ẩn khi đếm về 0 (lỗi thật); contract deep link launch-consumed lệch test; nhiều hồi quy UI/a11y từ 23 file src chưa commit.
+Blocker: 3 subagent lỗi quota 429; chưa có thiết bị iOS/Xcode để kiểm runtime.
+Kết quả: docs/ke-hoach-ra-soat-sua-loi-toan-app-2026-11-24.md
+Bước tiếp: chờ người dùng duyệt P0 và quyết định Toolbar/Lễ Phật.

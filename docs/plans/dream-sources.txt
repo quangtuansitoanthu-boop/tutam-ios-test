@@ -1,0 +1,127 @@
+Nội dung Giải Mộng — đối chiếu sau phản hồi mới 27/11/2026
+Đủ120bài/322tình huống/644đoạn tình huống; 126 URL giaimagiacmo.vn cụ thể và nguồn y tế bổ sung, 130 URL duy nhất.
+Đã đọc từng bài/mục tương ứng; không dùng trang danh mục làm bằng chứng lời giải. Điềm dân gian nêu rõ ở đầu bài và từng tình huống; phần ứng xử được biên soạn riêng. Giữ IDs, search aliases, Bookerly/A±, offline và phần Kinh Địa Tạng Phẩm6/7 riêng.
+Không sao chép thân bài, không số đề/quảng cáo/link nguồn trong UI. Ngân sách nguồn gộp cả các bài dùng chung URL không quá200từ dẫn xuất/URL. Không tự thêm điềm khi nguồn chỉ nói tưởng nhớ hoặc sinh lý giấc ngủ.
+Báo cáo chi tiết, hash, nguồn/giới hạn từng bài: docs/audits/2026-11-27-dream-source-audit.json. Focused22ca đạt; core/native mới còn chạy.
+
+nguoi-mat | nguoi-da-khuat | https://giaimagiacmo.vn/mo-thay-nguoi-than-da-mat-con-song.html ; https://giaimagiacmo.vn/mo-thay-nguoi-da-mat.html
+bo-da-mat | nguoi-da-khuat | https://giaimagiacmo.vn/mo-thay-bo-da-mat-ve.html
+me-da-mat | nguoi-da-khuat | https://giaimagiacmo.vn/mo-thay-me-da-mat.html
+ong-ba-da-mat | nguoi-da-khuat | https://giaimagiacmo.vn/mo-thay-ong-noi-da-mat.html
+ban-da-mat | nguoi-da-khuat | https://giaimagiacmo.vn/nam-mo-thay-ban-chet.html
+nguoi-la-mat | nguoi-da-khuat | https://giaimagiacmo.vn/mo-thay-nguoi-la-chet.html
+nhieu-nguoi-mat | nguoi-da-khuat | https://giaimagiacmo.vn/mo-thay-nhieu-nguoi-chet.html
+xac-chet | nguoi-da-khuat | https://giaimagiacmo.vn/mo-thay-xac-chet.html
+xac-troi-song | nguoi-da-khuat | https://giaimagiacmo.vn/nam-mo-thay-xac-chet-troi-song.html
+dam-tang-nguoi-con-song | nguoi-da-khuat | https://giaimagiacmo.vn/mo-thay-dam-tang-nguoi-than-con-song.html
+ao-tang | nguoi-da-khuat | https://giaimagiacmo.vn/mo-thay-nguoi-mac-ao-tang.html
+xay-mo | nguoi-da-khuat | https://giaimagiacmo.vn/mo-thay-xay-mo.html
+phat-bo-tat | tam-linh | https://giaimagiacmo.vn/mo-thay-phat.html
+gap-ma | tam-linh | https://giaimagiacmo.vn/mo-gap-ma.html
+ban-tho-bi-do | tam-linh | https://giaimagiacmo.vn/nam-mo-thay-ban-tho-bi-pha.html
+tuong-than | tam-linh | https://giaimagiacmo.vn/mo-thay-tuong-than.html
+thay-cung | tam-linh | https://giaimagiacmo.vn/mo-thay-thay-cung.html
+quai-vat | tam-linh | https://giaimagiacmo.vn/mo-thay-quai-vat.html
+ban-tho | tam-linh | https://giaimagiacmo.vn/mo-thay-ban-tho.html
+ban-tho-ong-dia | tam-linh | https://giaimagiacmo.vn/mo-thay-ban-tho-ong-dia.html
+quan-am | tam-linh | https://giaimagiacmo.vn/nam-mo-thay-me-quan-am.html
+thay-boi | tam-linh | https://giaimagiacmo.vn/mo-thay-thay-boi.html
+di-lac-vao-chua | tam-linh | https://giaimagiacmo.vn/nam-mo-thay-di-lac-vao-chua.html
+bat-huong-chay | tam-linh | https://giaimagiacmo.vn/mo-thay-bat-huong-chay.html
+vo-guong | diem-bao | https://giaimagiacmo.vn/vo-guong-danh-con-gi.html
+buom-vao-nha | diem-bao | https://giaimagiacmo.vn/buom-bay-vao-nha-la-diem-gi.html
+ran-vao-nha | diem-bao | https://giaimagiacmo.vn/ran-vo-nha.html
+ret-can | diem-bao | https://giaimagiacmo.vn/mo-thay-ret.html
+nhay-mui | diem-bao | https://giaimagiacmo.vn/nhay-mui-theo-gio.html ; https://www.nhs.uk/conditions/allergic-rhinitis/
+mat-giat | diem-bao | https://giaimagiacmo.vn/mat-phai-giat.html ; https://www.nhs.uk/symptoms/twitching-eyes-and-muscles/
+mung-mot | diem-bao | https://giaimagiacmo.vn/mung-1-dau-thang-danh-con-gi.html
+meo-de | diem-bao | https://giaimagiacmo.vn/meo-de-4-con.html
+bong-de | diem-bao | https://giaimagiacmo.vn/bi-bong-de-nhin-thay-nguoi.html ; https://www.nhs.uk/conditions/sleep-paralysis/
+ac-mong | diem-bao | https://giaimagiacmo.vn/mo-thay-ac-mong.html ; https://www.nhs.uk/conditions/night-terrors/
+giac-mo-lap-lai | diem-bao | https://giaimagiacmo.vn/mo-thay-mot-nguoi-nhieu-lan.html ; https://giaimagiacmo.vn/mo-thay-ac-mong.html ; https://www.nhs.uk/conditions/night-terrors/
+mac-ao-trai | diem-bao | https://giaimagiacmo.vn/diem-bao-may-man.html
+ran-bi-can | con-vat | https://giaimagiacmo.vn/mo-bi-ran-can.html ; https://giaimagiacmo.vn/mo-thay-ran-den.html ; https://giaimagiacmo.vn/mo-thay-ran-trang.html ; https://giaimagiacmo.vn/mo-thay-ran-xanh.html
+ran | con-vat | https://giaimagiacmo.vn/mo-thay-ran.html
+cho | con-vat | https://giaimagiacmo.vn/mo-bi-cho-can.html ; https://giaimagiacmo.vn/mo-thay-cho.html
+meo | con-vat | https://giaimagiacmo.vn/mo-thay-meo-danh-con-gi.html
+chuot | con-vat | https://giaimagiacmo.vn/mo-thay-chuot.html
+chim | con-vat | https://giaimagiacmo.vn/mo-thay-chim.html
+rong | con-vat | https://giaimagiacmo.vn/mo-thay-rong.html
+trau | con-vat | https://giaimagiacmo.vn/mo-thay-trau.html
+bo | con-vat | https://giaimagiacmo.vn/mo-thay-con-bo.html
+doi | con-vat | https://giaimagiacmo.vn/mo-thay-con-doi.html
+khi | con-vat | https://giaimagiacmo.vn/mo-thay-khi.html
+nhen | con-vat | https://giaimagiacmo.vn/mo-thay-nhen.html
+nuoc-lua | thien-nhien | https://giaimagiacmo.vn/nam-mo-thay-nuoc-danh-so-gi.html ; https://giaimagiacmo.vn/mo-thay-lua-chay-danh-con-gi.html
+lu-lut | thien-nhien | https://giaimagiacmo.vn/mo-thay-lu-lut-danh-con-gi.html
+mua | thien-nhien | https://giaimagiacmo.vn/mo-thay-mua-danh-con-gi.html
+hoa-lan | thien-nhien | https://giaimagiacmo.vn/mo-thay-hoa-lan.html
+cay-co-thu | thien-nhien | https://giaimagiacmo.vn/mo-thay-cay-co-thu.html
+trong-cay | thien-nhien | https://giaimagiacmo.vn/mo-thay-trong-cay.html
+treo-cay | thien-nhien | https://giaimagiacmo.vn/mo-thay-treo-cay.html
+qua-sung | thien-nhien | https://giaimagiacmo.vn/mo-thay-qua-sung.html
+qua-man | thien-nhien | https://giaimagiacmo.vn/nam-mo-thay-hai-qua-man.html
+uong-nuoc-dua | thien-nhien | https://giaimagiacmo.vn/mo-thay-uong-nuoc-dua.html
+cay-sai-qua | thien-nhien | https://giaimagiacmo.vn/nam-mo-thay-cay-co-nhieu-trai.html
+qua-cau | thien-nhien | https://giaimagiacmo.vn/mo-thay-cay-cau.html
+rung-rang | co-the | https://giaimagiacmo.vn/mo-rung-rang-danh-con-gi.html ; https://giaimagiacmo.vn/nam-mo-thay-rung-rang-khong-chay-mau.html
+rang-gia | co-the | https://giaimagiacmo.vn/nam-mo-thay-rang-gia.html
+rang-vo-vun | co-the | https://giaimagiacmo.vn/mo-thay-rang-vo-vun.html
+kinh-nguyet | co-the | https://giaimagiacmo.vn/mo-thay-mau-kinh.html
+cao-dau | co-the | https://giaimagiacmo.vn/mo-bi-hoi-dau.html
+cao-rau | co-the | https://giaimagiacmo.vn/mo-thay-cao-rau.html
+toc-rung | co-the | https://giaimagiacmo.vn/mo-rung-toc-danh-con-gi.html
+mang-thai | co-the | https://giaimagiacmo.vn/nam-mo-thay-chinh-minh-mang-thai.html
+sinh-con | co-the | https://giaimagiacmo.vn/mo-thay-de-con.html
+benh | co-the | https://giaimagiacmo.vn/mo-thay-minh-bi-benh.html
+khong-noi-duoc | co-the | https://giaimagiacmo.vn/ngu-mo-khong-day-duoc.html ; https://www.nhs.uk/conditions/sleep-paralysis/
+khong-chay-duoc | co-the | https://giaimagiacmo.vn/mo-thay-co-nguoi-duoi-theo-minh.html
+di-hoc-muon | su-viec | https://giaimagiacmo.vn/mo-di-hoc-muon.html
+cat-toc | su-viec | https://giaimagiacmo.vn/mo-thay-cat-toc.html
+xe-cap-cuu | su-viec | https://giaimagiacmo.vn/mo-thay-xe-cap-cuu.html
+te-xe | su-viec | https://giaimagiacmo.vn/mo-thay-te-xe.html
+quan-ao-rach | su-viec | https://giaimagiacmo.vn/mo-thay-quan-bi-rach.html
+choi-co | su-viec | https://giaimagiacmo.vn/mo-thay-danh-co-tuong.html
+sach-vo | su-viec | https://giaimagiacmo.vn/mo-thay-sach-vo.html
+uong-ruou | su-viec | https://giaimagiacmo.vn/mo-thay-uong-ruou.html
+di-lac | su-viec | https://giaimagiacmo.vn/nam-mo-thay-di-lac.html
+bi-duoi | su-viec | https://giaimagiacmo.vn/mo-thay-co-nguoi-duoi-theo-minh.html
+thi-cu | su-viec | https://giaimagiacmo.vn/mo-thay-di-thi.html
+bay | su-viec | https://giaimagiacmo.vn/mo-thay-minh-bay.html
+nguoi-la-ao-trang | nguoi | https://giaimagiacmo.vn/mo-thay-nguoi-la-ao-trang.html
+con-minh-bi-nga | nguoi | https://giaimagiacmo.vn/mo-thay-con-minh-bi-nga.html
+bo-vo | nguoi | https://giaimagiacmo.vn/mo-thay-bo-vo.html
+me-khoc | nguoi | https://giaimagiacmo.vn/mo-thay-me-khoc.html
+vua | nguoi | https://giaimagiacmo.vn/mo-thay-vua.html
+thay-giao | nguoi | https://giaimagiacmo.vn/mo-thay-thay-giao.html
+gia-dinh | nguoi | https://giaimagiacmo.vn/mo-thay-gia-dinh.html
+nguoi-phu-nu-la | nguoi | https://giaimagiacmo.vn/mo-thay-nguoi-phu-nu-la.html
+nguoi-minh-ghet | nguoi | https://giaimagiacmo.vn/mo-thay-nguoi-minh-ghet.html
+nguoi-khac-khoc | nguoi | https://giaimagiacmo.vn/mo-thay-nguoi-khac-khoc.html
+nguoi-la-vao-nha | nguoi | https://giaimagiacmo.vn/mo-thay-nguoi-la-vao-nha.html
+ca-si-noi-tieng | nguoi | https://giaimagiacmo.vn/mo-thay-ca-si.html
+dam-cuoi | tinh-yeu | https://giaimagiacmo.vn/mo-thay-dam-cuoi-diem-gi.html
+dam-hoi | tinh-yeu | https://giaimagiacmo.vn/nam-mo-thay-dam-hoi.html
+chong-bi-danh | tinh-yeu | https://giaimagiacmo.vn/nam-mo-thay-chong-bi-nguoi-ta-danh.html
+nhan-doi | tinh-yeu | https://giaimagiacmo.vn/mo-thay-nhan-doi.html
+ghen-chong | tinh-yeu | https://giaimagiacmo.vn/mo-thay-ghen-chong.html
+chong-co-con-rieng | tinh-yeu | https://giaimagiacmo.vn/mo-thay-chong-co-con-rieng.html
+chong-bo-di | tinh-yeu | https://giaimagiacmo.vn/mo-thay-chong-bo-di.html
+quay-lai-nguoi-yeu-cu | tinh-yeu | https://giaimagiacmo.vn/mo-quay-lai-voi-nguoi-yeu-cu.html
+chong-di-xa-tro-ve | tinh-yeu | https://giaimagiacmo.vn/mo-thay-chong-di-xa-tro-ve.html
+gap-nguoi-yeu-cu | tinh-yeu | https://giaimagiacmo.vn/mo-thay-nyc-danh-con-gi.html
+cai-nhau-nguoi-yeu | tinh-yeu | https://giaimagiacmo.vn/mo-thay-cai-nhau-voi-nguoi-yeu.html
+tinh-yeu-don-phuong | tinh-yeu | https://giaimagiacmo.vn/mo-thay-nguoi-minh-thich.html
+mo-thay-tien | tien-bac | https://giaimagiacmo.vn/mo-thay-tien-danh-con-gi.html
+mat-nhan-vang | tien-bac | https://giaimagiacmo.vn/mat-nhan-vang-danh-con-gi.html
+tien-rach | tien-bac | https://giaimagiacmo.vn/mo-thay-tien-rach.html
+tien-le | tien-bac | https://giaimagiacmo.vn/mo-thay-tien-le.html
+tien-gia | tien-bac | https://giaimagiacmo.vn/mo-thay-tien-gia.html
+nhat-duoc-nhieu-tien | tien-bac | https://giaimagiacmo.vn/mo-nhat-duoc-nhieu-tien.html
+me-cho-tien | tien-bac | https://giaimagiacmo.vn/mo-thay-me-cho-tien.html
+nhat-duoc-vi-tien | tien-bac | https://giaimagiacmo.vn/mo-nhat-duoc-vi-tien.html
+dua-vang-cho-nguoi-khac | tien-bac | https://giaimagiacmo.vn/nam-mo-thay-dua-vang-cho-nguoi-khac.html
+cong-trinh-dang-xay | tien-bac | https://giaimagiacmo.vn/mo-thay-cong-trinh-dang-xay.html
+duoc-cho-quan-ao | tien-bac | https://giaimagiacmo.vn/mo-thay-co-nguoi-cho-quan-ao.html
+bi-lua-tien | tien-bac | https://giaimagiacmo.vn/mo-thay-bi-lua-tien.html
+

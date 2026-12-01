@@ -1,0 +1,66 @@
+# NHẬT KÝ KIỂM THỬ MÁY ẢO ANDROID & RÀ SOÁT TIÊU CHUẨN CỬA HÀNG (APPLE & GOOGLE)
+Thời gian: 2026-11-23 00:24:00 (Giờ Việt Nam, GMT+7)
+Nhiệm vụ:
+1. Kiểm thử máy ảo Android cục bộ (Pixel 7 AVD, emulator-5554) từng chức năng một, toàn diện từ đầu đến cuối.
+2. Kiểm tra các tiêu chuẩn của Apple App Store và Google Play Store khi tải app lên cửa hàng, rà soát trên App Store Connect xem có yêu cầu gì chưa đáp ứng để khắc phục.
+
+--------------------------------------------------------------------------------
+1. KẾT QUẢ KIỂM THỬ ANDROID CỤC BỘ (AVD PIXEL 7 - ANDROID 17)
+--------------------------------------------------------------------------------
+- Cài đặt APK Debug mới nhất: Chạy Gradle `installDebug` thành công trên `Pixel_7(AVD)` (package: `vn.quangtu.tutam`).
+- Đã chạy kịch bản kiểm thử tự động toàn diện: `scripts/test-android-comprehensive.mjs` kết nối qua Playwright CDP (port 9223 -> localabstract:webview_devtools_remote_pid).
+- Kết quả: 10/10 CHỨC NĂNG ĐỀU PASS (100% THÀNH CÔNG):
+  + [PASS] 01-trang-chu (1.2s): Trang chủ nạp mượt mà, hiển thị logo, tiêu đề, Lịch Phật giáo âm dương, can chi, trực sao, chuyển ngày thành công.
+  + [PASS] 02-kinh-sach-search-and-reader (7.7s): Tìm kiếm kinh sách "Kinh Dia Tang", mở Reader view, hiển thị văn bản đúng chuẩn Phật giáo (kệ thơ căn giữa, văn xuôi căn đều, không chuông C, không link), tăng cỡ chữ mượt mà.
+  + [PASS] 03-reader-android-back-button (3.1s): Bấm phím Back cứng của Android (keyevent 4), Reader đóng mượt mà, lưu lại trạng thái "LẦN TRƯỚC BẠN ĐANG ĐỌC".
+  + [PASS] 04-phap-thoai-catalog (5.4s): Tải danh mục pháp thoại, tìm kiếm bài giảng theo chủ đề/giảng sư.
+  + [PASS] 05-tu-tap-chuoi-hat (10.1s): Mở chế độ lần chuỗi hạt, đếm hạt tăng dần 1/108, 2/108; bấm Back thoát ra và vào lại tiến độ số hạt được bảo toàn nguyên vẹn.
+  + [PASS] 06-tu-tap-chep-kinh (9.3s): Mở màn hình chép kinh Địa Tạng, xác nhận phát nguyện, gõ văn bản chép kinh và kiểm tra cập nhật bộ đếm ký tự.
+  + [PASS] 07-ca-nhan-dark-mode-toggle (6.8s): Vào màn hình Cá nhân -> Cài đặt ứng dụng -> Hiển thị, chuyển sang chế độ Tối (Dark mode), thuộc tính `data-theme="dark"` được áp dụng toàn app.
+  + [PASS] 08-cold-process-reboot-dark-preserved (9.3s): Tắt hẳn ứng dụng (`am force-stop`), khởi động lại ứng dụng lạnh từ đầu (`StartupActivity`), chế độ Dark mode được khôi phục bền vững.
+  + [PASS] 09-huong-dan-widget (3.4s): Mở trang hướng dẫn tiện ích màn hình chính (Widget lịch, pháp thoại, tu tập).
+  + [PASS] 10-logcat-and-health-check (0.7s): Đọc `logcat -b crash`, xác nhận 0 crashes, 0 ANRs, 0 uncaught JavaScript pageErrors.
+- Bằng chứng kiểm thử và ảnh chụp màn hình native/webview đã được lưu đầy đủ tại:
+  `build/android-device-evidence/manual-full-test/`
+
+--------------------------------------------------------------------------------
+2. KẾT QUẢ RÀ SOÁT TIÊU CHUẨN CỬA HÀNG (APPLE APP STORE & GOOGLE PLAY)
+--------------------------------------------------------------------------------
+A. Apple App Store (Kiểm tra trực tiếp trên App Store Connect - ID: 6829182305):
+- Trạng thái hiện tại:
+  + App "Tu tập - Phật pháp" đang có phiên bản 1.0.2 "Ready for Distribution" trên App Store.
+  + Trên TestFlight: Build 1.0.2 (1307) đã được upload ngày 20/11/2026 ở trạng thái "Ready to Submit".
+- Các tiêu chuẩn đã đáp ứng xuất sắc:
+  + App Privacy (Nutrition Labels): Đã khai báo đầy đủ 100%, không theo dõi Tracking, dữ liệu liên kết gồm User ID, Device ID, Product Interaction cho App Functionality & Analytics.
+  + Chính sách bảo mật (Privacy Policy): Đã cấu hình URL hợp lệ `https://quangtu.vn/privacy-policy`.
+  + Phân loại nội dung & Bản quyền: Đã xác nhận quyền sở hữu nội dung; Phân loại Books & Reference; Giá Miễn phí (Free) 175 quốc gia.
+  + Sign in with Apple & Google Sign In (Guideline 4.8): Ứng dụng tích hợp đồng đều cả 2 phương thức.
+  + Xóa tài khoản (Account Deletion - Guideline 5.1.1): App đã tích hợp đầy đủ nút xóa tài khoản và gọi `authorizeAppleAccountDeletion()` thu hồi token Apple.
+  + Non-exempt Encryption: Đã khai báo `ITSAppUsesNonExemptEncryption = false` trong `Info.plist`.
+- Các điểm lưu ý cần chuẩn bị khi gửi duyệt (Submit for Review) phiên bản mới:
+  + Build 1307 có cảnh báo SDK: "Built with iOS 26.2 SDK. Starting April 2027 must use iOS 27 SDK". Cảnh báo này chỉ có hiệu lực từ tháng 4/2027, hiện tại KHÔNG chặn duyệt.
+  + Age Rating Question Update: Đã kiểm tra trực tiếp mục Age Rating trên App Store Connect. Do phiên bản 1.0.2 đã phát hành chính thức (Ready for Distribution), toàn bộ các câu hỏi độ tuổi hiện ở trạng thái KHÓA CHỈ ĐỌC (không có nút Edit/Lưu nháp trên bản live). Apple quy định mục này chỉ mở nút Edit khi tạo phiên bản mới (Prepare for Submission, ví dụ tạo 1.0.3 hoặc 1.2.29). Banner Apple thông báo hạn chót là 15/01/2027 trừ khi nộp bản cập nhật mới, nên bản live hiện tại hoàn toàn an toàn và hợp lệ.
+  + Phân phối Trung Quốc đại lục (China Mainland): Apple yêu cầu nộp hồ sơ Security Assessment nếu phân phối tại China. Khuyến nghị bỏ tick China trong mục Availability nếu không cần thiết để tránh bị pending review.
+  + Quy trình gửi bản mới: Nhấn nút `+` cạnh "iOS App" ở thanh menu bên trái App Store Connect để tạo phiên bản mới (ví dụ 1.0.3 hoặc 1.2.29), khi đó mục Age Rating sẽ mở ra để chọn "No" cho Location Sharing & Dating, gắn Build 1307 (hoặc build mới), bổ sung "What's New" và gửi duyệt.
+
+B. Google Play Store & Tạm dừng các kênh thử nghiệm (Play Console):
+- Target SDK: Google Play yêu cầu API 34+ hoặc 35. Dự án đã cấu hình `targetSdkVersion = 36`, `compileSdkVersion = 36` (Android 16), hoàn toàn đáp ứng và vượt tiêu chuẩn.
+- Kiến trúc 64-bit: Đầy đủ thư viện `arm64-v8a` và `x86_64`.
+- Foreground Service: Quyền `FOREGROUND_SERVICE_MEDIA_PLAYBACK` hoàn toàn hợp lệ cho dịch vụ phát pháp thoại `DharmaPlaybackService`.
+- Account Deletion Web Link: Đã có sẵn trên trang web `https://quangtu.vn/ca-nhan` và `https://quangtu.vn/privacy-policy`.
+- Scoped Storage: Tuân thủ quy định Android 13+, không xin quyền truy cập bộ nhớ ngoài bừa bãi.
+- Đóng/tạm dừng toàn bộ các kênh thử nghiệm (Testing tracks) theo yêu cầu:
+  + Đã truy cập tài khoản nhà phát triển Quang Từ (`quangtu.ansitoanthu@gmail.com`), ứng dụng Tu Tap - Buddhist Practice (`vn.quangtu.tutam`).
+  + Thử nghiệm khép kín (Closed testing - Alpha): Đã bấm "Tạm dừng kênh thử nghiệm" (Pause track) cho bản phát hành 32 (1.2.28) và xác nhận. Kênh chuyển sang trạng thái "Không hoạt động" / "Kênh đang tạm dừng".
+  + Thử nghiệm nội bộ (Internal testing): Đã bấm "Tạm dừng kênh thử nghiệm" và xác nhận. Kênh chuyển sang trạng thái "Kênh này đã bị tạm dừng" / "Không hoạt động" (hiệu lực ngay lập tức).
+  + Thử nghiệm mở (Open testing): Không hoạt động (chưa từng chạy).
+  + Tổng quan về việc xuất bản (Publishing overview): Đã bấm "Gửi 1 nội dung thay đổi để được xem xét" để Google duyệt việc tạm dừng kênh Closed Testing Alpha.
+
+--------------------------------------------------------------------------------
+3. TỔNG KẾT & TRẠNG THÁI
+--------------------------------------------------------------------------------
+- Không có lỗi hệ thống hoặc hồi quy.
+- Toàn bộ 10/10 chức năng trên Android Emulator Pixel 7 chạy ổn định 100%.
+- Toàn bộ các kênh thử nghiệm trên Google Play Console đã được tạm dừng thành công.
+- Đã rà soát chi tiết tiêu chuẩn của cả Apple và Google; hướng dẫn cụ thể cách cập nhật độ tuổi khi tạo bản release tiếp theo trên Apple Connect.
+- Không can thiệp hoặc sửa đổi bất kỳ tài nguyên nào của dự án `tutam-main`.

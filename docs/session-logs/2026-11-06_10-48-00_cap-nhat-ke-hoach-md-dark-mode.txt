@@ -1,0 +1,22 @@
+Phiên làm việc: 06/11/2026 10:48:00 (Asia/Ho_Chi_Minh)
+Chủ đề: Cập nhật kế hoạch toàn diện vào file MD bổ sung Đợt 0 (Khắc phục triệt để lỗi màu chữ trong Dark Mode) và quy trình kiểm tra cuốn chiếu.
+
+1. Bối cảnh & Yêu cầu:
+- Người dùng yêu cầu: "ghi kế hoạch trong file md"
+- Trước đó, người dùng phản ánh: "hình như trong chế độ tối ở môt số giao diện đọc sách, tu tập...có một số chữ (màu khó nhìn)"
+- Đã thực hiện điều tra nguyên nhân gốc (Root Cause Investigation) có hệ thống theo Systematic Debugging và phát hiện 5 điểm nghẽn màu tối trên nền tối.
+
+2. Cập nhật chi tiết vào tài liệu kế hoạch:
+- Cập nhật file kho: `docs/ke-hoach-cai-tien-giao-dien-toan-dien-2026-11-06.md`
+- Cập nhật artifact: `ke-hoach-cai-tien-giao-dien-toan-dien.md`
+- Bổ sung Khung tiêu chuẩn 6 quy chuẩn đồng bộ (Consistency Framework).
+- Thêm Đợt 0 (Ưu tiên cấp bách):
+  + ReaderBoundary.svelte: Sửa color chữ `em` trong Dark Mode từ `--gold-light` (bị đen #221c13/#2a2318) thành `--gold2` (#e8bc6a) sáng rõ.
+  + PracticeSession.svelte: Bổ sung override cho h1, h2, h3 trong `[data-bg='dark']` để không bị giữ màu hardcoded nâu sẫm #6b4c2a.
+  + RichCopyEditor.svelte & tokens.css: Bổ sung `--copy-paper-ink: #ede8df;` trong `:root[data-theme='dark']` để chữ mờ (ghost text) hướng dẫn gõ hiển thị sắc nét trên nền đen.
+  + tokens.css: Bổ sung các biến `--practice-card-ink-strong`, `--practice-name-copy-ink`, `--calendar-ink` trong `:root[data-theme='dark']`.
+  + ContinueReadingShelf.svelte & PracticeContinueReadingShelf.svelte: Sửa màu chữ thông báo trạng thái `.continue-notice` từ #76540d sẫm sang màu sáng tương phản tốt.
+- Bổ sung quy trình kiểm tra cuốn chiếu: Làm đâu kiểm tra đó, có lỗi fix ngay tại chỗ, sau đó tự động sync mobile theo Rule 12.
+
+3. Kế hoạch tiếp theo:
+- Sẵn sàng triển khai Đợt 0 theo phê duyệt của người dùng.

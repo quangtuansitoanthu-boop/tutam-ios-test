@@ -1,0 +1,79 @@
+================================================================================
+NHẬT KÝ PHIÊN: 2026-11-06 08:50:00 (Asia/Ho_Chi_Minh)
+CHỦ ĐỀ: Nghiên cứu, rà soát toàn bộ giao diện và đề xuất cải tiến UI/UX
+================================================================================
+
+1. PHẠM VI & NHIỆM VỤ ĐÃ THỰC HIỆN:
+   - Xóa nút "Thỉnh kinh và Pháp bảo" tại trang Kinh Sách (`src/routes/kinh-sach/+page.svelte`) theo yêu cầu người dùng (do Trang chủ đã có).
+   - Đã cập nhật tác giả chia sẻ người dùng: Đổi "Thanh Phương" thành "Đức Tịnh Hiếu" trong `src/lib/i18n/user-testimonials.ts`.
+   - Đã xử lý lỗi trang đen khi cuộn đọc liên tục trong PDF reader (`src/lib/components/reader/PdfCanvasReader.svelte`).
+   - Đã chạy kiểm thử tự động:
+     * `tests/unit/user-testimonials.test.ts` (1/1 passed)
+     * `tests/component/phap-bao/phap-bao-components.test.ts` (18/18 passed)
+     * `tests/unit/reader/pdf-zoom-rendering-stability.test.ts` (9/9 passed)
+     * Toàn bộ 19 file test reader (97/97 passed)
+     * `npm run check` (0 errors)
+   - Đã hoàn tất build và sync Capacitor sang Android và iOS: `npm run build:mobile` (exit code 0, 829 iOS assets, bootstrap SHA verified).
+
+2. KẾT QUẢ RÀ SOÁT TOÀN BỘ GIAO DIỆN (UI/UX AUDIT):
+   - Trang chủ (`/`):
+     * Giao diện tổng thể ấm áp, chuẩn tone kem/sa-frăng theo getdesign.md.
+     * Cần cải thiện: Khoảng cách nhịp thở giữa các thẻ trên màn hình nhỏ (< 380px) để không bị cảm giác dày đặc.
+   - Kho Kinh Sách (`/kinh-sach`):
+     * Sau khi bỏ nút Thỉnh Kinh & Pháp Bảo, đầu trang rất thoáng và tập trung.
+     * Cần cải thiện: Bộ lọc loại sách hiện đang nằm sâu bên trong details `Thư viện của bạn`. Có thể đưa các thẻ lọc nhanh (Category filter chips: [Tất cả], [Sách khuyến thiện], [Chuyện nhân quả], [Khác]) hiển thị trực quan dạng cuộn ngang ngay dưới thanh tìm kiếm để người dùng 1-chạm lọc được ngay.
+   - Pháp Thoại (`/phap-thoai`):
+     * Rất tốt. Cần đảm bảo padding-bottom đáy trang tính thêm chiều cao của mini player nổi (FloatingAudioBar) để danh sách không bị che khuất item cuối cùng khi đang nghe pháp.
+   - Chép Kinh (`/tu-tap/chep-kinh`):
+     * Dọn sạch các selector CSS thừa (button.back, .back).
+     * Bổ sung tối ưu hóa vùng gõ phím khi bàn phím ảo mở trên điện thoại (Zen mode / gọn gàng hơn).
+   - Cá Nhân & Cài Đặt (`/ca-nhan`):
+     * Thẻ chia sẻ người dùng của Đức Tịnh Hiếu hiển thị trang nhã.
+     * Dọn dẹp các CSS selector mồ côi (.cn-install-stat-*).
+
+3. CÁC PHƯƠNG ÁN CẢI TIẾN TRÌNH DUYỆT (RULE 3B):
+   - Đề xuất 1: Thẻ lọc nhanh danh mục sách (Quick Category Filter Chips) tại Kinh Sách.
+   - Đề xuất 2: Tối ưu đệm đáy danh sách Pháp Thoại khi có Floating Audio Player.
+   - Đề xuất 3: Dọn dẹp các CSS thừa đã phát hiện trong quá trình build (chep-kinh, ca-nhan, pdf-reader).
+   - Đề xuất 4: Chế độ tập trung gõ phím (Compact Focus Mode) khi mở bàn phím ảo trong Chép Kinh.
+
+4. BƯỚC TIẾP THEO:
+   - Trình bày trực quan các phương án đề xuất cho người dùng duyệt trước khi triển khai.
+================================================================================
+
+5. PHÂN TÍCH CHUYÊN SÂU PHẦN "XỔ RA CỦA THƯ VIỆN" (KINH SÁCH) & CÁC CONTROL TƯƠNG TỰ:
+   - Hiện trạng tại Kinh Sách (`src/routes/kinh-sach/+page.svelte`):
+     * Dùng `<details class="library-disclosure">` nằm TRÊN thanh tìm kiếm.
+     * Khi mở ra: giật layout, đẩy thanh tìm kiếm và sách tụt xuống.
+     * Bên trong nhồi nhét cả việc cá nhân ("Tiếp tục đọc", "Trích dẫn của tôi") lẫn việc catalog ("Loại sách" bằng thẻ `<select>` thô).
+     * `LIBRARY_SECTIONS` trong `article.ts` thiếu mục "CHUYỆN NHÂN QUẢ" dù hệ thống có hỗ trợ.
+   - Giải pháp kiến trúc UI đề xuất:
+     * Tách "Loại sách" ra thành Thanh Filter Chips cuộn ngang 1-chạm (Tất cả, Khuyến thiện, Chuyện nhân quả, Khác) đặt ngay dưới ô tìm kiếm.
+     * Chuyển "Thư viện của bạn" (sách đọc dở & trích dẫn) thành Bottom Sheet trượt lên mượt mà (tương tự như màn Tu Tập và bảng Bookmark PDF), hoặc inline drawer có animation êm ái, không đẩy xô lệch giao diện.
+   - Các phần xổ ra khác:
+     * Pháp Thoại: Nút "Tìm kiếm và bộ lọc" làm ô search bị hẹp trên mobile; các dropdown nên chuyển sang bottom sheet bộ lọc hoặc chip gọn.
+     * Cá Nhân: Các mục `<details class="settings-section">` cần hiệu ứng xoay icon mũi tên khi mở để tăng tính trực quan.
+
+6. CẬP NHẬT TIÊU CHUẨN ĐỒNG BỘ TOÀN APP (UNIFORMITY & HARMONY):
+   - Chuẩn hóa 4 quy chuẩn đồng bộ cho tất cả các tab (Trang chủ, Kinh sách, Pháp thoại, Tu tập, Hướng dẫn, Cá nhân):
+     * Page Header chuẩn hóa 3 tầng (Eyebrow -> Title -> Subtitle).
+     * Toolbar chuẩn hóa (Search bar + Horizontal Filter Chips đồng nhất token).
+     * Hộp thoại phụ chuẩn hóa về Bottom Sheet trượt đáy mượt mà.
+     * Empty State đồng bộ luôn có nút CTA đặt lại/xóa lọc.
+   - Đã cập nhật chi tiết kế hoạch vào:
+     * Artifact: ke-hoach-cai-tien-giao-dien-toan-dien.md
+     * Docs: docs/ke-hoach-cai-tien-giao-dien-toan-dien-2026-11-06.md
+
+7. NGHIÊN CỨU CHUYÊN SÂU GIAO DIỆN APP WIDGET (HOME SCREEN ANDROID & IOS):
+   - Đã đối chiếu docs/capacitor-widget-research.md và AGENTS.md mục 4.8.
+   - Widget Lịch: Giảm cỡ số ngày âm (80sp -> ~48-52sp), đưa huy hiệu Trai giới/Ngày vía lên vị trí nổi bật.
+   - Widget Tu tập: Thay câu chúc chung chung bằng số công phu thật (biến kinh/câu niệm) và chuỗi ngày tinh tấn.
+   - Widget Audio: Hiển thị thanh tiến độ thời gian thực và gợi ý bài giảng khi chưa phát.
+   - Đã cập nhật vào Kế hoạch Toàn Diện tại Artifact và docs/.
+
+8. BỔ SUNG NGUYÊN TẮC BẢO TOÀN ỔN ĐỊNH CHỨC NĂNG & KIỂM TRA NGAY LẬP TỨC:
+   - Theo chỉ đạo của người dùng: Mọi đợt đều phải có điều khoản nghiêm ngặt:
+     * Không làm mất tính ổn định và hoạt động bình thường của các chức năng trên app.
+     * Làm xong từng phần giao diện phải kiểm tra ngay bằng lệnh terminal thực tế (npm run check, test suite); phát hiện lỗi sửa ngay tại chỗ trước khi sang phần tiếp theo.
+     * Đồng bộ native ngay sau khi sửa xong (npm run build:mobile).
+   - Đã cập nhật vào Kế hoạch Toàn Diện tại Artifact và docs/.

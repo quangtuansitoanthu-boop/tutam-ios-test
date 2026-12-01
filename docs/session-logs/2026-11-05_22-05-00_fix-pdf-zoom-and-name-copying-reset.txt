@@ -1,0 +1,67 @@
+Session Log: 2026-11-05 22:52:00 (+07:00 Asia/Ho_Chi_Minh)
+Topic: Fix PDF Reader Zoom/Blank/Color Issue & Convert Name Copying Action to Glass "Hoàn thành" with Session Completion (Synced to tutam-main with approval)
+
+1. PHẠM VI & MỤC TIÊU
+- Yêu cầu 1: Kiểm tra kỹ chỗ đọc PDF phóng to thu nhỏ bị lỗi (đổi màu trang, trắng trang...).
+  + Sửa triệt để lỗi giật đổi màu trang (đổi sang tông xám đen #6b6b6b / sepia #645447 khi zoom) và trắng trang (blank page do rerenderVisible hủy bitmap và context bị abort nhầm).
+- Yêu cầu 2: Nút Đặt lại đổi tên là "Hoàn thành".
+  + Trong phần Chép danh hiệu (Tu tập), khi bấm "Hoàn thành" sẽ hiển thị hộp thoại xác nhận hoàn thành (PracticeConfirmDialog).
+  + Nếu có x câu danh hiệu đã chép đạt chuẩn (có tích xanh): cộng x câu vào "Công phu của tôi" (tạo PracticeLog type 'Chép danh hiệu', count x, note phrase) đồng thời reset lại các ô chép về trạng thái ban đầu.
+  + Giao diện nút bấm làm kiểu kính bóng mờ (frosted glass / glassmorphism) với `backdrop-filter: blur`, viền mờ phản quang tinh tế, đáp ứng chuẩn nút bấm di động (>= 44x44px).
+- Yêu cầu 3: Đồng bộ toàn bộ thay đổi tính năng Chép danh hiệu này sang dự án `tutam-main` sau khi người dùng đồng ý phạm vi.
+
+2. QUÁ TRÌNH THỰC HIỆN & PHƯƠNG PHÁP TDD
+- PDF Reader Zoom (tutam-mobile):
+  + Giữ nguyên bitmap canvas trong lúc chờ rerender; bảo đảm `currentPage` luôn có trong danh sách vẽ và không bao giờ bị abort; điền ngay `#ffffff` vào canvas mới phân bổ; đồng bộ màu nền `.pdf-viewer` và `.pdf-pages` theo token CSS (`var(--bg2, #ede9df)` ở mặc định, `#eee2ca` ở sepia, `#050505` ở dark mode); gỡ bỏ `transition: filter .3s ease`.
+- Nút "Hoàn thành" Chép danh hiệu (tutam-mobile & tutam-main):
+  + TDD Red-Green-Refactor: Viết test cases trong `tests/unit/practice/name-copying.test.ts` kiểm thử trường hợp hoàn thành session với x câu đạt chuẩn (x = 10) và x = 0 (reset ô mà không ghi nhận log 0).
+  + Triển khai `completeNameCopyingSession(storage, principal, draft)` và `resetNameCopyingData`:
+    * Đếm số câu có tích xanh (`matchesNameCopyingPhrase`).
+    * Nếu count > 0: tạo practice log ghi nhận vào storage với ID duy nhất, dispatch `tt:practice-logs-changed` để cập nhật Công phu của tôi ngay lập tức, đồng thời cộng dồn count vào `draft.completed[phrase]`.
+    * Cập nhật `readNameCopyingDraft` cho phép `draft.completed` lưu số nguyên không âm bất kỳ mà không ép buộc phải là bội số của 108.
+    * Xóa sạch các dòng chép `draft.lines[phrase]` về rỗng và lưu draft.
+  + Thêm copy & i18n song ngữ:
+    * `completeBtn: 'Hoàn thành'` / `'Complete'`
+    * `completeDialogTitle: 'Xác nhận hoàn thành?'` / `'Confirm completion?'`
+    * `completeDialogDescWithCount: 'Bạn có {0} câu danh hiệu đạt chuẩn (có tích xanh)...'`
+    * `completeDialogDescEmpty: 'Chưa có câu danh hiệu nào đạt chuẩn... Bạn có muốn làm mới lại các ô chép về ban đầu không?'`
+    * `completeConfirmWithCount: 'Hoàn thành & Ghi nhận'`
+    * `completeConfirmEmpty: 'Làm mới các ô'`
+    * `completeCancel: 'Tiếp tục chép'`
+  + Thiết kế giao diện nút bấm kính bóng mờ (`.complete-btn`):
+    * `background: color-mix(in srgb, var(--card) 65%, transparent);`
+    * `backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);`
+    * `border: 1px solid color-mix(in srgb, var(--border) 60%, rgba(255, 255, 255, .35));`
+    * `box-shadow: 0 4px 16px rgba(0, 0, 0, .06), inset 0 1px 1px rgba(255, 255, 255, .4);`
+    * Kích thước touch target: min 44x44px.
+
+3. DANH SÁCH FILE THAY ĐỔI
+- tutam-mobile:
+  + src/lib/components/reader/PdfCanvasReader.svelte
+  + tests/unit/reader/pdf-zoom-rendering-stability.test.ts
+  + src/lib/browser/name-copying-storage.ts
+  + src/lib/domain/practice/name-copying-copy.ts
+  + src/lib/components/practice/name-copying/NameCopying.svelte
+  + src/lib/i18n/copying-interface-en.json
+  + tests/unit/practice/name-copying.test.ts
+- tutam-main:
+  + src/lib/browser/name-copying-storage.ts
+  + src/lib/domain/practice/name-copying-copy.ts
+  + src/lib/components/practice/name-copying/NameCopying.svelte
+  + src/lib/i18n/copying-interface-en.json
+  + tests/unit/practice/name-copying.test.ts
+
+4. KẾT QUẢ KIỂM THỬ THỰC TẾ
+- tutam-mobile:
+  + Unit tests: PASS 11/11 tests trong name-copying, 608/608 tests practice.
+  + Type check: `npm run check` 0 errors.
+  + Build: `npm run build` PASS (18.36s).
+- tutam-main:
+  + Unit tests: `npm --prefix ../tutam-main run test:unit -- tests/unit/practice/name-copying.test.ts` PASS 11/11 tests.
+  + Type check: `npm --prefix ../tutam-main run check` 0 errors, 70 warnings (chỉ có warning CSS selector chưa dùng của các màn hình khác).
+  + Build: `npm --prefix ../tutam-main run build` PASS thành công (14.63s).
+
+5. BẢO VỆ DỰ ÁN TUTAM-MAIN & RỦI RO
+- Chỉ sửa đúng 5 file được phép trong `tutam-main`.
+- D1 SQL Budget: Tăng 0 API request, 0 SQL D1.
+- Tương thích ngược tuyệt đối: Giữ nguyên toàn bộ cấu trúc dữ liệu cũ.

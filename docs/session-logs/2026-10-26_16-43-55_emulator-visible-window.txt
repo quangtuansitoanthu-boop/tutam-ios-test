@@ -1,0 +1,5 @@
+Yeu cau: AndroidStudio bao Pixel7running nhung khong hienmanhinh.
+Dinh chinh truocdo: Copying Sync QA laAVDrieng, khongphaiapp trong screenshotDeviceManager. Pixel7process21328/qemu11296 -no-window -no-audio -no-snapshot-save; adbdevice5554 online.
+Dung android-emulator-qa skill. Khong sua source/build/deploy. NativeUI0API0SQLD1. Se gracefulstop qua emukill va reopen cungAVDvoicuasohienthi, khongwipe/uninstall/datareset.
+Da graceful emukill5554, dongprocessan, reopenPixel_7 -no-snapshot-load -no-snapshot-save voi WindowStyleNormal (usercanxemtuongtac). Khongwipe/xoadata/snapshot/AVD.
+Xacnhan nativewindowtitleAndroid Emulator - Pixel_7:5554, handle9897676; ADBonline. Da gui intentStartupActivity appchinh; khongcai/updateAPK. Khongtest/buildapp visourcekhongdoi. Khongcommit/deploy.

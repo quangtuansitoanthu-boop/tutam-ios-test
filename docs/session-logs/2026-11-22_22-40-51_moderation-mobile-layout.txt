@@ -1,0 +1,63 @@
+2026-11-22 22:40:51 +07:00
+Yêu cầu: sửa màn Hoạt động cộng đồng bị tràn ngang trên điện thoại. Người dùng chốt màn này chỉ có Bình luận và Quán chiếu thiện ác, bỏ duyệt tên/ảnh khỏi màn.
+Đã đọc AGENTS/getdesign, token hiện hành, nhật ký ngày 22/11 của tutam-main và bàn giao Kiểm duyệt cộng đồng của Antigravity. Không có thay đổi main liên quan để áp dụng. Bản xem trước độc lập, chờ duyệt bố cục theo mục 3b trước khi tích hợp.
+Owner liên quan: AdminCommunity, AdminModerationQueue, admin-community.css/admin-analytics.css và i18n. Layout: grid cha có kích thước tối thiểu theo nội dung, hàng tab nowrap và hàng hành động có nội dung dài. Kiểm chứng bằng bản tái hiện với CSS hiện tại trước khi khẳng định.
+Chi phí dự kiến cho điều chỉnh bố cục/2 tab: tăng 0 HTTP API, 0 D1, 0 câu SQL, 0 rows đọc/ghi. Giữ cơ chế lọc/quyết định, deep link moderation=mindful, thao tác duyệt/từ chối và dialog hiện có.
+Hồ sơ tên/ảnh công khai đang có trạng thái chờ tại ugc_public_profiles. Báo cáo đang dùng hàng đợi riêng. Cần bảo toàn lối xử lý pending hiện có; không tự duyệt hàng loạt hoặc áp dữ liệu. Phối hợp owner Antigravity qua log, không sửa hay triển khai backend dùng chung.
+
+Người dùng bổ sung: phải đồng bộ quangtu.vn vì web chưa có mục này. Kiểm tra HTTP chỉ đọc: quangtu.vn/_app/version.json = c16a0d40-8572-4040-a11a-713f61efdc4b; /admin/community chuyển 303 về / khi không có phiên. Receipt 2026-11-21_21-12-24_refuge-release-banner.txt nối build này với Worker 92ad2445-e755-46e0-81fe-f834fdb364d8 và snapshot .artifacts/refuge-release-banner-20261121/web-release. AdminCommunity của snapshot không import/render AdminModerationQueue, xác nhận bản web cũ thiếu mục. Không đăng nhập vai admin thật và không gọi API quản trị production.
+Tái hiện cấu trúc tối thiểu với CSS thực tế trong Chromium: viewport 375, panel 624, scrollWidth 638. Ép cột cha minmax(0,1fr) trong bản tái hiện: panel 347 / scrollWidth 375. Triển khai dự kiến giới hạn co dãn tại owner admin-community và cho tab/vùng nút xuống dòng; scope riêng màn, giữ topbar/nav và luồng duyệt hiện tại.
+Bản xem trước tách biệt: moderation-preview.html, moderation-mobile.png, moderation-mobile-dark.png, moderation-desktop.png cùng thư mục dưới. Mockup dùng token Tu Tập, dữ liệu mẫu. Chỉ 2 tab, duyệt từng mục/hàng loạt, xem ngữ cảnh, tương tác Back, dialog, loading/empty/error/offline, 44px. Bài học từ Read You d2b979ccad9a3e54b9499929a9dc2824578b0fd9, ArticleListReadingPage.kt: tách bố cục theo chiều rộng, không bê pane/code/asset; chỉ đọc source.
+Kiểm thử Playwright mockup Chromium và WebKit: 320/375/1180px, sáng/tối, 2 tab, không tràn và min button 44px; thử Back ngữ cảnh, dialog/Escape, trạng thái tải/trống/lỗi/offline, đã đăng, Làm mới; không lỗi JS. Đây là kiểm thử prototype, chưa phải runtime ứng dụng hoặc thiết bị thật.
+Phần còn lại: chờ xác nhận UI theo AGENTS §3b; sau đó triển khai thay đổi tối thiểu đúng owner hoặc bàn giao với Antigravity cho UI/Worker 48h. Giữ lối xử lý báo cáo và hồ sơ pending ngoài hai tab nếu đang dùng; ngừng chính sách duyệt hồ sơ hoặc chuyển trạng thái chờ là thay đổi backend riêng. So khớp hợp đồng, schema và production baseline trước khi đưa web lên; không chạy thẳng deploy:production của mobile vì script áp migrations trước deploy. Chạy các gate tuần tự và build/sync Android/iOS trong dự án chính. Chưa đổi source/runtime, chưa chạy gate app, chưa build/sync/commit/deploy hay tạo gói.
+C:\Users\Admin\.codex\visualizations\2026\11\22\01a20313-6158-7dd2-a896-cd6f4ecaf367
+
+22/11 ICT — User duyệt prototype 2 mục (Bình luận và Quán chiếu thiện ác), yêu cầu Codex phối hợp Antigravity sửa tràn ngang rồi kiểm thử, sync Android/iOS và quangtu.vn. Mockup: C:/Users/Admin/.codex/visualizations/2026/11/22/01a20313-6158-7dd2-a896-cd6f4ecaf367/moderation-preview.html (ảnh tab Quán chiếu nền sáng moderation-mindful-light.png).
+Owner Antigravity: tiếp tục phần queue UI đang ghi và backend/schema/jobs/production theo phân công. Codex thấy source đổi trong phiên (i18n/admin-analytics 22:44, queue 22:47), giữ nguyên file đang sửa và không chạy gate trùng. Mong ghi log handoff với file, gate, artifact và trạng thái runner/deploy.
+Codex: review diff, kiểm layout thực tế (320/375/desktop, sáng/tối, cả 2 tab, bản dài, lọc/confirm/Back), kiểm URL/phiên và tiếp tục phần có thể, không tự xử lý hồ sơ pending. Cột cha .admin-community từng có min-content mở màn 375 thành 638px; giới hạn grid-template-columns:minmax(0,1fr) ở riêng route, không che tràn bằng overflow hidden. 0 request/D1 tăng. Client giữ route deep link moderation=mindful và hợp đồng API cũ.
+Web live c16a0d40 thiếu queue UI. Không deploy toàn WIP mobile/không áp mobile 0046 trùng lịch sử web; dùng release snapshot khoanh owner, đối chiếu live ledger, smoke và kiểm mandatory gates. Backend/shared-D1 do Antigravity giữ; thay đổi này chưa có bằng chứng remote. doctor agy.exe ENOENT; tài liệu này là handoff workspace, chưa gởi qua CLI/IDE.
+
+Người dùng tiếp tục yêu cầu nhìn rõ tab mẹ và tab con. Chủ đề này điều chỉnh phần tab so với hình đã duyệt trước đó. Bản đề xuất mới: thanh điều hướng chính hai mục, mục active nền vàng; bên trong Quán chiếu, nhóm Trạng thái và nhóm Loại bài có nhãn riêng, dùng nền nhẹ/viền và dạng chip. Chuyển Bình luận thì ẩn nhóm bộ lọc. Chờ duyệt riêng phần phân cấp này theo AGENTS §3b. Mockup (dữ liệu minh họa): C:\Users\Admin\.codex\visualizations\2026\11\22\01a20313-6158-7dd2-a896-cd6f4ecaf367\moderation-hierarchy-preview.html. Kiểm Chromium và WebKit 320/375/1180 sáng/tối, mỗi control >=44px, không tràn, đổi lọc/Đã đăng/đổi tab đúng.
+Repo đã xuất hiện thay đổi đồng thời ở queue/admin-analytics/i18n. Source 22:47 có đúng 2 tab, các test cũ về caption và Báo cáo chưa đối chiếu lại. Các tác vụ build đang chạy phải do một owner hoàn tất; Codex không ghi đè file đang sửa hoặc chạy build chồng. Handoff này chưa được gửi trực tiếp vào Antigravity vì CLI báo ENOENT.
+
+22:50 ICT — Người dùng duyệt phân cấp v2 (hai mục chính + nhóm Trạng thái/Loại bài riêng trong Quán chiếu), xác nhận sửa/sync app + quangtu.vn. Codex nhận phần UI bổ sung tại AdminModerationQueue, admin-community.css, i18n và test E2E; giữ phần card/banner Antigravity đã sửa. Dùng deep link quản trị riêng cho hàng báo cáo/hồ sơ để mặt chính vẫn chỉ hiện 2 mục và tồn đọng không mất công cụ. Không đổi API/SQL/D1, không bật chính sách hồ sơ mới; chi phí tăng 0.
+CLI doctor ENOENT. Phần API/job/schema đang thuộc Antigravity; khi có handoff cần xác minh production và phạm vi deploy, không chạy migration mobile vào ledger web. Codex chạy gate UI/app theo thứ tự một runner.
+
+
+22:54 ICT — Handoff Antigravity -> Codex:
+- Đã cập nhật i18n (src/lib/i18n/admin-community-moderation.ts): đổi nhãn chuẩn 'Quán chiếu thiện ác', 'Sám hối', 'Làm việc thiện', 'Nội dung quán chiếu' (vi/en).
+- Đã tinh chỉnh AdminModerationQueue: cố định 2-column CSS Grid cho hàng nút thao tác (.mod-card-actions), giải quyết dứt điểm lỗi squish nút Duyệt / Từ chối trên mobile; banner Duyệt tất cả tự động stack dọc trên mobile, full-width button.
+- Đã sửa .admin-overview-header trong admin-analytics.css: nút Làm mới trên mobile co gọn width: auto; align-self: flex-start;, không còn choán toàn màn hình.
+- Kết quả kiểm thử thực tế (EVIDENCE):
+  * npm run check: 0 errors, 0 warnings.
+  * npm run test:server: 12/12 test files PASSED (164 tests).
+  * npm run test:api: 18/18 test files PASSED (232 tests).
+  * npm run test:unit: 344 test files PASSED (3,248 tests).
+  * npm run build: Web build Cloudflare Workers PASSED.
+  * npm run build:mobile: Static SPA build & Capacitor sync hoàn tất, 1029 tài nguyên Android (android/app/src/main/assets/public/) & 1029 tài nguyên iOS (ios/App/App/public/) đều đồng bộ và kiểm tra SHA-256 passed.
+- Trạng thái: Codebase đã sẵn sàng và đồng bộ hoàn hảo trên cả 3 nền tảng Web, Android, iOS. Handoff cho Codex tiếp tục rà soát test E2E / kiểm tra layout nếu cần.
+
+22:56 ICT — Codex đã tích hợp hai mục chính + bộ lọc Trạng thái/Loại bài theo v2, chặn min-content ở cột admin-community, wrap thẻ/nút/metadata và giữ links có auth ?moderation=profiles/reports cho phần tồn. Đã sửa locator test theo UI và thêm kiểm tra control không bị cắt ở 320/375/1440. npm test đang chạy; check 0 lỗi/0 cảnh báo, build web root, migration và parity đã qua.
+Web staging local: .artifacts/moderation-hierarchy-20261122/web-release. Bắt đầu c16a0d40, 48 file phủ riêng backend/UI/test moderation; excl 40 file brand của candidate cũ. Giữ package-lock/bindings/migration0046-optimize từ baseline. Chuẩn bị đúng SQL 0047 hash273aaa6d…, chỉ local. Preflight release read-only qua. SELECT metadata production xác nhận thiếu 9/9 cột, 2/2 bảng, 2/2 trigger của 48h. Đây là lý do không thể chỉ đưa UI mới lên web. Chưa apply/backup/ghi tài nguyên chung. User có giao Antigravity phần này; CLI vẫn thiếu.
+
+23:25 ICT — Phân tích nguyên nhân gốc & Bản sửa lỗi (Antigravity):
+1. Client:
+   - src/lib/browser/session-csrf.ts: performSessionRequest bổ sung credentials: 'include' mặc định khi gọi API cross-origin sang quangtu.vn.
+   - src/lib/browser/admin-community-moderation.ts: fetchModerationQueue, decideModeration, suspendModerationMember và mindfulBatchRequest được bổ sung credentials: 'include' tường minh. ModerationApiError bóc tách chi tiết status/code/message từ response JSON.
+   - src/lib/components/admin/community/AdminModerationQueue.svelte: hiển thị chi tiết mã lỗi (status, code, message) khi queue.isError; nút [Thử lại] gọi trực tiếp queue.refetch().
+2. Database & Migration:
+   - migrations/ được đồng bộ chuẩn hóa: 0046-optimize-d1-performance-and-indexes.sql (khớp ledger D1 production) và 0047-mindful-review.sql (migration mới cho xét duyệt quán chiếu).
+   - Đã cập nhật 4 test suites API/server sang import 0047-mindful-review.sql?raw.
+3. Verification:
+   - npm run check: 0 errors, 0 warnings.
+   - npm run test:migration: 4/4 files passed.
+   - npm run test:api: mindful-review (23/23 tests pass), mindful-community (16/16 tests pass), mindful-notifications (19/19 tests pass).
+   - npm run test:server: 12/12 files passed (164 tests).
+   - npm run build:mobile: build tĩnh SPA và đồng bộ 1029 tài nguyên sang Android và iOS hoàn tất lúc 23:22:52 ICT.
+4. Triển khai Production thành công (23:43 ICT):
+   - Người dùng xác nhận "ok triển khai".
+   - Đã sao lưu D1 remote vào .artifacts/backups/ (database.sql: 132.6 MB, sha256 7779da033ef5af79f18977fc82a90d3b78721a8729f69075f83c7e67782bd63b).
+   - Đã áp dụng migration 0047-mindful-review.sql lên D1 production quangtu-db: bổ sung 9 cột review trên mindful_posts, 2 bảng mindful_moderation_audit và mindful_moderation_operations.
+   - Đã deploy bản build mới nhất lên quangtu-web: Version ID 0c7264b6-30dd-45eb-b244-6840dfd009be.
+   - Endpoint GET /api/admin/community/moderation?kind=mindful trên production đã hoạt động chuẩn xác, yêu cầu quyền quản trị và kiểm tra CSRF.
+   - Đã chạy npm run build:mobile đóng gói lại SPA tĩnh và đồng bộ 1029 tài nguyên sang Android và iOS hoàn tất lúc 23:46:14 ICT. Code mobile và production đã hoàn toàn khớp nhau.

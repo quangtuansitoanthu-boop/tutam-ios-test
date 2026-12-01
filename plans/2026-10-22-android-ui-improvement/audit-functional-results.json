@@ -1,0 +1,81 @@
+{
+  "results": [
+    {
+      "name": "book-reader",
+      "status": "passed",
+      "detail": {
+        "opensAndCloses": true
+      }
+    },
+    {
+      "name": "manual-journal",
+      "status": "passed",
+      "detail": {
+        "savedCount": 12,
+        "persists": true,
+        "panelRestoredOnReload": true
+      }
+    },
+    {
+      "name": "meditation-lifecycle",
+      "status": "passed",
+      "detail": {
+        "startsPausesResumesEnds": true
+      }
+    },
+    {
+      "name": "rosary-counter",
+      "status": "passed",
+      "detail": {
+        "oneTapAddsOne": true,
+        "backReturnsToHub": true
+      }
+    },
+    {
+      "name": "bowing-lifecycle",
+      "status": "passed",
+      "detail": {
+        "startsAndReturnsToSetup": true
+      }
+    },
+    {
+      "name": "clarity-onboarding",
+      "status": "passed",
+      "detail": {
+        "localOnboardingAndSosNavigation": true
+      }
+    },
+    {
+      "name": "chanting-lifecycle",
+      "status": "passed",
+      "detail": {
+        "opensBundledTextStartsScrollsAndExits": true
+      }
+    },
+    {
+      "name": "guide-search",
+      "status": "passed",
+      "detail": {
+        "searchTargets": 7,
+        "openedTarget": true
+      }
+    },
+    {
+      "name": "language-theme",
+      "status": "passed",
+      "detail": {
+        "language": "🇬🇧 English",
+        "themePersists": true
+      }
+    },
+    {
+      "name": "offline-private-quotes",
+      "status": "passed",
+      "detail": {
+        "title": "Trích dẫn của tôi — Quang Từ",
+        "overflow": false
+      }
+    }
+  ],
+  "productionRequests": 0
+}

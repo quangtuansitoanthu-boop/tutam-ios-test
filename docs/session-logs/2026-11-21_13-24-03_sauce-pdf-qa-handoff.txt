@@ -1,0 +1,7 @@
+Sub-agent QA handoff — Sauce PDF native iOS
+Scope: exclusive CUA handoff from root, maximum two new free three-minute sessions; open only approved public PDF content within total five-content authorization. No source edit/build/test/ADB/main/backend modification.
+Read AGENTS.md, computer-use SKILL.md plus Windows guidance/confirmations, and parent audit session log.
+Result: blocked before starting session. CUA getTab numeric5 rejected reference shape; getTab('5',{browser:'2'}) reported Browser is not available:2. getState inventory showed browsers:[] and only native ChatGPT/Codex window132780. getTab(providerTabID,{browser:'iab'}) reported Browser is not available:iab. Root IAB is not exposed in this subagent tool context.
+No fallback automation of native Codex app because computer-use guidance explicitly prohibits automating ChatGPT desktop/Codex UI. Reported blocker to coordinator and handed UI control back.
+New Sauce sessions:0. PDF/content IDs opened:0. Backend writes:0 initiated by this agent. Quota unchanged by this agent. No actual app screenshots captured. PDF/themes/close-persistence remain unverified by this agent; parent existing evidence unchanged.
+Next: coordinator retains root CUA browser binding and performs remaining bounded Sauce QA. No purchase/Upgrade/OAuth/app login or source change performed.

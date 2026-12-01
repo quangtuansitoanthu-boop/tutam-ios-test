@@ -1,0 +1,44 @@
+Yêu cầu: vuốt trong chế độ thiền tạo gợn nước như tràng hạt.
+Đã đọc AGENTS.md, getdesign.md, nhật ký gần nhất, nhật ký main 2026-11-04; log main chỉ rà asset, chưa rà rộng. Không quét lại main, không ghi main.
+Đọc MeditationScreen.svelte, caller tu-tap/+page.svelte được xác định; rosary-water.ts đã có renderer WebGL và gesture giới hạn 8 sóng/55ms. Thiền chưa có lớp nước. Working tree có nhiều WIP sẵn, không sửa.
+Đã tạo prototype tương tác riêng tại C:/Users/Admin/.codex/visualizations/2026/11/04/01a1a503-cc9c-75c2-80b5-093bd94f85a3/meditation-water.html. Mobile/desktop, vuốt/kéo, tạm dừng; vòng sáng chỉ minh họa, chưa phải renderer khúc xạ thực của tràng hạt. Nền ảnh chưa mô phỏng.
+Gate AGENTS.md 3b: chờ người dùng duyệt trước code chức năng trong app. Chưa sửa application source. Skill visualize.
+Budget dự kiến UI thuần: API 0→0 bổ sung; D1 calls 0→0; SQL 0→0; rows đọc/ghi 0; không payload/cache invalidation mới. Chi phí luồng phiên hiện tại giữ nguyên, chưa đo toàn luồng.
+Chưa chạy check/build/npm test/mobile sync vì chỉ tạo bản duyệt; chưa kiểm chứng browser/native. Không commit/deploy.
+Tiếp: khi được duyệt, đọc docs/data owner và test liên quan; thiết kế dùng lại hiệu ứng với nền thiền/ảnh, loại trừ controls và không chặn scroll; cleanup/background/reduced-motion, test hồi quy và core/mobile build.
+
+Người dùng đã duyệt dùng y hệt tràng hạt. Triển khai renderer dùng chung với callback nền/gesture thiền; giữ API mặc định tràng hạt. Thêm meditation-water.ts, canvas/effect lifecycle ở MeditationScreen và E2E hành vi. Ngân sách vuốt: +0 HTTP/+0 D1/+0 SQL/+0 rows/payload. Core và E2E đang chuẩn bị chạy, chưa xác minh native.
+Rà luồng: tu-tap/+page.svelte:startGuidedMeditation/pause/resume giữ nguyên; canvas chỉ nhận input, không gọi API/service/D1. Background ảnh local từ calendar-artwork.ts. Không có svelte-autofixer trong công cụ, dùng check/build/E2E thay thế. Không dùng thêm skill ngoài visualize của bản duyệt.
+Ngân sách bổ sung (phân tích source, chưa đo runtime):
+Hành động | API trước→sau | D1/SQL trước→sau | rows đọc/ghi | cache
+Mở màn/lặp lại | 0→0 | 0/0→0/0 | 0/0 | không thêm lookup, root/session giữ nguyên
+Vuốt/chạm | 0→0 | 0/0→0/0 | 0/0 | không payload/invalidation
+Đổi nền/modal/theme | 0→0 | 0/0→0/0 | 0/0 | dùng ảnh local/owner cũ, không thêm tải ảnh
+Quay lại app | 0→0 | 0/0→0/0 | 0/0 | renderer dừng khi hidden, không polling
+Lưu/kết thúc phiên | giữ luồng cũ | giữ luồng cũ | chưa đo toàn luồng | không đổi evidence/storage
+Đã bổ sung ResizeObserver chỉ xác định có cần cuộn: vuốt mọi hướng khi nội dung vừa màn, giữ pan-y nếu màn thấp/chữ lớn. Cleanup observer/renderer khi đóng.
+Core npm test exit 1: check 0 lỗi/121 warnings; web build pass. Migration/parity/unit/component/auth/api/server/pwa/jobs đã pass. Deployment 97 pass/1 fail: tests/deployment/ios-content-policy.test.ts kỳ vọng books.length=98, static/offline-bundled-articles.json hiện 99. Test chỉ import catalog, talks, domain ios-content-policy và scripts/lib/ios-content-assets.mjs, không import module hiệu ứng; các file này không được sửa trong nhiệm vụ. Không sửa catalog/test ngoài phạm vi, không báo core pass. test:worker chưa được core chạy do short-circuit.
+Sau lần build đầu đã bổ sung observer bảo toàn cuộn nên đang chạy check/build lần cuối trước E2E.
+
+Check cuối: 0 lỗi, 121 warnings; build web cuối pass. E2E đang chạy local-only, đã thấy screenshot gợn thực ở 375px nền mặc định/nền ảnh; mobile sáng/tối, touch và cuộn màn thấp đã qua. Các cảnh test không gửi API khi vuốt, không đổi localStorage; chờ kết quả cuối.
+
+QA ảnh desktop thấy kéo chuột chọn chữ biểu tượng sen. Đã thêm user-select:none chỉ vùng main để đường vuốt không bôi chọn chữ; giữ nút/dialog/scroll. Cần rebuild và chạy lại E2E sau sửa này.
+E2E local-only đầu: 14/14 pass (4 thiền, 8 rosary-water, 2 meditation-completion Việt/Anh). Đã xem ảnh mobile nền mặc định/nền ảnh và desktop tối. Sau QA sửa user-select:none vùng main để tránh chọn sen khi kéo; đang chạy check/build + 4 test thiền cuối có assertion không chọn chữ.
+Không sửa source test/catalog iOS fail. Git hiện test/policy/scripts iOS là WIP untracked và catalog modified trước tác vụ; chỉ phân tích import chứng minh không phụ thuộc mã gợn nước.
+Kế hoạch kiểm tra mobile: dùng script build-mobile từng platform với TUTAM_BUNDLE_SYNCED=1 để kiểm tra đúng snapshot offline hiện có, tránh thay catalog do sync live ngoài nhiệm vụ. Đây là validation local, không APK/IPA release, không coi nội dung phát hành đã đối chiếu web. Mọi output nằm trong tutam-mobile, không có reparse points ở cây android/ios/static/assets.
+
+E2E cuối sau chặn chọn chữ: 4/4 pass, check 0 lỗi/121 warnings, web build pass. Đã ghi ảnh 375/1440 sáng/tối, nền mặc định và nền ảnh. Tất cả test vuốt giữ localStorage và 0 request /api; touch CDP pass. Đang chạy test:worker còn thiếu do core short-circuit, sau đó build/sync Android và iOS theo snapshot hiện có.
+Kết quả cuối:
+- npm run check: pass, 0 lỗi/121 warnings hiện trong 13 file khác; không có svelte-autofixer khả dụng.
+- npm run build: pass trên source cuối.
+- E2E local-only: 14/14 pass gồm thiền/tràng hạt/hoàn tất thiền VI-EN; sau chỉnh user-select chạy lại 4/4 thiền pass. Đã xem ảnh 375/1440, sáng/tối, nền mặc định và nền ảnh. Touch CDP/scroll màn thấp/reduced-motion/nút pause/đổi nền đều pass; không coi đây là thiết bị native thật.
+- npm test: fail duy nhất ở deployment catalog iOS kỳ vọng98 sách, hiện99; các suite chạy trước pass. Không đổi file catalog hoặc hạ assertion. npm run test:worker chạy riêng tiếp: 52/52 pass.
+- TUTAM_BUNDLE_SYNCED=1 npm run build:mobile -- --platform android: pass build-static/cap sync/hash836 assets.
+- TUTAM_BUNDLE_SYNCED=1 npm run build:mobile -- --platform ios: pass build-static/cap sync/hash828 assets. Dùng snapshot offline hiện tại để validation local, không đồng bộ live, không phát hành APK/AAB/IPA. Chưa compile Xcode/Gradle APK, chưa chạy iPhone/Android thật.
+Files phạm vi: MeditationScreen.svelte nối canvas/lifecycle/scroll/không chọn chữ; meditation-water.ts vẽ nền đang có, không đổi màu/token; rosary-water.ts thêm callback tùy chọn giữ mặc định tràng hạt; tests/e2e/meditation-water.spec.ts hồi quy thao tác/dữ liệu/chi phí.
+Chi phí vuốt đo E2E: 0 HTTP /api; localStorage không đổi. D1 calls/SQL/rows tăng0 theo source vì không có đường gọi API. Không thêm asset request/dependency, không đổi API/DTO/storage keys/dữ liệu công phu.
+Không sửa tutam-main, không commit/deploy. Native sync dùng script hiện có, không sửa tay native code; status native trước/sau không phát sinh khác biệt ở Git.
+Skill: visualize chỉ dùng tạo bản duyệt; implementation dùng renderer/token/tooling có sẵn. Hoàn tác: tháo canvas/effect và imports meditation-water/uiMotion mới trong MeditationScreen, bỏ helper/test mới và hai callback tùy chọn vừa thêm ở rosary-water; giữ toàn bộ WIP trước đó. Không có migration/data cần rollback.
+Trạng thái: đã triển khai và kiểm chứng phạm vi hiệu ứng; core tổng chưa xanh do test catalog ngoài phạm vi. Bước tiếp nếu cần: người dùng thử trên thiết bị thật; xử lý test/catalog 98/99 trong nhiệm vụ riêng. Không còn tiến trình kiểm tra của phiên này.
+
+Giới hạn iOS cụ thể: cap sync cuối exit0 nhưng log có lần pod install thất bại, sau đó bỏ qua vì Windows không có CocoaPods/xcodebuild. Cần pod install và build Xcode trên Mac để xác minh native dependencies; không báo iOS native build đã pass.

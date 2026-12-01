@@ -1,0 +1,8 @@
+Scope: read-only subagent lifecycle review for root; no application edits, no browser/emulator/build/global/sync.
+Read today main journal and latest practice fix log; reused existing daily audit, no main access/writes.
+Source evidence: route trackerStats depends logs+activePeriod only; PracticeTracker entryCount/routineSummaries omit now param. setCatalogOverlay reopening does not refresh date. Existing recommendationClock set mount and visibility but not used tracker.
+Existing reusable owner: src/lib/browser/calendar-day-rollover.ts watchCalendarDay one-shot next midnight plus visibility/focus, cleanup/disposed guards; existing tests/unit/lunar/calendar-day-rollover.test.ts covers midnight, resume, dispose.
+Timezone caution: watchCalendarDay callback dates are pseudo wall-clock Dates from getVietnamNow; do not feed into getVietnamIsoDate, use callback ()=> actual new Date() state.
+Sent route_fix/root recommendations: shared actual-instant clock on mount/reopen/daychange; same currentDate into summary+grouped count+routine summaries; release watch cleanup. Preserve legacy date grouping and no new HTTP/API/D1/SQL.
+Risk cases: phone timezone outside VN; long background across days; live modal at VN midnight month/year; close/reopen without log edits; route unmount before timer callback.
+Checks: source inspection only, no tests run by this read-only agent. Runtime/native behavior still unverified. Parent owns gate/sync.

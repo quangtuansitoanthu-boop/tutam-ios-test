@@ -1,0 +1,57 @@
+Session Log: Comprehensive Audit of Android / iOS App (tutam-mobile)
+Time: 2026-11-01 21:04:00 (Asia/Ho_Chi_Minh)
+Branch: codex/remaining-app-audit-20261025
+Target: Whole-app audit across Android/iOS UI, native bridge, backend logic, and offline data handling.
+
+1. SCOPE & SAFETY BOUNDARIES:
+- Exclusive to tutam-mobile; tutam-main strictly protected and untouched.
+- No production database schema changes, no remote deployments, no unapproved dependencies.
+- Read-first investigation conducted before proposing any modifications.
+
+2. VERIFICATION BASELINE RESULTS:
+- Svelte Check: 0 errors, 120 warnings (unused CSS selectors only).
+- Unit Tests (test:unit): 242 test files passed, 1857 tests PASS, 1 skipped.
+- Auth Tests (test:auth): 12 test files passed, 135 tests PASS.
+- API Tests (test:api): 10 test files passed, 114 tests PASS.
+- Copying Editor (test:copying-editor): 3 test files passed, 20 tests PASS.
+- PWA Tests (test:pwa): 4 test files passed, 20 tests PASS.
+- Migration Tests (test:migration): 4 test files passed, 9 tests PASS, 2 skipped.
+- Parity Tests (test:parity): 3 test files passed, 17 tests PASS.
+- Server Tests (test:server): 8 test files passed, 126 tests PASS.
+- Jobs Tests (test:jobs): 1 test file passed, 14 tests PASS.
+- Deployment Tests (test:deployment): 14 test files passed, 98 tests PASS.
+- Worker Tests (test:worker): 5 test files passed, 52 tests PASS.
+- Total test coverage: Over 2450+ automated tests passing across all domains.
+
+3. AUDIT FINDINGS:
+A. UI / UX Touch Target & Sizing Defects:
+- .tt-back-btn in src/lib/styles/master-shell.css is 38x38px (< 44x44px minimum).
+- .tt-theme-btn in src/lib/styles/master-shell.css is 36x36px (< 44x44px minimum).
+- .nav-logo-actions .btn is 28px min-height.
+- .quotes-hero > a in src/routes/trich-dan-cua-toi/+page.svelte is 36px.
+- .tt-load-error button in src/routes/tu-tap/+page.svelte is 36px.
+- Library card action buttons (.card-edit-btn, .card-del-btn in src/lib/styles/library.css) are 30-32px on mobile.
+
+B. UI / Dark Mode Color Inconsistency:
+- .quotes-error in src/routes/trich-dan-cua-toi/+page.svelte uses hardcoded light colors (#fff5d9 / #6b4b0d) without a dark mode override, causing severe glare in dark theme.
+
+C. Navigation & Lifecycle Defect:
+- In src/lib/components/layout/SiteHeader.svelte (line 53), handlePracticeBack executes window.location.assign('/') instead of SvelteKit goto('/'), causing a full WebView reload and discarding memory state.
+
+D. Native iOS Bridge Mismatch:
+- In src/lib/browser/native-system-bars.ts (line 16), StatusBar.setBackgroundColor is invoked on iOS where it is not supported, triggering a handled rejection and console warning on every theme toggle.
+
+E. Outbox Circuit Breaker & Network Loop Optimization:
+- In src/lib/browser/article-views-outbox.ts (flushPendingArticleViews), loop does not break on request failure, continuing to iterate up to 500 items over a severed connection.
+
+F. Tooling & Workspace Cleanliness:
+- Build error EPERM on dist-sveltekit occurs when Vite dev watcher holds directory handle on Windows.
+- Large binary APK (tu-tap-android.apk, > 220MB) exists untracked in repo root.
+
+4. PROPOSALS & ACTION PLAN:
+- Standardize all identified mobile interactive touch targets to >= 44x44px.
+- Replace window.location.assign with SvelteKit goto in SiteHeader.svelte.
+- Scope StatusBar.setBackgroundColor to Android only in native-system-bars.ts.
+- Add loop break upon network failure in article-views-outbox.ts.
+- Migrate .quotes-error to adaptive CSS tokens.
+- Add *.apk to .gitignore.

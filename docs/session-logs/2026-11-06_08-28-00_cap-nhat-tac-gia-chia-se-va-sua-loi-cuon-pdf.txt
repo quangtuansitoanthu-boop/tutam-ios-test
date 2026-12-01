@@ -1,0 +1,41 @@
+# Session Log: 2026-11-06 08:28:00 (Asia/Ho_Chi_Minh)
+Chủ đề: Cập nhật tên tác giả bài chia sẻ (Thanh Phương -> Đức Tịnh Hiếu) & Khắc phục triệt để lỗi trang đen khi cuộn PDF
+
+1. Bối cảnh & Yêu cầu từ người dùng
+- Yêu cầu 1: "khi đọc PDF trong quá trình cuộn đọc vẫn bị một số trang đen"
+- Yêu cầu 2: Ảnh chụp màn hình phần chia sẻ người dùng trong Cá nhân -> "chỗ này xoá thanh phương và đưa Đức Tịnh Hiếu thay thế"
+
+2. Nguyên nhân gốc rễ & Giải pháp (Root Cause Analysis & Fixes)
+
+A. Bài chia sẻ người dùng (Testimonial Author Update):
+- Vị trí: `src/lib/i18n/user-testimonials.ts` (id: 'thanh-phuong', name: 'Thanh Phương', signature: 'Đức Tịnh Hiếu').
+- Thực hiện:
+  + Cập nhật `id: 'duc-tinh-hieu'`, `name: 'Đức Tịnh Hiếu'`.
+  + Xoá `signature` để hiển thị tiêu đề tác giả "Đức Tịnh Hiếu" ngay đầu thẻ chia sẻ, đồng bộ với các thẻ chia sẻ khác (Mai Hương, Thu Trang, Le Ha...) mà không bị lặp lại ở cuối bài.
+  + Bổ sung interface `UserTestimonial` tường minh kiểu dữ liệu cho TypeScript.
+  + Thêm test đơn vị TDD: `tests/unit/user-testimonials.test.ts`.
+
+B. Lỗi một số trang đen khi cuộn đọc PDF (PDF Scrolling Black Pages Fix):
+- Nguyên nhân 1: Canvas tái sử dụng trong `IntersectionObserver` bị gán `oldCanvas.width = 1; oldCanvas.height = 1;` khi rời khỏi viewport. Do canvas sử dụng context 2D `{ alpha: false }`, việc resize buffer về 1x1 đặt lại toàn bộ pixel thành màu đen đục (`#000000`). Vì CSS vẫn giữ kích thước hiển thị lớn (800x1100), pixel đen 1x1 bị kéo dãn toàn bộ trang tạo thành mảng đen khổng lồ khi cuộn tới trước khi hoàn tất vẽ.
+- Nguyên nhân 2: Trạng thái hiển thị chưa được ẩn trong lúc chờ vẽ hoặc tái chế (`node.style.visibility = 'hidden'` và `oldCanvas.style.visibility = 'hidden'`).
+- Nguyên nhân 3: Race condition trong `renderPage`: Khi người dùng cuộn nhanh lướt qua một trang và cuộn ngược lại ngay, `isStillNeeded` bị ngắt quãng giữa chừng khiến `renderPage` return sớm mà không kích hoạt retry trong `finally`. Trang bị bỏ sót và giữ nguyên trạng thái 1x1 đen vĩnh viễn.
+- Nguyên nhân 4: `rootMargin: '300px 0px'` quá hẹp (chưa bằng 1 trang PDF) dẫn tới việc huỷ và tái tạo canvas liên tục khi cuộn.
+- Giải pháp:
+  + Cập nhật `pageCanvas` và `IntersectionObserver` unobserve: Gán `visibility = 'hidden'` và tô màu trắng nền `#ffffff` cho buffer 1x1.
+  + Chỉ bật `canvas.style.visibility = 'visible'` sau khi `task.promise` hoàn tất render trang PDF.
+  + Mở rộng `rootMargin` lên `'800px 0px'` để pre-render mượt mà 1-2 trang trước khi cuộn tới, loại bỏ giật lag và hủy canvas sớm.
+  + Cải tiến khối `finally` của `renderPage`: Tự động gọi lại `renderPage` nếu trang vẫn cần hiển thị (`isStillNeeded`) và chưa hoàn tất render (`canvas.dataset.rendered !== String(renderGeneration)`).
+  + Khai báo thuộc tính tường minh `data-page={page}` trực tiếp trên `.pdf-page` trong Svelte template.
+  + Thêm CSS: `.pdf-page canvas { display: block; background-color: #fff; }`.
+  + Bổ sung 4 unit tests mới trong `tests/unit/reader/pdf-zoom-rendering-stability.test.ts`.
+
+3. Kiểm chứng thực tế (Verification Results)
+- `tests/unit/user-testimonials.test.ts`: PASS (1/1 test)
+- `tests/unit/reader/pdf-zoom-rendering-stability.test.ts`: PASS (9/9 tests)
+- Toàn bộ suite reader `tests/unit/reader/`: PASS (19/19 files, 97 tests)
+- `npm run check`: 0 errors, 104 warnings (toàn dự án sạch lỗi kiểu TypeScript/Svelte)
+- `npm run test:unit`: PASS (281 test files passed, 2,367 tests passed, 1 skipped)
+- `npm run build:mobile`: Thành công hoàn tất static build và đồng bộ Capacitor sync:
+  + Android: 837 resources synced vào `android/app/src/main/assets/public/`
+  + iOS: 829 resources synced vào `ios/App/App/public/`
+  + Tuân thủ nghiêm ngặt quy tắc dự án: Không tự ý chạy native release build Gradle khi chưa được yêu cầu, luôn luôn sync Android/iOS sau khi sửa lỗi.

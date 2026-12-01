@@ -1,0 +1,16 @@
+Thời gian: 2026-11-24 20:19 - 20:22 (Asia/Ho_Chi_Minh)
+Phạm vi: Đóng gói Android APK release phiên bản mới nhất (chứa toàn bộ các bản sửa lỗi và tính năng mới nhất) và cập nhật ra Desktop, thay thế bản cũ.
+Quyết định:
+- Kiểm tra toàn bộ mã nguồn với `npm run check`: 0 errors, 0 warnings.
+- Chạy `npm run build:android` để đóng gói web tĩnh (adapter-static SPA) và đồng bộ assets vào `android/app/src/main/assets/public`.
+- Chạy `.\gradlew.bat assembleRelease` bằng JBR của Android Studio (`C:\Program Files\Android\Android Studio\jbr`) để tạo file APK release.
+- Xóa file APK cũ trên Desktop và copy file APK mới sang `C:\Users\Admin\Desktop\TuTap-1.2.29-build33.apk`.
+File đã sửa:
+- docs/session-logs/2026-11-24_20-22-00_build-latest-apk.txt (tạo mới nhật ký phiên).
+Kết quả kiểm tra:
+- `npm run check`: PASS (0 errors, 0 warnings).
+- `npm run build:android`: PASS (exit code 0, 1030 assets android verified).
+- `gradlew.bat assembleRelease`: PASS (BUILD SUCCESSFUL in 24s).
+- File đầu ra: `C:\Users\Admin\Desktop\TuTap-1.2.29-build33.apk` (139,276,779 bytes, thời gian tạo: 20:21:31 24/11/2026).
+Blocker: Không có.
+Bước tiếp theo: Người dùng có thể cài đặt trực tiếp file APK mới từ Desktop lên thiết bị Android để trải nghiệm.

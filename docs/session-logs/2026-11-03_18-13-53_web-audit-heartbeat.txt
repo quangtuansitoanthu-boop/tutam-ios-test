@@ -1,0 +1,4 @@
+Heartbeat a-ch-m-v-l-i-web-v-o-app, 2026-11-03 18:13:53 Asia/Saigon.
+Read-only wait_threads: web active/inProgress; nhóm keyboard/accessibility đang chạy qua, chưa lỗi mới theo commentary. Chưa có kết luận/gate cuối, không coi auditdone.
+Cursor tiếp theo: b0f0c264-0957-4d13-83cb-2170d7b7c15e:8.
+Không sửa app/main/backend, không port Chữ mờ, không quét main hay chạy test/build/sync. Chỉ ghi nhật ký. Giữ automation ACTIVE, DONT_NOTIFY vì chưa có hành động cần người dùng.

@@ -1,0 +1,64 @@
+BẢN NHÁP THÔNG TIN CẬP NHẬT — 28/11/2026
+
+Chỉ đưa các đoạn theo ngôn ngữ bên dưới vào trường tương ứng của cửa hàng.
+Chưa công bố. Đã lưu ghi chú bổ sung 120 bài ngày 28/11 vào bản nháp hai Console, tiếng Việt và tiếng Anh; chờ kiểm thử iOS cuối và file phát hành.
+Không coi bản APK debug là file phát hành lên cửa hàng.
+
+APP STORE — CÓ GÌ MỚI — TIẾNG VIỆT
+
+Bản cập nhật này cải thiện giao diện và độ ổn định:
+- Sửa biểu mẫu ngày lễ cá nhân, thao tác với lịch âm/dương và nhắc nhở.
+- Cập nhật 120 bài Giải mộng với ý nghĩa từng tình huống, lời khuyên ứng xử và thực hành Phật giáo cụ thể.
+- Đồng đều cỡ chữ, cải thiện điều hướng, vùng chạm và bố cục khi xoay màn hình.
+- Dùng Bookerly cho bài Giải mộng và phần giải quẻ Quán Âm Linh Xăm, Mộc Luân Chiêm Sát; bổ sung nút chỉnh cỡ chữ Giải mộng.
+- Cải thiện khả năng đọc chữ trong Nhịp sinh học và Quán chiếu thiện ác.
+- Cải thiện chép kinh, đọc PDF, phát pháp thoại và đồng bộ dữ liệu offline.
+- Sửa hiển thị ảnh đại diện và nội dung tiếng Anh của Lương Hoàng Sám, Từ Bi Thuỷ Sám Pháp.
+
+APP STORE — WHAT'S NEW — ENGLISH
+
+This update improves layout and stability:
+- Fixed personal event forms, lunar/solar date handling and reminders.
+- Reworked 120 dream articles with case-specific interpretations, practical advice and Buddhist practice.
+- Improved text sizing, navigation, touch targets and rotated layouts.
+- Added Bookerly to dream articles and Quan Am/Moc Luan readings, with text-size controls for dream articles.
+- Improved text readability in Biorhythm and Good and Evil Reflection.
+- Improved scripture copying, PDF reading, Dharma audio and offline data synchronization.
+- Fixed profile photos and English content for Lương Hoàng Sám and Từ Bi Thuỷ Sám Pháp.
+
+GOOGLE PLAY — GHI CHÚ PHÁT HÀNH — TIẾNG VIỆT
+
+Sửa ngày lễ cá nhân, lịch âm/dương và nhắc nhở. Cập nhật 120 bài Giải mộng với tình huống và lời khuyên cụ thể. Dùng Bookerly cho Giải mộng và giải quẻ Quán Âm, Mộc Luân; thêm chỉnh cỡ chữ. Cải thiện chữ Nhịp sinh học, Quán chiếu, điều hướng, vùng chạm, chép kinh, PDF, pháp thoại và đồng bộ offline. Sửa ảnh đại diện và tiếng Anh Lương Hoàng Sám, Từ Bi Thuỷ Sám Pháp.
+
+GOOGLE PLAY — RELEASE NOTES — ENGLISH
+
+Updated 120 dream articles with case-specific interpretations and practical advice. Fixed personal event forms, lunar/solar dates and reminders. Added Bookerly to dream articles and Quan Am/Moc Luan readings, with adjustable text size. Improved biorhythm and reflection text, navigation, touch targets, scripture copying, PDFs, Dharma audio and offline sync. Fixed profile photos and English content for two repentance texts.
+
+TRẠNG THÁI NỘI BỘ — KHÔNG DÁN VÀO CỬA HÀNG
+
+- Phần publicVI/EN ở trên, gồm câu trạng thái ở đầu file, và hai receipt cuối là nguyên văn bản nháp đã lưu trước đây, giữ làm đối chiếu. Trạng thái Google mới phải đọc từ checkpoint có nguồn và thời gian bên dưới; không dùng bản nháp cũ làm trạng thái phát hành hiện tại.
+- Google Play theo RECEIPT LOCAL .artifacts/android-store-release-20261128/cloudflare-update-policy-receipt.json (SHA2569659a076f66a1693f086c96d0b8a3d54972151a432a0c883295580c0cb2847d9): ghi Android1.2.32/code36 là Available on Google Play, rollout100%,178/178quốc gia, publishedLocal2026-11-28 11:21. Receipt bắt đầu11/28/2026 04:32:02, phần after ghi11/28/2026 04:32:33. Đây là bằng chứng đã lưu, root KHÔNG thực hiện lượt xác minh live mới trong checkpoint này. Mốc gửi10:39 và root thấy InReview/0,00% lúc11:14 là lịch sử trước trạng thái Available. Ghi chú Google thực VI422/EN491 theo log Store; bản nháp local VI368/EN425 giữ nguyên.
+- AAB đã gửi có SHA256175415…e0b2,146.991.029bytes,1.106publicasset và R8 đã xác minh. Canonical source Android vẫn1.2.31/code35 là source cũ; code36 đã dùng trên Store, không upload lại36. Người dùng xác nhận KHÔNG rút và KHÔNG tạo thêm Android release chỉ vì cache sách: app đã có “Cập nhật nội dung”.
+- iOS source hiện1.0.3/build1; Apple còn bản nháp1.0.4 chưa chọn build. CHƯA READY để đóng gói Apple hoặc bàn giao lệnh đóng gói. Khi chốt phải dùng CURRENT WIP và gói iOS local, không đóng từ ios-test QA head.
+- Mốc đối chiếu nguồn Apple đã ghi trước: CI99entry EN/WIP100entry/native local96entry cộng gói EN ĐẠI BÁT NIẾT BÀN KINH và bốn CSS readerCTA; BVC working64d…/CI57… khác DEBUG, release cùng81d857…. Đây là mốc parity trước, không tự thay manifest của app final mới. Khi đóng Apple phải ghim CURRENT WIP + iOS local, không lấy ios-test QA head chỉ vì CI đạt; không sửa tutam-main/backend để ép parity.
+- Checkpoint app final hiện tại e1c…/c66…: web51ca duy nhất(50+1) đạt, Core5.370đạt, AndroidREF4/format3/strictTouchPASS. Dual syncBUILD_VERSION1795849171200; APK DEBUG hiệnSHA d85… là gói QA mới, KHÔNG phải binary AAB code36 đang trên Google Play. Không dùng web/core/Android để kết luận toàn bộ iOS hoặc105/105native đã đạt.
+- Sách: đã đối chiếu85bài sách/kinh; ĐẠI BÁT NIẾT BÀN KINH có40chương,2.225.196bytes/SHA256 a2e14e4a5132285d3a56d94102b7dc5a0e265e0a56d656d530edf0d56d9d9d9b, giữ đủ trong cả gói Android và iOS local. Mốc Android sách3/3 đã mở mục lục40chương và đọc chương1/chương40; không gọi là đã đọc UI đủ40chương. Bằng chứng byte gói local hoặc book-host check không tự chứng minh UI native iOS sách mới.
+- Chủ nội dung ĐẠI BÁT NIẾT BÀN KINH đã lưu log cuối: bốn CSS readerCTA có actualChrome8/8 ở sáng/tối,375/1365px,VI/EN; tương phản6,5137 và vùng chạm44px. Đây là bằng chứng Chrome trong các cấu hình đã chạy, không tự mở rộng thành Safari/iPhone/native mọi màn. Người dùng đã xác nhận quyền đóng gói nội dung nguồn đang dùng; không suy tất cả bản dịch/nguồn là royalty-free hoặc đã được thẩm định canonical.
+- iOS AH94 CRUD đã đạt1/0/0 trong569,234giây dưới600giây, đủ bốn relaunch, hai absence assertions và final0; reportSHA146dd5…. Đây là bằng chứng cho ca CRUD, không phải gate18/18. Typing89 trước đó đạt1/0/0 với source sản phẩm không đổi; nguyên nhân màn trắng AA85 vẫn chưa được xác định.
+- Lịch sử Share AI95: FAIL0/1/0, testcase72,512giây; Photos welcome không xuất hiện,0Continue,0AppLaunch, không chứng minh Share sản phẩm hỏng. Private QA fixcc1b chấp nhận context vắng mặt đã xác minh và giữ mốc20/600giây,TCC/Photos/OCR,21thân test. Các giới hạn cũ vẫn được giữ, không đổi count lịch sử.
+- iOS mới: AM100/run46120978758 có actualstrict1/0/0, không gắn probe, nhưng fullOCR triage còn chờ chốt; chưa READY. AN101/run46122206524/head df446755… đã dispatch07:39:25 và hiện đang compile, chưa có kết quả native/UI cuối. AJ96/run46108502412/head59c8… là mốc trước, không còn dùng dòng “đang UI/chưa kết quả” của AJ96 làm trạng thái run hiện tại. Không cộng các run thành18/18; chưa iPhone thật.
+- Lịch sử checkpoint sách trước — Core67721 exit0:5.318đạt/3skip/check0/0/buildPASS; BUILD_VERSION1795834807491, APK1151ac0341f8139a704475b1811f853cf3551571729a2b61e27f53deda985c2f/161.290.216bytes và Android sách3UI đạt là mốc cũ. Mốc tiếp theo từng có Core5.332/3skip/check0/0, dual1.103mỗi bên/bootstrap1ohium1/BV1795838600289, DEBUG3f798…/161.290.216bytes và Android9/9online503/cleanup; cũng không phải app final hiện tại. AEf5ff03d9f11e031699f51f8c3235c08a0c0174ab từng push workflow nhưng chưa dispatch ở mốc ấy; không lấy đó làm trạng thái CI hiện tại.
+- Lịch sử iOS88–90 — Share88 0/1/0: popover mở nhưng readiness tốn thời gian, chưa tới Save/cancel/reopen/TCC/OCR. Typing89 1/0/0 không chứng minh đã sửa nguyên nhân màn trắng. CRUD90 0/1/0: ACK hiện nhưng không click, không phải footer; cap trace hết trước ACK nên không xác định recognizer thắng. Giữ các failure này bên cạnh AH94 mới, không xóa hoặc đổi count cũ.
+- Lịch sử trước checkpoint sách — R2 tiếng Anh11PUT/33kiểm tra public+CORS, gồm hai sách trước thiếu. Core5.280/3skip/check0/0, sync1.103mỗi bên/bootstrapmp50wm và APK1f221caeddbd36fcc724db7f237221af9656a42f00f7ab563bb3cd4a52f7bf85 là baseline cũ. Android Audio3/3,Bio7/7,Mộc6/6/glyphBookerly12node và hai ca Calendar/Os.renameEACCES2/2 đã đạt trong QA riêng ở mốc đó; không suy mọi quẻ/glyph/OEM/nền tảng đã được kiểm.
+- Lịch sử iOS trước đó — Dream/Bio70 mỗi ca1/0/0; Audit71 17/1/0, Audit74 14/4/0 (Personal4/4/CRUD531,357giây); Audit79 trên18.5 16/2/0, Files service-ready53,771giây vượt helper20 và CRUD600giây ởlaunch cuối có SDK idle-wait60,03giây, thiếu hai absence assertions. Typing76 1/0/0; Files78 1/0/0 có nativeCancel+Save. Share80 0/1/0 dừng trước app do Photos thumbnail SDK không tính hitpoint. Không gộp các mốc lịch sử thành nghiệm thu toàn bộ iOS.
+- 120bài Giải mộng/328tình huống đã kiểm nguồn và biên tập; ý nghĩa dân gian chỉ để tham khảo, không bảo đảm dự báo. Phẩm6/7 Kinh Địa Tạng vẫn là diễn ý, không gọi thành trích dẫn nguyên văn mới.
+- Handoff còn chờ điều kiện hoàn tất: chatlocal01a21fb5-f3ff-7d20-ac47-9c1d7f6b48a5, tiêu đề “Chuẩn bị thông tin trên Apple và Google…”. Chưa gửi tin nhắn hoặc ghi log chat đó từ checkpoint này. CHƯA READY/đóng Apple: AM100 còn fullOCR triage và AN101 đang compile. Giữ chỉ dẫn không rút/tạo lại Android36 chỉ vì cache; Apple khi chốt phải dùng CURRENT WIP + iOS local. Không sửa copy public/receipt cũ thành copy Google phát hành hiện tại.
+- HAI RECEIPT NGUYÊN VĂN SAU LÀ LỊCH SỬ BẢN NHÁP: câu “chưa có AAB/chưa Next” và số ký tự thuộc thời điểm lưu trước. Receipt local mới nêu Google36 Available/100%/178/178 từ11:21local, không phải kiểm live mới; Apple chưa chọn/gửi build. Registry server mới cho Dược Sư CHƯA deploy và không có DDL; không suy app final local đồng nghĩa phần server ấy đã triển khai.
+- Ngày 28/11 đã lưu lại và tải lại kiểm chứng Apple bản nháp iOS 1.0.4: What's New tiếng Việt (676 ký tự) và English (U.S., 649 ký tự) có nội dung 120 bài. Prepare for Submission, Save tắt, chưa chọn build/chưa gửi duyệt. https://appstoreconnect.apple.com/apps/6829182305/distribution/ios/version/inflight
+- Ngày 28/11 đã lưu lại Google Play bản nháp production release 5: tên “27/11/2026 - Sửa lỗi và cải thiện giao diện”, ghi chú vi (368 ký tự)/en-US (425 ký tự) có nội dung 120 bài; Console báo “Đã lưu thay đổi”, đủ 2/2 ngôn ngữ, nút lưu tắt. Chưa có AAB/chưa Next hoặc phát hành. https://play.google.com/console/u/0/developers/8359412436095860672/app/4973440238585896179/tracks/4697452932790170469/releases/5/prepare
+
+Nguồn giới hạn trường đã đối chiếu:
+Apple What's New: 4.000 ký tự mỗi ngôn ngữ.
+https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information
+Google Play release notes: 500 Unicode characters mỗi ngôn ngữ.
+https://support.google.com/googleplay/android-developer/answer/9859348?hl=en

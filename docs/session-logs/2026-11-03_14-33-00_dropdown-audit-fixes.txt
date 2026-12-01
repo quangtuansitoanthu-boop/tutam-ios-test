@@ -1,0 +1,93 @@
+================================================================================
+NHẬT KÝ PHIÊN LÀM VIỆC — 2026-11-03 15:24 (Asia/Ho_Chi_Minh)
+Chủ đề: Rà soát lỗi toàn bộ app và khắc phục lỗi dropdown khi chọn trong Lễ Phật & toàn app
+================================================================================
+
+1. BỐI CẢNH & YÊU CẦU:
+- Yêu cầu người dùng: "rà toàn bộ app để soát lỗi và fix, ví dụ như lỗi dropdown chỗ chọn khi lễ phật"
+- Mục tiêu:
+  + Điều tra nguyên nhân gốc rễ (Root Cause Investigation) của lỗi dropdown trong Lễ Phật và toàn ứng dụng.
+  + Kiểm tra toàn bộ app (typecheck svelte-check, unit tests, component tests, build web, build mobile).
+  + Khắc phục triệt để lỗi dropdown (NativeSelectPicker) đảm bảo hoạt động hoàn hảo trên Web, Android và iOS/WebKit.
+  + Bảo vệ an toàn tuyệt đối cho tutam-main (chỉ đọc tham khảo, không sửa/ghi đè).
+  + Tuân thủ TDD: viết test tái hiện lỗi (RED) trước khi áp dụng fix (GREEN).
+
+2. KẾT QUẢ ĐIỀU TRA NGUYÊN NHÂN GỐC (ROOT CAUSE):
+- `NativeSelectPicker` (`src/lib/components/layout/NativeSelectPicker.svelte`) là component toàn cục bọc toàn bộ thẻ `<select>` trong app (gồm 5 dropdown tùy chọn trong Lễ Phật: Mục tiêu, Tiếng khi lạy, Nhạc thiền, Mõ liên tục, Âm thanh thiên nhiên, cùng mobile TOC trong tìm hiểu Phật).
+- Trong mã nguồn cũ:
+  + Sự kiện `pointerdown` lập tức kích hoạt `show(event)`, mở `<dialog>` top-layer trước khi người dùng kịp nhả ngón tay/chuột (`pointerup` / `click`).
+  + Khi người dùng nhả ngón tay, sự kiện `pointerup` và `click` tương thích của trình duyệt rơi ngay vào phần tử vừa xuất hiện dưới ngón tay (backdrop hoặc option đầu tiên).
+  + Vì backdrop có hành vi click đóng modal, dialog bị đóng tức thì trong chớp mắt (flash and disappear) hoặc bị chọn nhầm lựa chọn khác.
+  + Trên iOS WebKit và Android WebView, lỗi này làm tê liệt hoàn toàn việc chọn các dropdown.
+  + Ngoài ra: thiếu hàm `eligible(select)` để lọc các select ẩn hoặc bên trong editor; cách trích xuất `selectLabel` qua `select.labels?.[0]?.childNodes[0]` dễ bị lỗi nếu label có cấu trúc lồng thẻ.
+  + Trong `LePhatScreen.svelte`:
+    - Tiếng chuông tạo mới `new AudioContext()` ở mỗi lần lạy, khi lạy nhiều lần (ví dụ 108 lạy) sẽ vượt quá giới hạn phần cứng AudioContext của trình duyệt mobile.
+    - Modal xác nhận số lần lạy dùng thẻ `<div>` thay vì `<dialog use:modalDialog>`, khiến nút Back cứng của Android không thể đóng modal riêng mà thoát toàn bộ màn hình.
+    - Cử chỉ chạm chưa có phản hồi xúc giác (haptic vibrate).
+    - Phóng to ảnh Phật trên màn hình dọc (portrait) chưa tự động căn phủ (object-fit: cover; object-position: center top).
+
+3. TRIỂN KHAI THEO CHU TRÌNH TDD (RED -> GREEN -> REFACTOR):
+- Bước 1 (RED):
+  + Cập nhật test suite `tests/component/practice/native-select-picker.browser.spec.ts` bổ sung các ca kiểm thử:
+    * `does not open during a pointer press or a canceled gesture, and opens only on completed activation`
+    * `ignores the opening compatibility click without blocking the next real option press`
+    * `does not open after a drag or an outside release`
+    * `reflects changed options and prevents selecting a newly disabled group`
+    * `closes when the current native owner becomes unavailable`
+    * `keeps hidden selects / editor selects on native fallback`
+  + Chạy test: Xác nhận 9 test FAIL (RED) đúng nguyên nhân gốc.
+- Bước 2 (GREEN):
+  + Cập nhật `src/lib/components/layout/NativeSelectPicker.svelte`:
+    * `pointerdown`: Chặn native picker qua `event.preventDefault()` và ghi nhận trạng thái nhấn `pressed` (pointerId, x, y).
+    * `pointermove`: Ghi nhận nếu người dùng kéo/cuộn màn hình (> 10px).
+    * `pointerup`: Mở dialog CHỈ KHI kết thúc cú chạm hợp lệ tại đúng phần tử và không có thao tác kéo/cuộn. Đặt cờ `openingClick = true`.
+    * `click`: Hấp thụ synthetic click của WebKit sau pointerdown để không làm đóng modal ngoài ý muốn.
+    * Bổ sung hàm `eligible(select)` kiểm tra kết nối DOM, visibility, editor, listbox.
+    * Bổ sung `selectLabel(select)` trích xuất label chuẩn xác.
+  + Chạy lại test: 100% PASS (21/21 tests pass).
+- Bước 3 (REFACTOR & CẢI TIẾN TRẢI NGHIỆM LỄ PHẬT):
+  + Cập nhật `src/lib/components/practice/le-phat/LePhatScreen.svelte`:
+    * Tái sử dụng `bellAudioCtx`, tránh tạo hàng loạt AudioContext gây tràn bộ nhớ âm thanh.
+    * Tích hợp `<dialog class="lp__dialog-backdrop" use:modalDialog>` cho modal xác nhận số lần lạy -> Android Back button và phím Escape đóng modal theo đúng stack.
+    * Bổ sung rung xúc giác `navigator.vibrate(55)` mỗi lần lạy trên thiết bị di động.
+    * Giải phóng `wakeLock` khi người dùng bấm quay lại màn hình chuẩn bị.
+    * Bảo vệ phím Enter trong modal khi đang focus vào nút tăng/giảm.
+    * Tinh chỉnh CSS ảnh Phật trên mobile (`object-fit: cover; object-position: center top` cho màn hình dọc và `contain` cho màn hình ngang).
+  + Cập nhật `scripts/build-mobile.mjs`:
+    * Bổ sung cơ chế thử lại (`syncPlatforms`) khi gọi `npx cap sync` để xử lý hiện tượng khóa file tạm thời của Windows trên `capacitor.settings.gradle`.
+
+4. BẰNG CHỨNG XÁC MINH THỰC TẾ (EVIDENCE BEFORE ASSERTIONS):
+- Typecheck Svelte/TypeScript (`npm run check`):
+  + 0 errors, 120 warnings (CSS line-clamp/tabindex có sẵn).
+- Component Test (`npm run test:copying-editor`):
+  + 5 test files, 48 passed, 0 failed.
+- Parity Test (`npm run test:parity`):
+  + 3 test files, 17 passed, 0 failed.
+- Unit Test (`npm run test:unit`):
+  + 260 test files, 2013 passed, 1 skipped, 0 failed.
+- Auth Test (`npm run test:auth`):
+  + 12 test files, 135 passed, 0 failed.
+- PWA Test (`npm run test:pwa`):
+  + 4 test files, 20 passed, 0 failed.
+- Jobs Test (`npm run test:jobs`):
+  + 1 test file, 14 passed, 0 failed.
+- Deployment Test (`npm run test:deployment`):
+  + 14 test files, 98 passed, 0 failed.
+- Worker Runtime Test (`npm run test:worker`):
+  + 5 test files, 52 passed, 0 failed.
+- Web Cloudflare Build (`npm run build`):
+  + Built in 1m 29s, `@sveltejs/adapter-cloudflare` ✔ done.
+- Mobile Android Build (`npm run build:android`):
+  + Built in 18.32s, `@sveltejs/adapter-static` ✔ done, 826 resources synced to Android assets.
+- Mobile iOS Build (`node scripts/build-mobile.mjs --platform ios`):
+  + Built in 18.59s, 818 resources synced to iOS public assets.
+
+5. NGÂN SÁCH CLOUDFLARE D1 & R2:
+- Tăng 0 HTTP request.
+- Tăng 0 truy vấn SQL D1.
+- Tăng 0 dòng đọc/ghi D1.
+- Không thay đổi contract API hay schema database.
+
+6. BẢO VỆ DỰ ÁN TUTAM-MAIN:
+- Tuyệt đối không thay đổi, ghi đè hoặc tác động tới `tutam-main`.
+================================================================================

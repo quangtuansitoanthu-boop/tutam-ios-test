@@ -1,0 +1,51 @@
+THỜI GIAN: 2026-11-23 20:12:00 (Giờ Việt Nam - Asia/Ho_Chi_Minh)
+CHỦ ĐỀ: Triển khai hoàn chỉnh thanh điều chỉnh âm lượng (%) trong chế độ thiền (MeditationChooser) và icon âm lượng thời thiền (MeditationScreen); phối hợp an toàn với phiên check lỗi app.
+
+PHỐI HỢP LIÊN PHIÊN (CROSS-SESSION COORDINATION):
+- Ghi nhận thông báo từ người dùng: Có một phiên đang chạy song song kiểm tra lỗi app.
+- Kỷ luật phối hợp:
+  + Tuyệt đối KHÔNG chạy các lệnh nặng gây khóa tài nguyên (như native Gradle build, sync xung đột, test toàn diện).
+  + Không chỉnh sửa bất kỳ file nào ngoài phạm vi tính năng thiền định.
+  + Tuân thủ nghiêm ngặt Rule 3b & 4.1: Đã trình bản xem trước UI/UX và nhận được sự phê duyệt rõ ràng từ người dùng trước khi triển khai ("ok triển khai đi").
+- Bảo vệ tuyệt đối dự án tutam-main (Chỉ đọc, không can thiệp).
+
+CÁC FILE ĐÃ TRIỂN KHAI:
+1. src/lib/browser/practice-meditation.ts:
+   - Mở rộng interface MeditationSetup với musicVolume (0.8) và ambientVolume (0.6).
+   - Thiết lập giá trị mặc định chuẩn mực trong DEFAULT_MEDITATION_SETUP.
+
+2. src/lib/browser/practice-audio.ts:
+   - Thêm phương thức setMeditationVolume(volume) và getMeditationVolume() trên PracticeAudioController.
+   - Hỗ trợ đồng bộ âm lượng an toàn cho cả Web Audio (HTMLAudioElement) và Native Player (AudioPlayerController qua beginPracticePlayback).
+
+3. src/lib/components/practice/dialog/MeditationChooser.svelte:
+   - Tab Nhạc thiền (music): Bổ sung khối .meditation-volume-card với thanh trượt âm lượng (%) từ 0% đến 100%, nút mute/unmute nhanh, trạng thái làm mờ khi chọn "Không phát nhạc".
+   - Tab Âm thanh khác (ambient): Bổ sung khối điều chỉnh âm lượng (%) cho các âm thanh tự nhiên (tiếng mưa, tiếng nước chảy, tiếng ồn trắng, chuông bát Tây Tạng).
+   - Đồng bộ giá trị vào callback onStart() để khởi động thời thiền đúng âm lượng người dùng mong muốn.
+
+4. src/lib/components/practice/meditation/MeditationScreen.svelte:
+   - Header: Thêm nhóm nút icon chuẩn mobile (44x44px): Icon 🎵 (Nhạc thiền) và Icon 🌊 (Âm thanh khác) hiển thị phần trăm âm lượng trực tiếp.
+   - Điều khiển thời gian thực: Khi chạm vào icon, mở Glass Popover nổi thanh nhã cho phép kéo thả thanh âm lượng trực tiếp trong lúc đang thiền mà không làm gián đoạn nhịp thở hoa sen hay đồng hồ đếm giờ.
+   - Tự động đóng popover khi bấm nút đóng (×), bấm ra ngoài, hoặc sau 4.5 giây không tương tác.
+   - Hiển thị mức % âm lượng trong dải thông tin âm thanh (.meditation-screen__layers).
+
+5. src/routes/tu-tap/+page.svelte:
+   - Nhận diện và khôi phục musicVolume, ambientVolume từ GuidedSettings.
+   - Truyền callbacks onMusicVolumeChange và onAmbientVolumeChange vào MeditationScreen để cập nhật PracticeAudioController và lưu trữ bền vững vào local storage.
+
+6. tests/unit/practice/meditation-volume-controls.test.ts:
+   - Bổ sung bộ kiểm thử đơn vị xác minh cài đặt mặc định, kiểm soát dải âm lượng [0, 1], xử lý giá trị biên và hủy tài nguyên an toàn.
+
+KẾT QUẢ KIỂM TRA (VERIFICATION MATRIX):
+- Unit Tests:
+  + tests/unit/practice/meditation-volume-controls.test.ts: 3/3 tests PASSED.
+  + tests/unit/practice/meditation-fullscreen.test.ts & meditation-ticker.test.ts: 11/11 tests PASSED.
+  + Toàn bộ 101 file test tu tập (tests/unit/practice/): 870/870 tests PASSED (100% pass).
+- Typecheck (svelte-check):
+  + svelte-check found 0 errors and 0 warnings.
+- Ngân sách D1 & HTTP:
+  + 0 HTTP requests mới.
+  + 0 D1 database calls, 0 SQL queries, 0 rows đọc/ghi (hoàn toàn xử lý phía Client / Web Audio / Local Storage).
+
+TRẠNG THÁI:
+- Hoàn tất 100% yêu cầu của người dùng, an toàn tuyệt đối và sẵn sàng sử dụng.

@@ -1,0 +1,1 @@
+Rà phần bàn giao dinh dưỡng. Tách 415 dòng chưa có lượng từ bảng nguồn thành phiếu cân và nhãn, sắp theo tần suất xuất hiện trong lịch cũ; không đưa dữ liệu phỏng đoán vào app. Ba gói lịch thay thế đã được phát hành ở lượt trước. Chưa đủ dữ liệu cân/nhãn để chuẩn hóa danh mục; không sửa code hoặc triển khai.

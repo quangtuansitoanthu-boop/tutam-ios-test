@@ -1,0 +1,62 @@
+# NHẬT KÝ PHIÊN LÀM VIỆC — TU TẬP MOBILE
+Thời gian: 23/11/2026 16:16:00 ICT (Asia/Ho_Chi_Minh)
+Chủ đề: Hoàn thiện 2 thời khóa mẫu 3 bước, sửa cơ chế gõ chữ mờ & dropdown chép kinh, bổ sung cảnh báo thiếu quyền nhắc đúng giờ cho bản cập nhật
+
+1. YÊU CẦU ĐÃ TRIỂN KHAI:
+- Câu hỏi người dùng: Trường hợp bản cũ đã bật thông báo nhưng chưa đủ quyền, thì bản mới cập nhật có xin lại quyền không?
+  -> Giải trình chi tiết: Với quyền thông báo chung POST_NOTIFICATIONS, hệ thống luôn kiểm tra và hiện lại cảnh báo nếu thiếu. Với quyền Exact Alarm (SCHEDULE_EXACT_ALARM trên Android 12+), Google Play cấm tự động mở trang cài đặt hệ thống nếu người dùng không chạm nút.
+  -> Triển khai giải pháp tối ưu: Bổ sung banner cảnh báo nổi bật ngay dưới toggle thông báo trong Cài đặt ứng dụng: "Cần cấp quyền Báo thức & lời nhắc để ứng dụng nhắc đúng giờ khi máy tắt màn hình [Cho phép nhắc đúng giờ]". Người dùng nâng cấp từ bản cũ chỉ cần 1 chạm là vào thẳng cài đặt Android.
+- Trong thời khóa tu tập: Tạo 2 thời khóa mẫu chuẩn, mỗi thời khóa đúng 3 bước:
+  * Thời khóa Sáng: Tọa thiền 15 phút (chuông) -> Lần chuỗi niệm Phật 108 biến (Nam Mô A Di Đà Phật, bpm 40) -> Hồi hướng (Bài kệ phổ thông 4 câu).
+  * Thời khóa Tối: Lễ Phật 3 lạy (Nam Mô Thập Phương Thường Trụ Tam Bảo) -> Lần chuỗi niệm Bồ Tát 108 biến (Nam Mô Quán Thế Âm Bồ Tát, bpm 40) -> Hồi hướng (Bài kệ vãng sanh Tây Phương 4 câu).
+  * Tự động khởi tạo vào bộ nhớ người dùng khi danh sách rỗng, hiển thị ngay trên DailyRoutineEditor.
+- Sửa cơ chế gõ Chữ mờ chép kinh (copying-ghost-format):
+  * Trước đây gõ bất kỳ phím nào cũng tự động ăn chữ kinh mẫu theo chữ mờ.
+  * Bản mới: So sánh ký tự gõ vào với ký tự kinh mẫu (hỗ trợ normalize bỏ dấu, đ/Đ, hoa/thường, tự lướt qua dấu câu/khoảng trắng khi gõ ký tự chữ cái tiếp theo). Gõ sai ký tự -> giữ nguyên, không ăn chữ.
+  * Viết unit test mới `copying-ghost-trace.test.ts` (5/5 pass) và cập nhật `copying-ghost-format.test.ts` (15/15 pass).
+- Sửa Dropdown trong Chép kinh (+page.svelte) & Xử lý Bottom Sheet cho Phông chữ / Cỡ chữ:
+  * Dropdown chọn phẩm (#copy-chapter): Thêm hàm onSelectChapter tự động reset block = 0 khi chuyển phẩm, bỏ cờ disabled lúc loading để không ngắt popup chọn trên mobile.
+  * Dropdown chọn đoạn (#copy-block): Tăng kích thước từ width 60px lên min-width 74px, width: auto, padding hợp lý để không bị che chữ; dọn dẹp cờ composing trong goBlock để người dùng chạm chọn đoạn mượt mà.
+  * Phông chữ & Cỡ chữ (ảnh media_1795426149774_032638fd.png): Khắc phục hiện tượng chọn phông chữ / cỡ chữ bị nhảy từ trên xuống:
+    - Thẻ `<select>` HTML native trên Android WebView neo popup vào phần tử select, khi select nằm ở nửa trên thì Chromium mở menu pop-up xổ từ trên xuống và gây giật cuộn (scroll jump).
+    - Giải pháp chuẩn Mobile App: Thay thế thẻ `<select>` bằng 2 nút bấm kích hoạt **Bottom Sheet Modal trượt mượt mà từ dưới màn hình lên** (`animation: sheetSlideUp 0.22s ease-out`).
+    - Bottom Sheet Phông chữ: Danh sách font hiển thị trực quan kiểu chữ, có dấu tích `✓`, chạm là đổi font ngay và đóng sheet.
+    - Bottom Sheet Cỡ chữ: Lưới kích thước từ 14px đến 40px với touch target chuẩn $\ge 46px$, viền vàng kim ở cỡ chữ hiện tại, chạm là đổi cỡ chữ và đóng sheet.
+    - Loại bỏ lệnh `target.resetScroll()` trong `reflowEditorPages()` để trang không bao giờ bị giật cuộn lên đỉnh khi đổi cài đặt hiển thị.
+
+- Tự động ẩn thông báo Bản chép khách sau 10 giây (ảnh media_1795426832142_e225f02c.png):
+  * Thông báo "Có bản chép khách trên thiết bị này. Bản đó chưa được lưu vào tài khoản." tự động đếm ngược 10 giây và biến mất khỏi đầu trang để không gian chép kinh luôn rộng rãi, thoáng mắt.
+  * Bổ sung nút bấm đóng nhanh `X` để người dùng có thể tắt ngay lập tức mà không cần chờ hết 10 giây.
+  * Bảo toàn quyền lợi người dùng: Thêm tùy chọn "Tiếp tục bản chép khách trong tài khoản" trong bảng Cài đặt chép kinh (biểu tượng bánh răng) để người dùng có thể kích hoạt lại bất kỳ lúc nào nếu đã lỡ để thông báo ẩn đi.
+- Đưa vị trí Kinh Dược Sư lên sau Kinh Lăng Nghiêm trong danh mục Tụng kinh / Tu tập:
+  * Thêm hàm nhận diện `isDuocSuScripture` chuẩn hóa tiêu đề, ID và thẻ tag của Kinh Dược Sư.
+  * Cập nhật `getSutraPriorityRank` xếp Kinh Dược Sư vào vị trí ưu tiên #5 (ngay sau Kinh Lăng Nghiêm #4 và trước các kinh khác).
+  * Hiển thị huy hiệu nổi bật `⭐ Dược Sư #5` với sắc lam lưu ly (`#0284c7 -> #0369a1`) trên thẻ bài của danh mục tu tập.
+- Thêm cụm nút tăng giảm cỡ chữ gọn đẹp cho Bài Quy Y & Phóng Sinh Ngắn (ảnh media_1795428109757_1492cc38.jpg):
+  * Bổ sung cụm điều khiển cỡ chữ dạng viên thuốc thanh lịch (`ritual-font-group`) đặt gọn cạnh nút đóng `×` trên thanh tiêu đề: gồm nút `A−`, chỉ báo cỡ chữ vàng kim (ví dụ `18px`), và nút `A+`.
+  * Hỗ trợ điều chỉnh kích thước từ `14px` đến `32px` theo nấc 2px; nội dung kinh văn co giãn mượt mà (`transition: font-size 0.15s ease-out`), tiêu đề bài đọc tự động nhân tỷ lệ tương ứng.
+  * Tự động ghi nhớ cỡ chữ đã chọn vào `localStorage` (`tutam_refuge_release_fontsize`) cho các lần đọc tiếp theo.
+  * Đảm bảo vùng chạm touch target $\ge 44px$ bằng pseudo-element `::after { inset: -6px }`.
+  * Chuẩn hóa hash bootstrap đồng bộ giữa SSR và client cho bản đóng gói mobile (`svelte.config.js` & `scripts/build-mobile.mjs`).
+
+2. CÁC TẬP TIN ĐÃ CHỈNH SỬA:
+- src/lib/domain/practice/personal-settings.ts (Thêm DEFAULT_SAMPLE_ROUTINES)
+- src/lib/components/practice/personal/DailyRoutineEditor.svelte (Khởi tạo 2 thời khóa mẫu khi rỗng)
+- src/lib/domain/practice/copying-ghost-format.ts (Cải tiến nextGhostTraceText kiểm tra gõ chính xác)
+- src/routes/tu-tap/chep-kinh/+page.svelte (Bottom Sheet Phông chữ & Cỡ chữ trượt từ dưới lên, sửa dropdown phẩm/đoạn, xóa resetScroll, tự động ẩn banner khách sau 10s kèm nút đóng X và tùy chọn trong cài đặt)
+- src/lib/components/practice/reminder/PracticeReminderCard.svelte (Bổ sung banner cảnh báo thiếu Exact Alarm ở đầu trang Cài đặt)
+- src/lib/domain/practice/state.ts (Thêm isDuocSuScripture, xếp rank #5 cho Kinh Dược Sư)
+- src/lib/components/practice/catalog/PracticeCatalog.svelte (Thêm ribbon ⭐ Dược Sư #5 màu lam lưu ly)
+- src/lib/i18n/refuge-release.ts (Thêm các nhãn fontSize, decreaseFont, increaseFont)
+- src/lib/components/home/RefugeReleaseBanner.svelte (Cụm nút A−/A+ dạng viên thuốc gọn đẹp, lưu localStorage, co giãn mượt mà)
+- svelte.config.js & scripts/build-mobile.mjs (Cố định hash version đồng bộ build mobile)
+- tests/unit/practice/copying-ghost-trace.test.ts (Tạo bộ unit test kiểm chứng độ gõ chính xác)
+- tests/unit/practice/logs-and-state.test.ts (Bổ sung unit test nhận diện và sắp xếp thứ tự Kinh Dược Sư)
+- tests/unit/refuge-release.test.ts (Bổ sung unit test cho nhãn điều khiển cỡ chữ)
+- tmp/codex-antigravity-release-coordination.txt (Cập nhật sổ tay phối hợp Antigravity & Codex)
+
+3. KẾT QUẢ KIỂM TRA THỰC TẾ:
+- npm run check: 0 errors, 0 warnings.
+- Vitest unit tests: 34/34 tests PASS 100% (gồm copying-ghost format & trace, logs-and-state, refuge-release).
+- Build mobile & Capacitor sync: `npm run build:mobile` đã chạy hoàn tất thành công 100%, đồng bộ đầy đủ 1030 tài nguyên vào cả `android/app/src/main/assets/public/` và `ios/App/App/public/`.
+- Tuyệt đối không xâm phạm hay sửa đổi tutam-main.

@@ -1,0 +1,73 @@
+# NHẬT KÝ PHIÊN LÀM VIỆC — TUTAM MOBILE
+Thời gian: 2026-11-11 11:22:00 (Giờ Việt Nam, Asia/Ho_Chi_Minh)
+Chủ đề: Rà soát và viết lại toàn bộ Hướng dẫn Sử dụng Ứng dụng & Chuẩn hóa Tên gọi, Danh mục Sách
+
+================================================================================
+1. YÊU CẦU & BỐI CẢNH
+================================================================================
+- Yêu cầu người dùng:
+  + Rà soát lại phần hướng dẫn sử dụng ứng dụng (/huong-dan?phan=ung-dung) của app để viết lại cho chuẩn, hay, đủ ý.
+  + Loại bỏ triệt để văn phong máy móc, cứng nhắc kiểu "AI viết".
+  + Cập nhật đầy đủ chi tiết về kho sách, kinh điển mới đóng gói sẵn 100% offline (hơn 100 tác phẩm, kinh Đại Tạng, Chú Lăng Nghiêm, Chú Đại Bi, 8 tập Báo Ứng Hiện Đời, An Sỹ Toàn Thư, Âm Luật Vô Tình, Ngọc Lịch Bửu Phiêu, Địa Ngục Du Ký...).
+  + Tăng tốc độ triển khai bằng cách chia luồng song song (subagents) xử lý từng section chuyên biệt.
+  + Điều chỉnh chính xác theo phản hồi người dùng:
+    1. Tên ứng dụng là **"Tu tập Phật pháp"** (hoặc "Tu tập"), tuyệt đối không gọi là "Tu Tâm".
+    2. Bỏ hoàn toàn sách "Muôn Kiếp Nhân Sinh" ra khỏi hướng dẫn vì trên app thực tế không có sách này.
+    3. Đổi tiêu đề mục đầu tiên trong danh mục hướng dẫn (`dung-web`) thành **"Hướng dẫn chung"** (thay vì "Hướng dẫn sử dụng Ứng Dụng").
+- Phạm vi & Giới hạn:
+  + Tuyệt đối KHÔNG đụng chạm hoặc làm ảnh hưởng đến thư mục/dự án `tutam-main`. Toàn bộ thay đổi nằm trong `tutam-mobile`.
+  + Bảo toàn 100% contracts kiểm thử: các id của section, topic, FAQ; các từ khóa tìm kiếm (search keywords) không dấu và có dấu.
+  + Giữ vững quy tắc tên kinh, chú, nghi thức VIẾT HOA TOÀN BỘ, nội dung trong ngoặc đơn in nghiêng.
+  + Đảm bảo đồng bộ song ngữ Anh - Việt.
+
+================================================================================
+2. CÁC CÔNG VIỆC ĐÃ HOÀN THÀNH
+================================================================================
+A. Khởi tạo và điều phối các luồng phụ (Subagents):
+- Luồng 1 (Section 1 - Tổng quan Dùng App `dung-web`): Viết lại 5 nhóm tính năng chính, cập nhật danh mục hơn 100 tác phẩm offline đóng gói sẵn, cơ chế cập nhật nội dung thủ công, Widgets màn hình chính, điều hướng Back an toàn trên Android/iOS.
+- Luồng 2 (Section 2 - Đọc Sách Chữ & PDF `doc-sach`): Viết lại toàn diện 10 công cụ đọc chuyên sâu (cỡ chữ 13-45px, phông chữ Bookerly/Merriweather/Literata, 5 màu nền giấy, lưu dấu trang 🔖, AI đọc bằng giọng nói TTS, trích dẫn My Quotes).
+- Luồng 3 (Section 3 - Công cụ Tu Tập `cong-cu-tu-tap`): Viết lại Lễ Phật & Sám Hối 108 lạy với 14 tôn tượng, Tràng hạt ảo 4 nhịp gõ mõ nhiếp tâm ("Bất niệm tự niệm"), Đồng hồ tọa thiền 30s đệm buông xả, Sổ Quán Chiếu thân khẩu ý 100% riêng tư, Cộng đồng phát lồ tùy hỷ, Khóa lễ hằng ngày, Đồng bộ thông minh 48h, Lịch Thập trai & Heatmap, Tiết dục bảo thân Thọ Khang Bảo Giám, Chép kinh với chữ mờ (Ghost Text).
+- Luồng 4 (Section 4 & 5 - Pháp Thoại & Tài Khoản Đồng Bộ): Viết lại trải nghiệm nghe Pháp thoại âm thanh nền, mini player, nghe offline; Đăng nhập Google/Facebook/Apple ID, bảo vệ công phu khi đổi thiết bị, xóa tài khoản, kết nối Facebook Ledger.
+- Luồng 5 (Bản địa hóa tiếng Anh `guide-content.en.ts`): Cập nhật bản dịch tiếng Anh cho cả 5 sections, bổ sung các jump links mới (`doc-sach`, `cong-cu-tu-tap`, `phap-thoai`, `tai-khoan-dong-bo`).
+- Luồng 6 (Rà soát FAQ giáo lý & ứng dụng `guide-doctrinal-content.ts`): Viết lại 5 câu hỏi thường gặp với văn phong từ ái, chuẩn mực Phật học.
+- Luồng 7 (Rà soát từ ngữ Banner & UI `FixedPracticeGuideBanners.svelte` & `translations.ts`): Loại bỏ các từ ngữ thương mại hóa ("Vast merits at low cost"), thay bằng văn từ thanh tịnh trang nhã.
+
+B. Tích hợp và cập nhật mã nguồn theo phản hồi:
+1. `src/lib/content/guide-content.ts`:
+   - Đổi tiêu đề section `dung-web`: `title: "Hướng dẫn chung"`, `shortTitle: "Hướng dẫn chung"`.
+   - Cập nhật trong `guideJumpLinks`: `{ id: 'dung-web', icon: '📱', label: 'Hướng dẫn chung' }`.
+   - Thay thế toàn bộ 13 chỗ gọi "Tu Tâm" thành **"Tu tập Phật pháp"** (hoặc "ứng dụng Tu tập Phật pháp").
+   - Bỏ sách "Muôn Kiếp Nhân Sinh" ra khỏi danh mục hơn 100 tác phẩm nhân quả đóng gói sẵn offline.
+2. `src/lib/content/guide-doctrinal-content.ts`:
+   - Thay thế toàn bộ 3 chỗ gọi "Tu Tâm" thành **"Tu tập Phật pháp"** trong các câu FAQ.
+   - Bỏ sách "Muôn Kiếp Nhân Sinh" ở Giai đoạn 1 và thay thế bằng bộ kỳ thư khuyến thiện kinh điển có trên app: tác phẩm *An Sỹ Toàn Thư* (Quyển Thượng & Quyển Hạ).
+3. `src/lib/content/guide-content.en.ts`:
+   - Đổi tiêu đề section `dung-web` tiếng Anh thành `title: 'General Guide'`, `shortTitle: 'General Guide'`, `enGuideJumpLinks: label: 'General Guide'`.
+   - Bỏ mục "Many Lives, Many Times" (Muôn Kiếp Nhân Sinh) và thay bằng "An Shi Quan Shu" (An Sỹ Toàn Thư).
+4. `tests/e2e/library.spec.ts`:
+   - Cập nhật selector accordion `details#dung-web summary` để bảo đảm tính bền vững độc lập với chuỗi text hiển thị.
+
+================================================================================
+3. KẾT QUẢ KIỂM THỬ VÀ XÁC MINH THỰC TẾ (VERIFICATION)
+================================================================================
+- Typecheck (`npm run check`):
+  + Kết quả: PASS (0 errors, 0 warnings).
+- Unit & Component Tests (`npm run test:unit -- tests/unit/guide tests/component/guide`):
+  + Tổng cộng: 7/7 test files passed (30/30 tests passed).
+- Build & Sync Native (`npm run build:mobile` & `npx cap sync`):
+  + SvelteKit static build thành công (29.49s).
+  + Xác minh tài nguyên native bằng script `scratch/verify-update.cjs`:
+    * Android: `_app/immutable/nodes/16.D9FiunBK.js` chứa "Hướng dẫn chung", KHÔNG còn "Muôn Kiếp Nhân Sinh", KHÔNG còn "Tu Tâm".
+    * iOS: `_app/immutable/nodes/16.VHIYY-g7.js` chứa "Hướng dẫn chung", KHÔNG còn "Muôn Kiếp Nhân Sinh", KHÔNG còn "Tu Tâm".
+    * Toàn bộ mã nguồn web mới nhất đã đồng bộ hoàn tất vào `android/app/src/main/assets/public/` và `ios/App/App/public/`.
+
+================================================================================
+4. BLOCKERS & GHI CHÚ
+================================================================================
+- Không có blocker.
+- Dự án `tutam-main` được bảo vệ an toàn 100%, không bị sửa đổi hay tác động.
+
+================================================================================
+5. BƯỚC TIẾP THEO
+================================================================================
+- Báo cáo kết quả đầy đủ cho người dùng.

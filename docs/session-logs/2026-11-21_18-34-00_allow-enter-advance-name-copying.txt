@@ -1,0 +1,31 @@
+21/11/2026 18:34:00 ICT — Cho phép phím Enter/Tab/Next chuyển dòng khi chép danh hiệu ngay cả khi chưa đúng, kèm thông báo nhỏ.
+
+1. Bối cảnh & Yêu cầu:
+- Người dùng yêu cầu: Ở màn hình chép danh hiệu Phật, Bồ Tát, bỏ hành vi chặn phím Enter (giữ con trỏ tại chỗ) khi câu chưa đúng danh hiệu mẫu; cho phép con trỏ chuyển xuống dòng tiếp theo và hiển thị thông báo nhỏ nhắc nhở để người dùng biết câu vừa rồi chưa đạt chuẩn.
+
+2. Thiết kế UI/UX & Tương tác (Đã duyệt trước khi code):
+- Phím Enter / Tab / Next trên bàn phím ảo: luôn cho phép chuyển con trỏ xuống ô tiếp theo (Math.min(index + 1, 107)) để trải nghiệm gõ liền mạch, không bị khựng lại.
+- Dòng chưa đúng danh hiệu (thiếu dấu, sai chính tả, bỏ trống) vẫn hiển thị biểu tượng vòng tròn '○' (chưa đạt) và không tính vào tiến độ tích lũy.
+- Khi người dùng bấm Enter ở dòng chưa đúng:
+  + Xuất hiện thông báo nhỏ (Toast nổi) cố định dưới thanh tiêu đề / an toàn Safe Area: "Câu {X} chưa đúng danh hiệu mẫu" ("Line {X} does not match yet").
+  + Style token: nền var(--gold-light), chữ var(--brown), viền 1px var(--border), bo góc var(--radius-control), bóng đổ nhẹ.
+  + Tự động mờ dần và biến mất sau 2.5 giây hoặc khi người dùng bắt đầu nhập câu tiếp theo.
+
+3. Triển khai kỹ thuật (TDD Red -> Green -> Refactor):
+- src/lib/domain/practice/name-copying.ts: cập nhật shouldAdvanceNameCopyingKey cho phép advance khi nhấn Enter/Tab nếu không trong trạng thái composing IME và không bị cooldown debounce.
+- src/lib/domain/practice/name-copying-copy.ts: bổ sung copy lineMismatchNotice: 'Câu {0} chưa đúng danh hiệu mẫu'.
+- src/lib/i18n/copying-interface-en.json: bổ sung bản dịch tiếng Anh "Line {0} does not match yet".
+- src/lib/components/practice/name-copying/NameCopying.svelte:
+  + Thêm state lineMismatchNotice và logic kích hoạt thông báo kèm timer tự ẩn 2.5s.
+  + Thêm markup .line-mismatch-toast và styling đồng bộ design tokens Tu Tâm, hỗ trợ đầy đủ Light/Dark mode.
+  + Cập nhật focusNext, inputLine, choose để quản lý hiển thị/ẩn thông báo phù hợp.
+- tests/unit/practice/name-copying.test.ts: cập nhật test case hành vi phím Enter/Tab.
+- tests/e2e/name-copying.spec.ts: cập nhật kịch bản E2E kiểm tra focus dòng tiếp theo và sự xuất hiện của thông báo khi nhấn Enter ở câu chưa đúng.
+
+4. Kết quả kiểm tra (Verification):
+- Unit test: 24/24 tests PASS (npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/name-copying.test.ts).
+- Type check: svelte-check 0 errors, 0 warnings.
+- Build web: npm run build PASS (exit code 0).
+- Sync native: npm run build:mobile PASS (exit code 0), toàn bộ web assets đã được đồng bộ vào android/app/src/main/assets/public/ và ios/App/App/public/.
+- Ngân sách D1 / Cloudflare: 0 HTTP request mới, 0 câu SQL, 0 row đọc/ghi.
+- Bảo vệ tutam-main: Không truy cập, không sửa đổi bất kỳ file nào trong tutam-main.

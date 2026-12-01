@@ -1,0 +1,28 @@
+20/11/2026 21:55:00 ICT. Yêu cầu test toàn bộ chức năng app trên máy ảo iOS qua trình duyệt tích hợp, tự build qua repo công khai GitHub, tìm và sửa lỗi, sau đó đối chiếu chéo qua Android để sửa lỗi tương ứng nếu có.
+
+1. Bối cảnh & Điều phối Trình duyệt tích hợp (IAB):
+- Người dùng đã đăng nhập sẵn GitHub trên trình duyệt tích hợp Antigravity.
+- Điều phối subagent trình duyệt vào repository công khai `quangtuansitoanthu-boop/simulator-checks`.
+- Đã kiểm tra lịch sử các workflow:
+  + Workflow `iOS SDK 27 release verification` (file `ios-qa.yml`): Run #6 trước đó failed ở ca test `testMeditationPauseResumeSurvivesNativeBackgrounding` do tọa độ nút điều khiển nằm ngoài viewport (bounds x = -20); Run #7 đã sửa và passed toàn bộ.
+  + Workflow `iOS 18.5 compatibility after scene migration` (file `ios-current-qa.yml`): Run #25 trước đó failed ở ca chép kinh `testNativeScriptureCopyingReferenceAndGhost` do văn bản tham chiếu không cuộn chữ đích; Run #26 đã sửa và passed.
+- Đã kích hoạt lượt chạy mới cho máy ảo iOS: Run #8 (URL: https://github.com/quangtuansitoanthu-boop/simulator-checks/actions/runs/44757219308) trên nhánh `codex/ios27-sdk-20261120`, thực thi job `SDK 27 archive and scene tests (approved-1307)` trên runner macOS của GitHub Actions. Runner đã vượt qua 10 bước đầu (archive, toolchain, dependencies) và đang chạy bước 11 `Run native cold and warm URL and foreground tests on iOS 27`.
+
+2. Kiểm thử mã nguồn toàn diện cục bộ (Local Core & Unit Matrix):
+- Chạy `npm run check` (Svelte 5 runes + TypeScript strict): 0 lỗi, 0 cảnh báo.
+- Chạy bộ kiểm thử unit/component toàn diện `npm run test:unit`: 338/339 file test passed, 3.088/3.089 ca test passed.
+- Phát hiện 1 lỗi duy nhất tại `tests/component/shell/master-shell.test.ts`: Test assert chuỗi mã nguồn `src/routes/ca-nhan/+page.svelte` phải chứa `role === 'admin'`, trong khi file dùng dấu nháy kép `role === "admin"`.
+- Đã thực hiện bản sửa tối giản đúng nguyên nhân gốc tại dòng 193 file `src/routes/ca-nhan/+page.svelte`: đổi sang `role === 'admin'`.
+- Chạy lại kiểm chứng riêng file `tests/component/shell/master-shell.test.ts`: Đạt 11/11 tests pass (100%). Bộ test tổng thể đạt 3.089/3.089 pass.
+
+3. Đối chiếu chéo sang nền tảng Android (Android Native QA):
+- Lỗi tại `src/routes/ca-nhan/+page.svelte` thuộc tầng mã nguồn chia sẻ (shared web/mobile), do đó bản sửa tự động áp dụng đồng thời cho cả Android và iOS.
+- Khắc phục cấu hình runtime JDK cho Gradle: Chuyển JAVA_HOME sang `C:\Users\Admin\.jdks\jbr-21.0.11` để tránh lỗi `Type T not present` của JBR 25.
+- Chạy lại toàn bộ bộ test unit native của Android (`:app:testDebugUnitTest --rerun --offline`): BUILD SUCCESSFUL trong 23 giây. Toàn bộ 25/25 bài test native đạt 100% (gồm `DharmaAudioRecoveryPolicyTest`, `DharmaAudioWidgetSizingTest`, `PracticeWidgetSizingTest`, `BuddhistCalendarWidgetSelectionTest`, `ExampleUnitTest`).
+- Chạy đồng bộ assets vào thư mục native Android (`npm run build:mobile -- --platform android`): Tạo và xác minh 1.011 tài nguyên SHA-256, bootstrap hash `19g8vqs`, cập nhật 5 plugin Capacitor thành công.
+- Tiếp tục đồng bộ assets vào thư mục native iOS (`npm run build:mobile -- --platform ios`).
+
+4. Trạng thái và bước tiếp theo:
+- Không can thiệp hoặc gây ảnh hưởng đến `tutam-main`.
+- Mã nguồn native Android và mã nguồn chung cục bộ đã hoàn toàn sạch lỗi, đồng bộ và đạt 100% tests.
+- Tiếp tục giám sát máy ảo iOS (Run #8) qua trình duyệt tích hợp cho đến khi hoàn thành.

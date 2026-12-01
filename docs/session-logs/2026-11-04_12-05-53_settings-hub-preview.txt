@@ -1,0 +1,10 @@
+Settings Hub — bản duyệt trước triển khai.
+Đã đọc kế hoạch Antigravity: docs/session-logs/2026-11-04_11-20-00_ke-hoach-cai-tien-giao-dien-cai-dat-app.txt, getdesign.md, tokens, hướng dẫn thiết kế, AGENTS.md và nhật ký main hôm nay.
+Nhật ký main chỉ rà asset trong ngày, chưa rà rộng; dùng lại theo quy tắc 0c, không quét lại hoặc ghi main. Không có cải tiến main liên quan để đề xuất từ phạm vi đã ghi.
+Đã đọc settings hiện tại và haptics/service-worker cache owner. Working tree có nhiều WIP sẵn, giữ nguyên.
+Đã tạo docs/design-previews/settings-hub-preview.html và 4 PNG mobile/desktop sáng/tối. Prototype tách biệt, không lưu settings hoặc xóa cache thật. Theme, font size, giãn dòng, accordion và toggle có tương tác. Font fallback chưa có trên máy sẽ dùng Georgia; không chứng minh font thực tế trong app. Nhắc nhở và dung lượng là trạng thái minh họa.
+Ngân sách bản xem trước: 0 HTTP API, 0 D1 calls, 0 SQL, 0 rows đọc/ghi, không payload dữ liệu; chỉ asset local. Mục tiêu triển khai UI tăng 0 API/SQL, giữ owner/cache/invalidation hiện có; cần rà lifecycle reminder trước khi tích hợp accordion.
+Điều chỉnh cần duyệt: chỉ dọn cache tạm xác định, giữ cache offline; Storage estimate là tổng website ước tính, không phải bytes chắc chắn giải phóng. Không báo thành công khi chưa xóa được. Không thêm khóa âm thanh mà chưa nối sound owner.
+Kiểm tra: Playwright Chromium mở file local, chụp 375px/1280px sáng/tối, kiểm tra không tràn ngang cả 4 trạng thái; đã xem ảnh mobile sáng. Chưa chạy check/build/core/mobile vì chưa sửa code ứng dụng. Chưa test thiết bị thật Android/iOS.
+Skill: dùng tokens/component hiện có theo mục 12; không cài skill/dependency hoặc MCP. Không dùng skill visualize vì đây là prototype file trong repo.
+Trạng thái: chờ duyệt trực quan theo AGENTS.md 3b. Chưa triển khai code ứng dụng. Bước tiếp: sau xác nhận, đọc data flow/docs/tests, baseline, nối owner settings/haptics/sound/cache an toàn, chạy gate mục 6 và build web/mobile.

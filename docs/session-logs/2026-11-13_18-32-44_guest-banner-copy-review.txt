@@ -1,0 +1,6 @@
+Áp dụng mẫu GuestNoticeBanner đã duyệt, xanh kem kính mờ, chữ mobile căn giữa, cặp từ cuối đi cùng nhau. Dùng nhật ký tutam-main ngày hiện tại; 0 API/D1 mới.
+Chép kinh: rà soát prefix, tách đúng hết đoạn khỏi đúng phần đã gõ, sửa giới hạn 240 làm báo sai đối với Pháp Hoa và Lăng Nghiêm, ưu tiên sai từ khi chi phí ngang nhau. Giữ contract tiến độ, bản nháp và lưu hệ thống. Unit 140 ca đạt.
+Đã build web, svelte-check 0 lỗi/cảnh báo, editor 312 ca đạt. npm run build:mobile đồng bộ Android/iOS, 955 tài nguyên mỗi bên xác minh SHA-256. Không đóng gói.
+Kiểm tra bundle Chromium/WebKit: thẻ 320/375/1000px, VI/EN, sáng/tối theo mẫu, không có dòng một từ hoặc tràn trong các ca. Test dữ liệu chạy 1494 đoạn (210+194+535+555).
+Kiểm tra trực tiếp hai mobile public bằng Chromium/WebKit, API giả lập 503 và chặn mạng ngoài: prefix đúng, lỗi sai/thiếu/thừa một từ, chọn đúng từ lỗi, bản nháp còn sau reload. Không chạy thiết bị native.
+Core chạy qua check/build/migration/parity/unit/editor/auth/API/server/PWA/jobs/deployment. Worker lần đầu thiếu output SvelteKit; npm run build rồi npm run test:worker đạt 52/52. Không tạo APK/IPA, chưa test native.

@@ -1,0 +1,35 @@
+Thoi gian: 2026-11-23 21:51:40 (Asia/Ho_Chi_Minh)
+Pham vi: Khac phuc loi khong dieu chinh/chon duoc nhac thien va am thanh khac khi dang trong man hinh thien dinh.
+
+Nguyen nhan goc:
+1. Trong MeditationScreen.svelte, setup la prop chi doc (read-only). Khi nguoi dung bat dau phien thien tu thoi khoa hoac chua chon truoc nhac thien / am thanh nen (mac dinh musicTrack: null, ambientSound: 'none'), nut am thanh chi hien thi dong chu '(Dang khong phat nhac thien)' / '(Dang khong phat am thanh nen)' va khong co giao dien chon/bat/doi bai.
+2. Popover am luong cu co bo dem tu dong dong sau 4.5 giay gay gian doan khi dang keo thanh truot, va dat vi tri co dinh o phia tren de de len thanh tieu de tren mobile.
+3. MeditationScreen thieu callback onMusicTrackChange va onAmbientSoundChange de cap nhat trinh phat (audio controller) va luu cau hinh guided settings.
+
+Quyet dinh & Thay doi da thuc hien:
+1. src/lib/components/practice/meditation/MeditationScreen.svelte:
+   - Them props onMusicTrackChange va onAmbientSoundChange.
+   - Quan ly state cuc bo currentMusicTrack, currentAmbientSound (khoi tao an toan trong $effect tranh canh bao state_referenced_locally).
+   - Bo sung ham selectMusicTrack va selectAmbientSound de chuyen doi/bat/tat am thanh ngay trong phien thien, tu dong bat am luong mac dinh neu dang mute (0%).
+   - Thay the popover cu (va loai bo timer tu dong dong 4.5s) bang Bottom Sheet chuan (.meditation-sound-sheet + .meditation-sound-sheet-backdrop) truot tu duoi len, gom thanh truot am luong + nut tat tieng + danh sach chon bai nhac thien / am thanh nen (mua roi, on trang, nuoc chay, chuong bat Tay Tang...).
+   - Cap nhat hien thi % / 'Tat' tren nut header va .meditation-screen__layers theo state thuc te.
+2. src/routes/tu-tap/+page.svelte:
+   - Noi onMusicTrackChange (goi audio?.setMeditationTrack voi day du MeditationPlaybackOptions bao gom remainingMs, onNativeState, onInterrupted; hoac pauseMeditation neu tat/dang tam dung) va onAmbientSoundChange.
+   - Chuyen bien theo doi loi am thanh thien meditationMusicError len pham vi ngoai de dung chung giua luc khoi tao va luc doi bai.
+3. tests/unit/practice/meditation-volume-controls.test.ts:
+   - Cap nhat test TDD (Red -> Green) kiem tra callback onMusicTrackChange, onAmbientSoundChange, ham chon bai va cau truc Bottom Sheet.
+
+Ngan sach D1 & API:
+- 0 HTTP requests moi, 0 luot D1, 0 SQL, 0 rows doc/ghi (100% offline/client-side).
+
+Ket qua kiem tra thuc te:
+- npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/meditation-volume-controls.test.ts: PASS (4/4 tests)
+- npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/: PASS (101 files, 871/871 tests)
+- npm run check (svelte-check): PASS (0 errors, 0 warnings)
+- npm run test:unit: PASS (349 passed, 1 skipped, 3278/3279 tests)
+- npm run test:server: PASS (12 files, 164/164 tests)
+- npm run build:mobile: PASS (da dong bo iOS: 1030 tai nguyen)
+- npx cap sync android: PASS (da dong bo Android: android/app/src/main/assets/public)
+
+Blocker: Khong co.
+Buoc tiep theo: Cho nguoi dung xac nhan trai nghiem hoac yeu cau build APK/IPA moi neu can.

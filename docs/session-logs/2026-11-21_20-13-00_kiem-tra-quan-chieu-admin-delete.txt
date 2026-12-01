@@ -1,0 +1,28 @@
+Phiên làm việc: Kiểm tra tính năng Quán chiếu thiện ác trong ngày & Quyền xóa của Admin trên Cộng đồng
+Thời gian: 2026-11-21 20:13:00 (Asia/Ho_Chi_Minh)
+Người thực hiện: Trợ lý AI
+
+1. Yêu cầu:
+- Trả lời câu hỏi: Admin có thể xoá nội dung từ các tài khoản khác đưa lên cộng đồng trong tính năng Quán chiếu thiện ác trong ngày (tu tập) không?
+- Kiểm tra tính năng gửi lên cộng đồng có hoạt động bình thường không.
+
+2. Kết quả rà soát mã nguồn:
+- Tầng Backend & D1:
+  + src/lib/server/http/api-handler.ts: Endpoint DELETE /api/practice/mindful-posts/:postId.
+  + src/lib/server/services/mindful-community.ts: Gọi repository.remove(owner(), validId(postId), context.principal?.role === 'admin').
+  + src/lib/server/repositories/mindful-community-repository.ts: SQL UPDATE mindful_posts SET status = 'removed', content = '', nickname = 'Đồng Tu' WHERE id = ? AND (owner_id = ? OR ? = 1) AND EXISTS (SELECT 1 FROM app_users actor WHERE actor.id = ? AND actor.status = 'active').
+  => Về mặt backend/API, Admin CÓ toàn quyền xoá bài viết của bất kỳ thành viên nào.
+- Tầng Giao diện (Frontend):
+  + src/lib/components/practice/community/MindfulCommunity.svelte: Nút Xoá hiện tại hiển thị theo điều kiện {#if post.isOwn}, tức là người dùng thông thường và admin trên giao diện feed công cộng chỉ thấy nút xoá cho bài chính chủ. Admin chưa có nút xoá trực tiếp trên bài của người khác ở giao diện này nếu chưa bổ sung điều kiện (post.isOwn || isAdmin).
+  + Tuy nhiên, Admin có thể đình chỉ tài khoản vi phạm (/admin/members) và hệ thống sẽ tự động ẩn sạch toàn bộ bài viết của tài khoản đó khỏi cộng đồng.
+
+3. Kết quả chạy kiểm thử thực tế (Evidence before assertions):
+- tests/api/mindful-community.test.js: 16/16 test PASS (bao gồm test quyền xoá của Admin: it('restricts deletion to the owner/admin...')).
+- tests/api/mindful-notifications.test.js: 19/19 test PASS.
+- tests/unit/practice/mindful-community-client.test.ts: 15/15 test PASS.
+- tests/unit/practice/reflection-word-count.test.ts: 4/4 test PASS.
+- tests/unit/practice/personal-journal-word-limit.test.ts: 2/2 test PASS.
+- tests/unit/practice/reflection-guide.test.ts: 6/6 test PASS.
+- tests/unit/practice/personal-practice.test.ts: 14/14 test PASS.
+- svelte-check: 0 errors, 0 warnings.
+- Tính năng người dùng gửi bài quán chiếu thiện ác lên cộng đồng hoạt động bình thường, ổn định.

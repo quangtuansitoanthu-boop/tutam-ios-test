@@ -1,0 +1,79 @@
+# NHẬT KÝ PHIÊN LÀM VIỆC — IN-APP STORE UPDATE POLICY, SNOOZE UX & GITHUB ACTIONS TEST
+Thời gian: 23/11/2026 11:05:00 (Asia/Ho_Chi_Minh)
+Mục tiêu: Hoàn thiện tính năng tự động kiểm tra bản cập nhật Store với cơ chế Snooze 24h tối ưu trải nghiệm người dùng, đồng bộ native và xác minh kiểm thử trên GitHub Actions (Android/iOS).
+
+---
+
+## 1. PHẠM VI & TIẾN ĐỘ THỰC HIỆN
+
+1. Tối ưu trải nghiệm người dùng (UX) cho thông báo cập nhật (`NativeUpdatePrompt.svelte`):
+   - Vấn đề: Nếu người dùng đang bận hoặc không có Wi-Fi mà bấm "Để sau", nếu không có cơ chế nhớ (snooze), popup sẽ hiện lại mỗi lần mở app trong ngày, gây gián đoạn việc công phu tu tập, đọc kinh, nghe pháp.
+   - Giải pháp triển khai:
+     * Tích hợp cơ chế **Snooze 24 giờ**: Khi người dùng chọn "Để sau" hoặc đóng popup, thông tin phiên bản (`version`, `build`) và thời điểm hết hạn (`until = now + 24h`) được lưu an toàn vào `localStorage` (`tutam_native_update_snooze`).
+     * Trong vòng 24 giờ, popup sẽ hoàn toàn ẩn đi đối với phiên bản đó, không làm phiền người dùng.
+     * Nếu có bản phát hành MỚI HƠN (ví dụ từ build 33 lên 34, hoặc version mới), popup sẽ nhận diện ngay lập tức và nhắc nhở.
+     * Sau 24 giờ, nếu người dùng vẫn chưa cập nhật, app mới nhẹ nhàng hiển thị lại vào lần mở app kế tiếp.
+     * Vị trí hiển thị: Chỉ hiển thị duy nhất tại trang chủ (`currentPath === '/'`), không hiển thị khi đang đọc bài viết (`!isReadingArticle`), đang tìm kiếm, hoặc khi có modal khác đang mở (`!$appDialogState`).
+
+2. Xây dựng module và kiểm thử tự động (TDD):
+   - Thêm helper thuần túy và an toàn trong `src/lib/browser/native-app-update.ts`: `isUpdateSnoozed`, `snoozeUpdate`, `SNOOZE_UPDATE_STORAGE_KEY`, `SNOOZE_UPDATE_DURATION_MS`.
+   - Viết bộ unit test `tests/unit/native-app-update-snooze.test.ts` (5 tests):
+     * Không snooze khi storage trống.
+     * Snooze đúng 24h cho bản Android.
+     * Không snooze nếu có bản build/version mới hơn.
+     * Snooze đúng cho bản iOS không có build number.
+     * Xử lý an toàn khi JSON storage bị hỏng/lỗi.
+   - Toàn bộ 17/17 tests về native update (client, policy, snooze) đều **PASS 100%**.
+
+3. Đóng gói & Đồng bộ Native (`npm run build:mobile`):
+   - Đã build SPA tĩnh và chạy `npx cap sync`.
+   - Android: Đồng bộ 1029 tài nguyên, SHA-256 khớp chuẩn xác.
+   - iOS: Đồng bộ 1029 tài nguyên, SHA-256 khớp chuẩn xác.
+   - Typecheck: `npm run check` đạt **0 errors, 0 warnings**.
+
+4. Kiểm tra kết quả kiểm thử máy ảo trên GitHub Actions:
+   - Truy cập `quangtuansitoanthu-boop/simulator-checks/actions` qua trình duyệt tích hợp.
+   - Android (AVD Pixel 7):
+     * Workflow `android-device.yml` Run #8: **PASS (SUCCESS)**.
+     * Workflow toàn diện V7: 57 native tests + 7 guest flows **PASS 100%**.
+     * Workflow V7 JVM suite: **PASS (SUCCESS)**.
+   - iOS (Simulator iPhone):
+     * Workflow `ios-qa.yml` Run #8: **PASS (SUCCESS)**.
+     * Workflow `ios-current-qa.yml` Run #26: **PASS (SUCCESS)**.
+
+---
+
+## 2. QUYẾT ĐỊNH KỸ THUẬT & KIẾN TRÚC
+
+- **Bảo toàn ngân sách D1 & Request**:
+  * Tăng **0 lượt D1, 0 câu SQL, 0 row đọc/ghi**.
+  * Trên Web: **0 request**.
+  * Trên Mobile: Đúng **1 request GET (~0.2 KB)** timeout 4s khi mở app.
+- **Bảo vệ trải nghiệm tu tập**:
+  * Popup không chèn ép, có nút "Để sau", tự động nhớ trạng thái trong 24h.
+  * Chỉ hiện ở trang chủ lúc rảnh rỗi, không hiện khi đang tu tập.
+
+---
+
+## 3. FILE ĐÃ SỬA ĐỔI
+
+- `src/lib/browser/native-app-update.ts`: Bổ sung export `isUpdateSnoozed`, `snoozeUpdate`, hằng số snooze.
+- `src/lib/components/layout/NativeUpdatePrompt.svelte`: Tích hợp hàm `snooze()` khi bấm "Để sau" hoặc hủy dialog.
+- `tests/unit/native-app-update-snooze.test.ts`: Tạo mới 5 unit tests kiểm tra logic snooze.
+- `GEMINI.md`: Thêm mục 5.7 quy chuẩn kiểm tra cập nhật Store.
+- `AGENTS.md`: Thêm mục 4.10 quy chuẩn kiểm tra cập nhật Store.
+- Đồng bộ toàn bộ web build mới vào `android/app/src/main/assets/public/` và `ios/App/App/public/`.
+
+---
+
+## 4. KẾT QUẢ KIỂM CHỨNG THỰC TẾ
+
+1. `npm run check`: **0 errors, 0 warnings** (Pass 100%).
+2. Vitest:
+   - `npx vitest run --config tests/unit/vitest.config.ts tests/unit/native-app-update-policy.test.ts tests/unit/native-app-update-client.test.ts tests/unit/native-app-update-snooze.test.ts`
+   - Kết quả: **17/17 passed (100%)**.
+3. Mobile Build & Sync:
+   - `npm run build:mobile`: Thành công, 1029 files Android & 1029 files iOS verified SHA-256.
+4. GitHub Actions CI Check:
+   - Android AVD Emulator Pixel 7: **PASS 100%**.
+   - iOS Simulator: **PASS 100%** (`ios-qa.yml` & `ios-current-qa.yml`).

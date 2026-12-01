@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bản duyệt tương tác · Tu Tập</title>
+  <link rel="stylesheet" href="../../src/lib/styles/tokens.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg2); color: var(--text); font: var(--font-size-body)/1.5 var(--font-app); }
+    main { width: min(100%, 900px); margin: auto; padding: var(--space-page); }
+    h1, h2, p { margin: 0; }
+    h1 { font-size: var(--font-size-section-title); }
+    h2 { font-size: var(--font-size-card-title); }
+    p, label { color: var(--text2); }
+    .row { display: flex; align-items: center; flex-wrap: wrap; gap: calc(var(--space-page) / 2); }
+    .controls { margin-block: var(--space-page); }
+    .frame { position: relative; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-card); overflow: hidden; }
+    .frame[data-width="phone"] { width: min(100%, 375px); }
+    .bar { display: flex; align-items: center; gap: calc(var(--space-page) / 2); padding: calc(var(--space-page) / 2); border-bottom: 1px solid var(--border); }
+    .screen { padding: var(--space-page); min-height: 320px; }
+    .screen > * + * { margin-top: calc(var(--space-page) / 2); }
+    button, select, input { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-control); padding-inline: calc(var(--space-page) / 2); min-height: 44px; min-width: 44px; }
+    button { cursor: pointer; }
+    button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .press { touch-action: manipulation; transition: transform var(--motion-press) var(--ease-standard); }
+    .press:active { transform: scale(.965); }
+    @media (prefers-reduced-motion: reduce) { .press, .press:active { transform: none; transition: none; } }
+    .primary { background: var(--gold); color: var(--on-gold); font-weight: 700; }
+    .counter { display: block; font-size: var(--font-size-dialog-count); font-weight: 700; }
+    .list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: calc(var(--space-page) / 2); max-height: 42vh; overflow: auto; padding: 4px; }
+    .list button { text-align: start; }
+    .list button[data-contained="true"] { content-visibility: auto; contain-intrinsic-block-size: auto 44px; }
+    .guide { margin-block: var(--space-page); }
+    dialog { max-width: min(100% - 2 * var(--space-page), 360px); color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); padding: var(--space-page); }
+    dialog::backdrop { background: rgb(0 0 0 / .5); }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Bản duyệt tương tác Tu Tập</h1>
+    <p>Mô phỏng bằng dữ liệu minh họa. Rung được mô tả bằng chữ.</p>
+    <div class="row controls">
+      <button id="width" aria-pressed="true">375 px</button>
+      <button id="theme" aria-pressed="false">Chế độ tối</button>
+      <button id="rosary" aria-pressed="true">Tràng hạt</button>
+      <button id="library" aria-pressed="false">Kinh sách</button>
+    </div>
+    <section class="frame" id="app" data-width="phone" aria-label="Màn hình xem trước">
+      <div class="bar">
+        <button class="press" id="back" aria-label="Quay lại">←</button>
+        <h2 id="title">Lần tràng hạt</h2>
+      </div>
+      <div class="screen" id="beads">
+        <p>Nam mô A Di Đà Phật</p>
+        <output class="counter" id="count">0 / 3</output>
+        <div class="row">
+          <button class="press primary" id="count-bead">Đếm một hạt</button>
+          <button class="press" id="open-settings">Tùy chọn</button>
+        </div>
+        <p id="feedback" role="status">Chạm nút hoặc dùng Enter khi nút có tiêu điểm.</p>
+      </div>
+      <div class="screen" id="catalog" hidden>
+        <div class="row">
+          <input type="search" id="search" aria-label="Tìm kinh sách" placeholder="Tìm kinh sách">
+          <select id="state" aria-label="Trạng thái dữ liệu">
+            <option value="list">Có dữ liệu</option>
+            <option value="loading">Đang tải</option>
+            <option value="empty">Danh sách trống</option>
+            <option value="error">Lỗi tải</option>
+            <option value="offline">Ngoại tuyến</option>
+          </select>
+        </div>
+        <p id="catalog-status" role="status"></p>
+        <div class="list" id="results" aria-label="Kết quả tìm kiếm"></div>
+      </div>
+      <div class="screen" id="reader" hidden>
+        <p>Nam mô A Di Đà Phật</p>
+        <button class="press" id="reader-settings">Công cụ đọc</button>
+      </div>
+    </section>
+    <dialog id="options" aria-labelledby="options-title">
+      <h2 id="options-title">Tùy chọn</h2>
+      <p>Quay lại đóng lớp đang mở trước.</p>
+      <form method="dialog"><button autofocus class="press">Đóng</button></form>
+    </dialog>
+    <div class="guide">
+      <p>Thử giữ ngón tay trên nút để xem phản hồi nhấn. Thử vuốt từ mép trái của khung ở khổ điện thoại, hoặc dùng nút Quay lại và phím Escape. Cuộn, zoom và thao tác trong trình đọc cần đối chiếu trên thiết bị thật.</p>
+      <p>Ở Kinh sách, hãy cuộn, mở một mục rồi quay lại để xem giữ vị trí. Chuyển trạng thái dữ liệu để xem thông báo và nội dung đã lưu.</p>
+    </div>
+  </main>
+  <script>
+    const byId = id => document.getElementById(id);
+    const app = byId('app');
+    const options = byId('options');
+    const results = byId('results');
+    const names = ['KINH A DI ĐÀ', 'KINH PHỔ MÔN', 'KINH DƯỢC SƯ', 'BÁT NHÃ TÂM KINH'];
+    let count = 0;
+    let active = 'rosary';
+    let openedBook = null;
+    let gesture = null;
+    let savedScroll = 0;
+    function show(screen, book = null) {
+      active = screen;
+      openedBook = book;
+      byId('beads').hidden = screen !== 'rosary';
+      byId('catalog').hidden = screen !== 'library' || book !== null;
+      byId('reader').hidden = book === null;
+      byId('title').textContent = book?.textContent ?? (screen === 'rosary' ? 'Lần tràng hạt' : 'Kho Kinh Sách');
+      byId('rosary').setAttribute('aria-pressed', String(screen === 'rosary'));
+      byId('library').setAttribute('aria-pressed', String(screen === 'library'));
+    }
+    function back() {
+      if (options.open) { options.close(); return; }
+      if (openedBook) {
+        const previousButton = openedBook;
+        show('library');
+        results.scrollTop = savedScroll;
+        previousButton.focus({ preventScroll: true });
+      } else if (active === 'rosary') show('library');
+    }
+    function renderCatalog() {
+      const state = byId('state').value;
+      const notes = { list: '', loading: 'Đang tải danh sách…', empty: 'Chưa có kinh sách.', error: 'Chưa tải được danh sách. Hãy thử lại khi có kết nối.', offline: 'Ngoại tuyến. Đang hiển thị nội dung đã lưu.' };
+      const query = byId('search').value.trim().toLocaleLowerCase('vi');
+      const count = state === 'list' ? 120 : state === 'offline' ? 4 : 0;
+      const books = Array.from({ length: count }, (_, index) => `${names[index % names.length]} · ${index + 1}`)
+        .filter(name => name.toLocaleLowerCase('vi').includes(query));
+      byId('catalog-status').textContent = notes[state] || (books.length ? '' : 'Không tìm thấy kinh sách.');
+      results.replaceChildren(...books.map(name => {
+        const button = document.createElement('button');
+        button.className = 'press';
+        button.dataset.contained = String(books.length > 40);
+        button.textContent = name;
+        button.onclick = () => {
+          savedScroll = results.scrollTop;
+          show('library', button);
+          byId('back').focus();
+        };
+        return button;
+      }));
+    }
+    byId('width').onclick = event => {
+      const phone = app.dataset.width !== 'phone';
+      app.dataset.width = phone ? 'phone' : 'wide';
+      event.target.textContent = phone ? '375 px' : 'Màn rộng';
+      event.target.setAttribute('aria-pressed', String(phone));
+    };
+    byId('theme').onclick = event => {
+      const dark = document.documentElement.dataset.theme !== 'dark';
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      event.target.setAttribute('aria-pressed', String(dark));
+    };
+    byId('rosary').onclick = () => show('rosary');
+    byId('library').onclick = () => show('library');
+    byId('back').onclick = back;
+    byId('open-settings').onclick = () => options.showModal();
+    byId('reader-settings').onclick = () => options.showModal();
+    byId('search').oninput = renderCatalog;
+    byId('state').onchange = renderCatalog;
+    byId('count-bead').onclick = () => {
+      count = count === 3 ? 1 : count + 1;
+      byId('count').value = `${count} / 3`;
+      byId('feedback').textContent = count === 3 ? 'Hoàn thành lượt. Mô phỏng rung hoàn thành.' : 'Đã đếm. Mô phỏng một nhịp rung nhẹ.';
+    };
+    app.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || app.dataset.width !== 'phone' || event.clientX - app.getBoundingClientRect().left > 24) return;
+      if (event.target.closest('input, select, button')) return;
+      gesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    });
+    app.addEventListener('pointercancel', () => { gesture = null; });
+    app.addEventListener('pointerup', event => {
+      const start = gesture;
+      gesture = null;
+      if (start?.id === event.pointerId && event.clientX - start.x > 72 && Math.abs(event.clientY - start.y) < 30) back();
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !options.open && !event.target.closest('input, select')) back();
+    });
+    renderCatalog();
+  </script>
+</body>
+</html>

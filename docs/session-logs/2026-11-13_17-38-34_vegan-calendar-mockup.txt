@@ -1,0 +1,3 @@
+Yêu cầu làm đẹp lịch Ăn Chay Thanh Tịnh theo trang chủ, dùng kính bóng mờ và xanh lá đậm cho thẻ vào tính năng. Đọc getdesign.md, docs/design-guidelines.md và log rà tutam-main ngày 13/11.
+ImageGen tạo ảnh duyệt sáng/tối và màn rộng: khung lịch kính mờ, ô ngày và tab đang chọn xanh lá đậm, thẻ lối vào xanh lá đậm, thực đơn 3 món mỗi bữa và danh sách đi chợ. Sidebar và mũi tên tháng trong ảnh chỉ là chi tiết minh họa; giữ shell và điều hướng hiện có nếu triển khai.
+Đang chờ duyệt ảnh theo AGENTS.md 3b. Chưa sửa mã ứng dụng, không build. Dự kiến thay đổi trình bày tăng 0 HTTP, 0 D1.

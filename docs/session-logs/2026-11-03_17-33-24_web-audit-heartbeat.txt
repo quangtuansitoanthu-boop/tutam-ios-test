@@ -1,0 +1,5 @@
+Heartbeat a-ch-m-v-l-i-web-v-o-app: chờ audit web trước port Chữ mờ và bugfix tương ứng.
+Snapshot readonly wait_threads hostlocal/chat01a19f86-274f-7023-bf2f-b75f20526f64: active/inProgress, chưa có kết luận cuối. Check/build đã qua theo commentary web; full gate snapshot riêng còn chạy. Không coi là audit done.
+Cursor tiếp theo: b0f0c264-0957-4d13-83cb-2170d7b7c15e:2.
+Không sửa app/main/backend, chưa port Chữ mờ, chưa chạy test/build/sync ở heartbeat này. Chỉ ghi nhật ký. Automation tiếp tục ACTIVE, không thông báo vì chưa có việc cần người dùng xử lý.
+Bước tiếp theo: đợi kết luận audit có gate chốt rồi đối chiếu source/tests; preview mobile cần duyệt theo AGENTS3b trước triển khai UI mới.

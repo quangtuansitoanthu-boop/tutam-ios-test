@@ -1,0 +1,10 @@
+ẢNH WIDGET GOOGLE PLAY — BỔ SUNG BỘ ẢNH ĐIỆN THOẠI
+Giữ 5 ảnh phone đã có trong ../release-24/. Thêm sau đó:
+06. phone-06-calendar-widgets.png — widget lịch, dữ liệu ngày thực 02/11/2026; 'Giỗ gia đình' là ví dụ tạo qua giao diện app trên emulator riêng.
+07. phone-07-practice-widgets.png — widget tu tập trên launcher Android thực.
+Ảnh 06/07 đã chụp và kiểm tra: 1080×1920, 3 kênh RGB 8-bit, không alpha. Sẵn sàng bổ sung khi bản app tương ứng được phát hành.
+Mục tiêu 1080×1920, PNG RGB 24-bit không alpha; nguồn screencap giữ trong .artifacts/. Không dùng mockup thay ảnh native.
+Nguồn quy cách: https://support.google.com/googleplay/android-developer/answer/9866151?hl=en
+Chưa tải lên Google Play, chưa phát hành bản mới.
+Ảnh iOS còn chờ chụp native: ../../app-store/widgets-2026-11-02/CAPTURE-PENDING.txt
+

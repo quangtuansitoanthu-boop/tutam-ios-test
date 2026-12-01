@@ -1,0 +1,2 @@
+Chặn quangtu.vn và mọi subdomain trong Playwright Chromium/WebKit trên bundle Android/iOS, mô phỏng bridge, chỉ GET Workers. Cả hai mount Trang chủ, Cá nhân, Pháp thoại, Ăn chay. Ảnh Đạt Ma và tệp mõ đóng gói HTTP 200, thực đơn cache trống không tải.
+Workers /api/health và /api/session khách 200. OAuth web redirect sang quangtu.vn. Media v5 thực đơn và poster CDN 206, /api/media tương ứng 404. Chưa xác minh Google/Apple native hoặc sync đăng nhập, audio output. Không thay DNS, mã hoặc deploy. Đề xuất đọc trực tiếp R2 qua tuyến public giới hạn, hỗ trợ Range, 0 D1.

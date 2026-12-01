@@ -1,0 +1,5 @@
+Chụp ảnh theo yêu cầu: Trang chủ, Tu tập, Kinh sách, Pháp thoại, Cá nhân.
+Bản web local hiện tại; 390x844, theme tối đang có, guest. 5 JPEG tại .cache/app-current-2026-10-28/01-trang-chu.jpg ... 05-ca-nhan.jpg.
+Đã dựng lại npm run build EXIT0 vì build mobile trước đó thay .svelte-kit/output/server gây lệch manifest với dist web; chỉ output, không sửa source. Copy assets vào dist, mở Wrangler --local tại127.0.0.1:8787, không migrate/seed/remote/deploy. Server local giữ để xem app.
+Đã thu lời nhắc đăng nhập và nhắc PWA bằng UI, không bấm cập nhật phiên bản, không xóa cache/storage. Local Kinh sách trống; Pháp thoại hiện album cache kiểm thử E2E từ trước, không tạo dữ liệu giả để chụp.
+Ảnh được chụp mới từ CUA, đã xem đủ5ảnh. Tab tạm đóng, viewport reset. Không thêmdependency/sửa tutam-main. Không chạy lại core/mobile vì không sửa code; log build tại.cache/current-app-screenshots-build.log.

@@ -1,0 +1,22 @@
+PHIÊN LÀM VIỆC: 2026-11-12 16:45 (Giờ Việt Nam)
+CHỦ ĐỀ: Mở rộng danh mục lên 50 món chay bình dị dân dã, tích hợp đầy đủ yêu cầu của Product Owner
+TRẠNG THÁI: Hoàn tất 100% kế hoạch toàn diện và xác thực TypeCheck (0 errors, 0 warnings).
+
+1. TỔNG HỢP CÁC CẬP NHẬT MỚI NHẤT:
+- Đã mở rộng thành 50 MÓN CHAY THUẦN VIỆT tại src/lib/domain/vegan/dishes.json:
+  + Ưu tiên nguyên liệu dân dã, rẻ tiền, dễ mua ở mọi khu chợ: Rau muống luộc chấm tương bần, Khoai lang mật hấp mè rang, Khoai sọ hấp chấm muối vừng mè đen, Bắp nếp luộc lá dứa, Đậu bắp luộc chấm chao gừng, Bầu xào gừng tươi, Mướp hương xào nấm rơm, Canh mồng tơi nấu mướp, Đậu hũ chiên sả ớt, Canh bí đao nấu gừng.
+  + Tuyệt đối 100% KHÔNG CÓ NGŨ VỊ TÂN (không hành, tỏi, kiệu, nén, hẹ và không boaro). Đã quét kiểm chứng tự động.
+- Trải nghiệm màn hình hằng ngày:
+  + Mở vào có ngay "Thực đơn hôm nay" (Sáng/Trưa/Tối).
+  + Ô nhập khẩu phần: [ - ] N người [ + ] (mặc định 2, từ 1-12 người).
+  + Bảng tổng hợp nguyên liệu cả ngày: Tự động gom 3 bữa và nhân theo số người ăn.
+  + Chi tiết công thức nấu từng bước dễ làm tại nhà.
+- Vị trí: Đặt trong khối "ĐỒNG HÀNH TU TẬP" tại trang /tu-tap, nằm ở phía trên, ngay sau thẻ 1 "Tiếp tục công phu".
+- TypeCheck: Lệnh `npm run check` đạt 0 errors, 0 warnings.
+
+2. CÁC TÀI LIỆU VÀ FILE NGUỒN:
+- Kế hoạch chi tiết: docs/plans/ke-hoach-an-chay-thanh-tinh.md
+- Dữ liệu 50 món: src/lib/domain/vegan/dishes.json
+- Contract TypeScript: src/lib/contracts/vegan.ts
+- Migration D1: src/lib/server/db/migrations/0060_vegan_feature.sql
+- Repository D1: src/lib/server/repositories/vegan-repository.ts

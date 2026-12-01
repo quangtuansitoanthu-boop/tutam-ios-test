@@ -1,0 +1,6 @@
+2026-11-08 Asia/Ho_Chi_Minh - integration_review read-only subtask for root20thread practice fixes.
+Scope: inspect live route/tracker/stats/i18n/form integration only; no application edit, no commands testing/building/syncing, no main access or production.
+Read source once while owners still editing. stats.ts optional locale argument4 matches route summarizePracticeStats(logs,activePeriod,trackerNow,localeStore.current); summary helper imports only PracticeLog types (no runtime cycle). Route schedules local day timer on init and visibility changes and clears on teardown; no added API polling.
+Pending at read: tracker_fix had not yet written currentDate prop or practiceLogUnit export; root told to wait handoff before core.
+Actionable integration finding sent manual_form_fix and root: modal maxDate refreshed on open/submit only can remain yesterday while form stays open across midnight. Native constraint validation runs before submit, so tomorrow/today value blocked before submit can refresh max. Suggested refreshing max on input/focus or using existing shared reactive route date, without duplicate timer.
+Tests/build/sync: not run; root sole coordinator. Request/D1 delta0 for this source review. No own app changes. Log kept for handoff.

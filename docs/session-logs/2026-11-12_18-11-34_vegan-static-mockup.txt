@@ -1,0 +1,1 @@
+2026-11-12_18-11-34 ICT. Theo góp ý, thay bản duyệt web bằng ảnh tĩnh ba màn, tab Hôm nay chỉ xem nguyên liệu và thực đơn, checklist chỉ trong Lịch tuần & Đi chợ. Đã xem ảnh và cập nhật hai tài liệu. Ảnh là bố cục mobile minh họa. Chưa code app hoặc build, chờ duyệt.

@@ -1,0 +1,67 @@
+name: Build iOS Simulator for Appetize
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-simulator-appetize-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 25
+    env:
+      TUTAM_BUNDLE_SYNCED: '1'
+      VITE_GOOGLE_IOS_CLIENT_ID: ${{ vars.GOOGLE_IOS_CLIENT_ID }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Verify Apple toolchain
+        run: |
+          xcodebuild -version
+          pod --version
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Build iOS web assets and sync Capacitor
+        run: npm run build:mobile -- --platform ios
+
+      - name: Build iOS Simulator App
+        run: |
+          set -euo pipefail
+          xcodebuild -quiet \
+            -workspace ios/App/App.xcworkspace \
+            -scheme App \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination "generic/platform=iOS Simulator" \
+            -derivedDataPath build/ios-simulator \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package App.app into zip for Appetize
+        run: |
+          set -euo pipefail
+          cd build/ios-simulator/Build/Products/Debug-iphonesimulator
+          zip -r App.app.zip App.app
+          ls -lh App.app.zip
+
+      - name: Upload Simulator Build to Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: appetize-ios-simulator
+          path: build/ios-simulator/Build/Products/Debug-iphonesimulator/App.app.zip
+          retention-days: 7

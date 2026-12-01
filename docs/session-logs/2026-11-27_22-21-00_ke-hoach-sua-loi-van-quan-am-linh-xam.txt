@@ -1,0 +1,9 @@
+2026-11-27 22:21:00 +07:00 — Lập kế hoạch sửa lại lời văn phân tích & hướng tu tâm Quan Âm Linh Xăm
+Phạm vi: Khảo sát src/lib/data/quan-am-linh-xam.json (100 quẻ), src/lib/components/practice/divination/QuanAmDivinationScreen.svelte, src/lib/domain/practice/divination.ts, tests/unit/practice/practice-divination.test.ts và tests/e2e/practice-divination.spec.ts; đối chiếu docs/journals/tutam-main/2026-11-27.txt và docs/session-logs/2026-11-27_09-07-04_quan-am-detailed-interpretations.txt.
+Phát hiện:
+- 100 quẻ hiện có analysis trung bình 1.214 ký tự (luôn 3 đoạn theo khuôn) và cultivationAdvice trung bình 548 ký tự (56/100 quẻ mở đầu kiểu bài tập ghi chép).
+- 25 quẻ dùng cụm dịch máy/hành chính ("Nó mời/khuyên/nhấn", "dữ kiện", "chứng từ", "cơ quan", "giọng dịu hơn", "khả năng có mặt"); 5 quẻ lộ ghi chú văn bản học ("truyền bản/cổ bản/dị bản").
+- Một số trường gốc lỗi kỹ thuật: Quẻ 2, 21 dính "Điềm Quẻ Ứng" vào comment trong khi omen rỗng; Quẻ 45, 68, 89 thiếu omen; Quẻ 58 rỗng poem.
+File đã tạo: docs/plans/2026-11-27-ke-hoach-sua-loi-van-quan-am-linh-xam.md
+Chưa sửa source code hay JSON dữ liệu; đang chờ người dùng duyệt 3 mẫu giọng văn và chốt phương án phạm vi/ngưỡng test trước khi triển khai.
+Nhận xét kiểm tra: Chưa chạy build/test vì phiên này chỉ lập kế hoạch theo yêu cầu.

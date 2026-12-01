@@ -1,0 +1,77 @@
+BÁO CÁO RÀ SOÁT TOÀN DIỆN ỨNG DỤNG & KIỂM THỬ MÁY ẢO PIXEL_7 + CHUYÊN SÂU NỀN TẢNG IOS
+Thời gian: 23:55 09/11/2026 (Giờ Việt Nam - Asia/Ho_Chi_Minh)
+Người thực hiện: Antigravity (Gemini 3.8 Flash High)
+Repository: d:\CA NHAN\A.WEB_HP\tutam-mobile
+
+1. PHẠM VI RÀ SOÁT
+- Toàn bộ các bộ test hệ thống: svelte-check (Typecheck), Deployment, Unit, Auth/Security, Server, PWA, Copying Editor, Jobs, Parity, Migration, Worker.
+- Kiểm thử thực tế trên máy ảo Android dùng chung Pixel_7 (C:\Users\Admin\.android\avd\Pixel_7.avd) qua adb & uiautomator.
+- Rà soát chuyên sâu từng chức năng của ứng dụng iOS theo các tiêu chuẩn App Store, WebKit/Safari, Native Bridges và Capacitor 7.
+
+2. KẾT QUẢ KIỂM THỬ THỰC TẾ (100% PASS)
+a) Static / Type Check:
+- `npm run check` (svelte-check): PASS 0 errors, 0 warnings.
+b) Test Suites (Vitest):
+- `tests/deployment` (17 files, 125 tests): PASS 100% (bao gồm ios-content-policy, ios-google-config, ios-google-sdk-patch, ios-local-notifications-patch, release-safety...).
+- `tests/auth` & `tests/api` (20 files, 245 tests): PASS 100% (bao gồm Apple Native Auth, Facebook Browser Auth, Cookie HttpOnly...).
+- `tests/unit` (325 files, 2840 tests, 1 skipped): PASS 100% (bao gồm native-platform-parity, ios-daily-reminders, dharma-audio, reader-native-speech, rosary-rhythm...).
+- `tests/server` (11 files, 154 tests): PASS 100%.
+- `tests/pwa` (4 files, 23 tests): PASS 100%.
+- `tests/component/practice` (23 files, 277 tests): PASS 100% (bao gồm ios-reminder-permission, copying-editor...).
+- `src/jobs` (1 file, 14 tests): PASS 100%.
+- `tests/parity` (3 files, 17 tests): PASS 100%.
+- `tests/migration` (4 files, 9 tests, 2 skipped): PASS 100%.
+- `tests/worker` (5 files, 52 tests): PASS 100%.
+c) Playwright E2E Tests (iOS Interfaces & WebKit):
+- 22 tests Playwright (6.7 phút): PASS 100%
+  + `ios-account-overflow.spec.ts` (320px, 375px)
+  + `ios-admin-overflow.spec.ts` (320px, 375px, 844px)
+  + `ios-interface-overflow.spec.ts` (320px, 375px, 390px, 430px, 844px; vi/en, light/dark, font scale 1.2)
+  + `ios-media-text-overflow.spec.ts` (320px, 375px)
+  + `ios-overlays-overflow.spec.ts` (320px, 375px)
+  + `pdfjs-ios-compatibility.spec.ts` (cả Chromium và WebKit engine)
+  + `rosary-ios-back.spec.ts` (Safe-area top 59px iPhone notch/island, landscape side insets 59px, hit-target >= 44px).
+
+3. KẾT QUẢ KIỂM THỬ TRỰC TIẾP TRÊN MÁY ẢO ANDROID PIXEL_7
+- Máy ảo `Pixel_7` khởi động thành công (sys.boot_completed = 1).
+- Biên dịch debug APK với đầy đủ 944 assets tĩnh đồng bộ mới nhất (`BUILD SUCCESSFUL in 37s`).
+- Cài đặt Streamed Install thành công gói `vn.quangtu.tutam`.
+- Khởi chạy `BridgeActivity`, đăng ký toàn bộ native plugins: CapacitorCookies, WebView, CapacitorHttp, GoogleAuth, FacebookLogin, ReaderSpeech, StartupScreen, AppSystemBars, ImageExport, ExternalLinks, DharmaAudio, DurableReminders, BuddhistCalendarWidget, PracticeWidget, SignInWithApple, App, Filesystem, LocalNotifications.
+- Giao diện nạp hoàn hảo từ https://localhost:
+  + Màn hình Splash/Khởi động với hoa sen vàng trang nghiêm.
+  + Màn hình Trang Chủ: Lịch âm Phật giáo, banner thông báo cập nhật, nút Thỉnh Kinh và Pháp Bảo.
+  + Màn hình Kho Kinh Sách: Danh sách sách, thanh tìm kiếm, bộ lọc, card sách SỨ MỆNH ĐỘ VONG.
+  + Màn đọc (Reader): Mở mục lục, vào đọc chương 1 "MỞ ĐẦU", canh lề justify mượt mà, lưu mốc đọc "LẦN TRƯỚC BẠN ĐANG ĐỌC" chính xác. Nút phần cứng Back điều hướng chuẩn xác.
+  + Màn Chế Độ Tu Tập: Các pháp môn Lễ Phật & Sám Hối, Chép Kinh, Chép danh hiệu, Giữ giới, Bát quan trai.
+  + Thao tác Lễ Phật thực tế: Đếm 1 lạy, chuông ngân, lưu vào Sổ công phu với Kệ hồi hướng công đức chuẩn quy tắc in nghiêng. Toast thông báo hoàn tất phiên tu tập.
+  + Không xảy ra crash hay exception nào trong Logcat.
+
+4. KẾT QUẢ RÀ SOÁT CHUYÊN SÂU TỪNG CHỨC NĂNG DÀNH CHO APP IOS
+- Tuân thủ chính sách App Store (Apple Review Guidelines):
+  + 4 sách tác giả Nguyên Phong và 3 album pháp thoại nhạy cảm bản quyền/thương mại đã được cách ly thành Web Only, loại bỏ triệt để khỏi bundle và download của native iOS (`ios-content-policy`).
+  + Không chứa cơ chế thanh toán ngoài trái phép (Anti-IAP bypass).
+  + `ITSAppUsesNonExemptEncryption = false` trong Info.plist giúp bypass khai báo mã hóa xuất khẩu.
+- Xác thực tài khoản trên iOS:
+  + Apple Native Auth (`SignInWithApple`): Đã được xác thực qua backend Worker với token verification, cách ly principal an toàn, không thể chiếm quyền tài khoản qua email trùng lặp.
+  + Facebook Login trên iOS: Triển khai qua `FacebookBrowserAuthPlugin` dùng `ASWebAuthenticationSession` với cờ `prefersEphemeralWebBrowserSession = true` (không bị dính cookie Safari cũ sau khi logout).
+  + Google Sign-In trên iOS: URL scheme `com.googleusercontent.apps.*` đã được tích hợp chuẩn trong Info.plist.
+- Thông báo & Nhắc nhở (iOS Local Notifications):
+  + Bản vá iOS SDK `@capacitor/local-notifications` xử lý triệt để race condition bằng `DispatchGroup` và `NSLock` chờ native `center.add` hoàn tất.
+  + Quyền thông báo xin Just-in-Time (chỉ hỏi khi người dùng kích hoạt cài đặt nhắc nhở, không hỏi lúc mở app).
+  + Tự động dọn dẹp các thông báo đã gửi trong Notification Center khi logout hoặc tắt quyền riêng tư.
+- Trình phát Âm thanh & Pháp thoại (DharmaAudio / AVPlayer):
+  + Background audio mode (`UIBackgroundModes: audio`) đã khai báo trong Info.plist.
+  + `DharmaAudioPlugin.swift` tự động phục hồi và phát tiếp ở đúng vị trí khi `AVPlayerItem` bị gián đoạn.
+  + Đường dẫn audio nội bộ được map thành `asset:///public/...` tương thích cơ chế file của iOS Capacitor.
+- Giao diện & Trải nghiệm WebKit / Safe Area:
+  + CSS variables tôn trọng safe area insets: `env(safe-area-inset-top)`, `env(safe-area-inset-bottom)`.
+  + Vùng bấm tối thiểu >= 44x44px trên tất cả các nút (được xác minh bằng Playwright WebKit test).
+  + Không tràn ngang (horizontal overflow) ở mọi kích thước màn hình iPhone (320px iPhone SE, 375px/390px iPhone thường, 430px iPhone Pro Max, 844px iPhone ngang).
+  + Trình đọc PDF.js tương thích hoàn toàn với WebKit/iOS Safari memory constraints.
+- WidgetKit (Màn hình chính iOS):
+  + `BuddhistCalendarWidget.swift`, `DharmaAudioWidget.swift`, `PracticeWidget.swift` viết bằng SwiftUI với Snapshot độc lập, hỗ trợ Small/Medium/Large, Dark/Light mode, Timeline reload sau 15 phút mà không gọi thêm request D1.
+
+5. KẾT LUẬN & ĐỀ XUẤT
+- Ứng dụng hoạt động ổn định, mượt mà trên cả 3 nền tảng (Web, Android, iOS).
+- Toàn bộ các cổng kiểm thử tự động và kiểm thử trực tiếp trên máy ảo Pixel_7 đều đạt 100%.
+- Không phát hiện bất kỳ lỗi hồi quy hay blocker nào.

@@ -1,0 +1,172 @@
+Attributes: Application, 0x10606ab50, pid: 18148, label: 'Tu tập'
+Element subtree:
+ →Application, 0x10606ab50, pid: 18148, label: 'Tu tập'
+    Window (Main), 0x1011eaa60, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10600cae0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106022100, {{0.0, 0.0}, {402.0, 874.0}}
+          WebView, 0x10604dca0, {{0.0, 0.0}, {402.0, 874.0}}
+            WebView, 0x10601dae0, {{0.0, 0.0}, {402.0, 874.0}}
+              WebView, 0x10600c190, {{0.0, 0.0}, {402.0, 874.0}}
+                Other, 0x10601ce80, {{0.0, 0.0}, {402.0, 874.0}}
+                  Other, 0x10601f7c0, {{0.0, 0.0}, {402.0, 874.0}}
+                    Other, 0x10601df00, {{0.0, 0.0}, {402.0, 874.0}}
+                      Other, 0x106020c60, {{0.0, 0.0}, {402.0, 3213.0}}, label: 'Tu Tập Phật Pháp — Nhân Quả · Luân Hồi · Hành Thiện', Focused
+                        Other, 0x10601e320, {{0.0, -48.0}, {402.0, 3166.0}}, Focused
+                          Other, 0x106021ce0, {{0.0, -48.0}, {402.0, 3166.0}}, Focused
+                            Link, 0x106049d20, {{26.0, -37.0}, {128.0, 18.0}}, label: 'Bỏ qua điều hướng', Focused
+                              StaticText, 0x106021080, {{26.0, -37.0}, {128.0, 18.0}}, label: 'Bỏ qua điều hướng', value: Bỏ qua điều hướng, Focused
+                            Other, 0x10600c5b0, {{0.0, 0.0}, {402.0, 118.0}}, label: 'Tu Tập Phật Pháp, điều hướng', Focused
+                              Link, 0x10604a140, {{12.0, 68.0}, {106.0, 44.0}}, label: 'Tu Tập Phật Pháp — Trang chủ', Focused
+                              Button, 0x106049900, {{296.0, 68.0}, {44.0, 44.0}}, label: 'Chuyển sang chế độ tối', Focused
+                              Other, 0x10604a560, {{346.0, 68.0}, {44.0, 44.0}}, label: 'Thông báo hệ thống (3 mới)', Focused
+                            Other, 0x1060494e0, {{0.0, 118.0}, {402.0, 3000.0}}, label: 'chính', Focused
+                              Other, 0x106048ca0, {{16.0, 134.0}, {370.0, 172.0}}, label: 'Thông báo tài khoản, vùng', Focused
+                                Other, 0x10604a980, {{29.0, 193.0}, {344.0, 18.0}}, Focused
+                                  StaticText, 0x106048880, {{113.0, 193.0}, {176.0, 18.0}}, label: 'Đăng nhập để lưu tiến độ', value: Đăng nhập để lưu t..., Focused
+                                Other, 0x1060214a0, {{74.0, 213.0}, {254.0, 34.0}}, Focused
+                                  StaticText, 0x10602b890, {{92.0, 213.0}, {218.0, 33.0}}, label: 'Đồng bộ tiến độ đọc sách, nghe pháp và tu tập với tài khoản của bạn.', value: Đồng bộ tiến độ đọ..., Focused
+                                Button, 0x106048460, {{329.0, 143.0}, {44.0, 44.0}}, label: 'Đóng thông báo', Focused
+                                Button, 0x10600f310, {{29.0, 253.0}, {168.0, 44.0}}, label: 'Đăng nhập ngay', Focused
+                                Button, 0x1060490c0, {{205.0, 253.0}, {168.0, 44.0}}, label: 'Để sau', Focused
+                              Other, 0x10600dbe0, {{16.0, 326.0}, {370.0, 106.0}}, label: 'Đầu trang chủ, phần đầu mục', Focused
+                                StaticText, 0x10601d6c0, {{68.0, 334.0}, {52.0, 15.0}}, label: 'Xin chào,', value: Xin chào,, Focused
+                                Other, 0x10601ca60, {{68.0, 351.0}, {86.0, 18.0}}, label: 'Quý Phật Tử', value: 1, Focused
+                                  StaticText, 0x106006f70, {{68.0, 350.0}, {86.0, 19.0}}, label: 'Quý Phật Tử', value: Quý Phật Tử, Focused
+                                Link, 0x10601d2a0, {{338.0, 326.0}, {48.0, 48.0}}, label: 'Trang cá nhân & Cài đặt', Focused
+                                Other, 0x106037860, {{16.0, 386.0}, {370.0, 46.0}}, label: 'trạng thái ứng dụng', Focused
+                                  StaticText, 0x10601eb60, {{55.0, 393.0}, {128.0, 15.0}}, label: 'Ứng dụng hiện diện tại', value: Ứng dụng hiện diện..., Focused
+                                  StaticText, 0x10600d7c0, {{182.0, 393.0}, {76.0, 15.0}}, label: '178 quốc gia', value: 178 quốc gia, Focused
+                                  StaticText, 0x10604cc20, {{257.0, 393.0}, {13.0, 15.0}}, label: '•', value:  • , Focused
+                                  StaticText, 0x10604d460, {{269.0, 393.0}, {41.0, 15.0}}, label: '1.291+', value: 1.291+, Focused
+                                  StaticText, 0x10606b300, {{55.0, 393.0}, {307.0, 31.0}}, label: 'người đã cài đặt và đang sử dụng để tu tập hàng ngày', value:  người đã cài đặt ..., Focused
+                              Button, 0x10606b420, {{16.0, 454.0}, {370.0, 62.0}}, label: 'Thỉnh Kinh và Pháp Bảo miễn phí (Chỉ giao tại Việt Nam)', Focused
+                              Link, 0x10606b540, {{81.0, 550.0}, {185.0, 18.0}}, label: 'Lịch ăn chay đủ dinh dưỡng', Focused
+                                StaticText, 0x10606b660, {{81.0, 550.0}, {185.0, 18.0}}, label: 'Lịch ăn chay đủ dinh dưỡng', value: Lịch ăn chay đủ di..., Focused
+                              Other, 0x10606b780, {{16.0, 602.0}, {370.0, 62.0}}, label: 'Bài quy y & phóng sinh ngắn', Focused
+                              Other, 0x10606b8a0, {{16.0, 684.0}, {370.0, 671.0}}, label: 'Lịch Phật giáo, vùng', Focused
+                                Other, 0x10606b9c0, {{16.0, 684.0}, {370.0, 379.0}}, label: 'Thẻ Lịch Phật Giáo Nghệ Thuật, vùng', Focused
+                                  StaticText, 0x10606bae0, {{59.0, 719.0}, {93.0, 14.0}}, label: 'LỊCH PHẬT GIÁO', value: LỊCH PHẬT GIÁO, Focused
+                                  Other, 0x10606bc00, {{42.0, 756.0}, {69.0, 17.0}}, Focused
+                                    StaticText, 0x10606bd20, {{42.0, 757.0}, {69.0, 14.0}}, label: 'Ngày âm lịch', value: Ngày âm lịch, Focused
+                                  Other, 0x10606be40, {{42.0, 767.0}, {87.0, 97.0}}, Focused
+                                    StaticText, 0x10606bf60, {{42.0, 767.0}, {87.0, 97.0}}, label: '16', value: 16, Focused
+                                  Other, 0x10606c080, {{42.0, 865.0}, {78.0, 25.0}}, Focused
+                                    StaticText, 0x10606c1a0, {{42.0, 866.0}, {78.0, 23.0}}, label: 'Tháng 10', value: Tháng 10, Focused
+                                  Other, 0x10606c2c0, {{42.0, 896.0}, {74.0, 16.0}}, Focused
+                                    StaticText, 0x10606c3e0, {{42.0, 897.0}, {74.0, 14.0}}, label: 'Năm Bính Ngọ', value: Năm Bính Ngọ, Focused
+                                  Other, 0x10606c500, {{42.0, 915.0}, {83.0, 16.0}}, Focused
+                                    StaticText, 0x10606c620, {{42.0, 916.0}, {84.0, 14.0}}, label: 'Ngày Nhâm Dần', value: Ngày Nhâm Dần, Focused
+                                  Other, 0x10606c740, {{17.0, 985.0}, {368.0, 77.0}}, label: 'chú thích phần', Focused
+                                    Other, 0x10606c860, {{33.0, 1001.0}, {278.0, 19.0}}, Focused
+                                      StaticText, 0x10606c980, {{58.0, 1002.0}, {116.0, 16.0}}, label: 'Thứ Ba · 24/11/2026', value: Thứ Ba · 24/11/2026, Focused
+                                    StaticText, 0x10606caa0, {{33.0, 1030.0}, {123.0, 15.0}}, label: 'Mỗi ngày một niệm lành', value: Mỗi ngày một niệm ..., Focused
+                                    Button, 0x10606cbc0, {{321.0, 1000.0}, {48.0, 48.0}}, label: 'Đổi hình nền', Focused
+                                    StaticText, 0x10606cce0, {{16.0, 1025.0}, {85.0, 17.0}}, label: 'Ngày Hắc Đạo', value: Ngày Hắc Đạo, Focused
+                                Other, 0x10606ce00, {{16.0, 1079.0}, {370.0, 276.0}}, label: 'Dải lịch âm dương', Focused
+                                  StaticText, 0x10606cf20, {{46.0, 1099.0}, {91.0, 16.0}}, label: 'Tháng 11, 2026', value: Tháng 11, 2026, Focused
+                                  StaticText, 0x10606d040, {{46.0, 1114.0}, {104.0, 16.0}}, label: 'Tháng 10 Âm lịch', value: Tháng 10 Âm lịch, Focused
+                                  Button, 0x10606d160, {{288.0, 1092.0}, {45.0, 45.0}}, label: 'Tuần trước', Focused
+                                  Button, 0x10606d280, {{336.0, 1092.0}, {45.0, 45.0}}, label: 'Tuần sau', Focused
+                                  Other, 0x10606d3a0, {{21.0, 1146.0}, {360.0, 73.0}}, Focused
+                                    Button, 0x10606d4c0, {{21.0, 1146.0}, {52.0, 73.0}}, label: 'HAI 23 15', Focused
+                                    Button, 0x10606d5e0, {{72.0, 1146.0}, {52.0, 73.0}}, label: 'BA 24 16', Focused, Selected
+                                    Button, 0x10606d700, {{123.0, 1146.0}, {53.0, 73.0}}, label: 'TƯ 25 17', Focused
+                                    Button, 0x10606d820, {{175.0, 1146.0}, {52.0, 73.0}}, label: 'NĂM 26 18', Focused
+                                    Button, 0x10606d940, {{226.0, 1146.0}, {52.0, 73.0}}, label: 'SÁU 27 19', Focused
+                                    Button, 0x10606da60, {{278.0, 1146.0}, {52.0, 73.0}}, label: 'BẢY 28 20', Focused
+                                    Button, 0x10606db80, {{329.0, 1146.0}, {52.0, 73.0}}, label: 'CN 29 21', Focused
+                                  Button, 0x10606dca0, {{129.0, 1230.0}, {144.0, 49.0}}, label: 'Xem lịch tháng ▾', Focused
+                              Other, 0x10606ddc0, {{16.0, 1374.0}, {370.0, 401.0}}, label: 'Nhắc nhở hành trì hôm nay, vùng', Focused
+                                Other, 0x10606dee0, {{49.0, 1374.0}, {216.0, 24.0}}, label: 'Lịch Nhắc Nhở Trong Ngày', value: 2, Focused
+                                  StaticText, 0x10606e000, {{49.0, 1374.0}, {216.0, 23.0}}, label: 'Lịch Nhắc Nhở Trong Ngày', value: Lịch Nhắc Nhở Tron..., Focused
+                                StaticText, 0x10606e120, {{32.0, 1423.0}, {109.0, 17.0}}, label: 'Hôm nay là ngày', value: Hôm nay là ngày , Focused
+                                StaticText, 0x10606e240, {{140.0, 1423.0}, {35.0, 17.0}}, label: '16/10', value: 16/10, Focused
+                                StaticText, 0x10606e360, {{174.0, 1423.0}, {55.0, 17.0}}, label: 'Âm lịch.', value:  Âm lịch., Focused
+                                StaticText, 0x10606e480, {{32.0, 1423.0}, {338.0, 37.0}}, label: 'Kính mời đạo hữu tinh tấn tu tập.', value: Kính mời đạo hữu t..., Focused
+                                StaticText, 0x10606e5a0, {{32.0, 1478.0}, {338.0, 57.0}}, label: '⚠️ Hôm nay là ngày kiêng thủ dâm, hành dâm (kể cả vợ chồng) theo sách Thọ Khang Bảo Giám, lý do: “Tam Nguyên giáng”', value: ⚠️ Hôm nay là ngày..., Focused
+                                Other, 0x10606e6c0, {{64.0, 1578.0}, {196.0, 21.0}}, label: 'Ngày Lễ & Kỷ Niệm Cá Nhân', value: 3, Focused
+                                  StaticText, 0x10606e7e0, {{64.0, 1579.0}, {136.0, 19.0}}, label: 'Ngày Lễ & Kỷ Niệm ', value: Ngày Lễ & Kỷ Niệm , Focused
+                                  StaticText, 0x10606e900, {{199.0, 1579.0}, {61.0, 19.0}}, label: 'Cá Nhân', value: Cá Nhân, Focused
+                                Other, 0x10606ea20, {{35.0, 1633.0}, {332.0, 61.0}}, Focused
+                                  StaticText, 0x10606eb40, {{35.0, 1635.0}, {322.0, 57.0}}, label: 'Chưa có ngày kỷ niệm cá nhân nào. Hãy thêm ngày giỗ gia tiên, ngày quy y, phát nguyện... để được nhắc nhở chu đáo!', value: Chưa có ngày kỷ ni..., Focused
+                                Button, 0x10606ec60, {{35.0, 1703.0}, {174.0, 49.0}}, label: '+ Thêm ngày lễ cá nhân', Focused
+                              Other, 0x10606ed80, {{16.0, 1794.0}, {370.0, 248.0}}, label: 'Trích dẫn hôm nay, vùng', Focused
+                                StaticText, 0x10606eea0, {{58.0, 1814.0}, {105.0, 15.0}}, label: 'Trích dẫn hôm nay', value: Trích dẫn hôm nay, Focused
+                                StaticText, 0x10606efc0, {{168.0, 1814.0}, {7.0, 15.0}}, label: '•', value: •, Focused
+                                StaticText, 0x10606f0e0, {{180.0, 1814.0}, {109.0, 15.0}}, label: 'Viên dung vạn pháp', value: Viên dung vạn pháp, Focused
+                                Other, 0x10606f200, {{49.0, 1845.0}, {304.0, 81.0}}, Focused
+                                  StaticText, 0x10606f320, {{65.0, 1847.0}, {272.0, 77.0}}, label: 'Trì niệm một câu Nam Mô A Di Đà Phật, Là viên mãn gồm thâu muôn vạn pháp môn. Lòng chí thành không nghi hoặc, Đài sen chín phẩm thắm nụ vàng.', value: Trì niệm một câu N..., Focused
+                                Other, 0x10606f6c0, {{33.0, 1939.0}, {336.0, 32.0}}, label: 'chú thích phần', Focused
+                                  Other, 0x10606f7e0, {{166.0, 1952.0}, {87.0, 18.0}}, Focused
+                                    StaticText, 0x10606f900, {{166.0, 1953.0}, {87.0, 15.0}}, label: 'Đại Sư Ngẫu Ích', value: Đại Sư Ngẫu Ích, Focused
+                                Button, 0x10606fa20, {{33.0, 1982.0}, {336.0, 45.0}}, label: 'Tạo ảnh', Focused
+                              Other, 0x10606fb40, {{16.0, 2061.0}, {370.0, 468.0}}, label: 'Nuôi dưỡng tâm an, vùng', Focused
+                                Other, 0x10606fc60, {{16.0, 2061.0}, {370.0, 49.0}}, label: 'phần đầu mục', Focused
+                                  Other, 0x10606fd80, {{16.0, 2063.0}, {147.0, 18.0}}, Focused
+                                    StaticText, 0x10606fea0, {{16.0, 2064.0}, {114.0, 16.0}}, label: 'Đồng hành mỗi ngày', value: Đồng hành mỗi ngày, Focused
+                                  Other, 0x10606ffc0, {{16.0, 2084.0}, {147.0, 24.0}}, label: 'Nuôi dưỡng tâm an', value: 2, Focused
+                                    StaticText, 0x1060700e0, {{16.0, 2084.0}, {148.0, 23.0}}, label: 'Nuôi dưỡng tâm an', value: Nuôi dưỡng tâm an, Focused
+                                  Link, 0x106070200, {{307.0, 2077.0}, {62.0, 16.0}}, label: 'Khám phá danh mục này', Focused
+                                    StaticText, 0x106070320, {{307.0, 2077.0}, {62.0, 16.0}}, label: 'Khám phá danh mục này', value: Xem tất cả, Focused
+                                Other, 0x106070440, {{16.0, 2127.0}, {370.0, 59.0}}, label: 'Chọn danh mục', Focused
+                                  Switch, 0x106070560, {{21.0, 2132.0}, {118.0, 49.0}}, label: 'Tu tập', value: 1, Focused
+                                  Switch, 0x106070680, {{142.0, 2132.0}, {118.0, 49.0}}, label: 'Kinh sách', value: 0, Focused
+                                  Switch, 0x1060707a0, {{263.0, 2132.0}, {118.0, 49.0}}, label: 'Pháp thoại', value: 0, Focused
+                                Link, 0x1060708c0, {{69.0, 2269.0}, {74.0, 19.0}}, label: 'Thiền định', Focused
+                                  StaticText, 0x1060709e0, {{69.0, 2269.0}, {74.0, 19.0}}, label: 'Thiền định', value: Thiền định, Focused
+                                Link, 0x106070b00, {{262.0, 2269.0}, {68.0, 19.0}}, label: 'Tụng kinh', Focused
+                                  StaticText, 0x106070c20, {{262.0, 2269.0}, {68.0, 19.0}}, label: 'Tụng kinh', value: Tụng kinh, Focused
+                                Link, 0x106070d40, {{82.0, 2382.0}, {48.0, 19.0}}, label: 'Trì chú', Focused
+                                  StaticText, 0x106070e60, {{82.0, 2382.0}, {48.0, 19.0}}, label: 'Trì chú', value: Trì chú, Focused
+                                Link, 0x106070f80, {{250.0, 2382.0}, {92.0, 19.0}}, label: 'Lần tràng hạt', Focused
+                                  StaticText, 0x1060710a0, {{250.0, 2382.0}, {92.0, 19.0}}, label: 'Lần tràng hạt', value: Lần tràng hạt, Focused
+                                Link, 0x1060711c0, {{45.0, 2495.0}, {122.0, 19.0}}, label: 'Tiết dục bảo thân', Focused
+                                  StaticText, 0x1060712e0, {{45.0, 2495.0}, {122.0, 19.0}}, label: 'Tiết dục bảo thân', value: Tiết dục bảo thân, Focused
+                                Link, 0x106071400, {{270.0, 2495.0}, {52.0, 19.0}}, label: 'Lễ Phật', Focused
+                                  StaticText, 0x106071520, {{270.0, 2495.0}, {52.0, 19.0}}, label: 'Lễ Phật', value: Lễ Phật, Focused
+                              Other, 0x106071640, {{16.0, 2548.0}, {370.0, 319.0}}, label: 'Hướng dẫn tu tập', Focused
+                                Link, 0x106071760, {{16.0, 2548.0}, {370.0, 146.0}}, label: 'Hướng dẫn tu học Phật cho người mới tìm hiểu', Focused
+                                  StaticText, 0x106071880, {{105.0, 2565.0}, {187.0, 15.0}}, label: 'DÀNH CHO NGƯỜI MỚI TÌM HIỂU', value: DÀNH CHO NGƯỜI MỚI..., Focused
+                                  Link, 0x1060719a0, {{87.0, 2585.0}, {159.0, 38.0}}, label: 'Hướng dẫn tu học Phật cho người mới tìm hiểu', value: 2, Focused
+                                    StaticText, 0x106071ac0, {{87.0, 2585.0}, {159.0, 38.0}}, label: 'Hướng dẫn tu học Phật cho người mới tìm hiểu', value: Hướng dẫn tu học P..., Focused
+                                  Link, 0x106071be0, {{87.0, 2627.0}, {234.0, 53.0}}, label: 'Lộ trình 4 giai đoạn: Sách nhân quả · Trì chú Đại Bi · Nghe giảng kinh · Công phu mỗi ngày', Focused
+                                    StaticText, 0x106071d00, {{87.0, 2627.0}, {234.0, 53.0}}, label: 'Lộ trình 4 giai đoạn: Sách nhân quả · Trì chú Đại Bi · Nghe giảng kinh · Công phu mỗi ngày', value: Lộ trình 4 giai đo..., Focused
+                                Link, 0x106071e20, {{16.0, 2703.0}, {370.0, 164.0}}, label: 'Hướng dẫn bố thí pháp máy nghe pháp độ vong linh', Focused
+                                  StaticText, 0x106071f40, {{105.0, 2719.0}, {173.0, 15.0}}, label: 'BỐ THÍ PHÁP · ĐỘ VONG LINH', value: BỐ THÍ PHÁP · ĐỘ V..., Focused
+                                  Link, 0x106072060, {{87.0, 2739.0}, {161.0, 38.0}}, label: 'Bố thí máy nghe pháp — Trợ duyên cõi u minh', value: 2, Focused
+                                    StaticText, 0x106072180, {{87.0, 2739.0}, {161.0, 38.0}}, label: 'Bố thí máy nghe pháp — Trợ duyên cõi u minh', value: Bố thí máy nghe ph..., Focused
+                                  Link, 0x1060722a0, {{87.0, 2781.0}, {240.0, 71.0}}, label: 'Công đức thù thắng từ bi: Hướng dẫn đặt máy niệm Phật tại nghĩa trang, bệnh viện, điểm tai nạn... trợ duyên hương linh vãng sinh.', Focused
+                                    StaticText, 0x1060724e0, {{87.0, 2781.0}, {240.0, 71.0}}, label: 'Công đức thù thắng từ bi: Hướng dẫn đặt máy niệm Phật tại nghĩa trang, bệnh viện, điểm tai nạn... trợ duyên hương linh vãng sinh.', value: Công đức thù thắng..., Focused
+                              Other, 0x106072840, {{16.0, 2886.0}, {370.0, 196.0}}, label: 'Cập nhật nội dung, vùng', Focused
+                                Other, 0x106072960, {{37.0, 2907.0}, {328.0, 24.0}}, label: 'Cập nhật nội dung', value: 2, Focused
+                                  StaticText, 0x106072a80, {{37.0, 2909.0}, {129.0, 19.0}}, label: 'Cập nhật nội dung', value: Cập nhật nội dung, Focused
+                                Other, 0x106072ba0, {{37.0, 2936.0}, {328.0, 41.0}}, Focused
+                                  StaticText, 0x106072cc0, {{37.0, 2938.0}, {328.0, 37.0}}, label: 'Sách, kinh Phật, nghi thức và album Pháp thoại mới nhất.', value: Sách, kinh Phật, n..., Focused
+                                Other, 0x106072de0, {{37.0, 2988.0}, {328.0, 45.0}}, label: 'Cập nhật nội dung', Focused
+                                StaticText, 0x106072f00, {{37.0, 3045.0}, {175.0, 15.0}}, label: 'Tự kiểm tra sách mới mỗi 14 ngày.', value: Tự kiểm tra sách m..., Focused
+                            Other, 0x106073020, {{0.0, 784.0}, {402.0, 90.0}}, label: 'Điều hướng nhanh, điều hướng', Focused
+                              Link, 0x106073140, {{9.0, 822.0}, {63.0, 16.0}}, label: 'Trang chủ', Focused
+                                StaticText, 0x106073260, {{9.0, 822.0}, {63.0, 16.0}}, label: 'Trang chủ', value: Trang chủ, Focused
+                              Link, 0x106073380, {{90.0, 822.0}, {61.0, 16.0}}, label: 'Kinh sách', Focused
+                                StaticText, 0x1060734a0, {{90.0, 822.0}, {61.0, 16.0}}, label: 'Kinh sách', value: Kinh sách, Focused
+                              Link, 0x1060735c0, {{181.0, 822.0}, {40.0, 16.0}}, label: 'Tu tập', Focused
+                                StaticText, 0x1060736e0, {{181.0, 822.0}, {40.0, 16.0}}, label: 'Tu tập', value: Tu tập, Focused
+                              Link, 0x106073800, {{248.0, 822.0}, {66.0, 16.0}}, label: 'Pháp thoại', Focused
+                                StaticText, 0x106073920, {{248.0, 822.0}, {66.0, 16.0}}, label: 'Pháp thoại', value: Pháp thoại, Focused
+                              Link, 0x106073a40, {{336.0, 822.0}, {51.0, 16.0}}, label: 'Cá nhân', Focused
+                                StaticText, 0x106073b60, {{336.0, 822.0}, {51.0, 16.0}}, label: 'Cá nhân', value: Cá nhân, Focused
+                          Other, 0x106073c80, {{0.0, 0.0}, {1.0, 1.0}}, Focused
+              Other, 0x106073da0, {{369.0, 55.7}, {30.0, 762.3}}, label: 'Thanh cuộn dọc, 4 trang', value: 0%
+                Other, 0x106073ec0, {{396.0, 808.0}, {3.0, 7.0}}
+              Other, 0x106073fe0, {{369.0, 55.7}, {30.0, 762.3}}, label: 'Thanh cuộn dọc, 4 trang', value: 0%
+                Other, 0x106074100, {{396.0, 808.0}, {3.0, 7.0}}
+    Window, 0x106074220, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x106074340, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x106074460, {{0.0, 0.0}, {402.0, 874.0}}
+Path to element:
+ →Application, 0x10606ab50, pid: 18148, label: 'Tu tập'
+Query chain:
+ →Find: Target Application 'vn.quangtu.tutam'
+  Output: {
+    Application, 0x106074d30, pid: 18148, label: 'Tu tập'
+  }

@@ -1,0 +1,30 @@
+{
+  "rules": [
+    {
+      "allowed": {
+        "origins": [
+          "https://quangtu.vn",
+          "https://quangtu-web.quangtu-ansitoanthu.workers.dev",
+          "https://localhost",
+          "http://localhost",
+          "capacitor://localhost"
+        ],
+        "methods": [
+          "GET",
+          "HEAD"
+        ],
+        "headers": [
+          "Range"
+        ]
+      },
+      "exposeHeaders": [
+        "Accept-Ranges",
+        "Content-Length",
+        "Content-Range",
+        "Content-Type",
+        "ETag"
+      ],
+      "maxAgeSeconds": 3600
+    }
+  ]
+}

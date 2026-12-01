@@ -1,0 +1,31 @@
+19/11/2026 18:56:00 ICT. Nhiệm vụ: Xử lý triệt để lỗi Codex bị đơ và quá tải (freeze & overloaded).
+Người dùng cho phép dùng mọi biện pháp cần thiết để khắc phục.
+
+1. ĐIỀU TRA NGUYÊN NHÂN GỐC (SYSTEMATIC DEBUGGING):
+- Session Bloat cực nặng: Phát hiện file session JSONL tại C:\Users\Admin\.codex\sessions\2026\11\19\rollout-2026-11-19T14-00-25-01a1f29b-4947-7153-9dad-27e8d5579c6c.jsonl có dung lượng 548.8 MB (7.001 lượt, tích luỹ 264 triệu tokens, input tokens lượt cuối đạt 415.133 / 475.000 context window - 87.4%). File session thứ hai rollout-2026-11-19T08-51-09...jsonl nặng 82.1 MB (13.204 lượt, tích luỹ 462 triệu tokens). Cả hai thread tích luỹ hơn 700 triệu tokens trong ngày.
+- Quá tải hạn mức (Rate Limit 100%): Log ghi nhận used_percent: 100.0 cho hạn mức tuần (10.080 phút). Mỗi lượt chat trong thread cũ gửi tới 415k tokens, khiến OpenAI API từ chối hoặc bóp nghẽn yêu cầu (Server overloaded).
+- Stale Locks từ tiến trình chết:
+  + C:\Users\Admin\.codex\.tmp\rollout-compression.lock (PID 25076 đã chết để lại lock).
+  + C:\Users\Admin\.codex\.tmp\rollout-maintenance.lock.
+  + C:\Users\Admin\.codex\.sqlite-maintenance.lock.
+  + C:\Users\Admin\.codex\thread-writer-locks\01a1f29b-4947-7153-9dad-27e8d5579c6c.lock (bị kẹt bởi thread 548MB).
+- Tiến trình zombie rò rỉ RAM: 15 tiến trình ChatGPT.exe, codex.exe, node_repl.exe và cmd.exe (chạy launch_codex_app_tools_mcp.cmd) đang kẹt, chiếm gần 4GB RAM.
+- Cơ sở dữ liệu SQLite phình to: thread_history_1.sqlite nặng 2.57 GB (224.634 items).
+- Thiếu ripgrep (rg.exe): Khiến Codex fallback quét file chậm, codex doctor cảnh báo vàng.
+- Thiếu .codexignore / .ignore trong repo tutam-mobile: Dẫn đến việc Codex index hàng chục nghìn file build/cache của Android/iOS/node_modules.
+
+2. CÁC THAO TÁC ĐÃ THỰC HIỆN:
+- Đã kill toàn bộ các tiến trình OpenAI.Codex và cmd con đang treo, giải phóng hơn 3.5GB RAM.
+- Đã xóa sạch toàn bộ các stale lock files (rollout-compression.lock, rollout-maintenance.lock, .sqlite-maintenance.lock, các .lock trong thread-writer-locks).
+- Đã lưu trữ (archive) 2 file session khổng lồ (548.8 MB và 82.1 MB) sang C:\Users\Admin\.codex\archived_sessions\2026-11-19\, làm sạch thư mục active sessions.
+- Đã chạy WAL checkpoint và PRAGMA optimize trên cả 4 database SQLite (thread_history_1.sqlite, logs_2.sqlite, state_5.sqlite, queue_1.sqlite).
+- Đã sao chép ripgrep (rg.exe) từ thư mục local của Codex vào C:\Users\Admin\.cargo\bin\rg.exe (nằm trong PATH). Đã kiểm tra codex doctor: cảnh báo search đã chuyển sang tích xanh (ok).
+- Đã tạo .ignore và .codexignore trong tutam-mobile để loại trừ triệt để android build, .gradle, ios Pods, node_modules, build, dist, logs, cache.
+
+3. XÁC MINH THỰC TẾ (VERIFICATION):
+- Chạy codex doctor: 21 ok, search command hoạt động tốt, databases integrity ok.
+- Chạy codex exec test: Phản hồi "OK" ngay lập tức trong 10 giây, session id mới tinh, tiến trình tự dọn dẹp sạch sẽ, không còn tình trạng đơ hoặc treo.
+
+4. BƯỚC TIẾP THEO:
+- Người dùng có thể khởi động lại app Codex Desktop để sử dụng bình thường.
+- Khuyến nghị người dùng tạo New Thread định kỳ hoặc gõ /compact, tránh giữ một thread kéo dài hàng ngàn lượt chat để không bị phình to context.

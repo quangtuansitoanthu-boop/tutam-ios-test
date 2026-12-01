@@ -1,0 +1,6 @@
+Yêu cầu thu gọn GuestNoticeBanner. Điều chỉnh token padding 16→12px, gap 10→8px trong bố cục đã duyệt. 0 API/D1. Dùng lại nhật ký tutam-main trong ngày. Core và đồng bộ đang chạy.
+Đã sync Android/iOS tại checkout chính, hash 955 tài nguyên mỗi bên. Chromium/WebKit: banner thấp hơn 12 px, 320/375/1000 px, không tràn/lẻ từ, vùng chạm tối thiểu 44px.
+Rà cả hai bundle: 10 route chính/nền tảng mount khi chặn mạng ngoài và API giả lập 503; kiểm tra báo sai/thiếu/thừa, chọn lỗi và khôi phục bản nháp Chép kinh đạt. Pixel_7 bản cài 1.2.28 (31) được kiểm tra log crash, chưa cài lại. Không tạo APK/IPA.
+Core dừng vì timeout API kiểm duyệt. Chạy lại API một worker: 205/205; server 154, PWA 23, jobs 14, deployment 132, Worker 52 đạt.
+Rà tĩnh: DharmaAudio đăng ký JS hai lần, cùng proxy Capacitor; chưa có bằng chứng liên quan mất tiếng. Traces Wrangler local: lỗi khởi tạo đọc data trên Cá nhân ở một số ca, trong khi bundle mobile mount; chưa kết luận native.
+E2E local: 15 failed

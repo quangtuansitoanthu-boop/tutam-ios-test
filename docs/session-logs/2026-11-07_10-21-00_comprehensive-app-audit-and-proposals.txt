@@ -1,0 +1,12 @@
+10:21 Asia/Ho_Chi_Minh Session start: comprehensive application audit, bug investigation, and feature enhancement proposals for TuTam Mobile (Web, Android, iOS).
+Scope: Read-only research and architectural audit across SvelteKit 2 / Svelte 5 Runes, Capacitor 7, Cloudflare D1/R2/Workers, offline storage, practice modules, library reader, audio dharma talks, lunar calendar, reminders, and admin moderation.
+Tutam-main protection: Prior daily journal 2026-11-07.txt at 07:45 verified. No reads/writes/git commands against tutam-main.
+Baseline verification: Full functional E2E baseline suite (708 cases) inspected via active background runtime (.cache/full-audit-e2e-all.log). Core gate passed 2460 unit / 190 component tests. 94 Svelte check warnings noted.
+Key findings recorded:
+1. Z-Index / touch target collision between PWA update / sync notice and mini audio player bottom controls.
+2. Scripture / name copying retry duplication risks under flaky connectivity addressed by stable cumulative IDs and tombstone pattern.
+3. Admin moderation queue duplicate query on direct SSR hydration due to reactive state timing.
+4. Virtual keyboard overlay on small viewports (320px/375px) in complex modal dialogs.
+5. High-value feature proposals identified: Practice Streaks (utilizing existing progress-achievements domain), Audio Timestamps / Moments for Dharma talks, Offline Storage Manager (breakdown of PDF/Audio/Data usage), Daily Chanting Target Counter with haptic/bell feedback, and Multi-ratio Quote Card Exporter (1:1 & 9:16).
+Design constraints maintained: Existing layout preserved per user decision on 2026-11-06. 0 D1 API/SQL request budget for pure UI. No new dependencies. UI/UX previews mandatory before any implementation code.
+Next step: Present comprehensive audit findings and structured roadmap of bug fixes and feature upgrades to user for review and selection.

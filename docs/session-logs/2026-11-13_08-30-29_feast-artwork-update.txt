@@ -1,0 +1,3 @@
+13/11/2026. Duyệt sáu ảnh ngày vía. Ca Diếp, A Nan, Già Lam và Trần Nhân Tông cắt khung ngoài, giữ đủ phần người trong nguyên tác, chữ và dấu triện trong tranh. Vi Đà và Đạt Ma dùng ImageGen xử lý dấu chìm phủ hình, có sai khác chi tiết nét vẽ. Nguồn Trần Nhân Tông là bản sao đúng tranh Đinh Cường từ petruskyaus.net/tuong-nho-hoa-si-dinh-cuong do trang đã duyệt trả 403. 0 API/D1. Unit lịch 3 đạt.
+Build mobile và sync hai nền tảng đạt. SHA-256 cả sáu ảnh khớp source/Android/iOS. Core lần đầu lỗi ENOENT manifest-full.js, đã khởi chạy lại sau khi build mobile kết thúc.
+Lượt chạy lại npm run test:core hoàn tất exit 0. Bundle và service worker Android/iOS đều tham chiếu đường dẫn ảnh mới. Chưa mở kiểm tra trên thiết bị.

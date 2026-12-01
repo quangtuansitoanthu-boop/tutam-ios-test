@@ -1,0 +1,17 @@
+[
+  {
+    "before": 8,
+    "after": 9,
+    "changed": true
+  },
+  {
+    "before": 9,
+    "after": 0,
+    "changed": true
+  },
+  {
+    "before": 0,
+    "after": 1,
+    "changed": true
+  }
+]

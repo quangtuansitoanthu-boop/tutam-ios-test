@@ -1,0 +1,11 @@
+Yêu cầu mới: sync Android để người dùng test; cho phép build cần thiết thay cho giới hạn khôngbuild trước.
+Đã đọc log rà soát trước và script build-mobile: dùng npm run build:android,script tự cap sync,không sync Cloudflareoutput.
+Chưa build/sync trong lượt này. Giữ source/config đangdirty,không sửa tay native/không deploy.
+Tiếp: build Android static+sync và xác minh asset;không tự cài lên thiết bị.
+KẾT THÚC
+- npm run build:android PASS exit0:static SPA build,cap copy/update/sync Android hoàn tất. Script chỉ target android,không sync iOS hoặc Cloudflareoutput.
+- Script kiểm1274asset SHA256 PASS. Xác minh lại sau bước cleanup bằng verifyAssetManifest trên android/app/src/main/assets/public:1274asset PASS. Generated capacitor.config.json webDir=build,không server.url/live reload. Chỉ đọc generatedconfig,không sửa tay.
+- Không sửa source/config nhiệm vụ khác,không thêm dependency/schema hoặc gọi production. Build có chạy patch GoogleAuth hiện có qua script được repo quản lý. Không deploy,push,commit hoặc test native thật.
+- Người dùng mở project android trong Android Studio rồi Run để build/cài bản vừa sync. Chưa assembleDebug hoặc tạo APK mới trong lượt này; APK cũ không coi là bản mới. Không tự cài lên thiết bị.
+- Skill mới không cần:chạy script build/sync hiện có,không emulator QA. API/D1 runtime không thay đổi bởi sync;không truy cập/đo rows production.
+- Cần người dùng test thiết bị Android thật:các lỗi mới sửa,counter/share/offline;không khẳng định native runtime pass từ asset hash. LogTXT giữ làm bàn giao.

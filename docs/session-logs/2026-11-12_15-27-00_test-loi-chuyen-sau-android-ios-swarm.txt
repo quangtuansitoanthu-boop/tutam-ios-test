@@ -1,0 +1,126 @@
+=== NHẬT KÝ PHIÊN LÀM VIỆC: TEST LỖI CHUYÊN SÂU DỰ ÁN ANDROID/IOS (SWARM) ===
+Thời gian: 2026-11-12 15:27:00 - 16:35:00 (GMT+7, Asia/Ho_Chi_Minh)
+Người thực hiện: Coordinator (Antigravity Swarm) cùng 5 chuyên gia (@android, @ios, @bridge, @mobileui, @verifier) và @monitor.
+Trạng thái: HOÀN TẤT KIỂM THỬ CHUYÊN SÂU (TESTING & AUDIT COMPLETED)
+
+================================================================================
+1. TỔNG QUAN KẾT QUẢ KIỂM THỬ THỰC TẾ (VERIFIER)
+================================================================================
+- Typecheck & Svelte 5 check (`npm run check`): PASSED (0 errors, 0 warnings).
+- Static Mobile Build & Sync (`npm run build:mobile`): PASSED (Exit code 0).
+  * 137 catalog items, 3113 chapter revisions đồng bộ.
+  * 4679 modules chuyển đổi hoàn toàn qua `@sveltejs/adapter-static`.
+  * Đồng bộ 943 assets sang android/app/src/main/assets/public/ và ios/App/App/public/.
+- Unit, Parity, Auth, Migration, PWA, Server, API, Jobs, Worker test suites: PASS (3700+ tests pass).
+- 1 Test Failure phát hiện tại `tests/component/auth/account-settings-safety.browser.spec.ts`:
+  * Nguyên nhân: `src/lib/components/auth/SessionStatus.svelte` dòng 359 ẩn nút Facebook login bằng `{#if !isNativeApp()}`, khiến test native Facebook click bị ném lỗi `TypeError: Cannot read properties of null (reading 'click')`.
+
+================================================================================
+2. PHÂN TÍCH LỖI NATIVE IOS & APP STORE SUBMISSION (@ios)
+================================================================================
+[P0 - Nguy cơ Crash trên iOS 15/16 & Từ chối App Store]
+1. Crash dyld trên iOS 15/16 do `contentMarginsDisabled()`:
+   - File: `ios/App/CalendarWidget/BuddhistCalendarWidget.swift:420, 423, 435`
+   - File: `ios/App/CalendarWidget/DharmaAudioWidget.swift:303, 305`
+   - File: `ios/App/CalendarWidget/PracticeWidget.swift:200, 203`
+   - Chi tiết: API `contentMarginsDisabled()` chỉ có từ iOS 17.0 nhưng đang gắn nhầm `@available(iOS 15.0, *)` và `if #available(iOS 15.0, *)`. Thiết bị chạy iOS 15-16 mở widget sẽ bị crash văng lập tức (`dyld: Symbol not found`).
+2. Thiếu `NSPrivacyAccessedAPICategoryUserDefaults` trong Privacy Manifest:
+   - File: `ios/App/App/PrivacyInfo.xcprivacy:4-10`
+   - Chi tiết: Apple bắt buộc khai báo API UserDefaults (lý do CA92.1) từ 01/05/2024. Hiện tại file chỉ khai báo Timestamp và BootTime. Thiếu khai báo sẽ bị Apple từ chối duyệt (ITMS-91053). Ngoài ra target CalendarWidget chưa được gán file PrivacyInfo.xcprivacy.
+3. Google Sign-In bị lỗi trên iOS:
+   - File: `capacitor.config.ts:52`, `ios/App/App/capacitor.config.json:43-51`, `ios/App/App/Info.plist:82-84`
+   - Chi tiết: Biến `VITE_GOOGLE_IOS_CLIENT_ID` bị thiếu lúc build/sync, dẫn đến plugin fallback về Web Client ID, gây lệch cấu hình với Reversed Client ID trong URL Schemes của Info.plist -> Đăng nhập Google trên iOS thất bại ngay lập tức.
+
+[P1 - Cảnh báo nộp App Store]
+4. Khai báo kiến trúc 32-bit lỗi thời `armv7`:
+   - File: `ios/App/App/Info.plist:29-32` (`UIRequiredDeviceCapabilities`). iOS 15+ chỉ chạy 64-bit (`arm64`). Gây cảnh báo ITMS-90086.
+5. Ngôn ngữ chính App Store Connect lệch tiếng Anh:
+   - File: `ios/App/App/Info.plist:6` (`CFBundleDevelopmentRegion` là `en`, thiếu mảng `CFBundleLocalizations` gồm `vi`, `en`).
+6. Lệch version build number:
+   - `package.json` là `1.2.28`, nhưng `project.pbxproj` đang để `MARKETING_VERSION = 1.0`, `CURRENT_PROJECT_VERSION = 1`.
+
+================================================================================
+3. PHÂN TÍCH LỖI NATIVE ANDROID & BẢO MẬT (@android)
+================================================================================
+[P1 - Lỗ hổng bảo mật & Nguy cơ CH Play từ chối]
+1. [BẢO MẬT CAO] Lỗ hổng Intent Redirection khi mở URL scheme ngoài:
+   - File: `android/app/src/main/java/vn/quangtu/tutam/MainActivity.java:244-268`
+   - Chi tiết: `Intent.parseUri(rawUrl, Intent.URI_INTENT_SCHEME)` được gọi trực tiếp và `startActivity(intent)` mà không strip component hoặc thêm `CATEGORY_BROWSABLE`. Hacker hoặc web độc hại có thể chế URL `intent://` gọi thẳng vào internal unexported activities. Google Play Security Scanner sẽ chặn.
+2. [TỪ CHỐI CH PLAY] Khai báo Target SDK 36 (Android 16 Bản thử nghiệm chưa chốt):
+   - File: `android/variables.gradle:3-4` (`compileSdkVersion = 36`, `targetSdkVersion = 36`).
+   - Chi tiết: Google Play Console không nhận file AAB nhắm target SDK preview. Cần hạ về API 35 (Android 15) hoặc API 34.
+3. [DEEP LINKING HỎNG] Sai package name trong file `assetlinks.json`:
+   - File: `android/app/src/main/assets/public/assetlinks.json:5`
+   - File: `android/app/src/main/assets/public/.well-known/assetlinks.json:5`
+   - Chi tiết: Đang để `vn.quangtu.twa` thay vì `vn.quangtu.tutam`. Ngoài ra `AndroidManifest.xml` thiếu intent-filter `android:autoVerify="true"` cho domain `https://quangtu.vn`. Khiến tính năng Android App Links không mở thẳng app.
+
+[P2 - Giao diện & Âm thanh]
+4. Thiếu file `colors.xml` khiến màu theme bị rơi về màu xanh mặc định của Capacitor:
+   - File: `android/app/src/main/res/values/styles.xml:7-9`
+   - Chi tiết: `styles.xml` tham chiếu `@color/colorPrimary`, `@color/colorPrimaryDark`, `@color/colorAccent` nhưng trong `res/values/` không có `colors.xml`. App tự động lấy màu xanh dương sáng (`#1197F5`) thay vì màu vàng nâu Phật giáo của Tu Tâm (`#C8963E`).
+5. Thiếu header `Accept-Ranges: bytes` khi serve audio local:
+   - File: `android/app/src/main/java/vn/quangtu/tutam/MainActivity.java:191-208`
+   - Chi tiết: Lệnh intercept asset local trả về HTTP 200 thiếu header `Accept-Ranges: bytes`, khiến một số phiên bản WebView của Android bị lỗi seek / buffer âm thanh.
+6. Xung đột Splash Screen Android 12+:
+   - File: `android/app/build.gradle:78`, `StartupActivity.java:18-42`, `styles.xml:25-30`. Dùng translucent window trên launcher activity gây chớp đen trên Android 12+.
+
+================================================================================
+4. PHÂN TÍCH LỖI CAPACITOR RUNTIME & NATIVE BRIDGE (@bridge)
+================================================================================
+1. [LỖI RUNTIME] Unsafe JSON.parse làm sập Web Fallback:
+   - File: `src/lib/browser/native-api.ts:86-110` (`fetchNativeJsonMutation`)
+   - Chi tiết: Dòng 100 gọi `JSON.parse(init.body)` mà không có `try/catch`. Khi body rỗng `""` sẽ ném `SyntaxError` chưa bắt, vô hiệu hóa cơ chế web fallback tại `native-auth-transport.ts:22-23`.
+2. [LỖI TÍNH NĂNG] Xuất ảnh thẻ kinh/chú bị lỗi trên iOS:
+   - File: `src/lib/browser/image-export.ts:17-31`
+   - Chi tiết: Dùng thẻ `<a download="blob:...">` bị iOS WKWebView chặn triệt để, đồng thời thiếu plugin native ImageExport bên iOS.
+3. [VI PHẠM QUY CHUẨN ĐA NỀN TẢNG] Dùng `navigator.userAgent` và `window.location.href`:
+   - File: `src/routes/ca-nhan/+page.svelte:340, 377, 384, 400`
+   - File: `src/lib/components/feedback/FeedbackEmailModal.svelte:75, 88`
+   - File: `src/lib/components/practice/le-phat/PhapBaoModal.svelte:455, 464`
+   - Chi tiết: Vi phạm điều 4.1 và 4.5 trong AGENTS.md / GEMINI.md. Sử dụng `window.location.href` điều hướng ra ngoài làm vỡ WebView hoặc bị `allowNavigation` chặn.
+4. Thiếu listener vòng đời `appStateChange`:
+   - Toàn bộ `src/lib/browser/` chưa lắng nghe sự kiện app từ background trở lại foreground để kiểm tra hết hạn phiên và cập nhật lịch âm dương.
+
+================================================================================
+5. PHÂN TÍCH LỖI MOBILE UI/UX & QUY TẮC HIỂN THỊ (@mobileui)
+================================================================================
+[P0 - Safe Area Inset vi phạm W3C CSS Spec]
+1. Thiếu fallback `, 0px` cho `env(safe-area-inset-*)`:
+   - File: `src/lib/browser/modal-dialog.ts:88`
+   - File: `src/lib/components/layout/AppDialogHost.svelte:84`
+   - File: `src/lib/components/practice/routine/DailyRoutineSession.svelte:52`
+   - File: `src/lib/styles/master-shell.css:707, 719, 854`
+   - File: `src/routes/tu-tap/chep-kinh/+page.svelte:1180, 1211`
+   - Chi tiết: Theo W3C CSS, `env()` không có giá trị fallback sẽ khiến toàn bộ biểu thức `calc()` hoặc `max()` bị lỗi tại computed-value time, làm mất hoàn toàn `max-height` hoặc `padding`.
+2. Lỗi khoảng trống kép (Double Top-Inset Gap) trên iOS:
+   - File: `src/lib/styles/master-shell.css:70` (`html { padding-top: env(...) }`) kết hợp dòng 862 (`.nav { padding: calc(... + var(--app-safe-top)) }`). Gây khoảng trống thừa ~100px trên đỉnh màn hình tai thỏ.
+3. Thiếu safe-area ngang khi xoay ngang (Landscape):
+   - File: `master-shell.css:864`, `PracticePreview.svelte:1008`. Khi xoay ngang điện thoại có tai thỏ/dynamic island, nút Back bị che khuất.
+
+[P1 - Vùng chạm nhỏ hơn 44x44px]
+4. Các nút điều hướng và nút thao tác chính vi phạm chuẩn 44x44px:
+   - Nút Back chính trang Tu Tập: `master-shell.css:528` (`min-height: 38px, min-width: 38px`).
+   - Nút thu nhỏ/mở rộng Mini Audio Player: `AudioMiniPlayer.svelte:1295` (`38x38px`).
+   - Nút đóng Feedback Modal: `FeedbackEmailModal.svelte:323` (`34x34px`), Topic pills chỉ ~25px.
+   - Nút chép kinh khi bật bàn phím: `chep-kinh/+page.svelte:1213-1226` bị co lại còn `32x32px` và `28px`.
+
+[P2 - Auto Zoom trên iOS khi gõ chữ]
+5. Input và Select có font-size < 16px:
+   - File: `LePhatScreen.svelte:1454` (font-size 11px), `chep-kinh/+page.svelte:1189` (13px), `BuddhaProfileDialog.svelte:115` (14px).
+   - Chi tiết: iOS Safari/WebKit tự động phóng to toàn bộ màn hình khi focus vào input < 16px, làm vỡ giao diện.
+
+[P3 - Quy chuẩn trình bày Kinh, Chú & Kệ]
+6. Khổ kệ bị căn đều thay vì căn giữa:
+   - File: `src/lib/components/practice/routine/DailyRoutineSession.svelte:54` (`.routine-reading__verse { text-align: justify; }`). Quy chuẩn bắt buộc: Khổ kệ/thơ phải căn giữa (`text-align: center`).
+7. Tiêu đề kinh chú chưa VIẾT HOA TOÀN BỘ:
+   - File: `src/lib/components/practice/reader/PracticeSession.svelte:265` (`.ttp-art-title` thiếu `text-transform: uppercase`).
+8. Thiếu lọc chuông `(C)` và in nghiêng ngoặc đơn trong parser `content.ts:154-175`.
+
+================================================================================
+KẾT LUẬN & ĐỀ XUẤT HÀNH ĐỘNG TIẾP THEO:
+- Không sửa code vào tutam-main.
+- Lập kế hoạch khắc phục theo thứ tự ưu tiên:
+  1. Fix P0 Crash iOS Widget & Privacy Manifest để đảm bảo duyệt App Store.
+  2. Fix P1 Lỗ hổng bảo mật Intent Redirection & Hạ SDK 36 về 35 trên Android.
+  3. Fix Safe Area Inset fallback `, 0px` và Double Inset Gap trên Svelte CSS.
+  4. Nâng touch target lên tối thiểu 44x44px cho nút Back và Audio Player.

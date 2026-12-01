@@ -1,0 +1,2 @@
+Mẫu tách biệt hai luồng Lần tràng hạt và Chép kinh; CSS tokens và ảnh hạt hiện có. Trạng thái minh họa dùng localStorage riêng, bàn phím mô phỏng. 0 API/D1, chưa tích hợp app.
+Chromium/WebKit 375/390/1100px: kiểm tra giữ vị trí cuộn, đếm khi mở lại, đóng/mở bàn phím, phục hồi con trỏ và bản nháp sau reload. Chờ người dùng duyệt mẫu.

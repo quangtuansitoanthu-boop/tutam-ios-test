@@ -1,0 +1,4 @@
+Đồng bộ hai kinh và bìa mới từ web sang tutam-mobile Android/iOS.
+Đã dùng skill capacitor-app-development. Nhật ký iOS QA 23:18 ICT ghi nhận npm run build:mobile exit 0 cho cả hai nền tảng ngay trước tác vụ này; dữ liệu hai kinh đã có trong output đó nên không chạy lại build hoặc sync.
+Đã đối chiếu 2 GET public với dữ liệu trong hai thư mục native: đủ 5 phần Bảo Khiếp Ấn và 8 phần Phật Danh Tôn Thắng; tiêu đề, thứ tự và HTML sau sanitizeStoredHtml khớp. Hai bìa WebP 54.644/60.086 byte, hash SHA-256 khớp nguồn. Manifest 949 assets/nền tảng, bootstrap Android 15v99to và iOS ed5k9i đều đạt. offline-practice-bundle 4/4 PASS.
+Không thay đổi source ứng dụng, thêm HTTP/SQL runtime, tạo gói cài đặt hoặc cài trên thiết bị. Đây là kiểm tra bản đồng bộ trong dự án, chưa kiểm thử trên thiết bị.

@@ -1,0 +1,39 @@
+THỜI GIAN: 2026-11-07 19:14:00 (Asia/Ho_Chi_Minh)
+CHỦ ĐỀ: Cập nhật dòng sách tấn Bất niệm tự niệm, chuẩn hóa tên Công ty Cổ phần SMOB & hoàn thiện Kế hoạch nâng cấp Tu tập
+
+PHẠM VI THAY ĐỔI:
+- Kế hoạch nâng cấp (Artifact & docs/plans/2026-11-07-ke-hoach-nang-cap-tu-tap.md)
+- Không can thiệp bất kỳ file mã nguồn hay nội dung ứng dụng nào theo chỉ đạo của người dùng.
+
+CÁC NỘI DUNG ĐÃ CẬP NHẬT TRONG KẾ HOẠCH:
+1. Hạng mục 1 — Nhịp Mõ Tụng Tự Động Cho Chuỗi Hạt:
+   - Bổ sung dòng thông điệp sách tấn tâm tu trên giao diện chế độ tự động gõ mõ:
+     "Chế độ nâng cao tự động gõ mõ, quý phật tử nhiếp tâm sâu sắc vào câu niệm phật, câu chú hoặc danh hiệu bổn tôn của quý vị vào tiềm thức để dễ bước vào cảnh giới "Bất niệm tự niệm""
+   - Định hướng vị trí hiển thị: Đặt trang nhã ngay bên dưới cụm điều khiển nhịp mõ tự động trong RosaryScreen.svelte, phông chữ mềm mại, tạo tâm thế thanh tịnh, định tĩnh cho hành giả.
+2. Hạng mục 4 — Giới Thiệu Tác Giả & Lời Tri Ân Sâu Sắc:
+   - Chuẩn hóa tên pháp nhân: "anh Nguyễn Anh Tuấn (Giám đốc Công ty Cổ phần SMOB - SMOB Joint Stock Company)" (đối chiếu mã số thuế 0110257135 và Apple App Store developer account).
+   - Lược bỏ từ "các" bị thừa/lặp: Đổi "trên các nền tảng các thiết bị Apple" thành "trên các thiết bị Apple (iOS/macOS/iPadOS)".
+   - Giữ nguyên 100% từ "ứng dụng" thay thế cho "app" và tên chính thức "ứng dụng Tu tập Phật pháp".
+3. Hạng mục 5 — Cập Nhật Phần Hướng Dẫn Sử Dụng (/huong-dan):
+   - Bổ sung hướng dẫn chi tiết cách thực hành theo dòng sách tấn tâm tu của chế độ tự động gõ mõ, giúp hành giả buông xả tạp niệm, chuyên chú lắng nghe từng tiếng mõ để câu niệm tự nhiên thẩm thấu vào tàng thức.
+
+TRẠNG THÁI MÃ NGUỒN:
+- Giữ nguyên vẹn mã nguồn, không có bất kỳ drift nào ngoài file kế hoạch.
+- Sẵn sàng kích hoạt triển khai code khi người dùng xác nhận phê duyệt.
+
+---
+THỜI GIAN: 2026-11-07 19:15:40 (Asia/Ho_Chi_Minh)
+CẬP NHẬT LỜI TRI ÂN:
+- Đã bổ sung em Quang Chiến vào Lời Tri Ân: "em Quang Chiến đã tận tâm hỗ trợ xây dựng và vận hành hệ thống backend server, bảo đảm hạ tầng máy chủ luôn thông suốt, an toàn;"
+- Cập nhật đồng bộ trên Artifact ke-hoach-nang-cap-tu-tap.md và docs/plans/2026-11-07-ke-hoach-nang-cap-tu-tap.md.
+- Giữ nguyên toàn bộ mã nguồn ứng dụng, chỉ cập nhật kế hoạch.
+
+---
+THỜI GIAN: 2026-11-07 19:20:45 (Asia/Ho_Chi_Minh)
+CẬP NHẬT TÍNH NĂNG SỔ QUÁN CHIẾU & CỘNG ĐỒNG:
+- Bổ sung tính năng chia sẻ việc thiện lành đã làm lên cộng đồng (dưới Biệt danh ẩn danh) để đại chúng cùng khởi tâm "Tùy Hỷ Công Đức".
+- Không gian cộng đồng có 2 luồng: Tab 1 "Phát Lồ Sám Hối" (gửi lời cầu nguyện tiêu nghiệp) và Tab 2 "Tùy Hỷ Thiện Lành" (bấm Tùy Hỷ Công Đức + gửi lời tán thán).
+- Bổ sung hộp thoại dẫn dắt khi chia sẻ việc tốt.
+- Bổ sung hướng dẫn sử dụng tương ứng vào Hạng mục 5.
+- Cập nhật đồng bộ trên Artifact ke-hoach-nang-cap-tu-tap.md và docs/plans/2026-11-07-ke-hoach-nang-cap-tu-tap.md.
+- Đảm bảo toàn bộ mã nguồn ứng dụng giữ nguyên trạng, chưa sửa code/content khi chưa được phê duyệt.

@@ -1,0 +1,1 @@
+Rà phạm vi Android/iOS sau khi người dùng xác nhận mục tiêu native. Android đăng nhập thật qua Worker đã xác minh trong log 07-27-32; iOS dùng Google URL scheme native và Apple AuthenticationServices, backend đi /api/auth/native-verify. Không tạo client Web, không deploy, chưa thử đăng nhập iOS trên thiết bị.

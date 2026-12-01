@@ -1,0 +1,1 @@
+17/11/2026 ICT. Ảnh duyệt thêm Tùy chọn Kinh mẫu độc lập với Bản chép, hai trạng thái đóng/mở, mở A−/cỡ hiện tại/A+, Đọc để chép và Thu gọn. Điều hướng đoạn luôn hiện. Mở rộng vùng đọc Kinh mẫu bằng lề nhỏ và thêm chỗ hiển thị. ImageGen exec-bf72f993-7c68-4983-b204-7571a10273fd.png. Chờ duyệt; chưa sửa source, test, build hay sync.

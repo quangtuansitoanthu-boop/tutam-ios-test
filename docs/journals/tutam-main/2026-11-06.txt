@@ -1,0 +1,23 @@
+2026-11-06 Asia/Ho_Chi_Minh — bounded daily read.
+Baseline commit: b5f305582d5c7354cb0688e47dad2df0a7ac43e3.
+Main path: D:/CA NHAN/A.WEB_HP/tutam-main.
+Completed bounded daily read at 2026-11-06T07:18:50+07:00 (Asia/Ho_Chi_Minh).
+HEAD commit: b5f305582d5c7354cb0688e47dad2df0a7ac43e3 ("docs: finalize deployment log with verified run #251 [skip ci]").
+Tracked uncommitted changes in main:
+- src/lib/browser/name-copying-storage.ts
+- src/lib/components/practice/name-copying/NameCopying.svelte
+- src/lib/domain/practice/name-copying-copy.ts
+- src/lib/i18n/copying-interface-en.json
+- tests/unit/practice/name-copying.test.ts
+(Synced from mobile with user's explicit consent for the "Hoàn thành" and resetting button).
+Inspected relevant components for current task ("mất nút thỉnh kinh và pháp bảo như web rồi"):
+- Main renders `<PhapBaoBanner compact />` in `src/routes/+page.svelte` (under `HomeGreetingHeader`).
+- `src/lib/components/phap-bao/PhapBaoBanner.svelte` in main supports `compact` prop showing a 70px touch-friendly gradient banner button with title "Thỉnh Kinh và Pháp Bảo" and dispatching `quangtu:open-phap-bao`.
+- In mobile, `PhapBaoBanner.svelte` lacked the `compact` mode and `src/routes/+page.svelte` omitted `<PhapBaoBanner compact />` entirely.
+- In addition, mobile `src/routes/kinh-sach/+page.svelte` has CSS for `.ks-phap-bao-wrap` / `.ks-phap-bao-bar` ready for sutra/gift ordering entry.
+Proposal:
+1. Update `PhapBaoBanner.svelte` in mobile to support `compact` prop, maintaining multi-platform responsive tokens and touch target >= 44px.
+2. Render `<PhapBaoBanner compact />` in `src/routes/+page.svelte` right under `HomeGreetingHeader` exactly like web main.
+3. In `src/routes/kinh-sach/+page.svelte`, also restore/render the compact PhapBao button so users browsing sutras can easily request physical copies or gifts, hooked into `quangtu:open-phap-bao`.
+Budget: +0 HTTP API / +0 D1 requests / +0 SQL queries / +0 rows. Client-only event trigger to open existing `PhapBaoModal`.
+Main protection: All main inspections were strictly read-only with git --no-optional-locks. No writes to main.

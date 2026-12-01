@@ -1,0 +1,1 @@
+17/11/2026 ICT. Thêm ảnh duyệt hộp thoại Rà soát khi bấm nút, hai trạng thái đúng và cần sửa, mục lỗi đưa về vị trí gõ. Chưa chép hết cần hiển thị đúng trạng thái hiện có. Dùng ImageGen exec-5fff788f-618d-47f2-877a-025c307d1318.png. Khung tối của ảnh vẫn dùng modal sáng; dự kiến dùng token theme sẵn. Chờ duyệt; chưa sửa app, test, build hay sync.

@@ -1,0 +1,1 @@
+17/11/2026 ICT. Theo yêu cầu, ảnh duyệt mobile có nút Tùy chọn xổ phông, cỡ, cuộn/chia trang và chuyển trang gõ; ảnh có trạng thái đóng/mở. Thu ngắn phần Kinh mẫu bằng cách gộp thanh điều hướng và nội dung vào một khung. ImageGen exec-199de957-40e1-41ca-902f-7258c6934658.png. Chờ duyệt; chưa sửa app, test, build hay sync.

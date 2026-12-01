@@ -1,0 +1,290 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-10-08",
+  "description": "Bảng theo dõi trạng thái biên dịch tiếng Anh cho kho sách offline Tutam Mobile",
+  "directories": {
+    "viChapters": "static/offline-data/chapters/",
+    "enChapters": "static/offline-data/chapters-en/",
+    "metadataRegistry": "src/lib/domain/library/localized-article.ts",
+    "bundledArticles": "src/lib/data/offline-bundled-articles.json"
+  },
+  "summary": {
+    "totalOfflineBooks": 58,
+    "fullyTranslatedChaptersCount": 2,
+    "metadataTranslatedCount": 39
+  },
+  "books": [
+    {
+      "id": "tt_1781081372340_1_xqcxo",
+      "titleVi": "SỨ MỆNH ĐỘ VONG — 50 Câu Chuyện Nhân Quả Từ Hành Trình Siêu Độ",
+      "titleEn": "MISSION OF LIBERATING SPIRITS — 50 Karmic Stories of Deliverance",
+      "author": "Quang Từ",
+      "status": "full_offline_chapters",
+      "hasEnglishChaptersFile": true,
+      "chaptersFileName": "tt_1781081372340_1_xqcxo.json",
+      "notes": "Đã dịch trọn bộ 50 câu chuyện sang tiếng Anh, nằm trong chapters-en"
+    },
+    {
+      "id": "tuyen-tap-phap-facebook-quang-tu",
+      "titleVi": "Tuyển tập chia sẻ Phật pháp trên Facebook (Cư sĩ Quang Từ)",
+      "titleEn": "Dharma Teachings & Reflections on Facebook (Upasaka Quang Tu)",
+      "author": "Quang Từ",
+      "status": "full_offline_chapters",
+      "hasEnglishChaptersFile": true,
+      "chaptersFileName": "tuyen-tap-phap-facebook-quang-tu.json",
+      "notes": "Đã dịch các bài chia sẻ chọn lọc sang tiếng Anh, nằm trong chapters-en"
+    },
+    {
+      "id": "tt_kinh_hoa_nghiem",
+      "titleVi": "Kinh Hoa Nghiêm",
+      "titleEn": "Avatamsaka Sutra (Flower Adornment Sutra)",
+      "author": "Đại Thừa Phật Giáo",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch. Khi có nội dung chương tiếng Anh, đặt file tại static/offline-data/chapters-en/tt_kinh_hoa_nghiem.json"
+    },
+    {
+      "id": "tt_kinh_tieu_bo",
+      "titleVi": "Kinh Tiểu Bộ (Khuddaka Nikaya)",
+      "titleEn": "Khuddaka Nikaya (Minor Collection)",
+      "author": "Tam Tạng Pali",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "tt_kinh_trung_bo",
+      "titleVi": "Kinh Trung Bộ (Majjhima Nikaya)",
+      "titleEn": "Majjhima Nikaya (Middle-Length Discourses)",
+      "author": "Tam Tạng Pali",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "tt_kinh_truong_bo",
+      "titleVi": "Kinh Trường Bộ (Digha Nikaya)",
+      "titleEn": "Digha Nikaya (Long Discourses)",
+      "author": "Tam Tạng Pali",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "tt_kinh_truong_a_ham",
+      "titleVi": "Kinh Trường A-Hàm",
+      "titleEn": "Dirgha Agama (Long Agama Discourses)",
+      "author": "Hán Tạng",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "tt_than_tang_thien_truc",
+      "titleVi": "Thần Tăng Thiên Trúc",
+      "titleEn": "Divine Monks of Ancient India",
+      "author": "Truyện Kể Phật Giáo",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "tt_klngl_q01",
+      "titleVi": "Kinh Lăng Nghiêm Lược Giải — Quyển 1",
+      "titleEn": "Surangama Sutra Commentary — Volume 1",
+      "author": "HT. Tuyên Hóa",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "tt_klngl_q02",
+      "titleVi": "Kinh Lăng Nghiêm Lược Giải — Quyển 2",
+      "titleEn": "Surangama Sutra Commentary — Volume 2",
+      "author": "HT. Tuyên Hóa",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "tt_klngl_q03",
+      "titleVi": "Kinh Lăng Nghiêm Lược Giải — Quyển 3",
+      "titleEn": "Surangama Sutra Commentary — Volume 3",
+      "author": "HT. Tuyên Hóa",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "tt_klngl_q04",
+      "titleVi": "Kinh Lăng Nghiêm Lược Giải — Quyển 4",
+      "titleEn": "Surangama Sutra Commentary — Volume 4",
+      "author": "HT. Tuyên Hóa",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "tt_klngl_q05",
+      "titleVi": "Kinh Lăng Nghiêm Lược Giải — Quyển 5",
+      "titleEn": "Surangama Sutra Commentary — Volume 5",
+      "author": "HT. Tuyên Hóa",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "tt_klngl_q06",
+      "titleVi": "Kinh Lăng Nghiêm Lược Giải — Quyển 6",
+      "titleEn": "Surangama Sutra Commentary — Volume 6",
+      "author": "HT. Tuyên Hóa",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "tt_klngl_q07",
+      "titleVi": "Kinh Lăng Nghiêm Lược Giải — Quyển 7",
+      "titleEn": "Surangama Sutra Commentary — Volume 7",
+      "author": "HT. Tuyên Hóa",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "tt_klngl_q08",
+      "titleVi": "Kinh Lăng Nghiêm Lược Giải — Quyển 8",
+      "titleEn": "Surangama Sutra Commentary — Volume 8",
+      "author": "HT. Tuyên Hóa",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "tt_klngl_q09",
+      "titleVi": "Kinh Lăng Nghiêm Lược Giải — Quyển 9",
+      "titleEn": "Surangama Sutra Commentary — Volume 9",
+      "author": "HT. Tuyên Hóa",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "tt_klngl_q10",
+      "titleVi": "Kinh Lăng Nghiêm Lược Giải — Quyển 10",
+      "titleEn": "Surangama Sutra Commentary — Volume 10",
+      "author": "HT. Tuyên Hóa",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "book_03e41ad07b2192eab506b36f0456213a",
+      "titleVi": "Báo Ứng Hiện Đời",
+      "titleEn": "Karmic Retribution in Modern Life",
+      "author": "Quả Hồng",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "book_1787189827026_8b568f64",
+      "titleVi": "Nhân Quả Luân Hồi và Phương Pháp Chuyển Nghiệp",
+      "titleEn": "Karma, Rebirth & Methods of Karmic Transformation",
+      "author": "Phật Học",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "book_1788356229855_48d01c4c",
+      "titleVi": "Tuyển Tập Nghi Thức Sám Hối & Tụng Niệm",
+      "titleEn": "Repentance Rituals & Chanting Practice Manual",
+      "author": "Phật Học",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "book_1788482371938_34f43522",
+      "titleVi": "Kinh Địa Tạng Bồ Tát Bổn Nguyện Giảng Giải",
+      "titleEn": "Commentary on Ksitigarbha Bodhisattva Sutra",
+      "author": "HT. Tuyên Hóa",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "book_1d90dbea5600ee1738e90ae00ba76c17",
+      "titleVi": "Liễu Phàm Tứ Huấn",
+      "titleEn": "Liao-Fan's Four Lessons (Changing Destiny)",
+      "author": "Viên Liễu Phàm",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "book_219ab04335d3bbfb165580fc8ac495e9",
+      "titleVi": "Tây Du Ký Bí Ẩn Nhân Quả",
+      "titleEn": "Karmic Mysteries in Journey to the West",
+      "author": "Quang Từ",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "book_369d61f117d384734e11cbec91c78dcc",
+      "titleVi": "Kinh Kim Cang Giảng Giải",
+      "titleEn": "Diamond Sutra Commentary (Vajracchedika)",
+      "author": "HT. Tuyên Hóa",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "book_5a8fc5fa07f9f2bc5f6d274442c787a1",
+      "titleVi": "Chuyện Luân Hồi và Nghiệp Báo Có Thật",
+      "titleEn": "True Accounts of Rebirth and Karmic Consequence",
+      "author": "Sưu Tầm Phật Học",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "book_771454f42e9c9ed649160d7bc83de117",
+      "titleVi": "Kinh Pháp Cú — Lời Phật Dạy",
+      "titleEn": "The Dhammapada — The Buddha's Words of Truth",
+      "author": "Đức Phật Thích Ca",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "book_a470c0b867366dc5786112ce466a4a9e",
+      "titleVi": "Kinh A Di Đà Giảng Giải",
+      "titleEn": "Amitabha Sutra Explained (Pure Land Tradition)",
+      "author": "HT. Tuyên Hóa",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "book_ceedb666ca679c312bb423ee2f5b7f20",
+      "titleVi": "Cẩm Nang Tu Tập Tại Gia",
+      "titleEn": "Handbook of Home Buddhist Practice",
+      "author": "Quang Từ",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    },
+    {
+      "id": "book_e7e9e35131db441efd4819880623a11a",
+      "titleVi": "Thọ Khang Bảo Giám (Bảo Vệ Sinh Mệnh & Tiết Chế)",
+      "titleEn": "Treasury of Health and Longevity (Shou Kang Bao Jian)",
+      "author": "Ấn Quang Đại Sư Khuyên Răn",
+      "status": "metadata_only",
+      "hasEnglishChaptersFile": false,
+      "notes": "Tiêu đề & mô tả đã dịch"
+    }
+  ]
+}

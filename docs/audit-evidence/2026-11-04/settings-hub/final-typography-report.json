@@ -1,0 +1,28 @@
+{
+  "networkDisabled": {
+    "wifi": "0",
+    "data": "0"
+  },
+  "installSuccess": true,
+  "state": {
+    "correctRoute": true,
+    "groupCount": 6,
+    "expandedCount": 0,
+    "personalEventCount": 1,
+    "originalIdMatchesBase": true,
+    "online": false,
+    "theme": "light",
+    "headingFont": "16px",
+    "descriptionFont": "14px",
+    "uiScale": "1"
+  },
+  "screenshot": "final-typography-collapsed.png",
+  "protectedSettingsUnchangedDuringCapture": true,
+  "noUiActions": true,
+  "completed": true,
+  "networkRestored": {
+    "wifi": "1",
+    "data": "1"
+  },
+  "appStopped": true
+}

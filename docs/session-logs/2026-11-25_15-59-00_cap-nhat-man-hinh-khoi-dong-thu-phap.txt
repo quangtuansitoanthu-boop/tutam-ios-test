@@ -1,0 +1,28 @@
+Thoi gian (Asia/Ho_Chi_Minh): 2026-11-25 15:59:00
+Pham vi: Trien khai man hinh khoi dong moi (anh thu phap cu si huong ve ngoi chua + dong tai "Dang tai ung dung..." khong bo nen kem vong xoay loading vang kim) tren ca Android, iOS va WebView.
+
+Quyet dinh da chot (da duyet ban xem truoc):
+1. Bo khung/the che giua man hinh (.startup-brand / card trang); giu toan canh tranh cu si mac ao trang lam huong ve ngoi chua kem 3 dong chu thu phap ("Ung dung" / "Tu tap Phat phap" / "Danh cho cu si tai gia").
+2. Chi giu 1 dong "Dang tai ung dung..." khong bo nen o canh duoi (kem dai gradient mo nhe + safe area bottom), phia truoc co vong xoay loading vang kim.
+3. Man hinh ngang (landscape) hien thi nen mo hoa sac va anh chinh dung FIT_CENTER / object-fit: contain de khong cat mat chu thu phap.
+4. Them asset startup vao assets/branding/startup-calligraphy-temple.webp (222,728 bytes) va dua vao manifest dong goi mobile (0 request mang khi mo app, 0 request tren trinh duyet thuong).
+5. Note: 5 anh thu phap bo sung (tung kinh, phong sinh, thien toa, niem Phat, chep kinh) bi chan boi HTTP 429 RESOURCE_EXHAUSTED (~4h41m nua khoi phuc), se bo sung sau khi quota mo lai.
+
+File da them/sua:
+- assets/branding/startup-calligraphy-temple.webp (moi)
+- src/app.html (sua #app-startup cho iOS/WebView fallback)
+- android/app/src/main/java/vn/quangtu/tutam/StartupArtworkView.java (sua man hinh khoi dong Android + SpinnerRingView + inset safe area)
+- scripts/build-mobile.mjs (them assets/branding/startup-calligraphy-temple.webp vao manifest)
+- tests/unit/startup-branding.test.ts (moi, TDD contract check)
+- tests/e2e/startup-branding.spec.ts (cap nhat theo UI moi)
+
+Ket qua kiem tra thuc te:
+- npm run test:unit -- tests/unit/startup-branding.test.ts tests/unit/url-fragment-guard.test.ts: PASS (2 files, 2 tests)
+- npm run test:deployment: PASS (19 files, 152 tests)
+- npm run check: PASS (0 errors, 0 warnings)
+- npm run build:mobile (android + ios sync): PASS (SHA-256 verified 1031 assets cho ca android va ios; ios duoc chay lai rieng bang node scripts/build-mobile.mjs --platform ios sau loi file lock tam thoi o english-pack-manifest.json)
+- npx playwright test tests/e2e/startup-branding.spec.ts --config tests/e2e/playwright.config.ts: PASS (5/5 tests tren 360x800, 390x844, 844x390, browser thuong, android StartupScreen dedup)
+- android/gradlew.bat compileDebugJavaWithJavac (voi Android Studio JBR): BUILD SUCCESSFUL
+
+Buoc tiep theo:
+- Sau khi quota tao anh AI khoi phuc (~4h42m), co the tao them 5 boi canh cu si tu tap (tung kinh, phong sinh, ngoi thien, niem Phat, chep kinh) voi cung mau thu phap de xoay vong neu nguoi dung can.

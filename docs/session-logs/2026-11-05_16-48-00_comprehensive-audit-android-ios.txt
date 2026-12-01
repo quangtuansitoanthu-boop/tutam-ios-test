@@ -1,0 +1,94 @@
+# NHẬT KÝ TỔNG RÀ SOÁT LỖI TOÀN DIỆN ỨNG DỤNG ANDROID & IOS
+Thời gian: 2026-11-05 16:48:00 (Asia/Ho_Chi_Minh)
+Chủ đề: Tổng rà soát lỗi toàn diện app Android / iOS (Kiến trúc Capacitor, dữ liệu ngoại tuyến, tiêu đề quy chuẩn, cú pháp Svelte 5 và đóng gói phát hành)
+Trạng thái: Hoàn tất rà soát & khắc phục 100% các điểm vi phạm phát hiện
+
+================================================================================
+1. TỔNG QUAN PHẠM VI RÀ SOÁT
+================================================================================
+- Tiếp nối đợt rà soát pipeline native trước đó và xử lý lỗi ảnh bìa Thọ Khang Bảo Giám.
+- Đợt rà soát này mở rộng kiểm tra chuyên sâu vào:
+  1. Kiến trúc phân tầng Capacitor: Rà soát toàn bộ UI components trong `src/lib/components/` để đảm bảo KHÔNG component nào import trực tiếp `@capacitor/*` mà phải đi qua lớp wrapper `src/lib/browser/`.
+  2. Tính toàn vẹn của dữ liệu ngoại tuyến (offline bundled datasets): 100 bài viết/sách, 11 bài tiếng Anh, 14 hồ sơ chư Phật/Bồ Tát, 48 bài pháp thoại, 82 tệp nội dung chương.
+  3. Quy chuẩn trình bày nội dung kinh, chú, nghi thức Phật giáo:
+     + Tiêu đề kinh, chú, nghi thức trong Tu tập phải VIẾT HOA TOÀN BỘ.
+     + Bỏ ký hiệu chuông `(C)`.
+     + Mọi nội dung chỉ dẫn trong ngoặc đơn phải in nghiêng `*(...)*`.
+  4. Cú pháp Svelte 5 Runes: Kiểm tra toàn bộ 169 component `.svelte` để đảm bảo 100% sạch cú pháp Svelte 4 legacy (`export let`, `$:`) và đảm bảo các effect có dọn dẹp listener.
+  5. Liên kết nội bộ & điều hướng: Kiểm tra 35 route patterns, đảm bảo không có broken internal links và các link ngoài đều có thuộc tính an toàn.
+  6. Accessibility & Vùng chạm: Kiểm tra toàn bộ các nút bấm (button) đảm bảo có accessible name (aria-label/text) và vùng chạm >= 44x44px.
+  7. Pipeline đóng gói native Android & iOS: Kiểm tra `build:mobile`, sync asset Capacitor, build debug/release APK, release AAB.
+
+================================================================================
+2. CÁC ĐIỂM VI PHẠM ĐÃ PHÁT HIỆN & KHẮC PHỤC TRIỆT ĐỂ
+================================================================================
+
+[LỖI 1 - VI PHẠM NGUYÊN TẮC KIẾN TRÚC CAPACITOR]:
+- Vị trí: `src/lib/components/practice/thanh-tinh/ThanhTinhScreen.svelte`
+- Triệu chứng:
+  + Dòng 8: `import { Capacitor } from '@capacitor/core';`
+  + Dòng 395: `if (!force && !Capacitor.isNativePlatform() && !localAudioPreparation) return;`
+- Nguyên nhân gốc: Component UI gọi trực tiếp `@capacitor/core` thay vì sử dụng lớp abstraction đã chuẩn hoá trong `src/lib/browser/native-platform.ts`.
+- Khắc phục (TDD):
+  + RED: Viết test `tests/unit/mobile-architecture-integrity.test.ts` quét toàn bộ `src/lib/components/` kiểm tra cấm import `@capacitor/*`. Test FAIL phát hiện đúng file `ThanhTinhScreen.svelte`.
+  + GREEN: Thay thế import trực tiếp bằng `import { isNativeApp } from '$lib/browser/native-platform';` và gọi `!isNativeApp()`.
+  + Test PASS 100%.
+
+[LỖI 2 - VI PHẠM QUY CHUẨN TIÊU ĐỀ NGHI THỨC TU TẬP]:
+- Vị trí dữ liệu:
+  + `src/lib/data/offline-bundled-articles.json`
+  + `static/offline-bundled-articles.json`
+  + `src/lib/data/offline-books-vi.json`
+  + `src/lib/data/bundled-mantra-content.json`
+- Triệu chứng: Hai nghi thức tu tập bị đặt tiêu đề chữ thường / Title Case:
+  1. `tt_nghi_thuc_tri_chu_bao_khiep_an`: "Nghi thức trì chú Bảo Khiếp Ấn Đà Ra Ni"
+  2. `tt_nghi_thuc_tho_tri_dai_tuy_cau`: "Nghi thức thọ trì Đại Tùy Cầu Tức Đắc Đà La Ni"
+  Trong khi tất cả các nghi thức khác đều viết hoa (ví dụ: "NGHI THỨC TRÌ CHÚ DƯỢC SƯ", "NGHI THỨC TRÌ CHÚ PHẬT ĐẢNH TÔN THẮNG ĐÀ LA NI").
+- Quy chuẩn vi phạm: "tên tất cả bài kinh, chú và nghi thức trong Tu tập phải VIẾT HOA TOÀN BỘ, giữ đầy đủ dấu tiếng Việt. Áp dụng nhất quán ở danh sách, thẻ nội dung, màn đọc và bản đóng offline".
+- Khắc phục (TDD):
+  + RED: Viết test `tests/unit/mobile-architecture-integrity.test.ts` kiểm tra 100% nghi thức tu tập trong các dataset phải viết hoa. Test FAIL chỉ rõ 2 nghi thức trên.
+  + GREEN: Chuyển đổi nhất quán thành:
+    * `"NGHI THỨC TRÌ CHÚ BẢO KHIẾP ẤN ĐÀ RA NI"`
+    * `"NGHI THỨC THỌ TRÌ ĐẠI TÙY CẦU TỨC ĐẮC ĐÀ LA NI"`
+  + Chạy lại test PASS 100%.
+
+================================================================================
+3. BẰNG CHỨNG XÁC MINH THỰC TẾ (VERIFICATION MATRIX)
+================================================================================
+1. `tests/unit/mobile-architecture-integrity.test.ts`:
+   - PASS (2/2 tests: kiểm tra cấm `@capacitor` trong UI + kiểm tra viết hoa tiêu đề).
+2. Toàn bộ unit tests tu tập (`tests/unit/practice/`, `bundled-covers.test.ts`):
+   - PASS 74 test files, 567 tests passed, 0 failed.
+3. `npm run check` (svelte-check):
+   - Kết quả: 0 errors, 121 warnings (CSS selectors không dùng).
+4. `npm run build` (Cloudflare Web Production Build):
+   - Kết quả: PASS, built cleanly (18.54s).
+5. `npm run build:mobile` (iOS & Android bundle):
+   - Kết quả: PASS, 828 iOS assets sync thành công, bootstrap 1ek21sq.
+6. `node scripts/build-mobile.mjs --platform android`:
+   - Kết quả: PASS, 836 Android assets sync thành công, bootstrap 1mvvqwl.
+7. Toàn bộ 11 bộ test gate của dự án:
+   - `test:migration`: 4/4 passed (11 tests)
+   - `test:parity`: 3/3 passed (17 tests)
+   - `test:unit`: 278/278 passed (2349 tests)
+   - `test:copying-editor`: 13/13 passed (173 tests)
+   - `test:auth`: 15/15 passed (167 tests)
+   - `test:api`: 13/13 passed (146 tests)
+   - `test:server`: 10/10 passed (150 tests)
+   - `test:pwa`: 4/4 passed (20 tests)
+   - `test:jobs`: 1/1 passed (14 tests)
+   - `test:deployment`: 15/15 passed (109 tests)
+   - `test:worker`: 5/5 passed (52 tests)
+   => Tổng cộng: >3,180 tests PASS 100%, 0 failed!
+8. Native Android Release Build:
+   - `.\gradlew.bat assembleRelease`: BUILD SUCCESSFUL (tạo `app-release.apk` ~183MB với R8 minification + shrinkResources + ký keystore).
+   - `.\gradlew.bat bundleRelease`: BUILD SUCCESSFUL (tạo `app-release.aab` ~176MB cho Google Play Console).
+
+================================================================================
+4. KẾT LUẬN & ĐÁNH GIÁ SẴN SÀNG
+================================================================================
+- Ứng dụng Tu Tâm Mobile hiện tại đã đạt độ ổn định và tuân thủ cao nhất trên cả 3 nền tảng: Web Cloudflare, Android Native (APK/AAB), iOS Native (Xcode workspace).
+- Không còn lỗi kiến trúc import lậu Capacitor trong UI components.
+- Dữ liệu ngoại tuyến hoàn toàn trọn vẹn, không còn ảnh bìa thiếu hoặc URL trỏ ra ngoài bị chặn.
+- Tiêu đề kinh, chú, nghi thức tu tập tuân thủ 100% quy chuẩn VIẾT HOA TOÀN BỘ.
+- Dự án `tutam-main` được bảo vệ tuyệt đối (chỉ đọc tham khảo nhật ký ngày, không ghi đè bất kỳ file nào).

@@ -1,0 +1,25 @@
+{
+  "platform": "android",
+  "online": true,
+  "results": [
+    {
+      "failure": "503",
+      "offline": true,
+      "books": 68,
+      "fixtureRequests": 2
+    },
+    {
+      "failure": "html",
+      "offline": true,
+      "books": 68,
+      "fixtureRequests": 2
+    },
+    {
+      "failure": "timeout",
+      "offline": true,
+      "books": 68,
+      "fixtureRequests": 2
+    }
+  ],
+  "unauthorizedRejected": true
+}

@@ -1,0 +1,9 @@
+2026-11-08 Asia/Ho_Chi_Minh locale-review subagent. Scope read-only review summary localization/date_stats/route tracker integration. No source edits, no tests/build/sync, no API/D1 operations.
+Initial snapshot: new summary helper not yet written; stats still old vi summary, route old signature. In-flight implementation owned by summary_locale/date_stats/route_fix/tracker_fix; do not treat initial state as final defect.
+Sent tracker_fix reminder to update both tab and statistic weekly label, including existing mixed-data SSR test expected label.
+Pending: inspect completed helper and integration then report any actionable gaps to root and owners.
+Final review 2026-11-08 ~13:16 Asia/Ho_Chi_Minh: inspected completed src/lib/i18n/practice-summary.ts, tests/unit/practice/summary-locale.test.ts, stats wrapper and route/tracker integration.
+No actionable blocker found: all10 English type branches have English verbs/units; empty states cover all4periods; summary aggregates each type separately and does not mutate input or saved names. vi day/month/year defaults preserve old wording; weekly prefix correctly reflects authorized rolling7day label. stats wrapper retains optional locale default vi.
+Route trackerStats now derives summarizePracticeStats(logs,activePeriod,trackerNow,localeStore.current), so locale is an explicit reactive dependency. Tracker both tab and statistic label use last7days, and caller currentDate scopes entry counts/routine summaries consistently.
+Read-only validation only; did not run tests/global/build/browser/native. Agent summary_locale reports17helper+8stats targeted tests pass, not independently rerun here. Actual language-switch UI behavior remains root runtime QA scope.
+No API/D1/SQL/rows added or source edits. Root and helper owner informed.

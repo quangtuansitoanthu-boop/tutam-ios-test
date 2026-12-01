@@ -1,0 +1,65 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 41881576 Realtime: 41881576
+
+** MEMINFO in pid 11461 [vn.quangtu.tutam] **
+                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    25984    25972        0       65    26880    41568    34856     2277
+  Dalvik Heap    10500    10456        0       89    12376    12215     6108     6107
+ Dalvik Other     7277     4036        0        3    10808                           
+        Stack     2604     2604        0        0     2612                           
+    Other dev       17        0       16        0      364                           
+     .so mmap     4718      744      200       11    47200                           
+    .jar mmap     3195        0      320        0    43276                           
+    .apk mmap    46039      460    21120        0    73540                           
+    .ttf mmap       31        0        0        0      448                           
+    .dex mmap    11775    11768        0        0    11980                           
+    .oat mmap       46        0        0        0     1988                           
+    .art mmap     8335     8056        0       57    20512                           
+   Other mmap     4221      292      464        0     9284                           
+        Memfd     2510       56        0        0     4968                           
+      Unknown    16126    16120        0        9    16596                           
+        TOTAL   143612    80564    22120      234   282832    53783    40964     8384
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    18512                          32888
+         Native Heap:    25972                          26880
+                Code:    34732                         185024
+               Stack:     2604                           2612
+            Graphics:        0                              0
+       Private Other:    20864
+              System:    40928
+             Unknown:                                   35428
+ 
+           TOTAL PSS:   143612            TOTAL RSS:   282832       TOTAL SWAP PSS:      234
+ 
+ Objects
+               Views:       10         ViewRootImpl:        1
+         AppContexts:        6           Activities:        1
+              Assets:       23        AssetManagers:        0
+       Local Binders:       46        Proxy Binders:      118
+       Parcel memory:       22         Parcel count:       69
+    Death Recipients:        4             WebViews:        1
+ 
+ Native Allocations
+                         Count                       Total(kB)
+                        ------                         ------
+    Other (malloced):      351                             31
+ Other (nonmalloced):      139                             96
+    Other (malloced):        1                              0
+   Bitmap (malloced):        1                            144
+ 
+ Shared Bitmaps
+                         Count                       Size(KB)
+                        ------                         ------
+              Mapped:        0                              0
+  (Enable debug.hwui.bitmap_ashmem_long_name sysprop to count unique bitmap allocations)
+ 
+ SQL
+         MEMORY_USED:        0
+  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0
+ 
+ 

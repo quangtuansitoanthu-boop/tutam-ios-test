@@ -1,0 +1,20 @@
+Thời gian: 2026-11-30 19:25:00 (+07:00 Asia/Ho_Chi_Minh)
+Phạm vi: Sửa lỗi thanh công cụ Chép kinh chữ thường, nâng versionCode Android lên 41, đồng bộ version package, cập nhật test nội bộ.
+
+Quyết định & thay đổi:
+1. `android/app/build.gradle`: Tăng `versionCode` từ `40` -> `41` (giữ `versionName "1.2.36"`) để tránh lỗi "Mã phiên bản 40 đã được sử dụng" trên Google Play Console; build lại `app-release.aab` (148,446,866 bytes) và xác minh `jarsigner -verify` PASS.
+2. `package.json`, `package-lock.json`: Đồng bộ `version` từ `1.2.31` -> `1.2.36` để khớp `android/app/build.gradle`.
+3. `src/routes/tu-tap/chep-kinh/+page.svelte`: Sửa CSS thanh công cụ `#copy-editor-tools` trên mobile (`@media(max-width:700px)`): đổi `.copy-writing .editor-tools .compact-editor-display` từ `flex: 0 1 auto` thành `flex: 0 0 auto` và thêm `flex-shrink: 0` cho `.editor-fmt-btn, .editor-align-btn` để nút font (`Bo▾`), cỡ chữ (`20▾`), `B`, `I`, căn lề không bị co/chồng lên nhau.
+4. `tests/unit/practice/copying-local-transition.test.ts`: Bổ sung `updateFormatSpansOnEdit` và state mặc định vào scope mock của test harness.
+5. Cập nhật `tests/e2e/copying-account-save.spec.ts`, `copying-mode-sessions.spec.ts`, `copying-auto-format.spec.ts`, `copying-reference-content.spec.ts`, `copying-reference-navigation.spec.ts` cho khớp luồng chọn chế độ và thanh công cụ mới (chưa chạy lại toàn bộ 32 E2E sau lần sửa cuối của `copying-auto-format.spec.ts`).
+
+Kiểm tra thực tế:
+- `npm run check`: PASS (0 errors, 0 warnings).
+- `tests/deployment/release-safety.test.ts`: PASS (38/38).
+- `tests/unit/practice/copying-local-transition.test.ts`: PASS (2/2).
+- `npm run build:mobile`: PASS (đã đồng bộ cả Android & iOS).
+- `gradlew :app:bundleRelease` (cho versionCode 41 trước khi sửa CSS toolbar): PASS, `jarsigner -verify` PASS. Lưu ý: bản `.aab` hiện tại trên đĩa chưa chứa bản sửa CSS thanh công cụ vừa làm.
+
+Bước tiếp theo:
+- Nếu cần đưa bản sửa CSS thanh công cụ vào file `.aab` phát hành Google Play, chạy lại `gradlew :app:bundleRelease` (với `JAVA_HOME=C:\Users\Admin\.jdks\jbr-21.0.11`) rồi kéo thả lên Play Console.
+- Khi bản `1.2.36 (build 41)` live trên Google Play, cập nhật `NATIVE_APP_UPDATES` nhánh `android` trên Cloudflare.

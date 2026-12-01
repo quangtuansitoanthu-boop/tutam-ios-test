@@ -1,0 +1,4 @@
+Duyệt lịch riêng theo vùng và đổi ngay, cho phép lặp khi đổi vùng. Dùng chung danh mục cache v5 và bộ xếp 21 ngày với Worker. Hoán đổi trong nhóm món; ưu tiên phân bổ món vùng vào ngày có ít món vùng. Checklist riêng theo vùng, giữ khóa Tất cả. Gói cũ vẫn dùng lịch cũ. 0 HTTP/D1. Đã pass 8 test tập trung.
+npm test=1, build:mobile=0
+Lượt cuối: npm test=0, mobile=0, offline Chromium/WebKit=1. Lượt đầu thiếu thay đổi tại hợp đồng; đã áp lại và kiểm. Không tạo APK.
+QA offline chạy lại đạt Chromium và WebKit trên bundle đồng bộ với gói R2 thật HTTP 200. Bốn bộ món khác nhau, cả hai tab, nguyên liệu thay đổi và khôi phục dấu tích theo vùng, khổ 320/375. Lịch mặc định sinh lại trùng lịch live R2 ba tuần. Không triển khai Worker/R2 vì gói hiện có đủ dữ liệu.

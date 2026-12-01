@@ -1,0 +1,35 @@
+# NHẬT KÝ PHIÊN LÀM VIỆC — TU TẬP MOBILE
+Thời gian: 25/11/2026 08:59:00 ICT (Asia/Ho_Chi_Minh)
+Chủ đề: Rà soát chuẩn hóa 190 công thức chay cũ, bổ sung 60 món chay đặc sản 3 miền (Bắc/Trung/Nam), đảm bảo mỗi bữa đều có món tráng miệng và không trùng món trong tuần
+
+1. YÊU CẦU ĐÃ TRIỂN KHAI:
+- Rà soát & chuẩn hóa 190 công thức hiện có (`recipes-metric.json`, `recipes-rotation.json`):
+  * Sửa `dish_268` (Chè hạt é mủ trôm đường thốt nốt) từ `750 phút` thành `30 phút` (thời gian nấu thực tế, giữ hướng dẫn ngâm mủ trôm trong bước 1).
+  * Làm tròn 80 định lượng thập phân lẻ (như `30.5g`, `219.67g`, `1.67ml`...) về số nguyên/nửa đơn vị gọn gàng, dễ cân đong.
+  * Chuyển gia vị `Bột ngọt` (`dish_230`, `dish_266`) thành `Hạt nêm nấm chay` thanh tịnh.
+  * Xác minh 100% nguyên liệu đều có hướng dẫn sử dụng trong các bước nấu, không còn ngũ vị tân (chỉ có cụm từ "Tương ớt không tỏi").
+- Bổ sung 60 món chay đặc sản 3 miền (tra cứu công thức chuẩn trên mạng và chuẩn hóa thuần chay không ngũ vị tân, đơn vị g/ml):
+  * 20 món Miền Bắc (`dish_351`..`dish_370`): Phở cuốn chay Hà Nội, Bún thang chay Hà Thành, Miến dong xào mộc nhĩ nấm hương, Bánh khúc chay lá nếp đậu xanh, Cháo sườn chay nấm rơm, Bún đậu mắm tôm chay, Cháo trai chay nấm bào ngư, Nem rán chay nhân khoai môn, Canh chua dọc mùng chay, Đậu phụ tẩm bột chiên sả ớt, Chuối xanh om đậu phụ nghệ tươi, Cải chíp xào nấm đông cô, Chả cốm chay chiên giòn; cùng 7 món tráng miệng (Chè cốm đậu xanh, Tào phớ nước đường gừng hoa nhài, Bánh gio mật mía, Bánh xu xê nhân đậu xanh dừa, Chè hoa cau, Đĩa nhãn lồng Hưng Yên, Đĩa hồng xiêm Xuân Đỉnh).
+  * 20 món Miền Trung (`dish_371`..`dish_390`): Cao lầu chay Hội An, Bánh bèo chén chay, Bánh cuốn thịt nướng chay xứ Huế, Mì Quảng trộn chay nấm đùi gà, Cháo nấm tràm chay Quảng Trị, Bún nghệ chay xào đậu hũ, Bánh mì ép chay Đà Nẵng, Cơm âm phủ chay xứ Huế, Mít non trộn chay xứ Quảng, Nấm rơm kho tiêu tộ, Vả trộn chay mè rang xứ Huế, Canh mít non nấu lá lốt chay, Đậu hũ kho thơm sả ớt; cùng 7 món tráng miệng (Chè bột lọc nhân dừa đậu phộng xứ Huế, Chè kê đậu xanh Quảng Nam, Chè chuối nướng cốt dừa Huế, Chè bắp Cẩm Nam Hội An, Bánh ít lá gai Bình Định, Chè khoai tía cốt dừa, Đĩa thanh trà Huế).
+  * 20 món Miền Nam (`dish_391`..`dish_410`): Hủ tiếu Mỹ Tho chay, Bánh mì phá lấu chay Nam Bộ, Bì cuốn chay Nam Bộ, Bún Thái chay chua cay, Bánh tằm bì chay cốt dừa, Cháo nấm mối chay miền Tây, Mì xào giòn chay Sài Gòn, Canh chua chay bông điên điển, Cà tím nướng dầu mè đậu phộng, Cà ri chay khoai lang cốt dừa, Sườn non chay ram mặn ngọt, Gỏi ngó sen chay đậu hũ giòn, Bông bí xào nấm rơm; cùng 7 món tráng miệng (Bánh da lợn đậu xanh lá dứa, Bánh tằm khoai mì dừa nạo, Chè sầu riêng đậu xanh cốt dừa, Chè trôi nước ba màu Nam Bộ, Kem chuối cốt dừa đậu phộng, Đĩa chôm chôm nhãn, Đĩa măng cụt chín).
+  * Tổng danh mục nâng từ 190 lên **250 món** (trong đó có đủ **63 món tráng miệng** = 21 ngày × 3 bữa/ngày).
+- Cải tiến thuật toán xếp lịch (`src/lib/contracts/vegan-week.ts`) & UI (`src/routes/tu-tap/an-chay/+page.svelte`):
+  * Tăng `VEGAN_ROTATION_REVISION = 2`, `VEGAN_RECIPE_REVISION = 2` để app tự cập nhật cache.
+  * Cập nhật `rotatingVeganDays`: bảo đảm **MỖI BỮA (Sáng, Trưa, Tối) ĐỀU CÓ 1 MÓN TRÁNG MIỆNG** ở vị trí thứ 3, tất cả 63 món trong 1 tuần (và 189 món trong chu kỳ 21 ngày) hoàn toàn khác nhau, ưu tiên đặc sản từng vùng miền khi người dùng lọc theo vùng.
+  * Thêm nhãn nhỏ `Tráng miệng` / `Dessert` bên cạnh món tráng miệng trên giao diện thực đơn (`an-chay/+page.svelte`, `vegan-ui.ts`).
+  * Tái tạo các file tĩnh `static/vegan/weeks/v5/{2026-11-09,2026-11-16,2026-11-23}.json` (~424 KB < 512 KB).
+
+2. CÁC TẬP TIN ĐÃ CHỈNH SỬA:
+- docs/plans/vegan-sources/recipes-metric.json
+- docs/plans/vegan-sources/recipes-rotation.json
+- src/lib/contracts/vegan-week.ts
+- src/lib/i18n/vegan-ui.ts
+- src/routes/tu-tap/an-chay/+page.svelte
+- static/vegan/weeks/v5/2026-11-09.json, 2026-11-16.json, 2026-11-23.json
+- tests/unit/vegan-week-publisher.test.ts, tests/unit/vegan-week-cache.test.ts
+
+3. KẾT QUẢ KIỂM TRA THỰC TẾ:
+- Unit tests (`vegan-week.test.ts`, `vegan-week-cache.test.ts`, `vegan-week-publisher.test.ts`): 21/21 PASS 100%.
+- `npm run check`: 0 errors, 0 warnings.
+- `npm run build:mobile`: Đã chạy thành công 100%, đồng bộ 1029 tài nguyên (bootstrap `7e17ti`) vào cả `android/app/src/main/assets/public/` và `ios/App/App/public/`.
+- Tuyệt đối không xâm phạm hay sửa đổi `tutam-main`.

@@ -1,0 +1,17 @@
+Thời gian (Asia/Ho_Chi_Minh): 2026-11-26 06:51:56 +07:00
+Chủ đề: Xóa APK cũ trên Desktop và build lại APK release mới nhất đổi tên ra Desktop
+
+1. Thao tác đã thực hiện:
+- Đã xóa các file APK cũ trên Desktop:
+  - C:\Users\Admin\Desktop\TuTap-1.2.29-build33.apk
+  - C:\Users\Admin\Desktop\TuTap-1.2.29-build33-QA-2026-11-26.apk
+- Không có thêm thay đổi source code kể từ lượt sync `npm run build:mobile` liền trước (1045 tài nguyên Android & iOS đã ở trạng thái mới nhất).
+- Chạy Gradle `.\gradlew.bat assembleRelease` với `JAVA_HOME=C:\Program Files\Android\Android Studio\jbr` (versionName `1.2.29`, versionCode `33`).
+- Đổi tên và xuất file APK mới ra Desktop: `C:\Users\Admin\Desktop\TuTap-1.2.29-build33-2026-11-26.apk` (143,564,954 bytes).
+
+2. Kết quả kiểm tra thực tế:
+- Gradle `:app:assembleRelease`: BUILD SUCCESSFUL in 1m 12s (250 actionable tasks).
+- `apksigner.bat verify --print-certs` (`build-tools\36.0.0`): PASS
+  - Signer #1 DN: CN=Quang Tu, OU=Mobile, O=Tu Tam, L=Ho Chi Minh, ST=Ho Chi Minh, C=VN
+  - SHA-256: 210d08cf01e300eefd22d3c254af95ab614c506de6a7bd46d095dd5a438ab5a8
+- Kiểm tra lại Desktop (`USERPROFILE\Desktop\*.apk` & `Public\Desktop\*.apk`): chỉ còn duy nhất `C:\Users\Admin\Desktop\TuTap-1.2.29-build33-2026-11-26.apk`.

@@ -1,0 +1,5 @@
+Rà nhật ký tutam-main ngày 13/11, không có thay đổi phù hợp. Sửa bộ nhận vuốt ngang, giữ UI, không thêm HTTP/D1. Hai ca ngang tái hiện trước sửa.
+Chạy test cử chỉ, npm test, rồi build mobile và đồng bộ hai nền tảng.
+114 test Lần tràng hạt pass. Chromium/WebKit trên hai bundle đồng bộ: tap +1, ngang 0, dọc đúng hướng +1, ngược hướng 0. Hai bên 955 tài nguyên.
+Tiêu chí tiếp theo từ người dùng: Back đúng ngữ cảnh, phản hồi chạm, bàn phím và giảm chuyển động. Tái hiện Back từ Lần tràng hạt về catalog scrollY 1393→80 trên cả hai bundle ngay cả sau 500ms. Ghi nhận để sửa riêng. Không APK/IPA, chưa test thiết bị.
+Gate npm test: check/build/migration/parity/unit qua; editor 311/312, ca glyph geometry timeout 5s cả khi lặp lại. Ghi rõ trong bàn giao, không đổi Chép kinh trong bản sửa cử chỉ.

@@ -1,0 +1,34 @@
+{
+  "networkDisabled": {
+    "wifi": "0",
+    "data": "0"
+  },
+  "installSuccess": true,
+  "preState": {
+    "correctRoute": true,
+    "groupCount": 6,
+    "expandedCount": 0,
+    "masterEnabled": true,
+    "online": false,
+    "theme": "light"
+  },
+  "render": {
+    "guideFont": "14px",
+    "descriptionFont": "14px",
+    "titleFont": "16px",
+    "uiScale": "1",
+    "openGroupCount": 1,
+    "lunarOpen": true,
+    "noDocumentOverflow": true,
+    "noGuideOverflow": true
+  },
+  "protectedSettingsAndEventsUnchanged": true,
+  "onlyUiAction": "Exact #settings-lunar > summary click and guide scrollIntoView",
+  "screenshot": "android-lunar.png",
+  "completed": true,
+  "networkRestored": {
+    "wifi": "1",
+    "data": "1"
+  },
+  "appStopped": true
+}

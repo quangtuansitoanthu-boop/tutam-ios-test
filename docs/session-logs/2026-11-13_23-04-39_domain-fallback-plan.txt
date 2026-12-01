@@ -1,0 +1,1 @@
+13/11/2026 ICT. Bổ sung yêu cầu offline và dự phòng khi quangtu.vn hết hạn vào kế hoạch native performance. Đối chiếu origin đã khai báo, workers_dev, callback Apple và media URL. Chỉ sửa tài liệu. Chưa thử chặn tên miền, build, sync hoặc deploy. Bước tiếp theo là kiểm tra app đã cài và các luồng online qua Worker trong môi trường được phép.

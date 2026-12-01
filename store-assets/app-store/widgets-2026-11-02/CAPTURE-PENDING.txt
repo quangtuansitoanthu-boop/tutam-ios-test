@@ -1,0 +1,11 @@
+ẢNH WIDGET APP STORE — CHỜ CHỤP IOS THỰC
+Ngày: 02/11/2026
+Chưa sẵn sàng tải lên. Không dùng mockup hoặc ảnh Android làm ảnh chụp iOS.
+Cần Mac/Xcode và iPhone/simulator iOS chạy bản đã tích hợp CalendarWidget + PracticeWidget.
+1. Widget lịch: bố cục Small/Medium/Large, sáng/tối; ngày có sự kiện cá nhân mẫu không chứa dữ liệu thật.
+2. Widget tu tập: bố cục Small/Medium/Large, sáng/tối; dùng trạng thái thực của app.
+Ảnh phone: chọn đúng thiết bị và một kích thước Apple chấp nhận, ví dụ 1320×2868 hoặc 1290×2796. Không kéo giãn ảnh Android.
+Nguồn quy cách: https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications
+Chụp từ màn hình chính iOS/WidgetKit thực, kiểm tra chữ lớn và chạm mở đúng ngày/công cụ. Giữ ảnh gốc.
+Không đăng tải hoặc phát hành bản mới trong nhiệm vụ này.
+Cập nhật thiết kế: lịch Small chỉ chấm màu/ngày lớn; Medium/Large theo bản duyệt mới. Audio dùng cover album thật (không logo app), thiếu ảnh là khung trung tính. Ngoài ảnh store, cần chụp trình chọn widget iOS3cỡ/sángtối3family, kiểm tra mẫucontext.isPreview không lịch sử riêng. Audio iOS14–16 mở app/iOS17+nativecontrols, cachecoverUUIDv2khớpentry. Source/buildmobile/sync có nhưng chưabiêndịchXcode/nativecapture; không được coiảnhAndroidlàảnhApple.

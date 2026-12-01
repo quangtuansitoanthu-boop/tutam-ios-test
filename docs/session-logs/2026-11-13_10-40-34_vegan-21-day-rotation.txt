@@ -1,0 +1,7 @@
+Bổ sung 40 món chay có định lượng g/ml, 190 món trong Menu món. Lịch 189 món (bỏ món xôi gấc mẻ lớn khỏi lịch, giữ trong Menu món), 3/3/3, vòng 21 ngày. Công thức mới là bản điều chỉnh từ nguồn, ghi URL trong dữ liệu biên tập.
+Thay đổi contract/browser v5 và Worker tạo lịch riêng; giữ v1/v2/v4 cho app cũ và cache tương thích. 0 HTTP tăng thêm, 0 D1/SQL/rows. Không sửa UI.
+Đã upload R2 v5 tuần 09/11, 16/11, 23/11. Core gate và deploy Worker đang chạy, cần build:mobile và kiểm thử offline trên bundle native.
+Cloudflare Worker đã deploy version 976c148c-d7f0-4462-b9c7-c3b80a3738d6; production status 100%. Ba URL v5 HTTP 200 và có 189 ID riêng trong 21 ngày. Mô phỏng scheduled handler, gọi lặp vẫn idempotent. Chưa quan sát lượt Cron theo giờ thực cho phiên bản mới.
+npm run build:mobile pass; Android Studio mở đúng D:/CA NHAN/A.WEB_HP/tutam-mobile/android. SHA-256 955 tài nguyên mỗi nền tảng và hash chunk v5 trùng nhau. Chromium/Android assets và WebKit/iOS assets pass khi tải R2 thật, giả lập tối Chủ nhật rồi ngắt mạng, kiểm 21 ngày 3/3/3 và không lặp, 190 món, lọc vùng, tìm không dấu, công thức, checklist và ba cache. Chưa cài/kiểm thiết bị native.
+Gate lần đầu API lỗi thiếu .svelte-kit/output/server/chunks/shared.js do mobile build chồng lên output. Mobile đã xong; đang chạy lại gate toàn phần tuần tự.
+npm test chạy lại tuần tự sau build mobile và PASS, gồm API 205 test. Kiểm bổ sung 351 cửa sổ 21 ngày qua 53 tuần, tất cả có 189 món riêng. SHA-256 ba gói R2 trùng byte với bản sinh local. Web production chính chưa deploy, chỉ Worker lịch được deploy.

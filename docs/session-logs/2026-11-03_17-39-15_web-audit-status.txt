@@ -1,0 +1,5 @@
+User hỏi main đã soát xong chưa và chỉ port Chữ mờ/bugfix khi xong.
+Đã đọc nhật ký mobile mới nhất và tail nhật ký main1049; wait_threads readonly trả active/inProgress, toàn bộ core đã đạt nhưng704browsercases đang bắt đầu. Chưa có kết luận audit cuối, chưa commit/push theo commentary main.
+Main vừa sửa thêm ghost glyph alignment/reservefutureglyph và giấy kẻ ngang; targeted13/13PASS,128glyph comparisons<=0.5px theo journal; không coi focusedPASS làfullreleasePASS.
+Không sửa app/main/backend, không port WIP, không chạy build/test/sync ở lượt kiểm tra này. Heartbeat a-ch-m-v-l-i-web-v-o-app vẫn theo dõi, không tạo trùng.
+Cursor mới: b0f0c264-0957-4d13-83cb-2170d7b7c15e:3. Chờ audit/gates chốt trước đối chiếu và chuẩn bị preview Chữ mờ theo AGENTS3b.

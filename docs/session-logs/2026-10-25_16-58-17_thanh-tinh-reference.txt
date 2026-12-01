@@ -1,0 +1,23 @@
+Yêu cầu: chỉnh tabNgheChú ThanhTinh theo ảnh đínhkèm,cóbố cụctrànảnhtrái/thôngtinphải,controltoànrộng.
+Đọc logAndroidsync và logThanhTinhUI có sửa trước; giữ source/lôgicnghe,ảnhgốc,timer,loop,seek,volume.
+SkillProductDesign image-to-code,index,user-context,design-qa. Không tạoprototype mới,dependency/assets mới hoặcđổiheaderchung.
+Đang mở devpreview đểbaseline và so sánh ảnh. Chưa sửacode/chưa build/sync. UI tăng0API/D1/SQL/rows;không thêmrequest/lifecycle.
+Mở rộng phạm vi theo user: tất cả tab ThanhTinh và Tổngquan cùng phongcáchthamchiếu. Đã capturebaselineTổngquan. Thêm reference-view phạmvi component,header/tab vàngkem/themeownerroot cho tất cả;token hóa card/nhãn/nút/forms/counter/milestone/SOS/ẩmthực/sámhối;giữsemanticscảnhbáo bằngdanger-text. Không đổi handler điểm danh,pledge,reset,history/audio,timer hoặcAPI. Các UIactions mới tăng0HTTP/0D1call/0SQL/0rows;không xóa dữ liệu,storage hayquerycache. Chưa build/sync.
+Mốc QA mởrộng:
+- Capture24tổhợp6tab ×375/1440 ×light/dark,browserIABquaCua,khôngPlaywrightCLI. DOMkiểm mọi tab khôngtrànngang. ĐãxemảnhTổngquan,Tiếnđộ,SOS,Ẩmthực,Sámhối,Nghechú;ảnhlưu test-results/thanh-tinh-{tab}-{width}-{theme}.png.
+- Tươngtác IAB:play/pause,seekArrowRight0->1s,volume0.05,loopoff,timer30/unlimited/15 đều phảnánhUIđúng;unlimited khôngtràn. SOS+5squatđúngvàreset0,tắt còi được. Mởđiểmdanh/đặtlại rồiHủy khôngxácnhậnghi. KhôngPOSTproduction haythayđổi dữliệungười dùngthật.
+- QA thấy modalbackdrop nằmngoài root nên dialog vẫnxanhđậm;thêm reference-view cho4backdrop,hủy rồi capturedialogđặtlạivàđiểmdanh đãsáng/formsđúngmàu. Không đổi handlerdialog.
+- QA so sánhgộp phát hiệnrule strongchung làmclockđen;thêmrulegold riêngaudio-timer. Đangchốtảnhvàcheck/testcuối. Nútchữon-goldgiữtheotokenappđểđọcrõ thay vìtrắngtrêngoldnhạtnhưmock. Giữảnhgốc chứkhôngthaybằngảnhvẽlạitrongmock.
+- Cua screenshots cótỉlệDPI0.96:390×844CSSra375×811pixel;chuẩnhóa390×843đểso vớisource853×1844. ScriptPillow hệthốngthiếu PIL;dùngPython bundledcóPillow,khôngcài dependency. Comparison lưu test-results/thanh-tinh-reference-comparison.png.
+Mốc kếtthúc kỹthuật:
+- Filechính ThanhTinhScreen.svelte/i18n thanh-tinh-translations.ts đều có thayđổi trước; chỉthêm theme/tabs/header/CSS/aria của phạmvi,không ghiđè ownernghiệpvụ. Thêm themeStore contextroot để nútsángtối dùng chung một nguồn;không tạostore/session/player mới.
+- Sau mởrộng,unitfull có1lượt1fail/1159pass;outputđãlọc tail nênchưa giữđược diagnosticcụthể,không kếtluận làlỗi cósẵn. Rerun nguyênsuite verbose đạt1160pass/1skipped/179filepass;không thaytests/assertion/timeout đểđạt. Nguyênnhân lầnfailđầu chưa xácđịnh,ghi giới hạn này đểphiênsau theo dõi nếu táidiễn.
+- Check lầntrước0errors/112warnings;đã loại các selector mới không cóconsumer và CSS spacer mấtmarkup. Compilerchecktạichỗ xácđịnh đúngselectorunused,chỉ sửa phầncủaphiên. Nodehelpercheckcó1lầnsai dấu ngoặc câu lệnh,không phảilỗisource;đã dựa checkchínhthức đểkếtluận.
+- QA report design-qa.md đãlưu,final resultpassed;đối chiếugộp source/capture cùngviewportvàDPI,24tổhợp,dialogpostfix,clockgoldpostfix. IABconsolekhôngerror ởlượtkiểmcuối. Các khácbiệtchủý:assetgốc,ontokentextcontrast,nội dunggiữđầyđủ,khôngxóa2tabcuối.
+- Không build/syncnative trong lượtUI này;không productionAPI/deploy/push/commit/dependency/migration. BrowserdevVite cócảnhbáo optimizeDeps CKEditor cũnhưngpreview chạyvàkhôngconsoleerror;không sửa dependency/configngoàiphạmvi. Giữdevpreview cho userxem,khôngcoi browser làtestAndroid/iOSthật.
+- API/D1 tăng0 doUI:chuyểntab/theme/đổi bố cụckhôngthêmfetch,poll,lookup hoặc sessionrefresh;giữ endpoint/state/SQL cũ. Bộtestkhôngđometadata rowsD1production. Không cómigration/cacheclear;hoàntácchỉhunkUI/i18n/QA của nhiệm vụ,giữ dữliệu ngày vàhistory.
+BÀN GIAO CUỐI
+- Checkcuối PASS0errors/105warnings10file,trởvềbaselinewarnings. Unitfull rerun PASS1160/1skipped;18unitThanhTinh và24tổhợpUIđãkiểm như trên. Không chạy npmtest/core/release/build/mobile/Gradle hoặc capsync.
+- Files:ThanhTinhScreen.svelte,thanh-tinh-translations.ts;design-qa.md;ảnhtest-results/thanh-tinh-style-preview.png vàảnhQA. Chưa syncAndroid/iOS,sửa chưa cótrong APK lần16:51. Cần testthực tế trênAndroid/iOS.
+- PreviewIABgiữ mở tại http://127.0.0.1:4186/tu-tap ởtabTổngquan;devserver session63395giữchạytheoworkflowpreview. Đã reset viewportoverride. Consolecuối khôngerror. Lệnhscrollsauresetcó1lần tọađộ600ngoàiviewport;đã dùngtọađộ180hợplệ,khôngảnhhưởngapp.
+- Không commit/deploy/push;fileUI/i18n untrackedcóthayđổi trước nênkhông gomcommit. Không lời hứa toànapp ổnđịnhtuyệtđối. Bước tiếptheo:userxempreview,cóthể yêu cầu syncAndroidkhi muốn testbảnmới.

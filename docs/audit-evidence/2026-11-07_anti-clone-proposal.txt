@@ -1,0 +1,148 @@
+PHƯƠNG ÁN TĂNG KHẢ NĂNG CHỐNG SAO CHÉP — CHƯA TRIỂN KHAI
+Ngày: 07/11/2026, giờ Việt Nam
+Căn cứ: báo cáo clone-resistance-security-report cùng ngày, source/config hiện tại và tài liệu chính thức.
+
+1. MỤC TIÊU VÀ GIỚI HẠN
+
+Đề xuất trước mắt: giai đoạn A, sau đó chỉ thử nghiệm B trong bản riêng. Giai đoạn C nghiên cứu sau, chưa bật chặn.
+Mục tiêu là tăng công đọc/tái sử dụng logic, giảm rò rỉ từ bản phát hành, bảo vệ dịch vụ và nhận diện bản native bị sửa.
+Không hứa chống sao chép tuyệt đối. Phần đã giao tới thiết bị để đọc/nghe offline có thể được lấy lại.
+Làm rối JS cũng không ngăn người khác bọc lại nguyên bundle và thay tài nguyên bên ngoài nó.
+Giữ nguyên chức năng là ĐIỀU KIỆN NGHIỆM THU, không phải cam kết chưa qua kiểm thử.
+
+Không thay bố cục, nội dung, font, tài nguyên offline, ID, storage key, DTO/API, appId/bundleId, khóa ký hoặc chủ sở hữu state.
+Không chuyển tính năng offline lên server để chống copy. Không thêm khóa mở app qua mạng, polling hoặc license check mỗi lần mở.
+Không sửa tutam-main, backend/dữ liệu dùng chung, binding production hoặc migration trong tác vụ đề xuất này.
+
+2. GIAI ĐOẠN A — KIỂM SOÁT BẢN PHÁT HÀNH, ÍT TÁC ĐỘNG NHẤT
+
+Đã có: R8/shrinkResources release mặc định, minify web, không thấy source map trong hai thư mục native public ở lượt rà trước.
+Không gọi những thứ đã có là tính năng bảo vệ mới. Phần bổ sung đáng làm:
+
+  A1. Thêm kiểm tra ở quy trình phát hành để phát hiện cấu hình production vô tình tắt R8/minify.
+      Giữ chế độ debug/QA hiện có, không phá tùy chọn tắt tối ưu phục vụ điều tra.
+      Giữ các keep rule Capacitor/plugin/reflection; không đổi tên phương thức bridge để tăng obfuscation.
+      iOS kiểm tra profile Release và signing hiện có, không đưa thêm công cụ làm rối Swift tùy tiện.
+
+  A2. Kiểm tra artifact thực sự được giao cho người dùng:
+      không chứa secret server, .env thật, khóa ký, first-party source không cần thiết hoặc source map công khai.
+      Nếu cần source map để debug, lưu riêng có kiểm soát, không đưa vào web/public/native assets.
+      sourcemap='hidden' chỉ ẩn chú thích, KHÔNG tự làm các tệp .map trở thành riêng tư.
+      Không nhầm Google client ID/Facebook app ID công khai với secret.
+      Kiểm staging sau build/sync; khi có yêu cầu phát hành thì kiểm tiếp APK/AAB/IPA thật.
+
+  A3. Rà quyền truy cập repository, khóa ký, tài khoản phát hành; giữ khóa ngoài code/artifact.
+      Dùng manifest/SHA/bootstrap hiện có để đối chiếu bản phát hành; không tạo thêm hệ thống state trùng lặp.
+      Duy trì đường dẫn tải chính thức và danh tính nhà phát hành rõ ràng.
+
+Hiệu quả: giảm lộ source/secret ngoài ý muốn, bảo vệ chuỗi phát hành. Không ngăn lấy ảnh/CSS/JSON vốn phải đi kèm app.
+Chi phí runtime bổ sung theo thiết kế: 0 HTTP, 0 D1, 0 SQL, 0 rows; chỉ thêm công kiểm tra khi build/phát hành.
+Chưa đổi workflow .github hoặc cài công cụ nào. Nếu triển khai sau này, trình danh sách file cần sửa trước.
+
+3. GIAI ĐOẠN B — THỬ LÀM RỐI MÃ CLIENT CÓ CHỌN LỌC
+
+Đây mới là phần có thể tăng công đọc logic so với minify hiện tại, nhưng phải chứng minh lợi ích trước khi áp dụng rộng.
+Chưa chọn thư viện, chưa duyệt dependency hoặc giấy phép. Không tự cài.
+
+  B1. Chọn một nhóm module client do dự án sở hữu, ít phụ thuộc, để thử trước trong bản kiểm thử tách biệt.
+      Giữ chung nguồn cho web/Android/iOS; server bundle không nằm trong phép biến đổi này.
+      Giữ nguyên input/output, export, chuỗi nội dung hiển thị và số chunk/request cần để mở route.
+      Nếu chỉ phình bundle mà không tăng công đọc đáng kể thì bỏ phương án đó.
+
+  B2. Loại khỏi phạm vi thử đầu:
+      Svelte runtime, boot/hydration/router, dynamic import loader, service worker/PWA,
+      Capacitor bridge/plugin, auth/session, IndexedDB/storage/sync/outbox,
+      PDF.js/worker, audio/video/speech, widget/deep-link và thư viện vendor.
+      Không đổi tên thuộc tính DTO/JSON, storage key, event, route, tên plugin/phương thức native.
+      Không dùng eval/new Function, self-defending, anti-debug, vòng lặp bẫy hoặc control-flow flattening mạnh.
+      Không hạ CSP, bỏ kiểm tra bảo mật hoặc đổi browser target để công cụ chạy được.
+
+  B3. Tích hợp trong pipeline bundle được hỗ trợ, trước khi chốt tên hash/manifest.
+      Không sửa minified files sau build bằng script rồi để lại manifest/cache/hash cũ.
+      Giữ cơ chế ký/kiểm SHA và đóng gói Android/iOS riêng hiện có.
+      Dùng tùy chọn chỉ ở lúc build để tắt lại được; không thêm màn hình cài đặt hoặc config runtime.
+
+  B4. Đo baseline và so sánh trên cùng thiết bị trước khi quyết định rollout:
+      kích thước JS nén, thời gian mở app/route p50-p95, bộ nhớ và tương tác đọc/nghe/chép.
+      Chưa đo nên không công bố mức tăng CPU/bundle là 0 hoặc tốc độ không đổi.
+      Ngưỡng nghiệm thu hiệu năng phải được chốt từ baseline; không đổi hiệu năng lấy obfuscation một cách mặc định.
+
+Theo thiết kế: không thêm API, D1 hoặc lookup. Số request asset phải giữ; byte JS có thể tăng và phải đo.
+UI/UX mới: N/A. Bản thử không được vào app phát hành trước khi kiểm tra tương thích đạt và người dùng chọn áp dụng.
+
+4. GIAI ĐOẠN C — XÁC THỰC APP NATIVE, CHỈ NGHIÊN CỨU SAU
+
+Android: cân nhắc Play Integrity Standard, ràng buộc token với yêu cầu cần kiểm tra và xác minh ở backend.
+iOS: cân nhắc App Attest, xác minh challenge/assertion tại backend và quản lý replay/counter đúng tài liệu.
+Đây là lớp tăng độ tin cậy cho request, không phải mã hóa tài nguyên offline hoặc bằng chứng phân quyền người dùng.
+
+  - Khởi đầu ở chế độ quan sát: thiếu proof/lỗi dịch vụ/thiết bị không hỗ trợ KHÔNG làm mất tính năng hiện có.
+  - Biết đang offline thì không chạy chuỗi xác minh và không chặn đọc/nghe/tu tập/ghi nhận cục bộ.
+  - Không gọi lại khi đổi theme/tab/modal, quay foreground liên tục hoặc trên từng card/file.
+  - Không tự cache/replay verdict Google thành một giấy phép app lâu dài; dùng token/provider đúng vòng đời nền tảng.
+  - Web giữ auth/session/CSRF/RBAC hiện tại, không giả làm native attestation.
+  - Bản app cũ, APK cài trực tiếp và thiết bị không hỗ trợ cần được phân loại trước khi cân nhắc bất kỳ chặn nào.
+  - Không xóa cache, nội dung tải về hoặc tiến độ vì proof thiếu/thất bại; không replay mutation offline để “xác minh lại”.
+  - Không đưa private key/token dài hạn vào localStorage; nhận diện/account scope phải theo owner hiện có.
+
+Giới hạn phải chấp nhận: giữ toàn bộ chức năng và nhánh web với cùng quyền thì client nhái vẫn có thể thử nhánh web.
+Origin/header do client gửi không chứng minh đó là trình duyệt hợp lệ. Không tạo lỗ hổng bằng nhánh “tôi là web thì bỏ qua quyền”.
+Chế độ quan sát giúp phát hiện, không ngăn client nhái dùng dịch vụ. Chặn mạnh hơn là quyết định sản phẩm/bảo mật riêng,
+có đánh đổi tương thích; không nằm trong phương án triển khai trước mắt.
+
+5. NGÂN SÁCH REQUEST/D1 DỰ KIẾN — KHÔNG PHẢI SỐ ĐÃ ĐO
+
+B là số request hiện hữu của từng luồng; lượt lập phương án này không đo lại toàn bộ backend.
+
+Hành động | HTTP API trước -> sau | D1 calls / SQL trước -> sau | rows đọc/ghi | cache/invalidation | bằng chứng/trạng thái
+A: đóng gói/kiểm release | runtime B -> B (+0) | +0 calls/+0 SQL | +0 | dùng manifest hiện có | kiểm build-time, chưa triển khai gate
+A/B: mở màn/route lần đầu | B -> B (+0 API); không tăng số request asset | +0/+0 | không đổi; baseline chưa đo | cache/chunk graph hiện có | điều kiện thiết kế/nghiệm thu; byte JS B chưa đo
+A/B: cache hit, tab/theme/modal | B -> B (+0) | +0/+0 | không đổi | không thêm invalidate/polling | không có owner dữ liệu mới
+A/B: lưu/retry/quay lại app | B -> B (+0) | +0/+0 | không đổi | giữ auth/outbox/dedupe hiện có | không thay mutation hoặc session lifecycle
+C: biết offline/unsupported trước khi kích hoạt | +0 | +0/+0 | +0 | bỏ qua quan sát, giữ chức năng | thiết kế tương thích, chưa triển khai
+C: xác minh online | có request SDK/nền tảng và có thể thêm API challenge/verify | KHÔNG mặc định 0 | chưa đo | cần đặc tả nonce/key/counter/replay | chưa được chọn, chưa chốt schema/budget
+
+Chi tiết để tránh giấu chi phí C:
+  - Play Integrity Standard: SDK prepare/token và backend gọi Google kiểm token. Có thể gắn token vào request app vốn có,
+    nhưng lời gọi nền tảng/server-to-Google vẫn phải tính; không gọi toàn bộ chuỗi là 0 HTTP.
+  - App Attest: enrollment/challenge/key/counter có thể cần lưu bền vững. Nếu tạo API challenge/verify mới, auth middleware
+    của từng request cũng có thể đọc D1; còn SQL nonce/key/counter, chống replay và dọn dữ liệu nữa.
+  - Chưa chọn schema/cách gộp request nên không bịa số SQL/rows. Điều kiện trước khi code C là lập bảng cụ thể theo platform,
+    tính cả auth/cache miss/cache hit, payload, SQL thực thi và EXPLAIN/index khi cần, rồi xin duyệt ngân sách.
+  - Không giả định đã có KV/Durable Object. Binding đã thấy là D1/R2/rate limit; thêm dịch vụ cần quyết định riêng.
+  - Không ghi log token/raw attestation hoặc định danh cá nhân không cần thiết để quan sát.
+
+6. KIỂM THỬ, TRIỂN KHAI VÀ HOÀN TÁC
+
+Trước mọi triển khai: chốt source/baseline riêng với các thay đổi người dùng đang có; không refactor để phục vụ bảo vệ.
+Nghiệm thu theo rủi ro:
+  - Web SSR/hydration, PWA install/update, cold offline và chuyển offline-online.
+  - Android/iOS cold/warm start, Back/deep-link, plugin, PDF, audio, speech, xuất ảnh và chia sẻ.
+  - Tiến độ/copying draft/outbox, qua ngày, logout/đổi tài khoản và nâng cấp từ app cũ; không mất/nhân đôi dữ liệu.
+  - Thư viện offline đủ như cũ, không khóa đọc bằng mạng; giữ contract ID/DTO/storage/snapshot.
+  - Core + các E2E liên quan trên artifact cuối; so sánh API/request/SQL và hiệu năng với baseline.
+  - Chromium/WebKit, khổ nhỏ/rộng, sáng/tối; kiểm Android/iPhone thật khi có native/toolchain thay đổi.
+  - Build web rồi build:mobile/sync cả hai theo quy trình hiện có; không đóng APK/AAB/IPA nếu chưa được yêu cầu.
+
+Nếu B có lỗi hoặc không đem lại lợi ích: tắt ở build, tạo artifact mới theo pipeline hiện có, không xóa dữ liệu người dùng.
+Web dùng artifact đã xác minh; native phát hành bản sửa kế tiếp cùng contract/khóa ký, không yêu cầu hạ version hoặc cài lại mất dữ liệu.
+Mọi deploy/phát hành và thay đổi backend dùng chung/tutam-main cần được duyệt đúng phạm vi trước khi thực hiện.
+Nếu C tương lai thêm cảnh báo/chặn người dùng, phải duyệt UI/UX và trạng thái fallback trước cả UI/API/service phụ thuộc.
+
+7. KHÔNG ĐỀ XUẤT LÀM LÚC NÀY
+
+Không mã hóa toàn bộ kinh/PDF/audio rồi yêu cầu lấy khóa online; không gắn API key cố định trong app làm bằng chứng app thật.
+Không chặn devtools/root/jailbreak hoặc tự kiểm chữ ký bằng JS để khóa khởi động.
+Không bật Play-only enforcement làm hỏng kênh APK; không khóa URL public cũ, đổi ID/key hay cắt nội dung offline.
+Không coi fingerprint hoặc hash tự kiểm trong bundle có thể sửa được là hàng rào chống clone tuyệt đối.
+Không triển khai attestation diện rộng chỉ để tăng cảm giác an toàn.
+
+Tài liệu chính thức đã đối chiếu:
+  Android R8: https://developer.android.com/topic/performance/app-optimization/enable-app-optimization
+  Vite build/sourcemap: https://vite.dev/config/build-options
+  Vite plugin lifecycle: https://vite.dev/guide/api-plugin
+  Play Integrity Standard: https://developer.android.com/google/play/integrity/standard
+  App Attest & fallback: https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity
+
+TRẠNG THÁI: CHỈ ĐỀ XUẤT. Chưa sửa app/config/workflow, cài dependency, thử công cụ obfuscation, bật attestation,
+chạy test/build/sync/deploy hoặc thay đổi backend/dữ liệu/tutam-main.

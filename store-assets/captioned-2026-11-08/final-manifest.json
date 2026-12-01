@@ -1,0 +1,850 @@
+[
+  {
+    "lang": "vi",
+    "target": "android-phone",
+    "file": "final\\vi\\android-phone\\01-home-calendar-vi-android-phone.png",
+    "source": "store-assets\\native-2026-11-04\\google-phone\\01-home-calendar.png",
+    "title": "Lịch Phật giáo mỗi ngày",
+    "lines": [
+      "Tra cứu lịch âm, ngày trai và ngày lễ"
+    ],
+    "width": 1080,
+    "height": 1920,
+    "bytes": 2090838
+  },
+  {
+    "lang": "vi",
+    "target": "android-phone",
+    "file": "final\\vi\\android-phone\\02-library-vi-android-phone.png",
+    "source": "store-assets\\native-2026-11-04\\google-phone\\02-library.png",
+    "title": "Kho kinh sách",
+    "lines": [
+      "Tìm đọc kinh điển và sách Phật pháp"
+    ],
+    "width": 1080,
+    "height": 1920,
+    "bytes": 2366140
+  },
+  {
+    "lang": "vi",
+    "target": "android-phone",
+    "file": "final\\vi\\android-phone\\03-practice-vi-android-phone.png",
+    "source": "store-assets\\native-2026-11-04\\google-phone\\03-practice.png",
+    "title": "Đồng hành tu tập",
+    "lines": [
+      "Nghi thức và hướng dẫn thực hành hằng ngày"
+    ],
+    "width": 1080,
+    "height": 1920,
+    "bytes": 2609906
+  },
+  {
+    "lang": "vi",
+    "target": "android-phone",
+    "file": "final\\vi\\android-phone\\04-talks-vi-android-phone.png",
+    "source": "store-assets\\native-2026-11-04\\google-phone\\04-talks.png",
+    "title": "Nghe pháp thoại",
+    "lines": [
+      "Chọn bài giảng và âm thanh tu tập"
+    ],
+    "width": 1080,
+    "height": 1920,
+    "bytes": 1892992
+  },
+  {
+    "lang": "vi",
+    "target": "android-phone",
+    "file": "final\\vi\\android-phone\\05-practice-tools-vi-android-phone.png",
+    "source": "store-assets\\native-2026-11-04\\google-phone\\05-practice-tools.png",
+    "title": "Công cụ tu tập",
+    "lines": [
+      "Thiền định, lễ Phật, chép kinh và danh hiệu"
+    ],
+    "width": 1080,
+    "height": 1920,
+    "bytes": 1858473
+  },
+  {
+    "lang": "vi",
+    "target": "android-phone",
+    "file": "final\\vi\\android-phone\\06-rosary-vi-android-phone.png",
+    "source": "store-assets\\native-2026-11-04\\google-phone\\06-rosary.png",
+    "title": "Lần tràng hạt",
+    "lines": [
+      "Đếm câu niệm Phật theo từng hạt"
+    ],
+    "width": 1080,
+    "height": 1920,
+    "bytes": 1769241
+  },
+  {
+    "lang": "vi",
+    "target": "android-phone",
+    "file": "final\\vi\\android-phone\\07-observance-reminders-vi-android-phone.png",
+    "source": "store-assets\\captioned-2026-11-08\\source-extra\\vi-phone-calendar.jpg",
+    "title": "Nhắc ngày hành trì",
+    "lines": [
+      "Thập trai · Thọ Khang Bảo Giám",
+      "Ngày vía chư Phật và Bồ Tát"
+    ],
+    "width": 1080,
+    "height": 1920,
+    "bytes": 2196704
+  },
+  {
+    "lang": "vi",
+    "target": "android-phone",
+    "file": "final\\vi\\android-phone\\08-personal-anniversaries-vi-android-phone.png",
+    "source": "store-assets\\captioned-2026-11-08\\source-extra\\vi-phone-personal.jpg",
+    "title": "Ngày lễ cá nhân",
+    "lines": [
+      "Lưu ngày giỗ, ngày quy y và phát nguyện",
+      "Nhắc theo lịch âm hoặc lịch dương"
+    ],
+    "width": 1080,
+    "height": 1920,
+    "bytes": 2019666
+  },
+  {
+    "lang": "vi",
+    "target": "android-tablet",
+    "file": "final\\vi\\android-tablet\\01-home-calendar-vi-android-tablet.png",
+    "source": "store-assets\\native-2026-11-04\\google-tablet\\tablet-01-home-calendar.png",
+    "title": "Lịch Phật giáo mỗi ngày",
+    "lines": [
+      "Tra cứu lịch âm, ngày trai và ngày lễ"
+    ],
+    "width": 1440,
+    "height": 2560,
+    "bytes": 3626063
+  },
+  {
+    "lang": "vi",
+    "target": "android-tablet",
+    "file": "final\\vi\\android-tablet\\02-library-vi-android-tablet.png",
+    "source": "store-assets\\native-2026-11-04\\google-tablet\\tablet-02-library.png",
+    "title": "Kho kinh sách",
+    "lines": [
+      "Tìm đọc kinh điển và sách Phật pháp"
+    ],
+    "width": 1440,
+    "height": 2560,
+    "bytes": 3774143
+  },
+  {
+    "lang": "vi",
+    "target": "android-tablet",
+    "file": "final\\vi\\android-tablet\\03-practice-vi-android-tablet.png",
+    "source": "store-assets\\native-2026-11-04\\google-tablet\\tablet-03-practice.png",
+    "title": "Đồng hành tu tập",
+    "lines": [
+      "Nghi thức và hướng dẫn thực hành hằng ngày"
+    ],
+    "width": 1440,
+    "height": 2560,
+    "bytes": 4312153
+  },
+  {
+    "lang": "vi",
+    "target": "android-tablet",
+    "file": "final\\vi\\android-tablet\\04-talks-vi-android-tablet.png",
+    "source": "store-assets\\native-2026-11-04\\google-tablet\\tablet-04-talks.png",
+    "title": "Nghe pháp thoại",
+    "lines": [
+      "Chọn bài giảng và âm thanh tu tập"
+    ],
+    "width": 1440,
+    "height": 2560,
+    "bytes": 2672810
+  },
+  {
+    "lang": "vi",
+    "target": "android-tablet",
+    "file": "final\\vi\\android-tablet\\05-practice-tools-vi-android-tablet.png",
+    "source": "store-assets\\native-2026-11-04\\google-tablet\\tablet-05-practice-tools.png",
+    "title": "Công cụ tu tập",
+    "lines": [
+      "Thiền định, lễ Phật, chép kinh và danh hiệu"
+    ],
+    "width": 1440,
+    "height": 2560,
+    "bytes": 2793426
+  },
+  {
+    "lang": "vi",
+    "target": "android-tablet",
+    "file": "final\\vi\\android-tablet\\06-rosary-vi-android-tablet.png",
+    "source": "store-assets\\native-2026-11-04\\google-tablet\\tablet-06-rosary.png",
+    "title": "Lần tràng hạt",
+    "lines": [
+      "Đếm câu niệm Phật theo từng hạt"
+    ],
+    "width": 1440,
+    "height": 2560,
+    "bytes": 2452678
+  },
+  {
+    "lang": "vi",
+    "target": "android-tablet",
+    "file": "final\\vi\\android-tablet\\07-observance-reminders-vi-android-tablet.png",
+    "source": "store-assets\\captioned-2026-11-08\\source-extra\\vi-tablet-calendar.jpg",
+    "title": "Nhắc ngày hành trì",
+    "lines": [
+      "Thập trai · Thọ Khang Bảo Giám",
+      "Ngày vía chư Phật và Bồ Tát"
+    ],
+    "width": 1440,
+    "height": 2560,
+    "bytes": 3389744
+  },
+  {
+    "lang": "vi",
+    "target": "android-tablet",
+    "file": "final\\vi\\android-tablet\\08-personal-anniversaries-vi-android-tablet.png",
+    "source": "store-assets\\captioned-2026-11-08\\source-extra\\vi-tablet-personal.jpg",
+    "title": "Ngày lễ cá nhân",
+    "lines": [
+      "Lưu ngày giỗ, ngày quy y và phát nguyện",
+      "Nhắc theo lịch âm hoặc lịch dương"
+    ],
+    "width": 1440,
+    "height": 2560,
+    "bytes": 2581404
+  },
+  {
+    "lang": "vi",
+    "target": "iphone",
+    "file": "final\\vi\\iphone\\01-home-calendar-vi-iphone.png",
+    "source": "store-assets\\native-2026-11-04\\apple-phone\\01-home-calendar.png",
+    "title": "Lịch Phật giáo mỗi ngày",
+    "lines": [
+      "Tra cứu lịch âm, ngày trai và ngày lễ"
+    ],
+    "width": 1206,
+    "height": 2622,
+    "bytes": 2771642
+  },
+  {
+    "lang": "vi",
+    "target": "iphone",
+    "file": "final\\vi\\iphone\\02-library-vi-iphone.png",
+    "source": "store-assets\\native-2026-11-04\\apple-phone\\02-library.png",
+    "title": "Kho kinh sách",
+    "lines": [
+      "Tìm đọc kinh điển và sách Phật pháp"
+    ],
+    "width": 1206,
+    "height": 2622,
+    "bytes": 3043044
+  },
+  {
+    "lang": "vi",
+    "target": "iphone",
+    "file": "final\\vi\\iphone\\03-practice-vi-iphone.png",
+    "source": "store-assets\\native-2026-11-04\\apple-phone\\03-practice.png",
+    "title": "Đồng hành tu tập",
+    "lines": [
+      "Nghi thức và hướng dẫn thực hành hằng ngày"
+    ],
+    "width": 1206,
+    "height": 2622,
+    "bytes": 3669014
+  },
+  {
+    "lang": "vi",
+    "target": "iphone",
+    "file": "final\\vi\\iphone\\04-talks-vi-iphone.png",
+    "source": "store-assets\\native-2026-11-04\\apple-phone\\04-talks.png",
+    "title": "Nghe pháp thoại",
+    "lines": [
+      "Chọn bài giảng và âm thanh tu tập"
+    ],
+    "width": 1206,
+    "height": 2622,
+    "bytes": 2411676
+  },
+  {
+    "lang": "vi",
+    "target": "iphone",
+    "file": "final\\vi\\iphone\\05-practice-tools-vi-iphone.png",
+    "source": "store-assets\\native-2026-11-04\\apple-phone\\05-practice-tools.png",
+    "title": "Công cụ tu tập",
+    "lines": [
+      "Thiền định, lễ Phật, chép kinh và danh hiệu"
+    ],
+    "width": 1206,
+    "height": 2622,
+    "bytes": 2466998
+  },
+  {
+    "lang": "vi",
+    "target": "iphone",
+    "file": "final\\vi\\iphone\\06-rosary-vi-iphone.png",
+    "source": "store-assets\\native-2026-11-04\\apple-phone\\06-rosary.png",
+    "title": "Lần tràng hạt",
+    "lines": [
+      "Đếm câu niệm Phật theo từng hạt"
+    ],
+    "width": 1206,
+    "height": 2622,
+    "bytes": 2404106
+  },
+  {
+    "lang": "vi",
+    "target": "iphone",
+    "file": "final\\vi\\iphone\\07-observance-reminders-vi-iphone.png",
+    "source": "store-assets\\captioned-2026-11-08\\source-extra\\vi-phone-calendar.jpg",
+    "title": "Nhắc ngày hành trì",
+    "lines": [
+      "Thập trai · Thọ Khang Bảo Giám",
+      "Ngày vía chư Phật và Bồ Tát"
+    ],
+    "width": 1206,
+    "height": 2622,
+    "bytes": 2858068
+  },
+  {
+    "lang": "vi",
+    "target": "iphone",
+    "file": "final\\vi\\iphone\\08-personal-anniversaries-vi-iphone.png",
+    "source": "store-assets\\captioned-2026-11-08\\source-extra\\vi-phone-personal.jpg",
+    "title": "Ngày lễ cá nhân",
+    "lines": [
+      "Lưu ngày giỗ, ngày quy y và phát nguyện",
+      "Nhắc theo lịch âm hoặc lịch dương"
+    ],
+    "width": 1206,
+    "height": 2622,
+    "bytes": 2537755
+  },
+  {
+    "lang": "vi",
+    "target": "ipad",
+    "file": "final\\vi\\ipad\\01-home-calendar-vi-ipad.png",
+    "source": "store-assets\\native-2026-11-04\\google-tablet\\tablet-01-home-calendar.png",
+    "title": "Lịch Phật giáo mỗi ngày",
+    "lines": [
+      "Tra cứu lịch âm, ngày trai và ngày lễ"
+    ],
+    "width": 2064,
+    "height": 2752,
+    "bytes": 4934754
+  },
+  {
+    "lang": "vi",
+    "target": "ipad",
+    "file": "final\\vi\\ipad\\02-library-vi-ipad.png",
+    "source": "store-assets\\native-2026-11-04\\google-tablet\\tablet-02-library.png",
+    "title": "Kho kinh sách",
+    "lines": [
+      "Tìm đọc kinh điển và sách Phật pháp"
+    ],
+    "width": 2064,
+    "height": 2752,
+    "bytes": 5056339
+  },
+  {
+    "lang": "vi",
+    "target": "ipad",
+    "file": "final\\vi\\ipad\\03-practice-vi-ipad.png",
+    "source": "store-assets\\native-2026-11-04\\google-tablet\\tablet-03-practice.png",
+    "title": "Đồng hành tu tập",
+    "lines": [
+      "Nghi thức và hướng dẫn thực hành hằng ngày"
+    ],
+    "width": 2064,
+    "height": 2752,
+    "bytes": 5798882
+  },
+  {
+    "lang": "vi",
+    "target": "ipad",
+    "file": "final\\vi\\ipad\\04-talks-vi-ipad.png",
+    "source": "store-assets\\native-2026-11-04\\google-tablet\\tablet-04-talks.png",
+    "title": "Nghe pháp thoại",
+    "lines": [
+      "Chọn bài giảng và âm thanh tu tập"
+    ],
+    "width": 2064,
+    "height": 2752,
+    "bytes": 3441616
+  },
+  {
+    "lang": "vi",
+    "target": "ipad",
+    "file": "final\\vi\\ipad\\05-practice-tools-vi-ipad.png",
+    "source": "store-assets\\native-2026-11-04\\google-tablet\\tablet-05-practice-tools.png",
+    "title": "Công cụ tu tập",
+    "lines": [
+      "Thiền định, lễ Phật, chép kinh và danh hiệu"
+    ],
+    "width": 2064,
+    "height": 2752,
+    "bytes": 3706833
+  },
+  {
+    "lang": "vi",
+    "target": "ipad",
+    "file": "final\\vi\\ipad\\06-rosary-vi-ipad.png",
+    "source": "store-assets\\native-2026-11-04\\google-tablet\\tablet-06-rosary.png",
+    "title": "Lần tràng hạt",
+    "lines": [
+      "Đếm câu niệm Phật theo từng hạt"
+    ],
+    "width": 2064,
+    "height": 2752,
+    "bytes": 3183664
+  },
+  {
+    "lang": "vi",
+    "target": "ipad",
+    "file": "final\\vi\\ipad\\07-observance-reminders-vi-ipad.png",
+    "source": "store-assets\\captioned-2026-11-08\\source-extra\\vi-tablet-calendar.jpg",
+    "title": "Nhắc ngày hành trì",
+    "lines": [
+      "Thập trai · Thọ Khang Bảo Giám",
+      "Ngày vía chư Phật và Bồ Tát"
+    ],
+    "width": 2064,
+    "height": 2752,
+    "bytes": 4714076
+  },
+  {
+    "lang": "vi",
+    "target": "ipad",
+    "file": "final\\vi\\ipad\\08-personal-anniversaries-vi-ipad.png",
+    "source": "store-assets\\captioned-2026-11-08\\source-extra\\vi-tablet-personal.jpg",
+    "title": "Ngày lễ cá nhân",
+    "lines": [
+      "Lưu ngày giỗ, ngày quy y và phát nguyện",
+      "Nhắc theo lịch âm hoặc lịch dương"
+    ],
+    "width": 2064,
+    "height": 2752,
+    "bytes": 3681459
+  },
+  {
+    "lang": "en",
+    "target": "android-phone",
+    "file": "final\\en\\android-phone\\01-home-calendar-en-android-phone.png",
+    "source": "store-assets\\english-2026-11-07\\source-iphone\\01-home-calendar.jpg",
+    "title": "Your Buddhist calendar",
+    "lines": [
+      "Explore lunar dates, fasting days and festivals"
+    ],
+    "width": 1080,
+    "height": 1920,
+    "bytes": 2439599
+  },
+  {
+    "lang": "en",
+    "target": "android-phone",
+    "file": "final\\en\\android-phone\\02-library-en-android-phone.png",
+    "source": "store-assets\\english-2026-11-07\\source-iphone\\02-library.jpg",
+    "title": "Sutras and books",
+    "lines": [
+      "Find Buddhist scriptures and Dharma readings"
+    ],
+    "width": 1080,
+    "height": 1920,
+    "bytes": 2626318
+  },
+  {
+    "lang": "en",
+    "target": "android-phone",
+    "file": "final\\en\\android-phone\\03-practice-en-android-phone.png",
+    "source": "store-assets\\english-2026-11-07\\source-iphone\\03-practice.jpg",
+    "title": "Daily Dharma practice",
+    "lines": [
+      "Rituals and guidance for your daily practice"
+    ],
+    "width": 1080,
+    "height": 1920,
+    "bytes": 2089214
+  },
+  {
+    "lang": "en",
+    "target": "android-phone",
+    "file": "final\\en\\android-phone\\04-talks-en-android-phone.png",
+    "source": "store-assets\\english-2026-11-07\\source-iphone\\04-talks.jpg",
+    "title": "Listen to Dharma talks",
+    "lines": [
+      "Explore teachings and practice audio"
+    ],
+    "width": 1080,
+    "height": 1920,
+    "bytes": 2454276
+  },
+  {
+    "lang": "en",
+    "target": "android-phone",
+    "file": "final\\en\\android-phone\\05-practice-tools-en-android-phone.png",
+    "source": "store-assets\\english-2026-11-07\\source-iphone\\05-practice-tools.jpg",
+    "title": "Tools for your practice",
+    "lines": [
+      "Meditation, prostrations and mindful copying"
+    ],
+    "width": 1080,
+    "height": 1920,
+    "bytes": 2298017
+  },
+  {
+    "lang": "en",
+    "target": "android-phone",
+    "file": "final\\en\\android-phone\\06-rosary-en-android-phone.png",
+    "source": "store-assets\\english-2026-11-07\\source-iphone\\06-rosary.jpg",
+    "title": "Digital rosary beads",
+    "lines": [
+      "Count Buddha recitations bead by bead"
+    ],
+    "width": 1080,
+    "height": 1920,
+    "bytes": 2075616
+  },
+  {
+    "lang": "en",
+    "target": "android-phone",
+    "file": "final\\en\\android-phone\\07-observance-reminders-en-android-phone.png",
+    "source": "store-assets\\captioned-2026-11-08\\source-extra\\en-phone-calendar.jpg",
+    "title": "Buddhist observance days",
+    "lines": [
+      "Fasting days · Tho Khang Bao Giam",
+      "Buddha and Bodhisattva observances"
+    ],
+    "width": 1080,
+    "height": 1920,
+    "bytes": 2194993
+  },
+  {
+    "lang": "en",
+    "target": "android-phone",
+    "file": "final\\en\\android-phone\\08-personal-anniversaries-en-android-phone.png",
+    "source": "store-assets\\captioned-2026-11-08\\source-extra\\en-phone-personal.jpg",
+    "title": "Personal anniversaries",
+    "lines": [
+      "Remember memorials, refuge days and vows",
+      "Set reminders by the lunar or solar calendar"
+    ],
+    "width": 1080,
+    "height": 1920,
+    "bytes": 1944412
+  },
+  {
+    "lang": "en",
+    "target": "android-tablet",
+    "file": "final\\en\\android-tablet\\01-home-calendar-en-android-tablet.png",
+    "source": "store-assets\\english-2026-11-07\\source-ipad\\01-home-calendar.jpg",
+    "title": "Your Buddhist calendar",
+    "lines": [
+      "Explore lunar dates, fasting days and festivals"
+    ],
+    "width": 1440,
+    "height": 2560,
+    "bytes": 3038005
+  },
+  {
+    "lang": "en",
+    "target": "android-tablet",
+    "file": "final\\en\\android-tablet\\02-library-en-android-tablet.png",
+    "source": "store-assets\\english-2026-11-07\\source-ipad\\02-library.jpg",
+    "title": "Sutras and books",
+    "lines": [
+      "Find Buddhist scriptures and Dharma readings"
+    ],
+    "width": 1440,
+    "height": 2560,
+    "bytes": 5092327
+  },
+  {
+    "lang": "en",
+    "target": "android-tablet",
+    "file": "final\\en\\android-tablet\\03-practice-en-android-tablet.png",
+    "source": "store-assets\\english-2026-11-07\\source-ipad\\03-practice.jpg",
+    "title": "Daily Dharma practice",
+    "lines": [
+      "Rituals and guidance for your daily practice"
+    ],
+    "width": 1440,
+    "height": 2560,
+    "bytes": 2699063
+  },
+  {
+    "lang": "en",
+    "target": "android-tablet",
+    "file": "final\\en\\android-tablet\\04-talks-en-android-tablet.png",
+    "source": "store-assets\\english-2026-11-07\\source-ipad\\04-talks.jpg",
+    "title": "Listen to Dharma talks",
+    "lines": [
+      "Explore teachings and practice audio"
+    ],
+    "width": 1440,
+    "height": 2560,
+    "bytes": 2875549
+  },
+  {
+    "lang": "en",
+    "target": "android-tablet",
+    "file": "final\\en\\android-tablet\\05-practice-tools-en-android-tablet.png",
+    "source": "store-assets\\english-2026-11-07\\source-ipad\\05-practice-tools.jpg",
+    "title": "Tools for your practice",
+    "lines": [
+      "Meditation, prostrations and mindful copying"
+    ],
+    "width": 1440,
+    "height": 2560,
+    "bytes": 3185381
+  },
+  {
+    "lang": "en",
+    "target": "android-tablet",
+    "file": "final\\en\\android-tablet\\06-rosary-en-android-tablet.png",
+    "source": "store-assets\\english-2026-11-07\\source-ipad\\06-rosary.jpg",
+    "title": "Digital rosary beads",
+    "lines": [
+      "Count Buddha recitations bead by bead"
+    ],
+    "width": 1440,
+    "height": 2560,
+    "bytes": 2460733
+  },
+  {
+    "lang": "en",
+    "target": "android-tablet",
+    "file": "final\\en\\android-tablet\\07-observance-reminders-en-android-tablet.png",
+    "source": "store-assets\\captioned-2026-11-08\\source-extra\\en-tablet-calendar.jpg",
+    "title": "Buddhist observance days",
+    "lines": [
+      "Fasting days · Tho Khang Bao Giam",
+      "Buddha and Bodhisattva observances"
+    ],
+    "width": 1440,
+    "height": 2560,
+    "bytes": 3353254
+  },
+  {
+    "lang": "en",
+    "target": "android-tablet",
+    "file": "final\\en\\android-tablet\\08-personal-anniversaries-en-android-tablet.png",
+    "source": "store-assets\\captioned-2026-11-08\\source-extra\\en-tablet-personal.jpg",
+    "title": "Personal anniversaries",
+    "lines": [
+      "Remember memorials, refuge days and vows",
+      "Set reminders by the lunar or solar calendar"
+    ],
+    "width": 1440,
+    "height": 2560,
+    "bytes": 2615848
+  },
+  {
+    "lang": "en",
+    "target": "iphone",
+    "file": "final\\en\\iphone\\01-home-calendar-en-iphone.png",
+    "source": "store-assets\\english-2026-11-07\\source-iphone\\01-home-calendar.jpg",
+    "title": "Your Buddhist calendar",
+    "lines": [
+      "Explore lunar dates, fasting days and festivals"
+    ],
+    "width": 1206,
+    "height": 2622,
+    "bytes": 3298748
+  },
+  {
+    "lang": "en",
+    "target": "iphone",
+    "file": "final\\en\\iphone\\02-library-en-iphone.png",
+    "source": "store-assets\\english-2026-11-07\\source-iphone\\02-library.jpg",
+    "title": "Sutras and books",
+    "lines": [
+      "Find Buddhist scriptures and Dharma readings"
+    ],
+    "width": 1206,
+    "height": 2622,
+    "bytes": 3635694
+  },
+  {
+    "lang": "en",
+    "target": "iphone",
+    "file": "final\\en\\iphone\\03-practice-en-iphone.png",
+    "source": "store-assets\\english-2026-11-07\\source-iphone\\03-practice.jpg",
+    "title": "Daily Dharma practice",
+    "lines": [
+      "Rituals and guidance for your daily practice"
+    ],
+    "width": 1206,
+    "height": 2622,
+    "bytes": 2665434
+  },
+  {
+    "lang": "en",
+    "target": "iphone",
+    "file": "final\\en\\iphone\\04-talks-en-iphone.png",
+    "source": "store-assets\\english-2026-11-07\\source-iphone\\04-talks.jpg",
+    "title": "Listen to Dharma talks",
+    "lines": [
+      "Explore teachings and practice audio"
+    ],
+    "width": 1206,
+    "height": 2622,
+    "bytes": 3332081
+  },
+  {
+    "lang": "en",
+    "target": "iphone",
+    "file": "final\\en\\iphone\\05-practice-tools-en-iphone.png",
+    "source": "store-assets\\english-2026-11-07\\source-iphone\\05-practice-tools.jpg",
+    "title": "Tools for your practice",
+    "lines": [
+      "Meditation, prostrations and mindful copying"
+    ],
+    "width": 1206,
+    "height": 2622,
+    "bytes": 3016367
+  },
+  {
+    "lang": "en",
+    "target": "iphone",
+    "file": "final\\en\\iphone\\06-rosary-en-iphone.png",
+    "source": "store-assets\\english-2026-11-07\\source-iphone\\06-rosary.jpg",
+    "title": "Digital rosary beads",
+    "lines": [
+      "Count Buddha recitations bead by bead"
+    ],
+    "width": 1206,
+    "height": 2622,
+    "bytes": 2652381
+  },
+  {
+    "lang": "en",
+    "target": "iphone",
+    "file": "final\\en\\iphone\\07-observance-reminders-en-iphone.png",
+    "source": "store-assets\\captioned-2026-11-08\\source-extra\\en-phone-calendar.jpg",
+    "title": "Buddhist observance days",
+    "lines": [
+      "Fasting days · Tho Khang Bao Giam",
+      "Buddha and Bodhisattva observances"
+    ],
+    "width": 1206,
+    "height": 2622,
+    "bytes": 2849831
+  },
+  {
+    "lang": "en",
+    "target": "iphone",
+    "file": "final\\en\\iphone\\08-personal-anniversaries-en-iphone.png",
+    "source": "store-assets\\captioned-2026-11-08\\source-extra\\en-phone-personal.jpg",
+    "title": "Personal anniversaries",
+    "lines": [
+      "Remember memorials, refuge days and vows",
+      "Set reminders by the lunar or solar calendar"
+    ],
+    "width": 1206,
+    "height": 2622,
+    "bytes": 2403731
+  },
+  {
+    "lang": "en",
+    "target": "ipad",
+    "file": "final\\en\\ipad\\01-home-calendar-en-ipad.png",
+    "source": "store-assets\\english-2026-11-07\\source-ipad\\01-home-calendar.jpg",
+    "title": "Your Buddhist calendar",
+    "lines": [
+      "Explore lunar dates, fasting days and festivals"
+    ],
+    "width": 2064,
+    "height": 2752,
+    "bytes": 4177095
+  },
+  {
+    "lang": "en",
+    "target": "ipad",
+    "file": "final\\en\\ipad\\02-library-en-ipad.png",
+    "source": "store-assets\\english-2026-11-07\\source-ipad\\02-library.jpg",
+    "title": "Sutras and books",
+    "lines": [
+      "Find Buddhist scriptures and Dharma readings"
+    ],
+    "width": 2064,
+    "height": 2752,
+    "bytes": 6901663
+  },
+  {
+    "lang": "en",
+    "target": "ipad",
+    "file": "final\\en\\ipad\\03-practice-en-ipad.png",
+    "source": "store-assets\\english-2026-11-07\\source-ipad\\03-practice.jpg",
+    "title": "Daily Dharma practice",
+    "lines": [
+      "Rituals and guidance for your daily practice"
+    ],
+    "width": 2064,
+    "height": 2752,
+    "bytes": 3719603
+  },
+  {
+    "lang": "en",
+    "target": "ipad",
+    "file": "final\\en\\ipad\\04-talks-en-ipad.png",
+    "source": "store-assets\\english-2026-11-07\\source-ipad\\04-talks.jpg",
+    "title": "Listen to Dharma talks",
+    "lines": [
+      "Explore teachings and practice audio"
+    ],
+    "width": 2064,
+    "height": 2752,
+    "bytes": 3972479
+  },
+  {
+    "lang": "en",
+    "target": "ipad",
+    "file": "final\\en\\ipad\\05-practice-tools-en-ipad.png",
+    "source": "store-assets\\english-2026-11-07\\source-ipad\\05-practice-tools.jpg",
+    "title": "Tools for your practice",
+    "lines": [
+      "Meditation, prostrations and mindful copying"
+    ],
+    "width": 2064,
+    "height": 2752,
+    "bytes": 4351221
+  },
+  {
+    "lang": "en",
+    "target": "ipad",
+    "file": "final\\en\\ipad\\06-rosary-en-ipad.png",
+    "source": "store-assets\\english-2026-11-07\\source-ipad\\06-rosary.jpg",
+    "title": "Digital rosary beads",
+    "lines": [
+      "Count Buddha recitations bead by bead"
+    ],
+    "width": 2064,
+    "height": 2752,
+    "bytes": 3414699
+  },
+  {
+    "lang": "en",
+    "target": "ipad",
+    "file": "final\\en\\ipad\\07-observance-reminders-en-ipad.png",
+    "source": "store-assets\\captioned-2026-11-08\\source-extra\\en-tablet-calendar.jpg",
+    "title": "Buddhist observance days",
+    "lines": [
+      "Fasting days · Tho Khang Bao Giam",
+      "Buddha and Bodhisattva observances"
+    ],
+    "width": 2064,
+    "height": 2752,
+    "bytes": 4663378
+  },
+  {
+    "lang": "en",
+    "target": "ipad",
+    "file": "final\\en\\ipad\\08-personal-anniversaries-en-ipad.png",
+    "source": "store-assets\\captioned-2026-11-08\\source-extra\\en-tablet-personal.jpg",
+    "title": "Personal anniversaries",
+    "lines": [
+      "Remember memorials, refuge days and vows",
+      "Set reminders by the lunar or solar calendar"
+    ],
+    "width": 2064,
+    "height": 2752,
+    "bytes": 3724219
+  }
+]

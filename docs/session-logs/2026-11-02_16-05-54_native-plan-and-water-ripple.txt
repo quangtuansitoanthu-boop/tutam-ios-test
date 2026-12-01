@@ -1,0 +1,16 @@
+Yêu cầu: tạo ảnh sóng mặt nước trong suốt thay vòng vàng; ghi các yêu cầu cả phiên vào kế hoạch.md để triển khai sau. Chỉ tài liệu/ảnh minh họa, chưa code app.
+Đã tạo kế hoạch.md ở gốc mobile: phạm vi giữ layout/công nghệ, không chọn chữ giao diện chính, dropdown mẫu rosary toàn app, motion mặc định bật/cài đặt tắt/khuyến nghị máy yếu, gợn nước trong suốt, các phần chưa duyệt, ngân sách D1, baseline và thứ tự thực hiện.
+Ảnh sửa ImageGen: C:/Users/Admin/.codex/generated_images/01a19b69-ecbd-70b1-869a-afeaf9d56c56/exec-22dca960-0771-49d6-9bc9-7cec1d6ce952.png; chưa được duyệt. Giữ ảnh gốc và ảnh tham chiếu. Không thêm asset vào runtime.
+Đã kiểm tra nội dung file, tham chiếu ảnh tồn tại và whitespace. Chỉ sửa tài liệu nên không chạy build/test/sync. Không commit/push/deploy, không sửa main. Bước tiếp: người dùng xem ảnh/chốt phương án trước mọi triển khai.
+
+Mốc bổ sung 02/11/2026: người dùng duyệt ảnh exec-22dca960-0771-49d6-9bc9-7cec1d6ce952.png làm mẫu sóng nước trong suốt; nhắc chưa sửa code; yêu cầu nút bấm có hiệu ứng đổ bóng. Đã cập nhật kế hoạch.md: bỏ trạng thái chưa duyệt của ảnh, thêm yêu cầu bóng đổ và phần còn cần xem trước. Chỉ cập nhật tài liệu, chưa code/build/test/sync/deploy.
+
+Mốc ảnh bóng đổ: theo yêu cầu tạo ảnh, đã dùng ImageGen với screenshot giao diện thật để minh họa3trạng thái nút Niệm một hạt, ảnh exec-226d7454-b512-4394-a820-cbf9a77b71d0.png. Đã bổ sung đường dẫn vào kế hoạch.md với trạng thái chờ duyệt. Không sửa code hoặc build/test/sync. Đã kiểm tra tham chiếu và nội dung cập nhật.
+
+Mốc kính mờ: người dùng chỉnh yêu cầu thành kính mờ kèm bóng đổ trên nút. Đã tạo ảnh ImageGen exec-311a861c-203e-4339-ae54-fefbce7af485.png theo ảnh trước, ghi kế hoạch với trạng thái chờ duyệt. Chưa sửa code/build/test/sync; chỉ cập nhật tài liệu và ảnh mẫu.
+
+Mốc duyệt nút: người dùng duyệt mẫu kính mờ exec-311a861c-203e-4339-ae54-fefbce7af485.png và yêu cầu các nút khác trong app cùng phong cách. Đã cập nhật kế hoạch: trạng thái đã duyệt, phạm vi toàn app, giữ hình dạng/bố cục/callback và ý nghĩa từng loại nút; bỏ trạng thái chờ duyệt của mẫu cũ. Chỉ tài liệu, chưa code/build/test/sync/deploy. Kiểm tra nội dung mục cập nhật và whitespace.
+
+Mốc lăn hạt3D: yêu cầu mới tạo chiều sâu3D nhẹ khi cuộn/lăn hạt. Đã bổ sung kế hoạch mục4: hướng xoay/phối cảnh/bóng theo vuốt, kết hợp sóng trong suốt, giữ owner đếm/cancel và công tắc motion. Chưa chọn kỹ thuật/chưa có mẫu3D duyệt/chưa code. Chỉ tài liệu; kiểm tra nội dung/whitespace, không build/test/sync.
+
+Mốc di tay tạo nước: ghi kế hoạch hiệu ứng gợn sóng trong suốt theo đường di tay ngoài vùng hạt khi không niệm; không tăng đếm/log/outbox/API/D1. Phân biệt sóng trang trí với sóng phản hồi niệm. Cần chốt ranh giới vùng hạt vì hit area hiện tại có thể rộng hơn ảnh hạt; không tự đổi logic cử chỉ. Chưa prototype/code/build/test/sync; chỉ tài liệu, kiểm tra diff/whitespace.

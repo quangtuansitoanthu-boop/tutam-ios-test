@@ -1,0 +1,12 @@
+QA package vn.quangtu.tutam.practiceqa,1.2.20/code23; APK SHA256 511B42503AEC50F9F77A758844E5DC08BACC37331CF2F9CEAC6098B9FA5D01B9
+Built JDK21/Gradle8.13/local Gradle home; assembleDebug exit0,55s;761APKassetSHA match.
+Actual WebView: speechSynthesis undefined; ReaderSpeech available=true; navigator.online=false.
+Native TextToSpeech bound/connected to com.google.android.tts. Actual Nghe tụng mẫu button invoked ReaderSpeech.prepare/addListener/speak.
+First native payload vi-VN/rate0.82, Arabic1. removed; (7 biến) retained. RomanI. still present because QA APK predates finalRoman parser change.
+Google engine returned SYNTHESIS_FAILED offline; friendly reader/volume error/reset, no model_chant outbox operations. Cannot infer missingvoice specifically or claim audible/successful playback; AVD launched -no-audio.
+Quickstart/stop shows stopped/notfullycompleted status and no model evidence.
+Count0->3->4->5; Mõ confirmation toggles aria-pressed true; hardwareBack confirms5, Continue keeps5, exit auto-saves5 and leavesmode.
+Meditation open/startpreparation/pause/resume/earlyend/close works. No full15mincompletion tested.
+Own5556 airplane1/wifi-dataoff. No voice/package downloads, no production writes. User5554 untouched.
+SystemUI ANR during lowhostRAM; chose Wait. No observed app AndroidRuntime fatal record.
+Own app force-stopped, CDPforward removed, own5556 stopped. Source/buildscripts unchanged.

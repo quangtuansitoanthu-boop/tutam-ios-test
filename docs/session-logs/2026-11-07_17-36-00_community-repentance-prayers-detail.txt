@@ -1,0 +1,15 @@
+2026-11-07 17:36 Asia/Ho_Chi_Minh:
+User request: van de trong muc nay se xem duoc Cong dong sam hoi se co tat ca cac loi sam hoi duoc gui len, va cac loi cau nguyen cho cac sam hoi duoc tieu tru nghiep chuong.
+Detailed requirement analysis:
+1. Bảng tin "Cộng đồng Sám Hối":
+   - Hiển thị danh sách tất cả các lời sám hối ẩn danh được các đồng tu gửi lên (phân trang rõ ràng, tải 20 bài mỗi lần).
+   - Mỗi lời sám hối thể hiện: thời gian tương đối, danh xưng ẩn danh "Một người con Phật", nội dung sám hối ba nghiệp, tổng số lời cầu nguyện đã nhận.
+2. Mục "Lời cầu nguyện tiêu trừ nghiệp chướng":
+   - Cho phép người xem gửi lời cầu nguyện / chú nguyện từ bi cho người sám hối (các mẫu lời nguyện trang nghiêm Tam Bảo hoặc nhập lời chúc thanh tịnh).
+   - Khi bấm vào bài sám hối, có thể mở rộng xem danh sách tất cả các lời cầu nguyện mà cộng đồng đã gửi tặng.
+   - Hành giả đã gửi bài sám hối khi xem lại bài của mình sẽ thấy danh sách các lời cầu nguyện, cảm nhận năng lượng lành và sự gia hộ từ đại chúng.
+3. Nguyên tắc an toàn & D1 budget:
+   - Toàn bộ nội dung lời cầu nguyện được kiểm duyệt từ ngữ văn minh Phật giáo (tránh chỉ trích, phán xét, tranh cãi).
+   - Query D1 tối ưu với prepared statement, limit, pagination.
+
+Updating mockup and functional specification for user approval before coding.

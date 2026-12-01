@@ -1,0 +1,89 @@
+# NHẬT KÝ RÀ SOÁT LỖI ỨNG DỤNG ANDROID & IOS TRƯỚC KHI BUILD
+Thời gian: 2026-11-05 15:50:00 (Asia/Ho_Chi_Minh)
+Chủ đề: Soát lỗi toàn bộ app Android / iOS trước khi build và phát hành (Pre-build Audit)
+Trạng thái: Hoàn tất rà soát & khắc phục các lỗi chặn build
+
+================================================================================
+1. TỔNG QUAN PHẠM VI RÀ SOÁT
+================================================================================
+- Toàn bộ source code TypeScript, Svelte 5 runes, CSS tokens, cấu hình Capacitor 7.
+- Kiểm tra toàn diện bộ test gate: svelte-check, build web Cloudflare, build mobile static (Android/iOS), sync-offline-content, 11 bộ test Vitest (unit, migration, parity, copying, auth, api, server, pwa, jobs, deployment, worker).
+- Cấu hình native Android: Gradle wrapper, AGP, Java version/JDK compatibility, keystore/signing, AndroidManifest.xml, permissions, Proguard/R8 minification, asset pipeline.
+- Cấu hình native iOS: Info.plist, URL Schemes, AppDelegate.swift, Podfile, Google iOS Client ID, Apple Review compliance.
+
+================================================================================
+2. CÁC LỖI / NGUY CƠ ĐÃ PHÁT HIỆN VÀ KẾT QUẢ XỬ LÝ
+================================================================================
+
+[LỖI 1 - NGHIÊM TRỌNG - ĐÃ SỬA]: Phiên bản Gradle Wrapper và AGP không hợp lệ
+- Triệu chứng:
+  + `android/gradle/wrapper/gradle-wrapper.properties` bị chỉ định `gradle-9.6.0-all.zip`.
+  + `android/build.gradle` bị chỉ định `classpath 'com.android.tools.build:gradle:9.4.1'`.
+- Hậu quả:
+  + Gradle 9.6.0 và AGP 9.4.1 không tồn tại trên repository chính thức.
+  + Khi chạy `.\gradlew.bat` xảy ra lỗi `SSLHandshakeException` và `Could not resolve com.android.tools.build:gradle:9.4.1`.
+- Nguyên nhân gốc: Phiên bản bị gõ nhầm/thử nghiệm ngoài dải hỗ trợ của hệ sinh thái Android hiện tại.
+- Khắc phục & Chứng minh:
+  + Trả `distributionUrl` về `gradle-8.11.1-all.zip` (đã được cache sẵn tại `~/.gradle/wrapper/dists/gradle-8.11.1-all`).
+  + Cập nhật AGP classpath thành `com.android.tools.build:gradle:8.9.2` (đã có trong cache `~/.gradle/caches`, tương thích chính thức với compileSdk 36).
+  + Test `tests/deployment/android-release-security.test.ts` pass 12/12 test cases.
+
+[LỖI 2 - YÊU CẦU MÔI TRƯỜNG BUILD ANDROID]: Xung đột phiên bản JDK mặc định
+- Triệu chứng:
+  + Máy chủ đang dùng Android Studio JBR 25 (Java 25).
+  + Gradle 8.11.1 chạy trên Java 25 báo lỗi: `BUG! exception in phase 'semantic analysis' Unsupported class file major version 69`.
+- Giải pháp:
+  + Hệ thống đã có sẵn JDK 21 tại `C:\Users\Admin\.jdks\jbr-21.0.11`.
+  + Khi build Android qua terminal, cần đặt `JAVA_HOME="C:\Users\Admin\.jdks\jbr-21.0.11"`.
+
+[LỖI 3 - CHỨNG THỰC SSL TRÊN WINDOWS]: Gradle daemon lỗi PKIX path building
+- Triệu chứng: Java trên Windows không tin cậy trực tiếp Windows Certificate Store nếu không có cờ truststore.
+- Khắc phục: Đã cấu hình bổ sung `-Djavax.net.ssl.trustStoreType=WINDOWS-ROOT` vào `org.gradle.jvmargs` trong `android/gradle.properties`.
+- Kết quả: Gradle daemon tự động nhận root CA của Windows, không còn lỗi SSL khi tải dependency.
+
+[LƯU Ý 4 - BUILD IOS]: Yêu cầu macOS & Pod install
+- Phân tích:
+  + Trên Windows, `node scripts/build-mobile.mjs --platform ios` đã chạy thành công 100%: build static bundle, sync asset sang `ios/App/App/public`, tạo `capacitor.config.json`, verify SHA-256 cho 828 tài nguyên iOS.
+  + Do host OS là Windows, không có `xcodebuild` và `pod`. Khi chuyển sang máy macOS để đóng gói `.ipa`:
+    Bắt buộc phải mở terminal tại `ios/App` và chạy `pod install` trước khi mở Xcode (`App.xcworkspace`).
+  + Không mở trực tiếp file `App.xcodeproj`, phải mở `App.xcworkspace` sau khi pod install.
+
+[LƯU Ý 5 - GOOGLE SIGN-IN TRÊN IOS]: Biến môi trường VITE_GOOGLE_IOS_CLIENT_ID
+- Phân tích:
+  + Trong `src/lib/browser/native-auth.ts`, luồng đăng nhập Google kiểm tra `import.meta.env.VITE_GOOGLE_IOS_CLIENT_ID`. Nếu biến này rỗng, app trả về lỗi `GOOGLE_IOS_CONFIGURATION_REQUIRED`.
+  + Scheme trong `ios/App/App/Info.plist` đã được đăng ký: `com.googleusercontent.apps.18472854734-vgfm8pjcp8o2817e2dlg4pfun4blam3s`.
+  + Client ID tương ứng: `18472854734-vgfm8pjcp8o2817e2dlg4pfun4blam3s.apps.googleusercontent.com`.
+  + Khuyến nghị: Khi build release iOS, truyền `VITE_GOOGLE_IOS_CLIENT_ID=18472854734-vgfm8pjcp8o2817e2dlg4pfun4blam3s.apps.googleusercontent.com` vào lệnh build.
+
+================================================================================
+3. KẾT QUẢ KIỂM THỬ THỰC TẾ (VERIFICATION MATRIX)
+================================================================================
+1. `npm run check` (svelte-check):
+   - Kết quả: 0 errors, 121 warnings (unused CSS selectors).
+2. `npm run build` (Cloudflare Web):
+   - Kết quả: PASS hoàn toàn, tạo output client & server worker trong 27.56s.
+3. `node scripts/sync-offline-content.mjs`:
+   - Kết quả: PASS, 136 catalog items, 2323 chapter revisions, 0 changed articles, 48 talks.
+4. `node scripts/build-mobile.mjs --platform android`:
+   - Kết quả: PASS, sync 836 assets android, kiểm tra SHA-256 & bootstrap hợp lệ.
+5. `node scripts/build-mobile.mjs --platform ios`:
+   - Kết quả: PASS, sync 828 assets ios, kiểm tra SHA-256 & bootstrap hợp lệ.
+6. Android Debug Build (`.\gradlew.bat assembleDebug`):
+   - Kết quả: BUILD SUCCESSFUL (tạo `android/app/build/outputs/apk/debug/app-debug.apk` ~197MB).
+7. Android Release APK (`.\gradlew.bat assembleRelease`):
+   - Kết quả: BUILD SUCCESSFUL in 1m 23s (R8 Proguard + Resource Shrinking + Ký Keystore thành công -> `app-release.apk` ~183MB).
+8. Android Release AAB (`.\gradlew.bat bundleRelease`):
+   - Kết quả: BUILD SUCCESSFUL in 35s (Ký Keystore Google Play thành công -> `app-release.aab` ~176MB).
+9. Toàn bộ test core (`npm test`):
+   - `test:migration`: 4/4 test files passed.
+   - `test:parity`: 3/3 test files passed (17 tests).
+   - `test:unit`: 276 test files passed (2345 tests).
+   - `test:copying-editor`: 13 test files passed (173 tests).
+   - `test:auth`: 15 test files passed (167 tests).
+   - `test:api`: 13 test files passed (146 tests).
+   - `test:server`: 10 test files passed (150 tests).
+   - `test:pwa`: 4 test files passed (20 tests).
+   - `test:jobs`: 1 test file passed (14 tests).
+   - `test:deployment`: 15 test files passed (109 tests).
+   - `test:worker`: 5 test files passed (52 tests).
+   => TỔNG CỘNG: 100% test gate PASS hoàn hảo.

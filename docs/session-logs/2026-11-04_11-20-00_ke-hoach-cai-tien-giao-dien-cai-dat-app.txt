@@ -1,0 +1,63 @@
+2026-11-04 11:20:00 Asia/Ho_Chi_Minh. Kế hoạch bàn giao cho Codex: Cải tiến giao diện Cài đặt Ứng dụng (Settings Hub) trong tutam-mobile.
+
+1. BỐI CẢNH & YÊU CẦU:
+- Người dùng yêu cầu nghiên cứu cải tiến giao diện Cài đặt ứng dụng (tab `settings` của trang `/ca-nhan`).
+- Người dùng đã duyệt bỏ phần "Thông tin ứng dụng" (App info/version).
+- Toàn bộ giao diện cài đặt được chuẩn hóa thành 5 nhóm thẻ chức năng phân tầng (Grouped Inset Zen Cards), giải quyết dứt điểm tình trạng cuộn trang dài quá tải do khối PracticeReminderCard gây ra.
+- Thiết kế tuân thủ nghiêm ngặt: getdesign.md, tokens.css, docs/design-guidelines.md, AGENTS.md và GEMINI.md.
+
+2. NGUYÊN TẮC CỐT LÕI (THE IRON LAWS):
+- Bảo vệ tuyệt đối tutam-main: Chỉ thực hiện trong phạm vi repo tutam-mobile, không sửa, xóa hay chạm vào thư mục tutam-main.
+- Ngân sách Cloudflare / D1: TĂNG 0 HTTP API, 0 D1 REQUEST, 0 SQL, 0 ROWS. Toàn bộ thiết lập dùng client storage / localStorage hiện hữu.
+- Chống hồi quy (Anti-regression): Bảo toàn 100% dữ liệu cũ trong localStorage (các khóa tutam_read_fontsize, tutam_read_font, tutam_read_bg, tutam_read_line_height, tutam_read_bold, tutam_pdf_paper_mode).
+- Mobile first: Vùng chạm tối thiểu 44x44px, safe area insets, responsive 375px - desktop, hỗ trợ đầy đủ Light/Dark theme.
+
+3. ĐẶC TẢ 5 PHÂN NHÓM CHỨC NĂNG CHO CODEX:
+
+[Nhóm 1] GIAO DIỆN & HIỂN THỊ (Display & Theme):
+- Chế độ hiển thị (Theme): 3 nút chọn dạng Segmented Card (Sáng ấm áp / Đêm tĩnh mịch / Theo hệ thống), tích hợp trực tiếp với themeStore (getThemeContext()).
+- Ngôn ngữ ứng dụng: 2 nút chọn dạng Pill (🇻🇳 Tiếng Việt / 🇬🇧 English), tích hợp trực tiếp với localeStore (getLocaleContext()).
+- Cỡ chữ giao diện app (UI Font Scaling): Giữ nguyên cơ chế của uiFontScale ($uiFontScale, setUiFontScale, stepper A-, 100%, A+, Đặt lại kèm hộp demo xem trước các nút bấm).
+
+[Nhóm 2] TRẢI NGHIỆM ĐỌC KINH SÁCH (Reading Engine):
+- Màu nền đọc kinh: 4 swatches/cards bo tròn trực quan (Sepia kem ngà #f4ecd8, Trắng sáng #ffffff, Xám êm dịu #e8e8e8, Đêm tĩnh #181512).
+- Phông chữ kinh điển: 4 thẻ chữ rõ ràng (Bookerly, Merriweather, Literata, Be Vietnam Pro).
+- Cỡ chữ & Giãn dòng:
+  + Stepper/Slider cỡ chữ (13px - 32px) kèm nút B (In đậm / Bold).
+  + 3 mức giãn dòng: Gọn gàng (1.6x), Tiêu chuẩn (1.9x), Thoáng đãng (2.2x).
+- Khung xem trước trang kinh (Zen Reader Live Preview):
+  + Mô phỏng trang kinh thật với tiêu đề căn giữa, in hoa đậm, đoạn văn xuôi căn đều hai bên theo đúng quy chuẩn AGENTS.md mục 3b.
+  + Trích đoạn mẫu: "BÁT NHÃ BA LA MẬT ĐA TÂM KINH - Quán Tự Tại Bồ Tát hành thâm Bát nhã Ba la mật đa thời, chiếu kiến ngũ uẩn giai không, độ nhất thiết khổ ách...".
+  + Cập nhật thời gian thực theo màu nền, font, cỡ chữ, độ đậm và giãn dòng đang chọn.
+
+[Nhóm 3] THỜI KHÓA & NHẮC NHỞ TU TẬP (Practice Schedule & Reminders Accordion):
+- Thẻ tóm tắt thông minh (Smart Summary Card):
+  + Hiển thị trạng thái nhắc nhở hiện tại ngắn gọn: Giờ công phu sáng/tối, ngày sóc vọng rằm mùng một.
+  + Master switch hoặc nút mở rộng / thu gọn (Accordion toggle: "Tùy chỉnh chi tiết lịch tu tập & sự kiện âm lịch ▾").
+  + Khi mở rộng: Render component `<PracticeReminderCard />` đầy đủ (giữ nguyên toàn bộ logic đồng bộ, exact alarm, sự kiện cá nhân).
+  + Khi thu gọn: Chỉ hiển thị card tóm tắt nhỏ gọn, giúp trang không còn bị cuộn dài vô tận.
+
+[Nhóm 4] ÂM THANH & RUNG XÚC GIÁC (Sound & Haptics):
+- Bật/tắt rung xúc giác (Haptic Feedback):
+  + Lưu trạng thái vào localStorage key `tutam_haptic_enabled` ('1' là bật, '0' là tắt, mặc định '1').
+  + Cập nhật `src/lib/utils/haptics.ts`: Kiểm tra `localStorage.getItem('tutam_haptic_enabled') !== '0'` trước khi gọi `navigator.vibrate`. Nếu người dùng tắt rung thì không rung.
+- Bật/tắt âm thanh chuông mõ:
+  + Lưu trạng thái vào localStorage key `tutam_chime_sound_enabled` ('1' hoặc '0', mặc định '1').
+
+[Nhóm 5] LƯU TRỮ & BỘ NHỚ ĐỆM (Storage & Cache Cleaner):
+- Ước tính dung lượng bộ nhớ tạm qua `navigator.storage?.estimate?.()` (hiển thị MB nếu có, ví dụ: ~12.5 MB).
+- Nút "Xóa bộ nhớ đệm (Giải phóng dung lượng)":
+  + Khi bấm: Gọi `caches.keys()` và xóa các Cache Storage tạm thời (`caches.delete()`).
+  + Hiển thị thông báo Toast/Badge: "✓ Đã dọn sạch bộ nhớ đệm, giải phóng dung lượng thiết bị".
+  + Cảnh báo an toàn rõ ràng: "Thao tác này KHÔNG làm mất tiến độ tu tập, trích dẫn đã lưu hay thông tin tài khoản của bạn".
+
+4. DANH SÁCH FILE LIÊN QUAN TRỰC TIẾP:
+- `src/routes/ca-nhan/+page.svelte`: Tái cấu trúc phân đoạn `{:else if currentTab === 'settings'}` và bổ sung CSS nhóm thẻ mới.
+- `src/lib/utils/haptics.ts`: Bổ sung kiểm tra cài đặt bật/tắt rung `tutam_haptic_enabled` và hàm trợ giúp `isHapticEnabled()`, `setHapticEnabled()`.
+- `src/lib/i18n/translations.ts`: Bổ sung các chuỗi song ngữ (VI/EN) cho phần Âm thanh & Rung, Lưu trữ & Bộ nhớ đệm.
+
+5. QUY TRÌNH KIỂM THỬ BẮT BUỘC TRƯỚC KHI BÀO HOÀN THÀNH:
+- `npm run check`: Đảm bảo 0 errors svelte-check và TypeScript.
+- `npm run build`: Đảm bảo build web Cloudflare Workers pass sạch.
+- Kiểm tra giao diện trên mobile (~375px) và desktop, kiểm tra cả Light mode và Dark mode.
+- Đảm bảo 0 lỗi hồi quy chức năng cũ.

@@ -1,0 +1,32 @@
+2026-11-28 14:55:00 +07:00 (Asia/Ho_Chi_Minh)
+Chủ đề: Tiếp tục tổng rà soát lỗi ứng dụng Android / iOS (Đợt 9) và cập nhật kế hoạch Markdown
+
+1. Phạm vi & Nguyên tắc thực hiện:
+- Thực hiện rà soát chuyên sâu chỉ đọc (read-only code audit) trên toàn bộ mã nguồn hiện hành của `tutam-mobile` sau khi 105 mục trước đó (`AND-01..PAR-09`) và `R-01..R-08` đã được cập nhật trong workspace.
+- Dùng lại nhật ký rà soát `tutam-main` trong ngày tại `docs/journals/tutam-main/2026-11-28.txt` (không quét lại `tutam-main`, không sửa/xóa/tác động `tutam-main`).
+- Không sửa mã nguồn ứng dụng, không thêm dependency, không chạy build/sync đè lên artifact đang kiểm thử, không tác động Cloudflare D1/R2/Workers production.
+- Giữ nguyên toàn bộ nội dung lịch sử và bảng đối chiếu 105 mục (`<!-- codex-verification:start -->` .. `<!-- codex-verification:end -->`) trong `docs/plans/2026-11-27-ke-hoach-ra-soat-va-sua-loi-android-ios.md`.
+
+2. Các luồng rà soát đã thực hiện & đối chiếu chéo:
+- Luồng 1 (Android Native): Kiểm tra toàn bộ 30 file Java dưới `android/app/src/main/java/vn/quangtu/tutam/**`, `AndroidManifest.xml`, `build.gradle`, `variables.gradle`, `proguard-rules.pro`, `res/**`, và `scripts/patch-google-auth.mjs`.
+- Luồng 2 (iOS Native & Build): Kiểm tra `AppDelegate.swift`, `TuTapBridgeViewController.swift`, `DharmaAudioPlugin.swift`, `ReaderSpeechPlugin.swift`, `NativeAudioSession.swift`, `BuddhistCalendarWidgetPlugin.swift`, `PracticeWidgetPlugin.swift`, `CalendarWidget/*.swift`, `CalendarShared/*.swift`, `Shared/*.swift`, `Info.plist`, `vi.lproj/InfoPlist.strings`, `PrivacyInfo.xcprivacy`, `project.pbxproj`, `.github/workflows/ios-testflight.yml`, `scripts/lib/native-http-patch.mjs`, `scripts/patch-ios-info-plist.mjs`, `scripts/build-mobile.mjs`.
+- Luồng 3 (Bridge, Offline Storage, Sync & Account Deletion): Kiểm tra `mission-book-images.ts`, `quang-tu-facebook-videos.ts`, `practice-audio-cache.ts`, `offline-response-cache.ts`, `offline-content-index.ts`, `scripture-copying-storage.ts`, `scripture-copying-api.ts`, `divination-storage.ts`, `spiritual-tools-storage.ts`, `spiritual-tools-operations.ts`, `native-back-button.ts`, `scroll-lock.ts`, `modal-dialog.ts`.
+- Luồng 4 (Mobile UI/UX & Tính năng mới): Kiểm tra Chép kinh (`chep-kinh/+page.svelte`, `RichCopyEditor.svelte`, `copying-rich-text.ts`), Pháp bảo (`PhapBaoModal.svelte`), Quán Âm Linh Xăm, Mộc Luân Chiêm Sát, Nhịp Sinh Học, Giải Mộng, Cá nhân (`ca-nhan/+page.svelte`), Góp ý (`FeedbackEmailModal.svelte`), Trích dẫn (`trich-dan-cua-toi/+page.svelte`), Bình luận (`CommentsPanel.svelte`), Pháp thoại (`AudioCatalog.svelte`, `AudioMiniPlayer.svelte`), Tu tập (`PracticeTracker.svelte`, `DailyRoutineEditor.svelte`) và hệ thống CSS (`tokens.css`, `ui-refresh.css`, `interaction-performance.css`).
+
+3. Quyết định & Kết quả đã ghi vào kế hoạch:
+- Bổ sung Mục 11 (Đợt 9 — 33 mục lỗi mới đã xác minh trực tiếp trên mã nguồn lúc 14:52, không trùng lặp với 105 mục trước và `R-01..R-08` đã sửa):
+  + 12 mục High: `IOS-15`, `IOS-16`, `IOS-17` (kèm phân tích kỹ thuật gốc cho hiện tượng `ShareSheet` trống ở `AK97`), `OFF-06`, `FEAT-16`, `UI-18`, `BRG-10`, `UI-19`, `AND-16`, `AND-17`, `AND-18`, `AND-19`.
+  + 18 mục Medium: `AND-20..23`, `IOS-18..21`, `OFF-07..08`, `FEAT-17..20`, `UI-20..23`.
+  + 3 nhóm Low & vệ sinh pipeline phát hành: `AND-24`, `IOS-22`, `UI-24`.
+- Toàn bộ hướng xử lý đều giữ ngân sách +0 HTTP API / +0 D1 / +0 SQL / +0 rows.
+
+4. Tệp đã tạo / cập nhật:
+- Cập nhật: `docs/plans/2026-11-27-ke-hoach-ra-soat-va-sua-loi-android-ios.md` (thêm liên kết điều hướng đầu trang và Mục 11 ở cuối tệp).
+- Tạo mới: `docs/session-logs/2026-11-28_14-55-00_tiep-tuc-tong-ra-soat-android-ios-dot-9.txt`.
+
+5. Kết quả kiểm tra thực tế (theo ma trận mục 8 GEMINI.md cho thay đổi tài liệu):
+- Kiểm tra nội dung, cấu trúc Markdown, không chạm khối `codex-verification` (105 hàng mục 7 nguyên vẹn) và `git diff --check` trên tệp vừa sửa.
+- Chưa chạy test/build ứng dụng trong phiên này (vì không sửa code ứng dụng).
+
+6. Bước tiếp theo:
+- Người dùng duyệt thứ tự ưu tiên tại Mục 11.4 của `docs/plans/2026-11-27-ke-hoach-ra-soat-va-sua-loi-android-ios.md` để triển khai sửa lỗi theo từng đợt (bắt đầu từ Bước 9.1 & 9.2 — các mục High trên iOS và Android), kèm TDD, `npm test` và `npm run build:mobile` đồng bộ 2 nền tảng.

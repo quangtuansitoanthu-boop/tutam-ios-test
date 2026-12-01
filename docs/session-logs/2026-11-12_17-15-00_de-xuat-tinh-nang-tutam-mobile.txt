@@ -1,0 +1,24 @@
+# Session Log: 2026-11-12 17:15:00 - Nghien cuu de xuat tinh nang toi uu cho TuTam Mobile
+Thoi gian (Asia/Ho_Chi_Minh): 2026-11-12 17:15:00
+Chu de: Nghien cuu he thong app TuTam Mobile, de xuat bo cac tinh nang thua/it dung va de xuat bo sung tinh nang thiet thuc, thu hut nguoi dung.
+
+Phan tich tong the:
+1. Pham vi nghien cuu:
+   - Kien truc & routes hien tai: Home (/), Kinh sach (/kinh-sach), Tu tap (/tu-tap), Phap thoai (/phap-thoai), Ca nhan (/ca-nhan), Tien do tu tap (/tien-do-tu-tap), Trich dan cua toi (/trich-dan-cua-toi), Huong dan (/huong-dan).
+   - Tap trung vao trai nghiem nguoi dung PWA & Mobile Native (Capacitor Android/iOS), doi tuong phat tu, nguoi huong Phat, nguoi tu tap tai gia.
+2. Cac diem de xuat tinh giam / loai bo:
+   - PracticeLeaderboard (Dua top tu tap): mau thuan voi tam ly Phat giao, ton kem moderation.
+   - MindfulCommunity (Mang xa hoi thu nho sam hoi/viec thien): it nguoi dung, rui ro UGC App Store/Google Play, ton request D1.
+   - Chep kinh bang ban phim ao tren mobile: trai nghiem kem tren man hinh nho, kho danh may, ton kem code editor.
+   - Trang Trich dan cua toi tach rieng: nen gop vao Thư vien / Ca nhan.
+   - Marketing fluff (Testimonials, Install count) tren trang Ca nhan mobile.
+3. Cac diem de xuat bo sung / nang cap:
+   - Lich Phat giao & Nhac ngay an chay / ngay Via toan dien (Thang/Nam).
+   - Chuong chanh niem dinh ky (Mindfulness bell).
+   - Chep kinh -> Chuyen thanh Doc tung tung cau (Shadowing/Chanting mode) hoac Tai ban PDF in chep kinh tay.
+   - Che do niem Phat cham toan man hinh (Blind full-screen tap) & Phim am luong.
+   - Am thanh thien dinh & tro ngu (Ambient sounds) kem Sleep timer fade-out.
+   - Ghim bai kinh / thoi khoa yeu thich len dau (Pinned quick-start).
+   - Widget man hinh dien thoai (Lich am, Phap cu, Dem niem).
+
+Trang thai: Da tao Implementation Plan artifact de trinh nguoi dung xem xet va phe duyet.

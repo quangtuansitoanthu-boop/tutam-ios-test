@@ -1,0 +1,5 @@
+Scope: date_edge_review subagent; read-only independent review of current stats date fix and planned manual-form future guard.
+Read stats.ts, stats.test.ts, current PracticeLogModal.svelte and today main-review log. No main scan/writes; no application edits.
+Result: current streak filter uses exact YYYY-MM-DD, real-date ISO roundtrip, <=Vietnam today; correctly ignores future/invalid dates without rewriting persisted data. Existing tests cover future record2daystreak, yesterday grace,17:00UTC VN boundary; month/year fullcalendar legacy totals deliberately preserved. No blocking issue found.
+Guidance sent date_stats: optional leap-year Feb29 and duplicate-day cases. Guidance sent manual_form_fix: fresh Vietnam today at submit for overnight-open form, real-date roundtrip, keep draft on error, avoid UTC date slicing.
+No test/build/browser/native command run by reviewer; coordinator owns gates. Budget0additionalHTTP/D1/SQL/rows. Review conclusions from source/tests, not device validation.

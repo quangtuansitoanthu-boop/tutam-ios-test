@@ -1,0 +1,154 @@
+Thời gian: 2026-11-25 09:12 (Asia/Ho_Chi_Minh)
+Phạm vi:
+1. Gỡ xung đột CSS giữa `src/lib/styles/ui-refresh.css` và `src/lib/styles/practice-theme.css` khiến màu các thẻ trên trang Tu Tập ở chế độ Sáng không đổi và bị trùng màu (12/17 thẻ trùng).
+2. Triển khai bảng màu 17/17 thẻ Tu Tập riêng biệt, hài hòa cho cả chế độ Sáng và Tối (độ tương phản chữ ≥ 7:1 trên tất cả các stop màu) sau khi người dùng duyệt bản xem trước `tu-tap-palette-preview.html`.
+3. Gia cố kiểm tra đường dẫn gốc `/tu-tap` và `/tu-tap/` trong `SiteHeader.svelte` để trang gốc Tu Tập luôn dùng đúng thanh `.qts-nav` chuẩn đồng bộ với các tab còn lại.
+
+Quyết định đã chốt:
+- Gộp nguồn duy nhất cho toàn bộ `.tt-mode-card--*` (Sáng & Tối) vào `src/lib/styles/practice-theme.css` và gỡ bỏ phần định nghĩa trùng trong `src/lib/styles/ui-refresh.css`.
+- Không đổi token `--vegan-green` / `--vegan-green-deep` trong `tokens.css` để giữ nguyên banner Trang chủ và trang `/tu-tap/an-chay`; riêng thẻ Ăn chay trong Tu Tập dùng tông Lá Bồ đề (`#bde6cc → #dff5e7`, chữ `#134a2c` ở Sáng; `#122d20 → #1a402e`, chữ `#c2f0d4` ở Tối) đồng bộ mặt bằng với 16 thẻ còn lại.
+- Ngân sách D1/API: 0 HTTP request, 0 D1, 0 SQL. Không tác động `tutam-main`.
+
+File đã sửa / thêm mới:
+- src/lib/styles/practice-theme.css
+- src/lib/styles/ui-refresh.css
+- src/lib/components/layout/SiteHeader.svelte
+- tests/unit/styles/practice-card-palette.test.ts (mới — TDD kiểm tra single source of truth, 17 màu không trùng và tương phản ≥ 7:1 ở cả Sáng/Tối)
+- tests/e2e/practice-mode-colors.spec.ts (cập nhật kỳ vọng 0 thẻ trùng màu ở cả Sáng và Tối)
+
+Kết quả kiểm tra thực tế:
+- `npx vitest run --config tests/unit/vitest.config.ts tests/unit/styles/practice-card-palette.test.ts tests/unit/styles/app-typography.test.ts`: PASS (2 files, 4/4 tests).
+- `npm run check`: PASS (0 errors, 0 warnings).
+- `npm run build:mobile`: PASS (đóng gói SPA tĩnh và đồng bộ 1029 tài nguyên sang `ios/App/App/public`).
+- `npx cap sync android`: PASS (đồng bộ tài nguyên web sang `android/app/src/main/assets/public`).
+
+Lưu ý / Bước tiếp theo:
+- Chưa build file APK mới và chưa deploy Cloudflare production (chỉ thực hiện khi người dùng yêu cầu rõ).
+- Nếu người dùng muốn cài bản mới lên điện thoại Android hoặc đưa lên web `quangtu.vn` để thấy cả bảng màu 17 thẻ mới lẫn header `.qts-nav` đồng bộ trên `/tu-tap`, chỉ cần báo để build APK hoặc deploy web.
+
+--- Cập nhật lúc 2026-11-25 09:24 (Asia/Ho_Chi_Minh) ---
+- Nâng cấp bảng màu 17 thẻ Tu Tập sang phong cách **Bóng 3D Pha lê Tươi** (tăng độ tươi rạng hơn so với phương án B gốc theo yêu cầu người dùng), giữ nguyên 100% toàn bộ icon `AppArtwork` và icon hiện có:
+  - `src/lib/styles/practice-theme.css`: áp dụng dải màu 3 lớp (`--mode-tint` → `--mode-mid` → `--mode-end`) cho cả Sáng (3D Pha lê Tươi) và Tối (3D Ngọc trầm), thêm vòm ánh bóng `::before`, phản quang mềm `::after`, viền sáng cạnh trên, gờ vát nổi 3D cạnh dưới (`inset 0 -3.5px 0`), đổ bóng màu theo từng thẻ (`--mode-glow`) và hiệu ứng nhún khi chạm (`:active`).
+  - `tests/unit/styles/practice-card-palette.test.ts`: bổ sung kiểm tra 3 stop màu không trùng lặp, độ tương phản ≥ 7:1 trên `--mode-tint`/`--mode-mid` và ≥ 5.5:1 trên `--mode-end` (vượt chuẩn WCAG AA 4.5:1 trên toàn bộ 102 stop), cùng lớp bóng 3D `::before` & gờ nổi.
+- Kết quả kiểm tra & đồng bộ:
+  - `vitest` (`practice-card-palette.test.ts`, `app-typography.test.ts`): PASS (4/4 tests).
+  - `npm run check`: PASS (0 errors, 0 warnings).
+  - `npm run build:mobile`: PASS (1029 tài nguyên iOS, SHA-256 verified).
+  - `npx cap sync android`: PASS (đã đồng bộ sang `android/app/src/main/assets/public`).
+
+--- Cập nhật lúc 2026-11-25 09:31 (Asia/Ho_Chi_Minh) ---
+- Đồng bộ phong cách **Bóng 3D Pha lê Tươi** cho 4 thẻ trong mục **Hướng Dẫn & Lịch Tu Tập** tại `src/lib/components/practice/catalog/PracticeCatalog.svelte` (Người mới: vàng mật ong, Bố thí pháp: cam đào, Tu học Phật pháp: xanh lá tươi, Nhắc ngày Thập Trai: tím hoa sen; cả Sáng & Tối, giữ nguyên 100% icon hiện có).
+- Kiểm tra & đồng bộ:
+  - `vitest` (`practice-card-palette.test.ts`, `app-typography.test.ts`): PASS (5/5 tests).
+  - `npm run check`: PASS (0 errors, 0 warnings).
+  - `npm run build:mobile` + `npx cap sync android`: PASS (1029 tài nguyên iOS & Android đã đồng bộ).
+- Đã lập kế hoạch và tạo bản xem trước tương tác 3D Pha lê Tươi cho các phần còn lại của ứng dụng (`app-3d-crystal-preview.html`: Header/Bottom Nav, Trang chủ, Kinh sách, Pháp thoại, Cá nhân), chờ người dùng duyệt trước khi triển khai.
+
+
+====================================================================
+CẬP NHẬT TRIỂN KHAI HOÀN TẤT (2026-11-25 10:48 +07:00)
+====================================================================
+Phạm vi đã triển khai đủ 9/9 hạng mục theo kế hoạch `docs/plans/2026-11-25-ke-hoach-3d-pha-le-va-dong-bo-giao-dien.md` + bổ sung 2 yêu cầu đồng bộ giao diện (mũi tên chuyển phẩm gọn tròn ở PracticePreview và đồng bộ Header subpage không hở khoảng trống):
+
+1. Header trang con & nút Back 3D tròn (SiteHeader, Hướng dẫn, Chính sách bảo mật, Cá nhân, Tiến độ tu tập):
+   - `src/lib/components/layout/SiteHeader.svelte`: Bố cục 3 cột `.nav-main-row--subpage` (Trái: nút Back 3D tròn `.nav-back-circle-btn`; Giữa: Logo Hoa Sen + "Tu Tập Phật Pháp"; Phải: Theme + Chuông), đồng bộ `qts:subpage-header` và `qts:practice-header`, tự nhận diện các tuyến con `/huong-dan`, `/chinh-sach-bao-mat`, `/tien-do-tu-tap`, `/trich-dan-cua-toi`, `/tu-tap/...`.
+   - `src/routes/huong-dan/+page.svelte`: Gỡ nút `< Quay lại` thừa dưới header.
+   - `src/lib/styles/ui-refresh.css`: Ẩn `.privacy-container > .top-nav` thừa, đồng bộ giao diện 3D pha lê cho Bottom Nav, chip/tab (`flex-shrink: 0`), chữ nút vàng (`var(--on-gold)`), chữ phụ (`var(--text2)`), và độ nổi 3D cho các thẻ ở Kinh sách, Pháp thoại, Cá nhân, Công cụ tu tập (giữ nguyên 100% bảng màu, hình ảnh, icon, hạt chuỗi Kim Cang Bồ Đề và nền giấy đọc).
+2. Trang chủ (`src/lib/styles/home-action-banner.css`): Nâng cấp `.pbb-compact` và `.pbb-compact--vegan` sang chất liệu 3D pha lê, giữ nguyên màu gốc.
+3. Cá nhân (`src/routes/ca-nhan/+page.svelte`):
+   - Dispatch `qts:subpage-header`, gỡ 5 nút `.cn-subpage-back-btn` thừa, căn giữa tiêu đề & mô tả trang con.
+   - Đồng bộ lời chào `.cn-welcome-banner` với `HomeGreetingHeader`.
+   - Gỡ thẻ Messenger và Facebook trùng lặp khỏi mục Liên hệ & Góp ý (giữ lại ở Giới thiệu về tác giả).
+4. Tiến độ tu tập (`PracticeProgressDashboard.svelte`, `PracticeCommunityPublic.svelte`):
+   - Đồng bộ cỡ chữ theo `--font-size-section-title` và token hệ thống (bỏ cứng 40px/34px), gỡ nút "Về trang Tu tập" thừa, căn giữa tiêu đề hero, thêm độ sâu 3D pha lê.
+5. Chế độ tu tập & Xem kinh/chú/nghi thức:
+   - `src/lib/components/practice/reader/PracticeSession.svelte`: Bổ sung mục **"Số biến mục tiêu"** (mặc định `0` = Tự do; các mốc `0, 1, 3, 7, 21, 49, 108`) đặt ngay trên **"Cỡ chữ"** trong bảng *Tùy chỉnh hiển thị & hành trì*, áp dụng chung cho Kinh Phật, Trì chú và Nghi thức.
+   - `src/lib/components/practice/reader/PracticePreview.svelte`: Đổi 2 nút `← Bài trước` / `Bài tiếp →` thành 2 nút tròn SVG mũi tên gọn 44×44px (`.chapter-nav-arrow`).
+   - `src/lib/components/practice/le-phat/LePhatScreen.svelte`: Thay mũi tên Unicode `←` bằng SVG chevron.
+6. Giữ giới thanh tịnh, Thọ Bát quan trai giới & Soi lại thân tâm:
+   - `src/lib/components/practice/thanh-tinh/DailyPreceptObservance.svelte`: Tách độc lập điểm danh *Không tà dâm / Không dâm dục* (`conduct`) trực tiếp trong màn Xả giới (không bắt chuyển sang Tiết dục bảo thân), nâng cấp vòng đếm 24h và thẻ sang 3D pha lê.
+   - `src/lib/components/practice/thanh-tinh/EightPreceptsPanel.svelte`: Nâng cấp vòng đếm 24h và thẻ Bát quan trai giới sang 3D pha lê đồng bộ.
+   - `src/lib/components/practice/thanh-tinh/PreceptPracticeScreen.svelte` & `src/lib/components/practice/personal/ReflectionGuide.svelte`: Thêm nút phóng to/thu nhỏ cỡ chữ `A−` / `A+` (44×44px, lưu `localStorage` `tutam_guide_font_scale_v1`).
+7. Unit tests: Cập nhật `tests/unit/styles/practice-card-palette.test.ts`.
+
+Kết quả kiểm tra thực tế:
+- `npx vitest run --config tests/unit/vitest.config.ts tests/unit/styles/practice-card-palette.test.ts tests/unit/styles/app-typography.test.ts`: PASS (2/2 files, 8/8 tests).
+- `npm run check`: PASS (`svelte-check found 0 errors and 0 warnings`).
+- `npm run build:mobile`: PASS (build web + sync Android & iOS assets, SHA-256 verified).
+- `npx cap sync android`: PASS (`Sync finished in 0.382s`).
+- Ngân sách dữ liệu: 0 HTTP request mới, 0 D1, 0 SQL, 0 dependency mới. Không đụng `tutam-main`, không build APK/AAB, không deploy Cloudflare production.
+
+Bước tiếp theo:
+- Người dùng kiểm tra thực tế trên web/thiết bị Android & iOS (chế độ Sáng/Tối) và báo nếu cần tinh chỉnh thêm chi tiết nào hoặc yêu cầu build APK/AAB.
+
+
+====================================================================
+TỔNG RÀ SOÁT CHUYÊN SÂU ANDROID/iOS & FIX (2026-11-25 10:57 +07:00)
+====================================================================
+Các lỗi thực tế phát hiện và đã sửa tận gốc (kèm unit test chống hồi quy):
+
+1. [CRITICAL] Nút Back cứng Android & vuốt mép trái iOS bị lỗi trên các màn con Tu tập / Xem kinh chú / Cá nhân:
+   - Nguyên nhân: `src/lib/browser/native-back-button.ts` vẫn chỉ tìm `.tt-topbar .tt-back-btn` (đã hợp nhất sang `.qts-nav .nav-back-circle-btn`), chưa bắt `.tt-chapter-reader .tt-reader-back-btn` (đọc phẩm trong Tu tập) và chưa bắt nút back trang con Cá nhân.
+   - Đã sửa: Thêm `data-custom-back` trên `.nav-back-circle-btn` tại `SiteHeader.svelte`, cập nhật `native-back-button.ts` ưu tiên đóng `.tt-chapter-reader .tt-reader-back-btn`, `.tt-preview`, `[data-practice-route-back]` và `.qts-nav .nav-back-circle-btn[data-custom-back]`.
+2. [HIGH] Lỗi tràn/chồng 2 tab `Đang phát | Danh sách (31)` trong trình phát Pháp thoại mở rộng (ảnh người dùng gửi):
+   - Nguyên nhân: `src/lib/styles/ui-refresh.css` ép `flex-shrink: 0; padding-inline: 14px` và đổ bóng 3D lên cả `.pt-fp-tab` không active, làm tràn khỏi khay `.pt-fp-header-tabs`.
+   - Đã sửa: Gỡ `.pt-fp-tab` khỏi rule chip chung ở `ui-refresh.css`, tinh chỉnh `.pt-fp-header-tabs` (`overflow: hidden`, `max-width: calc(100% - 104px)`) và `.pt-fp-tab` (`min-width: 0`, `text-overflow: ellipsis`, đổ bóng 3D chỉ cho `.active`) tại `src/lib/components/audio/AudioMiniPlayer.svelte`.
+3. [HIGH] Khoảng trống ~100px dư dưới Header khi mở `PracticePreview`:
+   - Nguyên nhân: `PracticePreview.svelte:996` còn fallback `padding-top: calc(64px + safe-area-top)` từ thời `.tt-topbar` fixed.
+   - Đã sửa: Chuyển về `padding-top: var(--practice-topbar-height, 12px)`.
+4. [HIGH] Vùng chạm nút Back tròn trên `SiteHeader.svelte` mới 42×42px (< chuẩn 44×44px):
+   - Đã sửa lên đúng `44px × 44px`.
+5. [MEDIUM] Trạng thái `subpageHeader` / `practiceHeader` có thể còn sót khi đổi route:
+   - Đã thêm `$effect` tự reset trong `SiteHeader.svelte` khi đổi tuyến.
+
+Kết quả kiểm tra & đồng bộ:
+- Toàn bộ `npm run test:unit` (baseline): PASS.
+- `vitest` (native-back-button + practice-card-palette + app-typography): PASS (35/35 tests).
+- `npm run check`: PASS (0 errors, 0 warnings).
+- `npm run build:mobile` & `npx cap sync android`: PASS (đã đồng bộ cả Android & iOS).
+
+
+====================================================================
+TỔNG RÀ SOÁT CHUYÊN SÂU VÒNG 2 (UI, CHỨC NĂNG, NATIVE, BACKEND) (2026-11-25 11:13 +07:00)
+====================================================================
+1. Lỗi mất thanh công cụ khi cuộn trong Chế độ tu tập & lộ SiteHeader phía dưới (ảnh người dùng gửi):
+   - Nguyên nhân gốc: `PracticeSession.svelte` gắn `onclick={handleArticleTap}` lên `.ttp-scroll-area` tự bật `zenMode` (`translateY(-130%)`) khi chạm/dừng tay lúc cuộn cảm ứng trên Android/iOS; đồng thời `master-shell.css` chưa ẩn `.qts-nav` khi `.tt-practice` / `.tt-chapter-reader` mở toàn màn hình, làm lộ `.qts-nav` và khoảng giấy trống 118px phía dưới. Ngoài ra `PracticeSession.svelte` còn sót dòng chip "Mục tiêu biến" cũ ở cuối sheet khi `isMantra`.
+   - Đã sửa: Gỡ bỏ `zenMode`/`handleArticleTap` và dòng chip trùng trong `PracticeSession.svelte`, mở chọn "Số biến mục tiêu" cho cả thanh công cụ desktop, thêm `:root:has(.tt-practice, .tt-chapter-reader) .qts-nav { display: none !important; }` và đồng bộ màu giấy `.tt-preview[data-read-bg]` cho `.qts-nav` tại `src/lib/styles/master-shell.css`.
+2. Lỗi khung chào `.cn-welcome-banner` ở Cá nhân chưa đồng bộ 1:1 với Trang chủ (ảnh người dùng gửi):
+   - Nguyên nhân gốc: `src/routes/ca-nhan/+page.svelte` dùng `getInitials` ("Từ") trên nền tròn cam đặc `.cn-welcome-initials` thay vì 1 chữ cái đầu màu vàng trên vòng `.avatar-ring` 52×52px như `HomeGreetingHeader.svelte`; đồng thời rule `.cn-practice-rank.earned` ở dòng 3042 ghi đè `.cn-practice-rank--home` khiến huy hiệu "Sơ Tâm Kiên Cố" mất nền xanh lá của Trang chủ.
+   - Đã sửa: Đồng bộ 1:1 kích thước 52×52px, viền vàng, 1 chữ cái đầu (`userGreetingName.slice(0, 1).toLocaleUpperCase()`), vị trí huy hiệu góc dưới phải, màu tên `var(--text)` và rule đặc hiệu cao `a.cn-practice-rank.cn-practice-rank--home` (cả Sáng/Tối).
+3. Lỗi khoảng trống ~100px dưới Header & lệch sticky tab trên trang Ăn chay (`/tu-tap/an-chay`):
+   - Nguyên nhân gốc: `--vegan-header-height` vẫn trỏ `--practice-topbar-height` (fallback `64px + safe-top`) và cộng thêm vào `padding-top`.
+   - Đã sửa: Đổi sang `--site-header-height`, bỏ `padding-top` thừa và căn giữa tiêu đề `.heading`.
+4. Lỗi lặp nút Quay lại dưới Header trên trang Trích dẫn của tôi (`/trich-dan-cua-toi`):
+   - Đã gỡ `<a class="quotes-back-btn">` thừa (vì nút Back tròn 3D đã có trên `SiteHeader`) và căn giữa khối tiêu đề `.quotes-hero`.
+5. Rà soát Backend / Auth / API / Worker / D1 / Jobs / PWA / Migration / Deployment:
+   - Kiểm tra `/api/app-version` + `hooks.server.ts`: đúng chuẩn 0 D1, 0 SQL, CORS & `Cache-Control: no-store` đầy đủ.
+   - Chạy toàn bộ 11 bộ kiểm thử hệ thống (`test:unit`, `test:auth`, `test:api`, `test:server`, `test:pwa`, `test:jobs`, `test:migration`, `test:parity`, `test:deployment`, `test:worker`, `svelte-check`): PASS 100% (>1.000 bài test, 0 errors, 0 warnings).
+   - Đã chạy `npm run build:mobile` và `npx cap sync android`: đồng bộ đầy đủ cả Android & iOS.
+
+
+====================================================================
+ĐỐI CHIẾU & ĐỒNG BỘ 100% GIAO DIỆN THEO KẾ HOẠCH BAN ĐẦU & 4 BẢN XEM TRƯỚC (2026-11-25 12:17 +07:00)
+====================================================================
+Các phần giao diện bị lệch selector hoặc bị CSS scoped ghi đè so với kế hoạch gốc đã được phát hiện và sửa dứt điểm:
+
+1. Kinh sách (`ArticleCard.svelte`, `kinh-sach/+page.svelte`):
+   - Phát hiện: Thẻ sách thật dùng class `.art-card` / `.art-thumb` / `.art-author` / `.art-date` / `.art-excerpt` (trước đó `ui-refresh.css` viết `.article-card` nên không ăn style 3D); thanh "Thư viện của bạn" (`.library-disclosure > summary`) và nút "Top 10" (`.top-ten-trigger`) còn phẳng.
+   - Đã sửa: Áp đầy đủ bề mặt 3D pha lê sáng/tối lên `.art-card`, `.library-disclosure > summary`, `.library-options`, `.library-my-quotes`, `.top-ten-trigger`, khung bìa `.art-thumb` và chữ phụ `var(--text2)`.
+2. Trang chủ (`WeeklyLunarStrip.svelte`, `DailyDhammapadaCard.svelte`, `HomeGreetingHeader.svelte`, `SiteHeader.svelte`, `NotificationBell.svelte`):
+   - Đã bổ sung đầy đủ chất liệu 3D pha lê cho `.weekly-lunar-strip`, ô ngày đang chọn `.day-col.is-selected` / `.month-day-cell.is-selected` (vàng 3D + chữ `var(--on-gold)`), `.daily-dhammapada-card` (kem-vàng 3D), nút `.create-quote-image`, cùng các nút tròn `.nav-theme-btn`, `.notification-bell-btn`, `.greeting-btn`, `.strip-arrow-btn`.
+3. Pháp thoại, Chi tiết Album & Trình phát mở rộng (`phap-thoai/+page.svelte`, `AudioCatalog.svelte`, `AudioMiniPlayer.svelte`):
+   - Nâng độ đặc hiệu `html:root body` thắng tuyệt đối CSS scoped cho `.pt-page-header`, `.pt-tab.active` (nút vàng 3D chữ `var(--on-gold)` ở cả Sáng/Tối), `.pt-card-thumb`, `.pt-as-back`, `.pt-as-action-btn` (Yêu thích / Tải Offline / Chia sẻ), `.pt-as-album-banner`, `.pt-as-banner-cover`, `.pt-as-track-list-wrap`, `.pt-as-track-item.active`.
+   - Trong Trình phát mở rộng (`.pt-fp-sheet`): đồng bộ tab `Đang phát` `.pt-fp-tab.active` sang nút vàng 3D chữ `var(--on-gold)` đúng bản duyệt, nâng khung bìa `.pt-fp-artwork-box`, nút tròn `.pt-fp-collapse-btn`/`.pt-fp-close-btn`/`.pt-fp-ctrl-btn`, nút Phát tròn `.pt-fp-play-btn` và 3 nút tiện ích `.pt-fp-pill-btn`.
+4. Cá nhân & các trang con (`ca-nhan`, `huong-dan`, `chinh-sach-bao-mat`, `trich-dan-cua-toi`):
+   - Nâng `.cn-welcome-banner` và `.cn-big-tab-icon-wrap` sang bề mặt ánh kim kem-vàng 3D (`gold-surface-3d`), `.cn-big-tab-card`, `.cn-personal-shortcuts > a`, `.cn-author-card`, `.cn-channel-card`, `.settings-section`, `.privacy-card`, `.guide-search`, `.guide-section`, `.quotes-filters`, `.quotes-list > article` sang bề mặt pha lê 3D (`surface-3d`), căn giữa tiêu đề `.privacy-card > .header`.
+5. Các màn thực hành phía trong (`PracticeSession`, `MeditationChooser`, `RosaryScreen`, `an-chay`, `DailyPreceptObservance`):
+   - Hộp thoại Chọn Thiền định: header tím dịu 3D, ô thời lượng/âm thanh `.meditation-sound-picker__tile` 3D (ô chọn sáng ánh vàng 3D) và nút Bắt đầu vàng 3D.
+   - Chế độ Tu tập & Lần tràng hạt & Ăn chay: nút `.ttp-settings-trigger` vàng 3D, nút công cụ `.ttp-rbar-btn`/`.ttp-sheet-select` 3D, `.vegan .card` / `nav.glass` / nút thứ & nút xanh đang chọn 3D.
+   - Giữ giới thanh tịnh (`DailyPreceptObservance.svelte`): bổ sung dòng trạng thái bên dưới đồng hồ trong quả cầu 24h và đường kẻ phân tách Bắt đầu / Kết thúc khớp 1:1 với bản xem trước `precepts-3d-preview.html`.
+
+Kết quả kiểm tra & đồng bộ:
+- `vitest` (4 files, 53 tests): PASS 100%.
+- `npm run check`: PASS (`0 errors and 0 warnings`).
+- `npm run build:mobile` & `npx cap sync android`: PASS (đã đồng bộ cả Android & iOS).

@@ -1,0 +1,21 @@
+Thời gian (Asia/Ho_Chi_Minh): 2026-11-27 11:06:37 +07:00
+Phạm vi: mở bản xem trước tương tác Nhịp Sinh Học và Giải Mộng cho người dùng, ghi nhận nguồn nội dung được chọn.
+Đã đọc nhật ký liên quan gần nhất. Ngày rà tutam-main 27/11 đã có, dùng lại kết quả trong phiên trước.
+
+Quyết định của người dùng:
+- Giải Mộng bám nội dung theo các trường hợp từ https://giaimagiacmo.vn/ vì có thông tin đầy đủ.
+- Các giấc mơ về người đã mất bổ sung phần Kinh Địa Tạng.
+
+Đã làm:
+- Tạo bản hiển thị trực tiếp trong chat từ HTML gốc tại C:/Users/Admin/.gemini/antigravity/brain/0df516f3-debf-40bd-9eec-50a46e92c5eb/cam-ung-tam-linh-preview.html.
+- Đường dẫn bản hiển thị: C:/Users/Admin/.codex/visualizations/2026/11/27/01a21b24-8839-7ef1-9483-09f8962b9ecb/cam-ung-tam-linh.html. Giữ nội dung mẫu, thêm vùng bao CSS/JS và khả năng nhớ màn hình/khổ/sáng tối trong chat.
+- Cập nhật docs/plans/2026-11-27-ke-hoach-nhip-sinh-hoc-va-giai-mong.md để xác nhận giaimagiacmo.vn là nguồn chính, bài người đã mất giữ các trường hợp của nguồn và bổ sung Phẩm 6/7 Kinh Địa Tạng.
+- Công cụ web không mở được website. Đọc HTML trực tiếp bằng HTTPS Node thành công HTTP 200 ở trang chủ và hai bài mo-thay-nguoi-than-da-mat-con-song.html, mo-bi-ran-can.html. Đã xem các chủ đề và tiêu đề tình huống, chưa biên tập đủ kho bài.
+
+Kiểm tra:
+- Chrome/Playwright pass điểm vào, bảng 7 ngày Nhịp Sinh Học, tìm không dấu, mở/quay lại phiếu, chế độ desktop, sáng/tối, mở/đóng Hướng dẫn. Không có pageerror, không tràn ngang ở 375px.
+- Đã xem ảnh chụp bố cục Trang chủ/Hub của bản hiển thị.
+- Chỉ thay tài liệu và bản xem trước độc lập. Chưa chạy gate ứng dụng, build/sync hoặc kiểm thử Android/iOS. Chưa commit/deploy.
+- Dùng skill visualize để đưa bản xem trước vào chat. Không gọi Antigravity hoặc ghi vào tutam-main.
+
+Còn lại: bản xem trước vẫn dùng 8 phiếu mẫu. Kho đầy đủ 120+ cần tiếp tục đối chiếu từng bài, biên tập nhiều đoạn/tình huống và duyệt UI theo kế hoạch trước khi triển khai vào app.

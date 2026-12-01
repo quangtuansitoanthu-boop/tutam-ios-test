@@ -1,0 +1,138 @@
+BÁO CÁO AUDIT CHUYÊN SÂU: CAPACITOR RUNTIME & PLATFORM ABSTRACTION LAYER
+Thời gian: 2026-11-12 16:30:00 (Asia/Ho_Chi_Minh)
+Người thực hiện: Sub-agent @bridge (Swarm)
+Phạm vi: capacitor.config.ts, src/lib/browser/, và các thành phần liên quan đến platform detection, native wrappers, web fallbacks, hardware lifecycle, storage & security.
+
+================================================================================
+1. TỔNG QUAN KẾT QUẢ KIỂM TRA
+================================================================================
+- Trạng thái kiểm tra kỹ thuật:
+  + npm run check: PASS (0 errors, 0 warnings)
+  + npm run test:unit: PASS (330 test files, 2896 passed, 1 skipped)
+- Kiến trúc tổng thể:
+  + Tách lớp tốt: UI components không import trực tiếp @capacitor/* (chỉ gọi qua $lib/browser/ abstraction).
+  + Bảo mật lưu trữ: Tuân thủ nghiêm ngặt - KHÔNG lưu tokens/secrets trong localStorage. Phiên dùng HttpOnly Cookie kết hợp CapacitorCookies.
+- Điểm cần khắc phục:
+  + Phát hiện 3 lỗi mức HIGH (unsafe JSON parsing trong native HTTP mutation, iOS WKWebView hỏng lưu ảnh PNG thẻ trích dẫn, và vi phạm kiểm tra platform bằng navigator.userAgent kèm dùng window.location.href điều hướng WebView).
+  + Phát hiện 4 vấn đề mức MEDIUM (thiếu lắng nghe lifecycle appStateChange, thiếu try/catch và guard nền tảng trong wrapper thông báo/durable reminders, thiếu web fallback cho Apple Sign-In).
+  + Phát hiện 2 điểm tối ưu mức LOW (tối ưu cấu hình capacitor.config.ts, thống nhất logic nhận diện runtime).
+
+================================================================================
+2. CHI TIẾT CÁC PHÁT HIỆN THEO MỨC ĐỘ ƯU TIÊN
+================================================================================
+
+--------------------------------------------------------------------------------
+MỨC ĐỘ 1: LỖI NGHIÊM TRỌNG (HIGH SEVERITY / CRITICAL BUGS)
+--------------------------------------------------------------------------------
+
+[HIGH-1] Unsafe JSON Parsing & Thiếu Try/Catch trong fetchNativeJsonMutation
+- Tệp: src/lib/browser/native-api.ts (Dòng 86-110)
+- Vấn đề:
+  1. Dòng 100: `data: typeof init.body === 'string' ? JSON.parse(init.body) : undefined`
+     Khi `init.body` là chuỗi rỗng `""` (phổ biến với các HTTP POST/PUT/DELETE mutation không body) hoặc chuỗi không phải định dạng JSON hợp lệ, `JSON.parse("")` lập tức ném lỗi không bắt: `SyntaxError: Unexpected end of JSON input`.
+  2. Dòng 96-104: Lệnh gọi `await CapacitorHttp.request(...)` hoàn toàn KHÔNG có khối `try/catch`. Khi gặp lỗi mạng, timeout (12s), hoặc bridge reject, ngoại lệ bị bắn thẳng ra ngoài.
+  3. Ảnh hưởng nghiêm trọng đến caller tại `src/lib/browser/native-auth-transport.ts:22-23`:
+     ```ts
+     const response = await fetchNativeJsonMutation(endpoint, init)
+       ?? await fetch(resolveApiUrl(endpoint), init);
+     ```
+     Toán tử `??` chỉ bắt `null`/`undefined`, KHÔNG bắt ngoại lệ (thrown error). Do đó, khi `fetchNativeJsonMutation` quăng ngoại lệ do lỗi mạng hoặc timeout, toàn bộ fallback sang web `fetch(...)` bị vô hiệu hóa hoàn toàn, khiến luồng xác thực đăng nhập native thất bại ngay lập tức thay vì fallback.
+- Đề xuất khắc phục:
+  + Kiểm tra `typeof init.body === 'string' && init.body.trim().length > 0 ? JSON.parse(init.body) : undefined` trong khối `try/catch`.
+  + Bọc `CapacitorHttp.request(...)` trong `try/catch`, trả về `null` hoặc xử lý error an toàn để kích hoạt web fallback `?? await fetch(...)`.
+
+[HIGH-2] Lưu ảnh PNG Thất Bại trên iOS WKWebView (ImageExport)
+- Tệp: src/lib/browser/image-export.ts (Dòng 17-31)
+- Vấn đề:
+  1. Trên Android, hàm sử dụng custom native plugin `ImageExport.saveImage` (được đăng ký tại MainActivity.java).
+  2. Trên iOS và Web, dòng 24-30 fallback bằng cách tạo thẻ `<a download="tu-tap.png" href="blob:...">` và gọi `link.click()`.
+  3. Lỗi bản chất trên iOS WKWebView: Trong môi trường Capacitor iOS WKWebView, WebKit ngăn chặn/bỏ qua các lượt click tải file tự động từ URL `blob:`. Trình duyệt WKWebView không lưu ảnh vào Thư viện ảnh (Photos) hay ứng dụng Tệp (Files), và cũng không có native plugin `ImageExport` trong `ios/App/App/TuTapBridgeViewController.swift`.
+  4. Người dùng iOS khi bấm "Lưu ảnh" (thẻ câu nói, thẻ hồi hướng, thẻ công phu) sẽ bị im lặng không phản hồi hoặc không tải được ảnh về máy.
+- Đề xuất khắc phục:
+  + Bổ sung xử lý cho iOS: Sử dụng Web Share API (`navigator.share({ files: [file] })`) hoặc viết plugin native / UIActivityViewController trên iOS để người dùng có thể lưu ảnh trực tiếp vào Camera Roll hoặc chia sẻ ra ngoài.
+
+[HIGH-3] Vi phạm Dùng navigator.userAgent & Điều hướng Phá vỡ WebView (window.location.href)
+- Tệp:
+  + src/routes/ca-nhan/+page.svelte (Dòng 340, 377-378, 384, 388, 390, 400, 404, 406, 415)
+  + src/lib/components/feedback/FeedbackEmailModal.svelte (Dòng 75-76, 88-92)
+  + src/lib/components/phap-bao/PhapBaoModal.svelte (Dòng 455-456, 464, 467)
+  + src/lib/components/admin/members/AdminMemberConfirmDialog.svelte (Dòng 31)
+- Vấn đề:
+  1. Vi phạm Điều răn AGENTS.md (Mục 4.1) & GEMINI.md (Mục 5.1): "Tuyệt đối cấm đoán qua navigator.userAgent; Dùng Capacitor.isNativePlatform() và Capacitor.getPlatform()".
+     Các component trên tự ý dùng regex kiểm tra `navigator.userAgent` để phân nhánh Android/iOS.
+  2. Phá vỡ điều hướng WebView nội bộ:
+     + Trong `ca-nhan/+page.svelte`: Dùng `window.location.href = 'intent://...'`, `'fb-messenger://...'`, `'fb://...'` và `setTimeout(() => window.location.href = url, 800)`. Khi chạy trên app native iOS/Android, việc gán `window.location.href` khiến WebView nội bộ tự điều hướng sang trang web Facebook/Messenger bên ngoài, làm mất hoàn toàn giao diện ứng dụng Tu Tập và gián đoạn phiên làm việc.
+     + Trong `PhapBaoModal.svelte`: Dòng 464, 467 gán `window.location.href = intentUrl` và `window.location.href = shopeeUrl`. Vì tên miền `shopee.vn` KHÔNG nằm trong danh sách `server.allowNavigation` của `capacitor.config.ts`, WebView sẽ bị chặn hoặc ném lỗi điều hướng `ERR_UNKNOWN_URL_SCHEME`.
+- Đề xuất khắc phục:
+  + Thay thế toàn bộ kiểm tra `navigator.userAgent` bằng `nativePlatform()` và `isNativeApp()` từ `$lib/browser/native-platform`.
+  + Tuyệt đối không dùng `window.location.href` để mở link ngoài. Dùng hàm tiện ích `openExternalBrowser(url)` từ `$lib/browser/external-links` (trên Android gọi Intent trình duyệt ngoài, trên iOS/Web gọi `window.open(url, '_blank')`).
+
+--------------------------------------------------------------------------------
+MỨC ĐỘ 2: LỖI TRUNG BÌNH (MEDIUM SEVERITY / LIFECYCLE & FALLBACK GAPS)
+--------------------------------------------------------------------------------
+
+[MED-1] Thiếu Lắng nghe Vòng đời Ứng dụng appStateChange (Background / Foreground)
+- Tệp: Toàn bộ src/lib/browser/ và src/routes/+layout.svelte
+- Vấn đề:
+  + Dự án đã có `native-back-button.ts` (xử lý phím cứng Back) và `native-app-links.ts` (xử lý App Url Open / Deep link).
+  + Tuy nhiên, HOÀN TOÀN THIẾU sự kiện `@capacitor/app` `appStateChange` (`App.addListener('appStateChange', ({ isActive }) => ...)`).
+  + Mặc dù một số component có nghe `document.visibilitychange`, trên nền tảng hybrid (đặc biệt là iOS WKWebView và quy trình quản lý tiến trình nền của Android), `visibilitychange` thường bị trễ hoặc không kích hoạt khi chuyển đổi ứng dụng, khóa màn hình hoặc nhận cuộc gọi đến.
+  + Hậu quả: Khi ứng dụng quay lại foreground, các tác vụ quan trọng như kiểm tra hạn phiên (`isSessionExpired`), làm mới CSRF token, đồng bộ outbox (`article-views-outbox.ts`, `practice-session-outbox.ts`, `cloud-sync-coordinator.ts`) và kiểm tra ngày đổi lịch (`calendar-day-rollover.ts`) không được kích hoạt tức thì.
+- Đề xuất khắc phục:
+  + Tạo module hoặc tích hợp vào lifecycle trung tâm: Lắng nghe `App.addListener('appStateChange', ({ isActive }) => ...)` để đồng bộ trạng thái khi app vào nền và quay lại tiền cảnh.
+
+[MED-2] Thiếu Try/Catch & Guard An toàn Nền tảng trong Native Notifications & Durable Reminders
+- Tệp:
+  + src/lib/browser/native-notifications.ts (Dòng 25, 114, 269, 284)
+  + src/lib/browser/durable-reminders.ts (Dòng 25-26)
+- Vấn đề:
+  1. `showNativeNotification` (dòng 114) gọi `LocalNotifications.schedule` không có try/catch; nếu quyền thông báo bị người dùng tắt ở OS, hàm sẽ reject thay vì fail an toàn.
+  2. `clearDeliveredPersonalReminderNotifications` (dòng 269) và `getPendingReminderNotifications` (dòng 284) gọi `LocalNotifications` không có try/catch.
+  3. `durable-reminders.ts`: `replaceDurableReminderPlan` và `clearDurablePersonalReminders` xuất ra hàm gọi thẳng `plugin.replacePlan` và `plugin.clearPersonal` mà không có guard nền tảng và try/catch. Plugin `DurableReminders` chỉ có mã native trên Android. Mặc dù `practice-reminder-service.ts` hiện tại có kiểm tra `nativePlatform() === 'android'`, nhưng bản thân wrapper không tự bảo vệ.
+- Đề xuất khắc phục:
+  + Bổ sung `try/catch` bọc mọi lệnh gọi `LocalNotifications` trong `native-notifications.ts`.
+  + Bổ sung guard `if (nativePlatform() !== 'android') return ...` và `try/catch` trong `durable-reminders.ts`.
+
+[MED-3] Thiếu Web Fallback cho Đăng nhập Apple
+- Tệp: src/lib/browser/native-auth.ts (Dòng 427-429)
+- Vấn đề:
+  + `loginWithAppleNative()` kiểm tra `if (!isNativeApp() || nativePlatform() !== 'ios')` và lập tức trả về `{ success: false, error: 'Chức năng chỉ hỗ trợ trên thiết bị iOS.' }`.
+  + Khác với Google và Facebook (đều có web fallback điều hướng sang endpoint OAuth server), Apple Sign-In trên Web chưa có fallback tương ứng trong abstraction layer.
+- Đề xuất khắc phục:
+  + Thêm web fallback (ví dụ điều hướng sang `/api/auth/apple` nếu có hỗ trợ web OAuth) hoặc bảo đảm UI trên Web/Android ẩn hoàn toàn nút Apple.
+
+--------------------------------------------------------------------------------
+MỨC ĐỘ 3: TỐI ƯU & HOÀN THIỆN CẤU HÌNH (LOW SEVERITY / CLEANUP)
+--------------------------------------------------------------------------------
+
+[LOW-1] Làm sạch Cấu hình capacitor.config.ts
+- Tệp: capacitor.config.ts
+- Vấn đề:
+  1. `android.includePlugins` (dòng 11-18) chứa `'@capacitor-community/apple-sign-in'`. Plugin này chỉ dành riêng cho iOS, không có tác dụng trên Android.
+  2. `server.allowNavigation` (dòng 31) chứa `'quangtu.vercel.app'`. Đây là domain cũ đã ngừng hoạt động (trả HTTP 308).
+  3. `GoogleAuth.iosClientId` lấy từ `process.env.VITE_GOOGLE_IOS_CLIENT_ID`. Khi chạy `npx cap sync` trực tiếp qua CLI (không qua script `build-mobile.mjs`), biến này có thể bị rỗng nếu không load `.env`.
+
+[LOW-2] Hợp nhất Logic Nhận diện Nền tảng (DRY)
+- Tệp:
+  + src/lib/browser/native-platform.ts (nguồn chuẩn)
+  + src/lib/browser/url-fallback.ts (dòng 31-38 định nghĩa lại `isNativeApp()`)
+  + src/lib/browser/native-api.ts (dòng 42-55 định nghĩa lại `isCapacitorRuntime()`)
+- Vấn đề:
+  + Ba file có logic nhận diện runtime lặp lại và hơi khác nhau về mặt kiểm tra heuristic origin.
+- Đề xuất:
+  + Tái sử dụng `isNativeApp()` từ `native-platform.ts` ở tất cả các vị trí.
+
+================================================================================
+3. ĐÁNH GIÁ AN TOÀN BẢO MẬT & LƯU TRỮ (STORAGE & SECURITY)
+================================================================================
+- Kiểm tra `localStorage`:
+  + Xác nhận ĐẠT CHUẨN: Toàn bộ token xác thực, access token, id token, refresh token và `csrfToken` KHÔNG BAO GIỜ bị lưu vào `localStorage`.
+  + Tệp `src/lib/stores/session.svelte.ts` (dòng 128-132, 153) chỉ lưu thông tin profile công khai (`authenticated`, `user`, `expiresAt`) cho mục đích hiển thị offline và chủ động xóa sạch `csrfToken` trước khi lưu.
+  + Phiên làm việc thực tế được bảo vệ bằng HttpOnly Cookie (`auth_session`) do Cloudflare Workers cấp phát, được lưu và quản lý an toàn qua cơ chế cookie container native (`CapacitorCookies: { enabled: true }`).
+  + Các lệnh mutation trên app native đi qua `fetchNativeJsonMutation` đảm bảo header `Origin: https://quangtu.vn` và kèm CSRF proof hợp lệ.
+
+================================================================================
+4. KẾT LUẬN & ĐỀ NGHỊ
+================================================================================
+Lớp abstraction của Capacitor trong `src/lib/browser/` nhìn chung có cấu trúc rất bài bản, phân quyền rõ ràng, hỗ trợ đầy đủ các tính năng native cốt lõi (Auth, Notifications, SystemBars, BackButton, DeepLinks, Filesystem).
+Tuy nhiên, cần ưu tiên khắc phục ngay lỗi [HIGH-1] (tránh vỡ JSON parse khi body rỗng và bọc try/catch cho native HTTP mutation), [HIGH-2] (cơ chế lưu ảnh cho iOS), và [HIGH-3] (loại bỏ triệt để navigator.userAgent và window.location.href điều hướng WebView) để đảm bảo ứng dụng vận hành mượt mà và ổn định trên cả Web, Android và iOS.

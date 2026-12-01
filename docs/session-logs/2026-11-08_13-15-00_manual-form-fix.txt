@@ -1,0 +1,12 @@
+Scope manual form portion of 20-agent practice fixes. Owner PracticeLogModal.svelte plus new i18n/helper tests. Existing route is new manual draft only; no edit-existing caller. getdesign, docs architecture/API/code standards and daily main journal read/reused. No main writes.
+Before-code budget:
+Action | API before->after | SQL before->after | rows read/write | cache/invalidation | evidence
+Open/date/type/form validation |0->0|0->0|0/0 additional|unchanged local draft|source
+Valid save |existing callback->same callback|unchanged; not measured|unchanged; not measured|existing owner|route caller
+Rejected future/invalid date |could invoke save->0 callback|no new SQL|0 additional|draft retained|regression tests pending
+Plan fix max Vietnam date + submit revalidation; preserve saved data and draft on errors. Labels use activity-specific units, shared helper from tracker_fix. No new UI/feature/layout/API/dependency.
+Validation pending targeted tests; root owns all core/build/sync. No APK/AAB/IPA authorization, no native package commands.
+Implemented: PracticeLogModal imports Vietnam date and concise i18n copy. Date max updates on open/focus/input and submit rechecks fresh Vietnam today with exact ISO/real-calendar roundtrip; native customValidity/reportValidity announces error. Invalid/future/empty date returns before save, preserves draft. Valid past/today save shape untouched. Labels Chépkinh now lượt/session, LễPhật lạy/prostrations only, no count/data rewrite. No route/native/backend changes.
+Regression baseline: tests/component/practice/manual-log-validation.test.ts original submit failed4invalid/future/empty cases (called onSave);2valid cases passed. After fix12tests pass including6unit-label cases. Command npx vitest run --config tests/unit/vitest.config.ts tests/component/practice/manual-log-validation.test.ts =>1file12PASS.
+Source-extracted Svelte script function tests execute real submit/countLabel logic through TS AST (same established route-test pattern). They do not prove native picker geometry/browser validity timing; handlers refresh max on input/focus to account for HTML validation before submit.
+Diff whitespace check pass. Core/build/mobile sync NOT run (root owner); Svelte autofixer unavailable. Actual browser/Android/iOS permissions/keyboard/native date picker not tested.0additional API/D1/SQL. No dependency or APK/AAB/IPA. Files ready for coordinator review; preserve existing WIP in component.

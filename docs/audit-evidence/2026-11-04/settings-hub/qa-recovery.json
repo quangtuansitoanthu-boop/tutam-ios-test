@@ -1,0 +1,44 @@
+{
+  "networkDisabled": {
+    "wifi": "0",
+    "data": "0"
+  },
+  "preRecovery": {
+    "legacyCount": 0,
+    "stores": [
+      {
+        "guest": false,
+        "count": 2,
+        "baseCount": 1
+      }
+    ],
+    "matchingQaRecords": 1
+  },
+  "qaRecord": {
+    "createdAt": "2026-11-04T07:03:43.360Z",
+    "defaultShape": true
+  },
+  "originalMatchesBaselineId": true,
+  "preExistingLocalTitleDiffers": true,
+  "originalSnapshotKeptInMemory": true,
+  "recovery": {
+    "count": 1,
+    "qaAbsent": true,
+    "originalIdRetained": true,
+    "originalFieldsUnchanged": true,
+    "qaAbsentFromBase": true,
+    "qaAbsentFromPendingPayload": true,
+    "guest": false,
+    "pending": true,
+    "baseUnchanged": true,
+    "revisionUnchanged": true
+  },
+  "protectedSettingsUnchanged": true,
+  "legacyBytesUnchanged": true,
+  "completed": true,
+  "networkRestored": {
+    "wifi": "1",
+    "data": "1"
+  },
+  "appStopped": true
+}

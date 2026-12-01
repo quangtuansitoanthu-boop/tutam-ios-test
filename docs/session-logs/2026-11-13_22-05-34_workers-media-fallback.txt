@@ -1,0 +1,6 @@
+Bổ sung dự phòng public R2 qua workers.dev, chỉ allowlist poster/video FB, audio tu tập, ảnh Sứ Mệnh và thực đơn. Bìa/PDF giữ API media hiện có. CDN ưu tiên, thêm tối đa một lượt Workers/R2 khi fail cho tuyến mới, 0 D1; không deploy hoặc sửa tutam-main.
+69 unit tests liên quan đạt. Build và QA đang chạy; chặn cả quangtu.vn và subdomain trong Chromium/WebKit từ bundle native, R2 mô phỏng với payload mẫu thật.
+svelte-check 0/0, web build đạt, native sync 958 tài nguyên mỗi bên. Thêm 2 unit test hồi quy fallback/Range và deny private keys đạt.
+Bài thử cuối Chromium/WebKit cache mới, chặn hai miền: thực đơn v5 render qua handler mới với R2 mô phỏng; Range HTTP 206 ảnh/audio/video, đúng MIME và 64 byte. Lần chạy WebKit trước timeout, chạy lại đạt. Chưa test phát native hoặc triển khai. Production Workers /api/public-media vẫn 404; CDN mẫu audio tu tập trả 404, R2 thật cần kiểm tra object trước phát hành.
+Không triển khai backend dùng chung tutam-main; cần quyền phạm vi này theo AGENTS 0.9 để thử production.
+npm test đạt toàn bộ nhóm.

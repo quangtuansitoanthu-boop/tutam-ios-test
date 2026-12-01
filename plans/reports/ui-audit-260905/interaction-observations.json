@@ -1,0 +1,58 @@
+[
+  {
+    "action": "create-local-audit-quote",
+    "status": 201
+  },
+  {
+    "action": "quote-dialog-open",
+    "focusInside": false,
+    "rect": {
+      "x": 14,
+      "y": 14,
+      "width": 362,
+      "height": 1570.140625,
+      "top": 14,
+      "right": 376,
+      "bottom": 1584.140625,
+      "left": 14
+    },
+    "viewport": 844
+  },
+  {
+    "action": "quote-escape",
+    "stillVisible": true
+  },
+  {
+    "action": "cleanup-local-audit-quote",
+    "status": 200
+  },
+  {
+    "action": "meditation-open",
+    "focusInside": false,
+    "activeText": "🪷 Thiền có hướng dẫn"
+  },
+  {
+    "action": "meditation-landscape",
+    "viewport": 390,
+    "footer": {
+      "x": 0,
+      "y": 632.171875,
+      "width": 844,
+      "height": 88,
+      "top": 632.171875,
+      "right": 844,
+      "bottom": 720.171875,
+      "left": 0
+    },
+    "screen": {
+      "x": 0,
+      "y": 0,
+      "width": 844,
+      "height": 390,
+      "top": 0,
+      "right": 844,
+      "bottom": 390,
+      "left": 0
+    }
+  }
+]

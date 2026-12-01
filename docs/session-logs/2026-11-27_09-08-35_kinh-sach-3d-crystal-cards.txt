@@ -1,0 +1,30 @@
+Thời gian (Asia/Ho_Chi_Minh): 2026-11-27 09:08:35 +07:00
+Chủ đề: Cải tiến giao diện trang Kinh sách phong cách 3D pha lê, thu gọn ảnh bìa, bo 3D pha lê 4 góc và bố trí gọn gàng.
+
+Phạm vi & Quyết định đã chốt:
+- Dựng bản xem trước kinh-sach-crystal-preview.md / kinh-sach-crystal-preview.png (Mobile Sáng/Tối so sánh Trước-Sau & Desktop) và nhận duyệt từ người dùng ("duyệt" / "triển khai đi").
+- Cập nhật src/lib/styles/library.css:
+  - Thu gọn cover mobile từ 116x174px xuống 86x128px (tỷ lệ 2:3), giảm chiều cao ảnh bìa desktop xuống 250px (featured 290px; mobile featured 220px) và đệm khung .kinh-sach-container .art-cover 12px để 4 góc bo 3D pha lê lộ rõ trên cả desktop lẫn mobile.
+  - Bo tròn 4 góc thẻ đồng bộ var(--radius-card) và bo 4 góc ảnh bìa var(--radius-control); tên tác giả giữ gọn 1 dòng (text-overflow: ellipsis) và khoảng cách nội dung gọn gàng hơn.
+  - Giữ nguyên .art-tag (padding: 2px 8px) và .tag-cloud .art-tag (padding: 4px 10px) theo hợp đồng E2E/unit hiện có; 0 request D1, 0 SQL.
+- Cập nhật src/lib/styles/ui-refresh.css:
+  - Bổ sung bề mặt thẻ .kinh-sach-container .art-card 3D pha lê Sáng/Tối, viền kính & ánh khúc xạ 4 góc cho .kinh-sach-container .art-thumb (::before, ::after), và hoàn thiện huy hiệu .art-cat-badge cùng .art-volume / .art-status dạng pill pha lê.
+- Cập nhật src/lib/components/library/ArticleCardSkeleton.svelte đồng bộ kích thước cover 86x128px và bo góc 3D mới.
+- Bổ sung test TDD tại tests/component/library/library-components.test.ts.
+
+File đã sửa:
+- src/lib/styles/library.css
+- src/lib/styles/ui-refresh.css
+- src/lib/components/library/ArticleCardSkeleton.svelte
+- tests/component/library/library-components.test.ts
+- docs/session-logs/2026-11-27_09-08-35_kinh-sach-3d-crystal-cards.txt (mới)
+
+Kết quả kiểm tra thực tế (sau chỉnh sửa cuối):
+- TDD Red: npx vitest run --config tests/unit/vitest.config.ts tests/component/library/library-components.test.ts -> FAIL đúng kỳ vọng trước khi sửa CSS.
+- Unit & Component tests: npx vitest run --config tests/unit/vitest.config.ts tests/component/library/library-components.test.ts tests/unit/styles/practice-card-palette.test.ts -> PASS (2/2 files, 35/35 tests).
+- Type/Svelte check: npm run check -> PASS (0 errors, 0 warnings).
+- Playwright E2E: npx playwright test --config tests/e2e/playwright.config.ts tests/e2e/library.spec.ts -> PASS (10/10 passed).
+- Mobile build & native sync: npm run build:mobile -> PASS (build tĩnh + sync sang android/app/src/main/assets/public và ios/App/App/public; SHA-256 pass cho 1061 tài nguyên Android & iOS).
+
+Blocker: Không có.
+Bước tiếp theo: Nếu cần kiểm tra trực tiếp trên máy Android/iOS, chạy app từ project native đã được sync (không tự chạy Gradle release khi chưa có lệnh).

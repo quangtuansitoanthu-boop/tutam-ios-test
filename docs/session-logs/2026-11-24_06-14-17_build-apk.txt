@@ -1,0 +1,12 @@
+Thời gian: 2026-11-24 06:14 - 06:16 (Asia/Ho_Chi_Minh)
+Phạm vi: Build Android APK release và thay thế bản hiện có trên Desktop.
+Quyết định:
+- Chạy `npm run build:android` để build mobile web assets và sync sang `android/`.
+- Chạy `.\gradlew.bat assembleRelease` với `JAVA_HOME=C:\Program Files\Android\Android Studio\jbr`.
+- Copy `android\app\build\outputs\apk\release\app-release.apk` ghi đè lên `Desktop\TuTap-1.2.29-build33.apk`.
+File đã sửa: Không sửa mã nguồn.
+Kết quả kiểm tra:
+- `npm run build:android`: PASS (exit 0)
+- `.\gradlew.bat assembleRelease`: PASS (BUILD SUCCESSFUL in 57s)
+Blocker: Không có.
+Bước tiếp theo: Không có.

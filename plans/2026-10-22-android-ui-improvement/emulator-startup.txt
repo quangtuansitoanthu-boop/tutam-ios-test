@@ -1,0 +1,7 @@
+Starting: Intent { cmp=vn.quangtu.tutam/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: vn.quangtu.tutam/.MainActivity
+TotalTime: 3838
+WaitTime: 3844
+Complete

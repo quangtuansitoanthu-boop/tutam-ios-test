@@ -1,0 +1,38 @@
+2026-11-28 23:04:30 ICT — Nghiên cứu 3 mục "3 việc nên làm" trên Google Play Console (bản 1.2.33 - Cập nhật kinh và sửa Chép kinh).
+
+Phạm vi: Chỉ đọc/phân tích mã nguồn Android và AAB hiện tại (`android/app/build/outputs/bundle/release/app-release.aab`), không sửa code, không build/sync, không chạm tutam-main, 0 HTTP API/D1/SQL/rows.
+
+Kết quả đối chiếu thực tế trên AAB 1.2.33:
+1. "Có thể một số người dùng sẽ không thấy màn hình tràn viền"
+   - `MainActivity.java:185` và `StartupActivity.java:25` đều đã gọi `EdgeToEdge.enable(this)` trước `super.onCreate()`; `targetSdkVersion = 36`, `compileSdkVersion = 36`, `minSdkVersion = 24`; không có `windowOptOutEdgeToEdgeEnforcement`.
+   - `MainActivity.java:224-237` đang áp dụng margin trực tiếp lên WebView theo `systemBars | displayCutout | ime`, còn `AppSystemBarsPlugin.java:88-94` truyền màu `background` vào `SystemBarStyle.dark/light` + `window.setBackgroundDrawable(new ColorDrawable(background))`.
+   - Ngoài ra, merged manifest còn chứa 2 Activity cũ của `play-services-auth:18.1.0` (`SignInHubActivity`, `GoogleApiActivity`) bị force ở `android/build.gradle:27`.
+   - Lưu ý: nếu muốn vẽ thực sự tràn viền phía sau thanh trạng thái/điều hướng (thay vì đẩy margin WebView), cần tính toán rất kỹ với bàn phím ảo (IME) và safe-area CSS để tránh hồi quy che input hoặc cộng inset 2 lần.
+
+2. "Ứng dụng của bạn dùng API/tham số lỗi thời cho chế độ hiển thị tràn viền"
+   - Đã chạy `dexdump` trên `base/dex/classes.dex` của AAB 1.2.33 và giải mã qua `mapping.txt`.
+   - Mã nguồn `vn.quangtu.tutam.*` KHÔNG gọi trực tiếp bất kỳ API lỗi thời nào (`setStatusBarColor`, `setNavigationBarColor`, `setNavigationBarDividerColor`, `LAYOUT_IN_DISPLAY_CUTOUT_MODE_*`, `setDecorFitsSystemWindows`).
+   - Toàn bộ 10 lời gọi bị quét tĩnh phát hiện đều nằm trong lớp tương thích ngược của thư viện AndroidX (`androidx.activity:1.9.3` — `EdgeToEdgeApi23/26/29`, `EdgeToEdgeBase.adjustLayoutInDisplayCutoutMode`, và `androidx.core:1.15.0` — `WindowCompat`/`BuildCompat$Api30Impl`) để hỗ trợ Android 7–14 (`minSdk 24`).
+   - Đây là cảnh báo false-positive phổ biến từ trình quét tĩnh Google Play, không chặn phát hành. Có thể cân nhắc cập nhật `androidx.activity` / `androidx.core` (sau khi kiểm thử), và chuyển `AppSystemBarsPlugin.java:88` sang `SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)` / `SystemBarStyle.dark(Color.TRANSPARENT)` vì nền đã do `window.setBackgroundDrawable` đảm nhiệm.
+
+3. "Cải thiện bộ nhớ và hiệu suất của ứng dụng bằng tính năng tối ưu hoá R8"
+   - Đã đọc `BUNDLE-METADATA/com.android.tools/r8.json` trực tiếp trong AAB 1.2.33:
+     * R8 ĐÃ bật Full Mode (`isOptimizationsEnabled: true`, `isShrinkingEnabled: true`, `isObfuscationEnabled: true`, `isProGuardCompatibilityModeEnabled: false`, R8 `8.9.35`).
+     * Tỷ lệ code không tối ưu rất thấp: `noOptimizationPercentage: 7.2%`, `noShrinkingPercentage: 6.69%`, `noObfuscationPercentage: 6.31%`.
+   - Điểm R8 thực sự đang tắt: `android/gradle.properties:34` đặt `android.r8.optimizedResourceShrinking=false` -> `r8.json` ghi `"isOptimizedShrinkingEnabled": false`. Ngoài ra dòng 33 đặt `android.r8.strictFullModeForKeepRules=false`.
+   - Rủi ro khi bật `android.r8.optimizedResourceShrinking=true`: `com.getcapacitor.plugin.util.AssetUtil` dùng `res.getIdentifier(...)` động (cho `ic_notification_small`, `splash`, v.v.) nên BẮT BUỘC thêm `android/app/src/main/res/raw/keep.xml` (`tools:keep`) trước khi bật, và kiểm thử kỹ bản release trên thiết bị thật.
+   - Ghi nhận phụ về bộ nhớ: `AndroidManifest.xml:22` đang bật `android:largeHeap="true"`.
+
+File đã sửa: Không có (chỉ tạo log nghiên cứu này).
+Bước tiếp theo: Chờ người dùng chốt phạm vi muốn áp dụng (chỉ R8 optimized resource shrinking + `keep.xml`, cập nhật `AppSystemBarsPlugin` / `androidx.activity`, hay giữ nguyên các mục false-positive).
+
+2026-11-28 23:10:40 ICT — Triển khai theo đề xuất (Mục 1):
+- TDD Red: Bổ sung test vào `tests/deployment/android-r8.test.ts` và `tests/deployment/android-edge-to-edge.test.ts`; xác nhận 2 test mới FAIL trước khi sửa code.
+- Thay đổi đã áp dụng (chỉ phạm vi Android native + test deployment; không sửa web/iOS/tutam-main; 0 HTTP API/D1/SQL/rows):
+  1. Tạo `android/app/src/main/res/raw/keep.xml` (`tools:keep="@drawable/ic_notification_small,@drawable/ic_notification,@drawable/splash,@drawable/startup_mark"`).
+  2. Bật `android.r8.optimizedResourceShrinking=true` trong `android/gradle.properties`.
+  3. Chuẩn hóa `android/app/src/main/java/vn/quangtu/tutam/AppSystemBarsPlugin.java` dùng `SystemBarStyle.dark(Color.TRANSPARENT)` và `SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)` (giữ nguyên `window.setBackgroundDrawable(new ColorDrawable(background))` và cơ chế margin IME của `MainActivity`).
+- Kết quả kiểm tra thực tế:
+  * `npm run test:deployment`: PASS 22/22 file (174/174 test).
+  * Gradle (`JAVA_HOME=C:\Users\Admin\.jdks\jbr-21.0.11`) `.\gradlew.bat :app:compileDebugJavaWithJavac :app:testDebugUnitTest`: BUILD SUCCESSFUL (21s).
+- Chưa chạy: `bundleRelease`/`assembleRelease` (không đóng gói phát hành khi chưa được yêu cầu) và chưa kiểm thử bản release AAB trên thiết bị thật (cần kiểm tra notification icon, splash và system bars khi đóng gói bản release kế tiếp).

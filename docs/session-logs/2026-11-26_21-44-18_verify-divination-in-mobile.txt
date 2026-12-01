@@ -1,0 +1,2 @@
+21:44 +07 — Người dùng yêu cầu đưa hai mục trong ảnh vào tutam-mobile. Đối chiếu checkout tutam-mobile và nhật ký 19:21:29. Quan Âm Linh Xăm và Mộc Luân Chiêm Sát đã có màn hình đầy đủ, lối vào trong Tu tập và cụm hai ô trên Trang chủ.
+- Đã kiểm trực tiếp thư mục Capacitor Android và iOS cùng phiên bản tài nguyên 1795696187080. Cả hai bundle có cụm Trang chủ, hai đường dẫn và mã xử lý lắc xăm/gieo Mộc Luân. Nhật ký lần đồng bộ ghi 14 ca kiểm tra trình duyệt đạt. Lượt này chỉ đối chiếu, không cần chép lại hoặc build. Chưa phát hành bản cài.

@@ -1,0 +1,41 @@
+THỜI GIAN: 2026-11-23 17:05:00 - 17:50:00 (Giờ Việt Nam - Asia/Ho_Chi_Minh)
+CHỦ ĐỀ: Nghiên cứu và cải tiến giao diện Giữ giới thanh tịnh và Thọ Bát quan trai giới cho đẹp, gọn, trang trọng.
+
+PHẠM VI & CHỈ ĐẠO CỦA NGƯỜI DÙNG:
+- Người dùng chỉ đạo: "phần này chỉ cải tiến giao diện thôi" -> Tập trung 100% cải tiến thẩm mỹ UI, layout, typography, CSS tokens và trải nghiệm người dùng; không thay đổi logic, không đổi data models, không đổi hợp đồng lưu trữ và không làm ảnh hưởng tính năng.
+
+CÁC FILE ĐÃ HOÀN TẤT CẢI TIẾN GIAO DIỆN:
+1. src/lib/components/practice/thanh-tinh/EightPreceptRite.svelte:
+   - Nâng cấp nghi thức thành "Án sớ / Giấy kinh cổ" thanh tịnh:
+   - Tiêu đề từng phần (h3): Trang nghiêm, chữ in hoa căn giữa, gạch chỉ vàng kim sa-frăng (--gold-muted).
+   - Đoạn kệ thơ tán Phật (.verse): Đóng khung nền nhẹ (--bg2), bo góc mềm (--radius-card), nhịp điệu tụng niệm thanh tao, thoáng đãng.
+   - Chỉ dẫn hành lễ (em): Tự động chuyển đổi thành "Huy hiệu Hành Lễ" (Liturgy Badge) với nền vàng kim nhạt (--gold-light), chữ nâu gỗ (--brown-dark), viền mềm (--gold-muted), giúp hành giả quỳ trước bàn thờ Phật nhìn thấy rõ ràng các cử chỉ lễ bái [ 1 Lạy ], [ 1 Xá ], [ Quỳ chắp tay ].
+
+2. src/lib/components/practice/thanh-tinh/EightPreceptsPanel.svelte:
+   - Thanh tiến trình 3 bước (.eight-stages): Số bước tròn sắc nét, bước hiện tại nổi bật ánh kim vàng sa-frăng (--gold) với bóng đổ nhẹ.
+   - Bước Chuẩn bị (.eight-reading-sheet, .eight-benefits): Bo góc tròn êm ái (--radius-card), viền nhẹ (--border2), các nhóm hướng dẫn (.eight-guide-group) có tiêu đề vàng nhạt, chevron xoay êm ái.
+   - Khung xác nhận (.eight-actions): Nền --gold-light, viền --gold-muted, checkbox to rõ 22px, nút chính cao 48px bóng nhẹ trang nhã.
+   - Vòng đếm ngược 24 giờ (.eight-countdown-dial, .eight-countdown-time): Typography tabular-nums rõ ràng, chấm trạng thái "Đang thọ trì" nhấp nháy êm dịu, thẻ thời gian bắt đầu/kết thúc chia 2 cột cân đối.
+   - Lời nhắc an trú chánh niệm (.eight-countdown-message): Đóng khung thư thái nền --gold-light, viền --gold-muted.
+   - 3 Nút trợ duyên tu tập (.eight-countdown-activities): Thiết kế thành các thẻ con thanh nhã, có bóng nhẹ, chuẩn touch target >= 44px.
+   - Bước Xả giới & Tự nhìn lại: Thẻ fieldset bo góc card, các nút chọn radio "Đã giữ" / "Cần nhìn lại" dạng pill mềm mại, rõ ràng trạng thái chọn (selected có viền --gold, nền --gold-light).
+
+3. src/lib/components/practice/thanh-tinh/PreceptsPanel.svelte:
+   - Thanh tab (.precept-tabs): Thiết kế dạng segmented control thanh lịch, tab active có nền card và bóng đổ nhẹ.
+   - Khung accordion Ngũ giới & Thập thiện (.precept-group): Nền header vàng nhạt, tiêu đề đậm nét, chữ nâu gỗ.
+   - Thẻ từng điều giới (.precept-item): Khoảng cách thoáng, tiêu đề đậm rõ, lời tóm tắt dễ đọc.
+
+4. src/lib/components/practice/thanh-tinh/DailyPreceptObservance.svelte:
+   - Vòng đếm ngược 24h đồng bộ phong cách trang nhã với Bát Quan Trai.
+   - Khung ngày giờ 2 cột cân đối.
+   - Thẻ soi tâm tự nhìn lại: Radio buttons "Đã giữ" / "Cần nhìn lại" thiết kế dạng pill mềm mại, touch target chuẩn >= 44px.
+   - Thẻ xác nhận phát nguyện (.pledge): Nền vàng nhẹ, viền trang nhã.
+
+5. src/lib/components/practice/thanh-tinh/PreceptPracticeScreen.svelte:
+   - Header modal dialog: Nút Back và Close 44x44px, tiêu đề căn giữa tôn nghiêm, hiệu ứng backdrop-filter mờ nhẹ.
+
+KẾT QUẢ KIỂM TRA THỰC TẾ:
+- npx vitest run --config tests/unit/vitest.config.ts precept: 6 test suites, 43 tests PASS 100% trong 335ms.
+- npm run check: 0 errors, 0 warnings.
+- npm run build:mobile: Build thành công static web và đồng bộ 100% tài nguyên sang cả Android (assets/public) và iOS (App/App/public).
+- Chi phí hệ thống: 0 HTTP API mới, 0 query D1, 0 row đọc/ghi.

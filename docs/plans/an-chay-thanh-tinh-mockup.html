@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ăn Chay Thanh Tịnh · Mockup Tu Tập</title>
+<link rel="stylesheet" href="../../src/lib/styles/tokens.css">
+<style>
+@font-face{font-family:Be Vietnam Pro;src:url('../../assets/fonts/be-vietnam-pro-regular.ttf')}@font-face{font-family:Be Vietnam Pro;src:url('../../assets/fonts/be-vietnam-pro-bold.ttf');font-weight:700}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 'Be Vietnam Pro',sans-serif}
+header{border-bottom:1px solid var(--border);background:var(--card);padding:env(safe-area-inset-top) var(--space-page) 0}
+.bar,main{max-width:1040px;margin:auto}.bar,.row,.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bar{justify-content:space-between;min-height:64px}.bar div{display:flex;gap:8px;flex-wrap:wrap}
+main{padding:20px var(--space-page) max(28px,env(safe-area-inset-bottom))}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,5vw,38px);line-height:1.24;margin:9px 0}h2{font-size:21px}h3{font-size:17px}.muted,small{color:var(--muted)}
+button,input,select{font:inherit;color:inherit}button,select,input[type=search]{min-height:44px;border:1px solid var(--border2);border-radius:var(--radius-control);padding:7px 12px;background:var(--card)}button{min-width:44px;cursor:pointer}button:disabled{opacity:.48;cursor:default}button[aria-pressed=true]{background:var(--gold-light);border-color:var(--gold);font-weight:700}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+nav{display:flex;gap:6px;margin:20px 0 14px}nav button{flex:1}section[hidden],div[hidden]{display:none}.tools{justify-content:space-between;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}.card,.surface{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-card);padding:16px}.card h3{margin:6px 0 12px}.surface{margin-top:12px}.entry{display:block;width:100%;text-align:left;margin-top:12px;padding:16px}.entry span{display:block}
+.days{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.days button{flex:1}.check{display:flex;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid var(--border);cursor:pointer}.check:last-child{border:0}.check input{accent-color:var(--gold);width:20px;height:20px}.check span:last-child{margin-left:auto}.check:has(:checked) span:first-of-type{text-decoration:line-through}
+dialog{width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 28px);background:var(--card);color:var(--text);border:1px solid var(--border2);border-radius:var(--radius-card);padding:20px}dialog::backdrop{background:rgba(0,0,0,.55)}dialog .row{justify-content:space-between}dialog li{margin:6px 0}
+@media(max-width:640px){.grid{grid-template-columns:1fr}nav button{font-size:13px;padding:6px}main{padding-inline:14px}.bar button{font-size:13px}.tools{gap:8px}.card h3{margin-bottom:8px}}
+</style>
+<header><div class="bar"><strong>Tu Tập</strong><div><label><span hidden>Trạng thái minh họa</span><select id="preview" aria-label="Trạng thái minh họa"><option value="normal">Bình thường</option><option value="offline" selected>Ngoại tuyến</option><option value="error">Lỗi dữ liệu</option></select></label></div></div></header>
+<main>
+<p class="muted"><small>Mockup duyệt · Dữ liệu minh họa</small></p>
+<section id="hub" hidden><h1>Đồng Hành Tu Tập</h1><div class="surface">Tiếp tục công phu</div><button class="entry" id="enter"><strong>Ăn Chay Thanh Tịnh →</strong><span>Thực đơn, 50 món chay và danh sách đi chợ</span></button><div class="surface">Cộng đồng tu tập</div></section>
+<section id="feature">
+<button id="back">← Tu tập</button>
+<h1 id="feature-title" tabindex="-1">Ăn Chay Thanh Tịnh</h1>
+<p id="status" role="status">Đang ngoại tuyến · Bạn vẫn có thể xem món và lập danh sách đi chợ.</p>
+<div id="error" class="surface" hidden><p>Chưa đọc được dữ liệu món. Hãy thử tải lại dữ liệu đã lưu.</p><button id="retry">Thử lại</button></div>
+<div id="content">
+<nav aria-label="Mục trong Ăn Chay Thanh Tịnh"><button data-tab="today" aria-pressed="true">Hôm nay</button><button data-tab="week" aria-pressed="false">Lịch tuần &amp; Đi chợ</button><button data-tab="catalog" aria-pressed="false">50 món chay</button></nav>
+<div class="tools"><div class="row"><button id="minus" aria-label="Giảm số người">−</button><strong id="servings" aria-live="polite"></strong><button id="plus" aria-label="Tăng số người">+</button></div></div>
+<section id="today"><h2>Thực đơn gợi ý hôm nay</h2><p class="muted">Thứ Năm, 12/11</p><div class="surface"><h3>Nguyên liệu hôm nay</h3><div id="today-ingredients"></div><button id="shop-today">Đi chợ cho hôm nay →</button></div><div id="today-cards" class="grid"></div></section>
+<section id="week" hidden><div class="tools"><div><h2>Lịch tuần</h2><p class="muted">09–15/11</p></div><button id="rotate">Đổi gợi ý tuần</button></div><div class="days" id="days" aria-label="Ngày trong tuần"></div><div class="surface"><div class="tools"><h2>Danh sách đi chợ</h2><select id="scope" aria-label="Phạm vi đi chợ"><option value="day">Ngày đang chọn</option><option value="week">Cả tuần</option></select></div><div id="shopping"></div></div><div class="grid" id="week-cards"></div></section>
+<section id="catalog" hidden><h2>50 món chay</h2><p class="muted">Một số món minh họa cho bản duyệt.</p><div class="row" style="margin-top:12px"><input id="search" type="search" placeholder="Tìm món chay" aria-label="Tìm món chay"><select id="group" aria-label="Nhóm món"><option>Tất cả nhóm</option><option>Luộc &amp; hấp</option><option>Bún, phở &amp; mì</option><option>Cơm, xôi &amp; món kho/xào</option><option>Bánh mì &amp; bữa sáng</option><option>Cháo &amp; súp</option><option>Canh &amp; món kèm</option></select></div><div class="grid" id="catalog-cards"></div><p class="surface" id="empty" hidden>Không tìm thấy món phù hợp. Hãy đổi từ khóa hoặc nhóm món.</p></section>
+</div>
+</section>
+</main>
+<dialog id="recipe" aria-labelledby="recipe-title"><div class="row"><h2 id="recipe-title"></h2><form method="dialog"><button aria-label="Đóng công thức">Đóng</button></form></div><div id="recipe-body"></div></dialog>
+<script>
+const dishes = [
+  ['Cháo đậu xanh','Cháo & súp',25,[['Gạo',120,'g'],['Đậu xanh',80,'g']],['Vo {0} gạo và {1} đậu xanh.','Nấu với nước đến khi hạt mềm. Nêm vừa ăn.']],
+  ['Cơm và đậu hũ chiên sả','Cơm, xôi & món kho/xào',30,[['Gạo',160,'g'],['Đậu hũ',300,'g'],['Sả',2,'cây']],['Nấu cơm với {0} gạo. Thái {1} đậu hũ thành miếng.','Chiên đậu hũ vàng, đảo với {2} sả băm và dùng cùng cơm.']],
+  ['Bún nấm và rau cải','Bún, phở & mì',25,[['Bún tươi',300,'g'],['Nấm rơm',180,'g'],['Rau cải',200,'g']],['Rửa {1} nấm và {2} rau cải.','Nấu nấm lấy nước dùng, thêm cải rồi chan vào {0} bún.']],
+  ['Khoai lang hấp mè rang','Luộc & hấp',20,[['Khoai lang',400,'g'],['Mè',20,'g']],['Rửa và hấp {0} khoai đến khi mềm.','Rang {1} mè, rắc lên khoai trước khi ăn.']],
+  ['Bánh mì nấm áp chảo','Bánh mì & bữa sáng',20,[['Bánh mì',2,'ổ'],['Nấm rơm',180,'g']],['Áp chảo {1} nấm đã làm sạch.','Kẹp nấm vào {0} bánh mì.']],
+  ['Canh mồng tơi nấu mướp','Canh & món kèm',15,[['Mồng tơi',200,'g'],['Mướp',250,'g']],['Rửa {0} mồng tơi, gọt và thái {1} mướp.','Đun nước, cho mướp rồi mồng tơi vào và nêm vừa ăn.']]
+];
+const byId = (id) => document.getElementById(id);
+const state = {servings:2, day:3, rotation:0, checks:{}};
+const storageKey = 'tutam-vegan-design-preview';
+try { Object.assign(state, JSON.parse(localStorage.getItem(storageKey)) || {}); } catch {}
+function save(){try{localStorage.setItem(storageKey,JSON.stringify(state));}catch{}}
+function tab(name){
+  document.querySelectorAll('[data-tab]').forEach(button=>{
+    const selected=button.dataset.tab===name;
+    button.setAttribute('aria-pressed',selected);
+    byId(button.dataset.tab).hidden=!selected;
+  });
+}
+const menu = day => (day+state.rotation)%2 ? [0,1,2] : [4,2,1];
+function cards(id, indices, meals=false){
+  byId(id).innerHTML=indices.map((index,position)=>{
+    const dish=dishes[index];
+    const label=meals?['Bữa sáng','Bữa trưa','Bữa tối'][position]:dish[1];
+    return `<article class="card"><small>${label} · ${dish[2]} phút</small><h3>${dish[0]}</h3><button data-dish="${index}" aria-label="Xem cách nấu ${dish[0]}">Xem cách nấu →</button></article>`;
+  }).join('');
+}
+function qty(number,unit){return `${new Intl.NumberFormat('vi-VN').format(number)} ${unit}`;}
+function ingredientTotals(days){
+  const totals=new Map();
+  days.flatMap(menu).forEach(index=>{
+    dishes[index][3].forEach(([name,amount,unit])=>{
+      const prior=totals.get(name)?.amount||0;
+      totals.set(name,{amount:prior+amount*state.servings/2,unit});
+    });
+  });
+  return totals;
+}
+function shopping(){
+  const whole=byId('scope').value==='week';
+  const totals=ingredientTotals(whole?[0,1,2,3,4,5,6]:[state.day]);
+  const scope=whole?'week':state.day;
+  const checks=state.checks[scope]||{};
+  for (const [name,amount] of Object.entries(checks)){
+    if(totals.get(name)?.amount!==amount)delete checks[name];
+  }
+  save();
+  byId('shopping').innerHTML=[...totals].sort(([a],[b])=>a.localeCompare(b,'vi')).map(([name,{amount,unit}])=>
+    `<label class="check"><input type="checkbox" data-name="${name}" data-quantity="${amount}" ${checks[name]===amount?'checked':''}><span>${name}</span><span>${qty(amount,unit)}</span></label>`
+  ).join('');
+  byId('shopping').querySelectorAll('input').forEach(box=>box.onchange=()=>{
+    state.checks[scope]||={};
+    if(box.checked) state.checks[scope][box.dataset.name]=Number(box.dataset.quantity);
+    else delete state.checks[scope][box.dataset.name];
+    save();
+  });
+}
+function normalize(value){return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d');}
+function catalog(){
+  const query=normalize(byId('search').value.trim());
+  const group=byId('group').selectedIndex?byId('group').value:null;
+  const indices=dishes.flatMap(([name,category],index)=>normalize(name).includes(query)&&(!group||group===category)?[index]:[]);
+  cards('catalog-cards',indices);
+  byId('empty').hidden=indices.length>0;
+}
+function render(){
+  byId('servings').textContent=state.servings+' người';
+  byId('minus').disabled=state.servings===1;
+  byId('plus').disabled=state.servings===12;
+  byId('today-ingredients').innerHTML=[...ingredientTotals([3])].map(([name,{amount,unit}])=>`<div class="check" style="cursor:default"><span>${name}</span><span>${qty(amount,unit)}</span></div>`).join('');
+  cards('today-cards',menu(3),true);
+  cards('week-cards',menu(state.day),true);
+  byId('days').innerHTML=['T2','T3','T4','T5','T6','T7','CN'].map((label,index)=>
+    `<button data-day="${index}" aria-pressed="${index===state.day}" aria-label="${label}, ${index+9}/11">${label} ${index+9}</button>`
+  ).join('');
+  shopping();
+}
+document.querySelectorAll('[data-tab]').forEach(button=>button.onclick=()=>tab(button.dataset.tab));
+byId('minus').onclick=()=>{state.servings--;save();render();};
+byId('plus').onclick=()=>{state.servings++;save();render();};
+byId('rotate').onclick=()=>{state.rotation++;save();render();};
+byId('scope').onchange=shopping;
+byId('search').oninput=catalog;
+byId('group').onchange=catalog;
+byId('shop-today').onclick=()=>{state.day=3;byId('scope').value='day';save();render();tab('week');byId('scope').focus();};
+byId('days').onclick=(event)=>{const button=event.target.closest('[data-day]');if(button){state.day=Number(button.dataset.day);save();render();byId('days').children[state.day].focus();}};
+document.addEventListener('click',(event)=>{
+  const button=event.target.closest('[data-dish]');
+  if(!button)return;
+  const [name,,minutes,ingredients,steps]=dishes[Number(button.dataset.dish)];
+  byId('recipe-title').textContent=name;
+  const scaledStep=step=>step.replace(/\{(\d+)\}/g,(_,index)=>{
+    const [,amount,unit]=ingredients[Number(index)];
+    return qty(amount*state.servings/2,unit);
+  });
+  byId('recipe-body').innerHTML=`<p class="muted">${state.servings} người · ${minutes} phút</p><h3>Nguyên liệu</h3><ul>${ingredients.map(([item,amount,unit])=>`<li>${item} · ${qty(amount*state.servings/2,unit)}</li>`).join('')}</ul><h3>Cách nấu</h3><ol>${steps.map(step=>`<li>${scaledStep(step)}</li>`).join('')}</ol>`;
+  byId('recipe').showModal();
+});
+const systemTheme=matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(){document.documentElement.dataset.theme=systemTheme.matches?'dark':'light';}
+systemTheme.addEventListener('change',applyTheme);
+applyTheme();
+function preview(){
+  const mode=byId('preview').value;
+  byId('content').hidden=mode==='error';
+  byId('error').hidden=mode!=='error';
+  byId('status').hidden=mode!=='offline';
+}
+byId('preview').onchange=preview;
+byId('retry').onclick=()=>{byId('preview').value='offline';preview();document.querySelector('[data-tab][aria-pressed=true]').focus();};
+function screen(){
+  const hub=location.hash==='#tu-tap';
+  if(byId('recipe').open)byId('recipe').close();
+  byId('hub').hidden=!hub;
+  byId('feature').hidden=hub;
+}
+byId('back').onclick=()=>{location.hash='tu-tap';};
+byId('enter').onclick=()=>{location.hash='an-chay';};
+window.addEventListener('hashchange',()=>{screen();byId(location.hash==='#tu-tap'?'enter':'feature-title').focus();});
+render();catalog();screen();preview();
+</script>
+</html>
+
+
+

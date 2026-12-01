@@ -1,0 +1,27 @@
+PURPOSE AND AUDIENCE
+Tu tap - Phat phap is a Buddhist reference and personal practice app for people learning and practising Buddhism, with Vietnamese and English interfaces. It brings reading, listening, offline content and daily practice tools into one app. Its purpose is spiritual education and personal practice.
+
+REVIEW ACCESS AND MAIN FLOWS
+Core reading, public audio playback and practice tools can be reviewed as a guest. No purchase or sample file is required for these flows.
+1. Launch the app. Open Library (Kinh sach), select a book or sutra, choose a chapter and use the reading controls. Bundled content can be read offline.
+2. Open Dharma Talks (Phap thoai), open an album and play a track. Test the mini-player and background/lock-screen playback. Supported media can be saved for offline use; account access may be required for downloads.
+3. Open Practice (Tu tap), choose a practice tool or Meditation, set its options and start a session. Personal (Ca nhan) contains progress and settings. Settings supports Vietnamese/English.
+4. Home Screen widgets are available for Calendar, Dharma Talks and Practice.
+
+OPTIONAL ACCOUNTS AND USER CONTENT
+Sign-in is optional for account synchronization and community participation. Use the Apple, Google or Facebook sign-in option shown in the app. There is no separate app-specific password registration form; a profile is created on first successful provider sign-in. No static app username/password is used for the guest flows above.
+To delete an account, sign in, open Personal (Ca nhan) > Settings (Cai dat), find the account/profile section, choose Delete account (Xoa tai khoan) and confirm. This is distinct from Sign out.
+For comments on reading content, open the comment's options menu to Report or Block its author. Community member/profile entries also provide Report/Block controls. Blocked accounts can be managed from Personal > Settings. These account/community flows should also be included in the physical-device recording.
+
+EXTERNAL SERVICES
+Cloudflare Workers provides the API; Cloudflare D1 stores server-side account, synchronization and community data; Cloudflare R2 serves media. Sign in with Apple, Google Sign-In and Facebook Login provide optional authentication. Some catalogue audio uses Internet Archive or Google Drive hosting. Device APIs provide notifications, widgets, speech and background media playback.
+
+REGIONS AND LANGUAGES
+English translations are prepared using AI and may contain inaccuracies. AI translation is part of content preparation, rather than an interactive in-app AI service.
+China mainland has been removed from distribution. There are no intentional country-specific feature variants in the remaining selected regions. Vietnamese/English content availability can differ by language. The iOS catalogue also applies platform-specific content exclusions; it is not identical to the web/Android catalogue.
+
+CONTENT RIGHTS AND SUPPORTING MATERIAL
+Permission email: do-chan-duc-content-permission-2026-11-06.pdf (received 6 Nov 2026). Do Chan Duc authorizes Le Sy Hung (Quang Tu) and SMOB to distribute his TikTok videos, Su Menh Do Vong text/audio and Su Menh Thay Phap videos, including conversion to audio, streaming and offline downloads. The original email is retained. The remaining texts are ancient Buddhist scriptures whose original texts are in the public domain. We do not claim ownership of these original scriptures. English translations prepared by the developer use AI assistance. Third-party translations, recordings and artwork are assessed separately. Muon kiep nhan sinh (volumes 1-3) and Tro ve tu xu tuyet, and their corresponding albums, are excluded from the iOS catalogue.
+
+PHYSICAL-DEVICE RECORDING
+The iPhone screen recording (5:57), tutap-iphone-demo-05m57s.mp4, is attached to our message in this App Review submission.

@@ -1,0 +1,40 @@
+================================================================================
+NHẬT KÝ PHIÊN LÀM VIỆC (SESSION LOG)
+Thời gian (GMT+7): 2026-11-23 02:05:00
+Chủ đề: Kiểm tra đóng gói offline sách Thiên Đường Du Ký và Banner lưu ý nội dung
+================================================================================
+
+1. YÊU CẦU NGƯỜI DÙNG:
+- "sách thiên đường du ký đã đóng gói vào app chưa, sách này khi mở phải hiện banner như sách địa ngục du ký"
+
+2. KẾT QUẢ RÀ SOÁT & KIỂM TRA MÃ NGUỒN:
+- Đóng gói Offline:
+  + Sách "THIÊN ĐƯỜNG DU KÍ" (slug/id: `thien-duong-du-ki`, tác giả: Đào Mộng Nam dịch · Lương Sĩ Hằng minh giải, gồm 47 hồi/chương) ĐÃ ĐƯỢC ĐÓNG GÓI HOÀN TOÀN OFFLINE trong mã nguồn:
+    * Metadata danh mục: `src/lib/data/offline-bundled-articles.json`, `static/offline-bundled-articles.json`, `build/offline-bundled-articles.json`, `android/app/src/main/assets/public/offline-bundled-articles.json`, `ios/App/App/public/offline-bundled-articles.json`.
+    * Toàn bộ 47 chương văn bản: `static/offline-data/chapters/thien-duong-du-ki.json` (1.31 MB), `build/offline-data/chapters/thien-duong-du-ki.json`, `android/app/src/main/assets/public/offline-data/chapters/thien-duong-du-ki.json`, `ios/App/App/public/offline-data/chapters/thien-duong-du-ki.json`.
+    * Ảnh bìa sách: `static/covers/thien-duong-du-ki.webp`, `build/covers/thien-duong-du-ki.webp`, `android/app/src/main/assets/public/covers/thien-duong-du-ki.webp`, `ios/App/App/public/covers/thien-duong-du-ki.webp`.
+    * Tìm kiếm: Đã có thẻ `tags: "thiên đường du kí,thiên đường du ký,Dương Sinh,Đào Mộng Nam,Lương Sĩ Hằng,khuyến thiện"` nên người dùng gõ tìm kiếm "kí" hay "ký" đều tìm thấy ngay.
+
+- Banner lưu ý nội dung (Content Experience Notice):
+  + Cả hai sách "Địa Ngục Du Ký" (`tt_1781452671270`) và "Thiên Đường Du Kí" (`thien-duong-du-ki`) đều đã được tích hợp trong danh sách `journeyIds` tại `src/lib/i18n/content-experience-notice.ts`.
+  + Giao diện đọc `src/lib/components/library/ReaderBoundary.svelte` tự động nhúng `<ContentExperienceNotice contentId={article.id} />`.
+  + Khi mở bất kỳ chương nào của hai sách trên, banner xuất hiện với nội dung:
+    * Tiêu đề: "Lưu ý về nội dung"
+    * Nội dung: "Sách này dựa trên trải nghiệm cá nhân trong các giấc mộng của cư sĩ Dương Sinh ở Thánh Hiền đường, quý vị tin thì suy ngẫm, không tin xem giải trí"
+    * Tự động ẩn sau 10 giây hoặc nhấn nút đóng (X).
+
+3. KIỂM THỬ THỰC TẾ TRÊN MÁY ẢO ANDROID (Pixel 7 AVD, port 9223 CDP):
+- Kiểm thử 1 (Hiển thị banner trên cả 2 sách):
+  + Mở Địa Ngục Du Ký (`tt_1781452671270`) -> Banner xuất hiện (`notice visible: true`).
+  + Mở Thiên Đường Du Kí (`thien-duong-du-ki`) -> Banner xuất hiện với nội dung y hệt (`notice visible: true`).
+  + Bằng chứng ảnh chụp màn hình: `build/thien-duong-du-ki-banner.png`.
+- Kiểm thử 2 (Đọc offline mục lục và nội dung chi tiết):
+  + Đọc danh sách mục lục: Nhận đủ 47 chương mục (`Total TOC items: 47`).
+  + Mở Hồi 0 ("Bìa, thông tin ấn bản và lời dẫn"): Tải ngay 1.078 ký tự offline không cần mạng.
+  + Mở Hồi 1 ("Dạo Cửa Nam Thiên — Nghe Đại Thánh Thuyết Pháp"): Tải ngay 23.919 ký tự offline không cần mạng.
+  + Bằng chứng ảnh chụp màn hình: `build/thien-duong-hoi-1.png`.
+
+4. KẾT LUẬN & BÀN GIAO:
+- Sách Thiên Đường Du Ký đã được đóng gói đầy đủ 100% offline vào ứng dụng và banner lưu ý nội dung hoạt động giống hệt sách Địa Ngục Du Ký.
+- Không phát sinh thay đổi mã nguồn mới (mọi tính năng đã sẵn sàng và hoạt động chính xác từ trước).
+================================================================================

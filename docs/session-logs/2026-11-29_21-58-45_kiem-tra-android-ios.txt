@@ -1,0 +1,23 @@
+Thời gian: 2026-11-29 21:58:45 +07:00
+Phạm vi: Kiểm tra tổng thể lỗi, cấu hình, đồng bộ assets và unit/deployment tests cho app Android và iOS (read-only verification, không chỉnh sửa code ứng dụng).
+
+Kết quả kiểm tra thực tế:
+1. `npm run check` (`svelte-kit sync && svelte-check --tsconfig ./tsconfig.json`):
+   - PASS: 0 errors, 0 warnings.
+2. `npm run test:deployment` (`vitest run --config tests/deployment/vitest.config.ts`):
+   - PASS: 23/23 test files, 219/219 tests (bao gồm android-release-security, android-r8, android-edge-to-edge, ios-native-config-patch, ios-native-plugins, ios-google-config, ios-google-sdk-patch, ios-local-notifications-patch, ios-webview-diagnostics-patch, ios-library-search-diagnostics, ios-content-policy, ios-widget-privacy, native-http-patch, mobile-assets, release-safety).
+3. `npm run test:unit` (`vitest run --config tests/unit/vitest.config.ts`):
+   - PASS: 391 passed | 1 skipped (392 files), 4079 passed | 1 skipped (4080 tests).
+4. Kiểm tra đồng bộ bundle mobile (`build/`, `android/app/src/main/assets/public`, `ios/App/App/public`):
+   - Cả 3 thư mục đều có bootstrap hash `4lhdl4` và `_app/version.json` là `{"version":"20261129-copying-bio-final"}`.
+   - `verifyAssetManifest` trên `build` và `android`: PASS (1111 tài nguyên). (`ios` dùng bundle riêng với `VITE_CONTENT_PLATFORM=ios` nên tên chunk JS khác manifest của Android).
+5. Android Gradle (`android/gradlew.bat testDebugUnitTest`):
+   - Thất bại với JBR mặc định của Android Studio (`OpenJDK 25.0.3` tại `C:\Program Files\Android\Android Studio\jbr`) do Gradle 8.11.1 không tương thích JDK 25 (`Could not create task ':app:testDebugUnitTest' ... Type T not present`).
+   - PASS (`BUILD SUCCESSFUL in 43s`) khi dùng JDK 21 (`C:\Users\Admin\.jdks\jbr-21.0.11`).
+
+Giới hạn kiểm chứng:
+- Máy chạy Windows nên không thể biên dịch Swift/Xcode hoặc chạy XCTest trên iOS Simulator (cần macOS / GitHub Actions workflow `.github/workflows/ios-verify.yml`).
+- Chưa chạy E2E Playwright (`npm run test:e2e`) hay instrumented tests trên thiết bị/emulator thật.
+
+File đã sửa: Không có (chỉ tạo log phiên này).
+Bước tiếp theo: Nếu cần build hoặc test Android trên máy Windows này, đặt `JAVA_HOME=C:\Users\Admin\.jdks\jbr-21.0.11`. Nếu muốn xác minh build/XCTest thực tế trên iOS, chạy workflow `.github/workflows/ios-verify.yml` trên macOS.

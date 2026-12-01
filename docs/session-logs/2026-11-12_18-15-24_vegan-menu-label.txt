@@ -1,0 +1,1 @@
+2026-11-12_18-15-24 ICT. Đổi tên tab 50 món chay thành Menu món trong ảnh duyệt và kế hoạch. Ảnh chi tiết công thức có gia vị là bản tham chiếu cho nội dung công thức. Kiểm tra chữ trên ảnh. Phạm vi thiết kế/tài liệu, chưa chạy build.

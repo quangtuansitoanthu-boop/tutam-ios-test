@@ -1,0 +1,39 @@
+2026-11-27 11:13:09 +07:00
+Yêu cầu: triển khai hoàn chỉnh Nhịp Sinh Học và Giải Mộng theo HTML/kế hoạch đã duyệt. Giải Mộng bám giaimagiacmo.vn và bổ sung Kinh Địa Tạng cho người đã mất.
+Phạm vi đã duyệt: ứng dụng web/Android/iOS, kho nội dung đầy đủ 120+ mục, lưu cục bộ theo principal, điểm vào Home/Hub, 0 API nghiệp vụ/0 D1/0 SQL. Thêm GET document/assets khi precache PWA sẽ hạch toán riêng.
+Đã đọc log phiên trước, nhật ký main 27/11 có sẵn và các owner liên quan. Working tree có nhiều thay đổi sẵn, giữ nguyên.
+Phân công: agent biorhythm sở hữu domain/UI/route/test riêng. Agent dream_content sở hữu data/domain/test/provenance. Agent dream_ui sở hữu UI/route/test riêng. Root quản lý shared tokens, storage, cards/icon/PWA, gates và log.
+Baseline trước sửa shared code: 3 file unit divination-storage/practice-divination/divination-artwork, 16/16 pass.
+Skill áp dụng: capacitor-offline-first, chỉ phần phù hợp lưu native và thao tác ghi tuần tự với bridge có sẵn.
+Trạng thái: đang triển khai. Chưa build/sync/commit/deploy.
+Mốc tích hợp 11:21:
+- Đã thêm điểm vào Home/Hub,2 route offline trong PWA,token màu theo preview,sprite WebP38.814byte xuất từ SVG đã duyệt.
+- Storage mới dùng I/O DivinationHistory có sẵn,khóa mới tách principal,tuần tự hóa ghi và Web Locks khi có.
+- Kiểm tra mục tiêu: storage+artwork+PWA unit15/15,PWA runtime30/30. Dream component async/race4/4 do agent chạy.
+- Check đầu phát hiện generic Web Locks TS và JSON nội dung chưa được merge. Đã sửa generic,đang chờ snapshot120mục trước khi chạy core.
+Mốc nội dung và gate 11:26:
+- Kho Giải Mộng đã hoàn tất 120 bài / 10 nhóm, 265 tình huống / 530 đoạn tình huống riêng biệt, 300.983 byte (gzip 67.172 byte). Nguồn nội bộ tại docs/plans/dream-sources.txt, đã kiểm tra 73 URL. Các bài người đã khuất bổ sung Phẩm 6/7 dưới nhãn diễn ý.
+- Bổ sung tìm kiếm theo cả tiêu đề tình huống. Đã có test đỏ cho “rắn cắn chân”, sửa domain và kiểm lại 6/6 test Giải Mộng pass.
+- Check 0 errors / 0 warnings và build web pass. Core lượt đầu: migration 9 pass / 2 skip, parity 22 pass, unit 3459 pass / 2 fail / 1 skip. Một fail là test tìm tình huống vừa thêm trước thời điểm sửa và đã kiểm lại pass. Fail còn lại do thiếu metadata EN của luong-hoang-sam và tu-bi-thuy-sam-phap, được tái hiện riêng, ngoài các owner tính năng mới.
+- Tiếp tục chạy các gate còn lại tuần tự. Component 405 pass, auth 275 pass, API 234 pass. Đang chạy server/Worker rồi QA trình duyệt và build mobile.
+- Svelte autofixer không có trong công cụ phiên này. Dùng svelte-check và compiler cùng các test repo.
+Mốc QA và phục hồi môi trường:
+- Các gate còn lại đều pass. Chưa gọi toàn core pass vì metadata EN của hai sách ở trên vẫn thiếu.
+- Build mobile đã pass cả Android/iOS, sync hoàn tất, SHA-256 1.072 tài nguyên mỗi nền tảng. CocoaPods/Xcode không có trên Windows, chưa build/chạy native thiết bị thật.
+- Build web mặc định lượt tiếp theo gặp EPERM tại dist-sveltekit. Lệnh dọn output thủ công bị automatic tool policy từ chối, không thực hiện. Đã dùng cách phục hồi an toàn bằng output QA mới trong .cache, khôi phục wrangler.sveltekit.jsonc nguyên byte có đối chiếu hash. Build QA pass.
+- Server QA từng bị watcher dựng lại khi output .svelte-kit thay đổi. Đã đóng băng server/manifest phụ thuộc trong output QA riêng, dùng đúng helper local runtime và seed D1 cục bộ của repo.
+- QA bản trước fix cuối: 14/17 E2E pass. PWA mở trực tiếp hai route khi offline pass. Nhịp Sinh Học 4 tổ hợp kích thước/theme pass. Hai luồng điều hướng gieo quẻ cũ fail không ổn định, kiểm lại riêng 2/2 pass, không sửa timeout/assertion.
+- Đã tái hiện và sửa lỗi Back của Giải Mộng sau reload rồi mở lại nhật ký. Dùng replaceState đồng bộ entry danh sách trước pushState, không đọc API history nội bộ SvelteKit. Component regression 8/8 pass.
+- Đã ưu tiên tiêu đề khớp nguyên cụm khi tìm kiếm để “rắn cắn” đứng trước các kết quả khớp một phần. Unit các owner mới 16/16 và component 11/11 pass. Đang QA lại bản mới, sau đó sync native lần cuối.
+Kết quả cuối — 2026-11-27 11:57:39 +07:00:
+- Nhịp Sinh Học hoàn chỉnh với hồ sơ, tuổi chính xác, 3/6 chu kỳ, tổng hợp, biểu đồ 31 ngày, bảng 7 ngày và mốc 14 ngày. Giải Mộng hoàn chỉnh với 120 bài / 10 nhóm, tìm kiếm, nhiều tình huống, Phẩm 6/7 Kinh Địa Tạng ghi rõ diễn ý, nhật ký tối đa 50 mục và Back sau reload.
+- UI Việt/Anh. Nội dung bài Giải Mộng hiện bằng tiếng Việt, có thông báo trong hướng dẫn tiếng Anh.
+- Các owner mới: unit 16/16, component 11/11, E2E 10/10. E2E cuối xác nhận 375/960 px sáng/tối, tìm không dấu, lưu/mở/xóa ghi chú, Back sau reload, lỗi đọc, và PWA mở thẳng cả hai route khi offline. Ảnh QA thực đã được xem.
+- Các bộ gate còn lại: component 405, auth 275, API 234, server 164, PWA 30, jobs 14, deployment 154, worker 55 đều pass. Kiểm tra hồi quy gieo quẻ cũ có 2 ca fail không ổn định trong lượt chung, kiểm lại riêng 2/2 pass. Không thay timeout, retry hoặc giảm assertion.
+- Check cuối 0 errors / 0 warnings. Build mobile cuối pass, cap sync Android và iOS pass, 1.072 tài nguyên/nền tảng đúng SHA-256, bootstrap pp7jyx. Icon nguồn/Android/iOS có cùng SHA-256.
+- Build web mặc định cuối đã pass sau khi dừng môi trường QA. EPERM output trước đó đã được phục hồi. Mọi thay đổi tạm trong wrangler.sveltekit.jsonc đã được khôi phục nguyên byte bằng đối chiếu hash. Môi trường QA dùng static-file serving từ đúng bundle đóng băng để tránh lỗi proxy với nhiều CMap/font tải đồng thời.
+- npm test chưa đạt toàn bộ vì localized-article.test.ts thiếu metadata tiếng Anh của luong-hoang-sam và tu-bi-thuy-sam-phap. Đã tái hiện lại riêng lúc 11:53, lỗi còn tồn tại. Các owner tính năng mới đã pass.
+- Ngân sách nghiệp vụ mới tăng 0 API / 0 D1 / 0 SQL / 0 rows. E2E xác nhận thao tác Nhịp Sinh Học không phát sinh request API. Giải Mộng, ghi/xóa và tính toán dùng bundle/storage cục bộ. PWA thêm 2 GET document công khai cùng chunk/icon tĩnh. Build mobile theo script có sẵn đọc snapshot qua 3 HTTP request/lần, 696.179 byte, changedArticles=0 và writesToServer=0. Chi phí D1 phía endpoint snapshot chưa đo, tách khỏi ngân sách nghiệp vụ mới.
+- Chưa chạy thiết bị native thật hoặc Xcode. Windows không có CocoaPods/xcodebuild. Chưa tạo APK/AAB/IPA, commit hoặc deploy. Không gọi Antigravity và không ghi vào tutam-main. Dùng lại nhật ký rà main ngày 27/11.
+- File chính trong src/lib/components/practice/divination, src/lib/domain/practice, src/lib/browser/spiritual-tools-storage.ts, src/lib/data/dream-symbols.json, i18n/style tương ứng, hai route mới cùng điểm vào Home/Hub/PWA. Nguồn nội dung ở docs/plans/dream-sources.txt.
+- Hoàn tác có thể gỡ từng route/thẻ/chunk và mục precache của tính năng, giữ các khóa dữ liệu cục bộ cùng dữ liệu gieo quẻ cũ. Không có migration/API mới.

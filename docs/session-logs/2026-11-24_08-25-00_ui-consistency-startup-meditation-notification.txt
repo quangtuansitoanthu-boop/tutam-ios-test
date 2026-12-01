@@ -1,0 +1,223 @@
+Thời gian: 2026-11-24 08:25:00 +07:00
+Phạm vi: Rà soát tính đồng bộ giao diện TuTam Mobile, lập kế hoạch chi tiết và triển khai các đợt ưu tiên (Đợt 0: Màn hình khởi động, Đợt 0C: Hộp thoại quyền thông báo, Đợt 0B: Chế độ thiền, Đợt 4 phần Feature Graphic Google Play).
+
+1. Đợt 0 — Màn hình khởi động (Startup / Splash):
+- Tách chuỗi riêng `startup_brand_title` = "Tu tập Phật pháp" trong `android/app/src/main/res/values/strings.xml` (giữ nguyên `app_name` = "Tu tập").
+- Cập nhật `android/app/src/main/java/vn/quangtu/tutam/StartupArtworkView.java` dùng `R.string.startup_brand_title`.
+- Đồng bộ `src/app.html` (`#app-startup` `aria-label` và `<strong>`) thành "Tu tập Phật pháp".
+- Bổ sung assertion trong `tests/e2e/startup-branding.spec.ts`.
+
+2. Đợt 0C — Hộp thoại Yêu cầu Quyền Thông báo (`NotificationPromptModal.svelte`):
+- Chuyển từ `div` neo đáy màn hình sang `<dialog use:modalDialog data-dialog-glass>` căn chính giữa màn hình kèm backdrop dịu và safe-area.
+- Bỏ cơ chế chặn 7 ngày (`tutam_notification_prompt_dismissed_until`): mỗi lần vào app (và khi quay lại app từ nền trên native) nếu chưa cấp quyền (`granted`) và không ở `/admin` hay đang đọc/tu tập thì luôn hiện hộp thoại.
+- Nâng toàn bộ nút (`.btn-close`, `.btn-primary`, `.btn-secondary`, `.btn-ack`) lên tối thiểu `44x44px` và đồng bộ tokens CSS.
+
+3. Đợt 0B — Chế độ Thiền:
+- `src/lib/browser/practice-audio.ts` & `src/routes/tu-tap/+page.svelte`: Hỗ trợ `setMeditationTrack(null)` giải phóng native lease và khởi động lại JS ticker để đồng hồ thiền không bị đứng khi tắt nhạc giữa phiên.
+- `src/lib/browser/ambient-sound.ts`: Bổ sung guard `bowlTimer !== null` tránh khởi động trùng chuông bát Tây Tạng.
+- `src/lib/components/practice/meditation/MeditationScreen.svelte`: Không ghi đè âm lượng khi mount, đóng/mở loại trừ giữa Sound Sheet và Background Picker, sửa i18n tiêu đề Sound Sheet, ẩn dòng cảm biến thừa khi tắt, nâng nút đóng lên `44x44px`, đồng bộ Background Picker sang nền tím tối kính mờ và badge hoạt động hợp nền tím.
+- `src/lib/components/practice/dialog/MeditationChooser.svelte`: Dọn CSS trùng lặp và thay màu hardcode bằng tokens.
+
+4. Đợt 4 (Feature Graphic Google Play):
+- Dựng lại `store-assets/google-play/feature-graphic-1024x500-with-title.png` ("TU TẬP PHẬT PHÁP") và `store-assets/google-play/feature-graphic-1024x500-en.png` ("TU TAP PHAT PHAP").
+
+Kiểm tra thực tế:
+- `npm run check`: PASS (0 errors, 0 warnings).
+- `npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/meditation-fullscreen.test.ts tests/unit/practice/meditation-ticker.test.ts tests/unit/practice/meditation-volume-controls.test.ts`: PASS (3 files, 15 tests).
+
+Bước tiếp theo:
+- Tiếp tục Đợt 1, 2, 3 (chuẩn hóa tokens trên các màn hình còn lại) và chụp lại bộ ảnh Store nếu người dùng xác nhận.
+
+
+---
+Cập nhật: 2026-11-24 11:28:00 +07:00
+Phạm vi bổ sung (lập kế hoạch + cập nhật quy tắc dự án — chưa sửa code ứng dụng):
+- Rà soát chức năng thông báo cập nhật Store (`NativeUpdatePrompt.svelte`, `native-app-update.ts`, `src/routes/api/app-version/+server.ts`, `src/routes/+layout.svelte`) và bổ sung Đợt 0G vào `ui_consistency_plan.md`:
+  + Ghi nhận hiện trạng: 17/17 unit test pass nhưng production `https://quangtu.vn/api/app-version` đang trả `{"ios":null,"android":null}` vì chưa cấu hình `NATIVE_APP_UPDATES`, và `+layout.svelte` chưa điều phối tránh chồng chéo với `NotificationPromptModal`.
+  + Quyết định đã chốt từ người dùng: không để các banner/hộp thoại mở đè nhau; mỗi lần mở app nếu chưa ở bản mới nhất trên Store sẽ luôn hiện banner cập nhật (bỏ ẩn 24h), đóng xong mới hiện banner yêu cầu quyền thông báo nếu chưa cấp đủ quyền.
+- Cập nhật quy tắc dự án trong `GEMINI.md` (mục 5.7) và `AGENTS.md` (mục 5d.5): mỗi khi đưa bản mới lên Google Play / Apple App Store phải cập nhật đồng thời `NATIVE_APP_UPDATES` trên Cloudflare cho `/api/app-version` (giữ 0 D1 / 0 SQL).
+- Kiểm tra: chỉ sửa tài liệu quy tắc & kế hoạch, chưa chạy build/test/cap sync mới; đã đối chiếu diff sạch.
+- Bước tiếp theo: Chờ người dùng duyệt bắt đầu triển khai các đợt kế hoạch (`0C bổ sung → 0G → 0D → 0E → 0F → 1–3`).
+- Bổ sung quy tắc tách riêng phiên bản Google Play (hiện `1.2.29` / build `33` tại `android/app/build.gradle`) và Apple App Store (hiện `1.0.3` / build `1` tại `ios/App/App.xcodeproj/project.pbxproj`) trong `GEMINI.md`, `AGENTS.md` và `ui_consistency_plan.md` để không bao giờ cập nhật chéo `NATIVE_APP_UPDATES`.
+
+---
+Cập nhật triển khai: 2026-11-24 11:40:16 +07:00
+Phạm vi đã triển khai & kiểm lỗi:
+1. Đợt 0C (bổ sung) & Đợt 0G (`startup-notification-prompt.ts`, `NotificationPromptModal.svelte`, `NativeUpdatePrompt.svelte`, `src/routes/+layout.svelte`, `tests/unit/startup-prompt-sequence.test.ts`):
+   - Kiểm tra đủ cả quyền thông báo cơ bản (`getUnifiedNotificationPermission`) và quyền nhắc đúng giờ (`getExactReminderPermission`) trên Android; lắng nghe `@capacitor/app` `appStateChange`.
+   - Bỏ ẩn 24h (`snoozeUpdate`) trên `NativeUpdatePrompt`: mỗi lần mở app nếu chưa ở bản mới nhất trên Store sẽ luôn hiện, giữ nguyên `release` khi tạm bị che.
+   - Điều phối tuần tự không mở đè nhau giữa `NativeUpdatePrompt` (ưu tiên 1) → `NotificationPromptModal` (ưu tiên 2).
+2. Đợt 0D (`NotificationBell.svelte`):
+   - Xóa các rule CSS trùng lặp/đè ngược, nâng `.close-popover-btn` và `.filter-chip` lên `44x44px` (`--touch-target-size`), thêm `line-clamp: 2`, thay màu hardcode bằng tokens.
+3. Đợt 0E (`copying-ghost-format.ts`, `RichCopyEditor.svelte`, `src/routes/tu-tap/chep-kinh/+page.svelte`, `tests/unit/practice/copying-ghost-trace.test.ts`):
+   - Thêm `reconcileGhostInput`, `canonicalizeGhostPrefix`, `nextExpectedGhostWord`: gõ chữ thường hoặc sai/thiếu dấu tiếng Việt tự bắt dấu đúng & định dạng (HOA/thường, đậm, căn lề, xuống dòng) theo chữ mờ; hỗ trợ IME `compositionend`; phản hồi viền `--danger-text` + gợi ý `Cần gõ:` khi sai chữ cái gốc; đồng bộ `dialog.copy-review`.
+4. Đợt 0F (`ReaderToolbar.svelte`, `ReaderToolsPanel.svelte`, `ReaderBoundary.svelte`, `PdfCanvasReader.svelte`, `PracticeContinueReadingShelf.svelte`, `PracticeFloatingControls.svelte`, `NameCopying.svelte`, `AudioMiniPlayer.svelte`, `AudioResumePrompt.svelte`):
+   - Thống nhất chiều cao & bo góc thanh công cụ đọc sách (36px desktop, 44px mobile), bỏ khối `@media` trùng lặp, sửa `62900%` -> `18%` ở `ReaderToolsPanel.svelte`, nâng các nút đóng & điều khiển nhỏ (`24px`-`34px`) lên `44x44px`.
+5. Đợt 1-3 (`PhapBaoModal.svelte`):
+   - Thay các màu cảnh báo/lỗi/nền hardcode chói trong Dark Mode bằng CSS tokens chuẩn.
+
+Kiểm tra thực tế:
+- `npx vitest run --config tests/unit/vitest.config.ts tests/unit/startup-prompt-sequence.test.ts tests/unit/startup-notification-prompt.test.ts tests/unit/native-app-update-client.test.ts tests/unit/native-app-update-policy.test.ts tests/unit/native-app-update-snooze.test.ts tests/unit/practice/copying tests/unit/practice/meditation`: PASS (25 files, 139 tests).
+- `npm run check`: PASS (0 errors, 0 warnings).
+- `npm run build:mobile`: PASS (đã build và sync 1031 tài nguyên cho Android & iOS).
+- Chưa thực hiện: cập nhật `NATIVE_APP_UPDATES` trên Cloudflare production (chờ lệnh phát hành) và test trực tiếp trên thiết bị Android/iOS thật.
+
+---
+Kiểm thử thực tế trên máy ảo Android Pixel 7 (`emulator-5554`): 2026-11-24 11:54:45 +07:00
+- Cài đặt `android/app/build/outputs/apk/debug/app-debug.apk` (version `1.2.29`, build `33`).
+- Xác minh thực tế 1 (gọi thẳng `https://quangtu.vn/api/app-version`): API hiện trả `nativeUpdates.android = null`, thu hồi `POST_NOTIFICATIONS` qua `adb` thì hộp thoại `Bật thông báo tu tập` hiện chính giữa màn hình, không lỗi.
+- Xác minh thực tế 2 (giả lập `/api/app-version` trả `version: "1.2.30", build: "99"` trên WebView qua CDP):
+  + 2 hộp thoại tuyệt đối không mở đè lên nhau, xếp hàng tuần tự sạch sẽ.
+  + Hộp thoại `Tu Tập Phật Pháp · Bản mới 1.2.30` hiển thị căn giữa rõ nét.
+  + Bấm `Cập nhật` gọi `ExternalLinksPlugin.openStore` mở thẳng Google Play (`com.android.vending`) đúng trang `vn.quangtu.tutam`.
+- Cập nhật câu chữ hộp thoại cập nhật trong `src/lib/i18n/native-app-update.ts` & `NativeUpdatePrompt.svelte`: tiêu đề "Ứng dụng Tu tập Phật pháp có bản mới {version}", subtitle "Phiên bản mới đã sẵn sàng trên Cửa hàng", nội dung tự nhiên hơn; `npm run check` PASS (0 errors, 0 warnings); đồng bộ `npm run build:mobile`.
+- Trang chính Tu tập (`SiteHeader.svelte`, `PracticeCatalog.svelte`, `tests/component/shell/master-shell.test.ts`): ẩn nút Back ở trang chính `/tu-tap` (vẫn giữ nút Back ở các màn con và `/tu-tap/...`), bổ sung tiêu đề nổi bật `.tt-page-header` đồng bộ phong cách Pháp thoại / Kinh sách; `master-shell.test.ts` PASS (11/11 tests), `npm run check` PASS (0 errors, 0 warnings), `npm run build:mobile` PASS (1031 tài nguyên Android & iOS).
+- Banner `ContentExperienceNotice.svelte` & `content-experience-notice.ts` (dùng chung cho Sách & Album Pháp thoại): thêm đếm ngược thời gian thực `10 → 9 → 8 → ... → 0` giây với `font-variant-numeric: tabular-nums`; `npm run check` PASS (0 errors, 0 warnings); đồng bộ `npm run build:mobile`.
+- Đồng bộ `Chính sách quyền riêng tư` (`src/lib/i18n/translations.ts`, `src/routes/chinh-sach-bao-mat/+page.svelte`) cả tên mục ngoài Cá nhân lẫn tiêu đề/nội dung bên trong: bỏ đăng nhập Facebook/Meta & AdMob/Facebook Ads, bổ sung quyền Thông báo & Nhắc nhở đúng giờ, cập nhật nguồn âm thanh/pháp thoại Cloudflare R2 và ngày cập nhật 24/11/2026.
+- Bỏ tiêu đề trùng lặp `Chế Độ Tu Tập` trong `PracticeCatalog.svelte` và dọn sạch CSS thừa `.tt-hero*`.
+- Đưa mặc định cỡ chữ giao diện về 100% (`UI_FONT_SCALE_DEFAULT = 1`, `tokens.css` `--ui-font-scale: 1`, `app.html` clamp min `0.8`) và cân đối lại thang cỡ chữ gốc tại 100% (`meta: 11.5px`, `label: 12.5px`, `body: 13.5px`, `card-title: 15px`, `section-title: 17.5px`, `ritual-reading: 17px`); cập nhật `tests/unit/ui-font-scale.test.ts`.
+- Sửa tạo ảnh trích dẫn & hiển thị trích dẫn (`quote-card-layout.ts`, `QuoteCardModal.svelte`, `src/routes/trich-dan-cua-toi/+page.svelte`, `tests/unit/reader/quote-card-layout.test.ts`): tự động giữ nguyên ngắt dòng thơ/kệ khi `verse` hoặc `isVerseLikeQuote` (co chữ vừa khung thay vì gãy dòng lệch), căn giữa theo chiều dọc trong khung ảnh, thêm `white-space: pre-line` + căn lề cân đối (`center` cho kệ, `justify` cho văn xuôi) và đồng bộ màu/cỡ chữ trên trang Trích dẫn của tôi; `quote-card-layout.test.ts` PASS (6/6 tests).
+- Sửa dropdown/bottom-sheet `RosarySelect.svelte` (dùng cho các màn tu tập và `NativeSelectPicker`): chỉ bật `display: flex` khi `.rosary-select__dialog[open]`, giữ `transform: translateY(100%)` trước khi mở và chạy animation `select-sheet-enter` `both` khi `[open]`, thay `scrollIntoView` bằng cuộn nội bộ `.rosary-select__options` để sheet trượt mượt từ dưới lên không bị giật từ trên xuống.
+
+---
+Cập nhật kế hoạch: 2026-11-24 13:27:30 +07:00
+- Đã hoàn tất khảo sát giao diện & nội dung 31 bài kinh/chú/nghi thức và bổ sung toàn bộ Đợt 0H vào `ui_consistency_plan.md` (gồm 4 lỗi giao diện màn tụng/xem trước/nút nổi, 3 cải tiến trải nghiệm hành trì và 5 cải tiến nội dung/trình bày kinh-chú-nghi thức; chưa sửa code ứng dụng).
+- Bổ sung Đợt 0I vào `ui_consistency_plan.md` (Nâng cấp toàn diện các pháp môn còn lại trong Không gian Tu tập: Hub Tu tập, Lần tràng hạt Dark Mode + haptic tròn vòng, Chép danh hiệu tự bắt dấu & tiêu đề, Thời khóa căn lề kệ + tiến trình bước, âm lượng nhạc thiền native, Lễ Phật nhịp tự động + 44px, Thanh Tịnh & Giữ giới Dark Mode tokens; chưa sửa code ứng dụng).
+
+---
+Cập nhật hoàn tất Đợt 0H & Đợt 0I: 2026-11-24 14:08:30 +07:00
+Phạm vi đã triển khai:
+1. Đợt 0H — Tụng kinh, Trì chú, Nghi thức:
+   - `src/lib/domain/practice/content.ts` & `tests/unit/practice/ritual-formatting.test.ts`: Bổ sung `formatPracticeRitualHtml` (bỏ ký hiệu `(C)`, bỏ link nguồn ngoài, chuẩn hóa dấu gạch `–`, tự động in nghiêng chỉ dẫn trong ngoặc đơn `<em class="tt-content__paren">` không lồng thẻ và không đụng thuộc tính/URL) và `preparePracticeHeadings` (tự sinh mục lục từ `h2`/`h3` cho bài dài chưa chia phẩm).
+   - `src/lib/components/practice/reader/PracticeSession.svelte`: Nối `formatPracticeRitualHtml` + `preparePracticeHeadings`, bổ sung mục lục tự động, mục tiêu biến trì chú (`0/3/7/21/49/108` + toast & haptic `'success'`), chế độ Thiền đọc (Zen Mode) chạm vùng đọc, thanh công cụ gọn trên mobile (`⚙ Tùy chỉnh` mở `RosarySelect` bottom-sheet), sửa che phần đầu kinh (`padding-top: calc(118px + safe-area)`), viết hoa toàn bộ tiêu đề và bỏ màu hex hardcode.
+   - `src/lib/components/practice/reader/PracticeFloatingControls.svelte`: Chuyển vị trí FAB mặc định xuống góc dưới phải (`bottom: calc(20px + env(safe-area-inset-bottom, 0px)); right: 14px`) để không đè chữ kinh; dùng token thay thế màu hardcode; tối ưu menu nhạc thiền trên màn hẹp.
+   - `src/lib/components/practice/reader/PracticePreview.svelte`: Nối `formatPracticeRitualHtml`, nâng nút quay lại / vào tu tập / chuyển phẩm / ribbon bookmark lên `≥ 44px`, gom CSS trùng lặp `[data-read-bg='dark']` và chuẩn hóa tokens.
+2. Đợt 0I — Các pháp môn còn lại trong Không gian Tu tập:
+   - `src/lib/components/practice/catalog/PracticeCatalog.svelte`: Đưa `Chế Độ Hành Trì` lên đầu Hub Tu tập ngay sau header/observance banner, tiếp theo là `Đồng Hành Tu Tập`, và nhóm các thẻ hướng dẫn + lịch Thập Trai xuống mục riêng ở cuối Hub.
+   - `src/lib/components/practice/rosary/RosaryScreen.svelte` & `src/routes/tu-tap/+page.svelte`: Bổ sung CSS Dark Mode cho header tràng hạt (thay gradient cam sáng bằng token tối ấm) và kích hoạt haptic thành công khi tròn chuỗi hoặc đạt mục tiêu ngày.
+   - `src/lib/domain/practice/name-copying.ts`, `src/lib/components/practice/name-copying/NameCopying.svelte` & `tests/unit/practice/name-copying.test.ts`: Bổ sung `reconcileNameCopyingInput` (tự động bắt dấu chuẩn khi gõ xong từ hoặc sai dấu tiếng Việt, giữ nguyên phím Telex đang dở, chỉ báo sai khi lệch chữ gốc), cập nhật tiêu đề header thành "Chép danh hiệu Phật, Bồ Tát".
+   - `src/lib/domain/practice/routine-activities.ts`, `src/lib/components/practice/routine/DailyRoutineSession.svelte` & `tests/unit/practice/routine-and-prostration-helpers.test.ts`: Bổ sung `classifyRoutineLine` căn giữa khổ kệ/tiêu đề và căn đều văn xuôi, thêm thanh tiến trình bước và xem trước bước tiếp theo (`Tiếp theo: ...`).
+   - `src/lib/domain/practice/prostration-pacing.ts`, `src/lib/components/practice/le-phat/LePhatScreen.svelte` & `tests/unit/practice/routine-and-prostration-helpers.test.ts`: Bổ sung nhịp lạy tự động (`0 / 6s / 8s / 10s / 12s`), thanh trạng thái + nút Tạm dừng/Tiếp tục trong chế độ toàn màn hình, tự dừng khi đạt mục tiêu và nâng toàn bộ control lên `≥ 44px`.
+   - `src/lib/components/practice/thanh-tinh/PreceptPracticeScreen.svelte` & `ThanhTinhScreen.svelte`: Bổ sung màu `var(--gold2)` cho `h1` và icon nút trong Dark Mode, chuẩn hóa token cho tab và banner hồi phục.
+   - `src/lib/browser/audio-player-controller.ts`, `src/lib/browser/practice-audio.ts` & `tests/unit/practice/meditation-volume-controls.test.ts`: Mở rộng `PracticeAudioLease.setVolume` và `beginPracticePlayback(..., { volume })` truyền trực tiếp âm lượng nhạc thiền tới `NativeTalkAudio`/`DharmaAudio` mà không dính `muted` của Pháp thoại hay làm sai lệch `snapshot.volume`.
+
+Kiểm tra thực tế sau chỉnh sửa cuối:
+- `npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/practice-audio.test.ts tests/unit/practice/meditation-volume-controls.test.ts`: PASS (2 files, 27 tests).
+- `npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/name-copying.test.ts`: PASS (1 file, 29 tests).
+- `npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/routine-and-prostration-helpers.test.ts`: PASS (1 file, 4 tests).
+- `npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/ritual-formatting.test.ts tests/unit/practice/content-rendering.test.ts`: PASS (2 files, 31 tests).
+- `npm run check`: PASS (0 errors, 0 warnings).
+- `npm run build:mobile`: PASS (đồng bộ 1031 tài nguyên cho Android & iOS, `writesToServer: 0`).
+- Ghi chú: Chưa chạy lại `npm run test:release` (E2E Playwright toàn bộ) và chưa test thực tế trên thiết bị Android/iOS thật cho âm lượng nhạc thiền native, haptic và bàn phím IME tiếng Việt.
+- Ngân sách D1: 0 HTTP API mới, 0 lượt gọi D1, 0 SQL, 0 rows đọc/ghi.
+- Đã build release APK và thay thế file `C:\Users\Admin\Desktop\TuTap-1.2.29-build33.apk` (139,274,341 bytes).
+- Đã đổi thứ tự Hub Tu tập (`PracticeCatalog.svelte`): đưa `Đồng Hành Tu Tập` lên trước `Chế Độ Hành Trì`, chạy `npm run check` (0 errors, 0 warnings) và đồng bộ `npm run build:mobile` (1031 tài nguyên Android & iOS).
+- Đã ghi **Đợt 0J** vào `ui_consistency_plan.md`: phân tích nguyên nhân gốc lỗi nút FAB trong chế độ tụng kinh/trì chú chặn vuốt cuộn kinh chú (`touch-action: none` trên toàn bộ `.ttr-fabs`, thiếu `pointer-events: none` cho vùng trống, `.ttr-panel` giữ `overflow: visible` khi đóng, và `practice-fab-controller.ts` bắt `pointerdown` toàn container) kèm phương án sửa triệt để và kiểm thử.
+- Đã khảo sát và ghi **Đợt 0K** vào `ui_consistency_plan.md`: chuẩn hóa nút & bảng Công cụ trong Đọc sách (`ReaderToolbar.svelte`, `ReaderToolsPanel.svelte`), Đọc PDF (`PdfCanvasReader.svelte`), Đọc kinh (`PracticePreview.svelte`) và Tụng kinh (`PracticeSession.svelte`) — đồng bộ 1 hệ icon Lucide (`18px`), 1 thang cỡ chữ cân đối (sửa lỗi `<select>` `16px !important`, nút `B` `20px`, `.voice-default` thiếu CSS, tiêu đề sheet nhỏ hơn nội dung), gom 9 thẻ rời thành 3 khu vực gọn gàng và đưa 6 chấm nền giấy vào lưới 6 cột không rớt hàng.
+- Đã kiểm tra và ghi **Đợt 0L** vào `ui_consistency_plan.md`: xác nhận nguyên nhân gốc nút `Tập trung` trong `MeditationScreen.svelte` bị tràn giao diện mobile (`flex-wrap: nowrap` ép 4 nút tổng `~362–380px` trên 1 hàng `336–351px`, cộng lỗi thứ tự cascade `.meditation-screen__icon-btn` L739 ghi đè `@media(max-width:520px)` L709).
+- Đã kiểm tra và ghi **Đợt 0M** vào `ui_consistency_plan.md`: xác nhận `backgroundOptions` trong `src/routes/ca-nhan/+page.svelte` mới có 4 nền (`cream`, `white`, `gray`, `dark`), thiếu 2 nền `auto` (Tự động) và `purple` (Tím nhạt) so với 6 nền của `ReaderToolbar`, `PdfCanvasReader` và `PracticeSession`.
+- Đã phân tích và ghi **Đợt 0N** vào `ui_consistency_plan.md`: nâng cấp triệt để chế độ Chép kinh Chữ mờ (`RichCopyEditor.svelte`, `copying-layout.ts`, `copying-ghost-format.ts`) sang cơ chế 1 bề mặt tô mực tại chỗ bám đúng 100% định dạng kinh mẫu (giữ `center`/`justify`/`strong`), tách lớp nhận phím/IME để loại bỏ lệch dòng, nhảy chữ và bóng đôi trên Android/iOS.
+
+---
+Cập nhật triển khai Đợt 0J, 0K, 0L, 0M, 0N: 2026-11-24 14:42:00 +07:00
+1. Đợt 0J (`practice-fab-controller.ts`, `PracticeFloatingControls.svelte`, `tests/unit/practice/practice-fab-controller.test.ts`):
+   - Đặt `pointer-events: none; touch-action: pan-y` cho `.ttr-fabs`, `.ttr-panel` và `.ttr-panel.open`; chỉ `.ttr-toggle-btn` (`pointer-events: auto; touch-action: none`) và các nút con (`pointer-events: auto; touch-action: pan-y`) nhận chạm; thu gọn `.ttr-panel:not(.open)` bằng `overflow: hidden; width: 0; height: 0`.
+   - `createPracticeFabController` chỉ bắt `pointerdown` trên `.ttr-toggle-btn` và chỉ `setPointerCapture` khi bắt đầu kéo (`> 8px` hoặc giữ 150ms), không cướp thao tác vuốt cuộn kinh.
+2. Đợt 0L (`MeditationScreen.svelte`):
+   - Chuyển `.meditation-screen__header-actions` trên `@media(max-width:520px)` sang lưới 2 hàng cân đối (`volume-group` 2 cột trên + `Đổi hình nền` / `Tập trung` 2 cột dưới) để nút `Tập trung` không tràn màn hình; bổ sung `var(--app-safe-top)` cho `.meditation-focus header`.
+3. Đợt 0M (`src/routes/ca-nhan/+page.svelte`):
+   - Bổ sung đủ 6 màu nền đọc mặc định (`auto`, `cream`, `white`, `gray`, `dark`, `purple`) dùng tokens `--reading-paper-*`, hỗ trợ `setBg('auto')` và đồng bộ trạng thái ban đầu theo `themeStore.mode`.
+4. Đợt 0K (`ReaderToolsPanel.svelte`, `ReaderToolbar.svelte`, `PracticeSession.svelte`, `PdfCanvasReader.svelte`):
+   - Thay emoji/ký tự rời bằng icon Lucide (`@lucide/svelte`), đồng bộ 1 thang cỡ chữ cân đối (`--font-size-label`, `tabular-nums`, sửa lỗi `<select>` `16px !important` & nút `B` `20px`), đặt `.voice-default` vào phụ đề nhóm, xếp 6 chấm nền giấy thành lưới 6 cột trên mobile.
+5. Đợt 0N (`RichCopyEditor.svelte`, `src/lib/styles/tokens.css`, `tests/unit/practice/copying-ghost-trace.test.ts`):
+   - Bỏ rule ép `text-align: left` trên `[data-copy-line]` khi bật Chữ mờ để giữ đúng `center`/`justify` của kinh mẫu; dùng trực tiếp `canonicalGhostSource` khi tiền tố khớp; giảm `--copy-ghost-opacity` từ `.62` xuống `.28` để chữ gõ (`opacity: 1`) nổi nét hẳn lên so với chữ mờ.
+6. Khảo sát sách `Pháp Ngữ` — HT. Tuyên Hóa (`book_8d90cc08f2897b4fd7d5712cf1372e94`):
+   - Phát hiện lỗi dữ liệu gốc tại `static/offline-data/chapters/book_8d90cc08f2897b4fd7d5712cf1372e94.json` (và bản EN): chỉ có 3 chương gồm `"PHÁP NGỮ"` (129 ký tự), `"Link Audio Tại Website http://www.phatphaponline.org"` (763 đoạn / 183KB) và `"00 01 02 03 04 05 06 07 08 09"` (68 đoạn / 17KB, cuối có `"HẾT"`).
+   - Blocker lên production `quangtu.vn`: `npx wrangler whoami` báo token Cloudflare đã hết hạn / chưa đăng nhập.
+
+Kiểm tra thực tế sau chỉnh sửa cuối:
+- Vitest (8 files): `practice-fab-controller.test.ts`, `copying-ghost-trace.test.ts`, `meditation-volume-controls.test.ts`, `name-copying.test.ts`, `routine-and-prostration-helpers.test.ts`, `ritual-formatting.test.ts`, `quote-card-layout.test.ts`, `ui-font-scale.test.ts` — PASS (**76/76 tests**).
+- `npm run check`: PASS (**0 errors, 0 warnings**).
+- `npm run build:mobile`: PASS (**1030 tài nguyên Android & iOS** đã đồng bộ).
+
+
+---
+Cập nhật 16:31:30 +07:00 — Chuẩn hóa sách Pháp Ngữ (HT. Tuyên Hóa) trên quangtu.vn (D1) & đóng gói app:
+- Chuẩn hóa `book_8d90cc08f2897b4fd7d5712cf1372e94` (VI & EN):
+  - Loại bỏ tiêu đề/dòng rác (`Link Audio Tại Website http://www.phatphaponline.org`, `00 01 02 03 04 05 06 07 08 09`, `<p>c</p>`, tiêu đề trùng), sửa lỗi mã hóa (`S&#129;C` -> `SẮC`, `M&quot;T` -> `MỘT`, `&quot;`, `\u00D0` -> `Đ`).
+  - Chia đều 826 đoạn nội dung thành 20 phần (`Phần 1`..`Phần 20` / `Part 1`..`Part 20`), giữ khớp 1:1 giữa VI và EN.
+- Cập nhật lên `quangtu-db` (Cloudflare D1 remote) qua Wrangler: 22 queries thành công (84 rows written), xác minh 20 chương `Phần 1`..`Phần 20` trên D1.
+- Đồng bộ local: `static/offline-data/chapters/book_8d90cc08f2897b4fd7d5712cf1372e94.json`, `static/offline-data/chapters-en/book_8d90cc08f2897b4fd7d5712cf1372e94.json`, `static/offline-data/english-pack-manifest.json`, `src/lib/data/offline-bundled-articles.json`, `static/offline-bundled-articles.json`.
+- Kiểm tra thực tế:
+  - `npm run check`: 0 errors, 0 warnings.
+  - `npm run build:mobile`: exit 0, `sync-offline-content.mjs` đã nhận diện và làm mới `book_8d90cc08f2897b4fd7d5712cf1372e94` từ `quangtu.vn`; đồng bộ 1030 tài nguyên vào `android/` và `ios/`.
+  - Xác minh file JSON trong `static/`, `android/.../public/`, `ios/.../public/`: đủ 20 phần, không còn dòng rác hay lỗi entity.
+
+
+---
+Cập nhật 17:20:30 +07:00 — Kiểm tra & xử lý chính sách Google Play Console cho Tu Tap - Buddhist Practice (`vn.quangtu.tutam`):
+- Quay video minh họa `FOREGROUND_SERVICE_MEDIA_PLAYBACK` (16 giây, `3,074,393` bytes) trên máy ảo Android `emulator-5554` (mở trình phát Pháp thoại trong app Tu Tập -> thoát ra màn hình chính -> kéo thanh thông báo hiển thị điều khiển Media3 foreground service).
+- Tải video lên Cloudflare R2 (`quangtu/videos/tutam-media-playback-demo.mp4`), xác minh public URL `https://media.quangtu.vn/videos/tutam-media-playback-demo.mp4` (`HTTP 200`, `video/mp4`).
+- Trên Google Play Console (`https://play.google.com/console/u/0/developers/8359412436095860672/...`):
+  1. **Quyền cho dịch vụ trên nền trước (`FOREGROUND_SERVICE_MEDIA_PLAYBACK`):** Tick `Phát nội dung nghe nhìn`, điền `https://media.quangtu.vn/videos/tutam-media-playback-demo.mp4`, bấm `Lưu` và bấm `Gửi đi xem xét` -> `Gửi các thay đổi đi xem xét` tại `Tổng quan về việc xuất bản`. Mục `Cần chú ý` trong `Nội dung ứng dụng` đã giảm về **0** (`11/11` mục đã xử lý).
+  2. **Trang web nhà phát triển (`Chi tiết tài khoản -> Giới thiệu về bạn`):** Đổi từ `https://quangtu.vercel.app/` sang `https://quangtu.vn` và bấm `Lưu thay đổi` (`Các thay đổi của bạn đã được lưu` -> `https://quangtu.vn/`).
+  3. **Tư cách người bán (`Khai báo tư cách người bán`):** Đã kiểm tra hộp thoại `Cập nhật tư cách người bán` (thử chuyển qua `Đây là tài khoản người bán` rồi chọn lại `Đây là tài khoản pháp nhân phi thương mại`) — trạng thái `Pháp nhân phi thương mại` đã được lưu và khóa xác nhận sẵn trên tài khoản (nút `Tiếp theo` chỉ bật nếu đổi sang `Người bán`).
+
+
+---
+Cập nhật 17:40:30 +07:00 — Gỡ danh sách email người thử nghiệm (`Danh sách TESTER` - 54 người dùng) khỏi các kênh thử nghiệm trên Google Play Console:
+- Phát hiện nguyên nhân các đánh giá bị đưa vào `Phản hồi về thử nghiệm`: dù kênh `Thử nghiệm khép kín - Alpha` và `Thử nghiệm nội bộ` đã tạm dừng, tab `Nhân viên kiểm thử` của cả 2 kênh vẫn đang tick chọn `Danh sách TESTER` (54 người dùng).
+- Đã bỏ chọn `Danh sách TESTER` ở cả 2 kênh:
+  1. `Thử nghiệm khép kín - Alpha` (`/tracks/4698474239437503051?tab=testers`): bỏ chọn `Danh sách TESTER`, bấm `Lưu`, và bấm `Gửi 1 nội dung thay đổi để được xem xét` tại `Tổng quan về việc xuất bản` (`Nhân viên kiểm thử: Xoá 1 danh sách email: Danh sách TESTER`).
+  2. `Thử nghiệm nội bộ` (`/tracks/internal-testing?tab=testers`): bỏ chọn `Danh sách TESTER` và bấm `Lưu` (`Changes updated`).
+
+
+---
+Cập nhật 17:48:30 +07:00 — Build APK release mới nhất & cập nhật ra Desktop:
+- Chạy `.\gradlew.bat assembleRelease --no-daemon` (BUILD SUCCESSFUL in 28s, đã merge assets mới nhất gồm UI 0H–0N và sách Pháp Ngữ 20 phần).
+- Đã xóa file APK cũ trên Desktop và chép file mới ra `C:\Users\Admin\Desktop\TuTap-1.2.29-build33.apk` (`139,276,508` bytes, cập nhật lúc `17:48:17 24/11/2026`).
+
+
+---
+Cập nhật 18:09:00 +07:00 — Giảm 10% cỡ chữ giao diện mặc định toàn app (`UI_FONT_SCALE_DEFAULT = 0.9` / `90%`):
+- File sửa:
+  - `src/lib/browser/ui-font-scale.ts`: đổi `UI_FONT_SCALE_DEFAULT` từ `1` sang `0.9`.
+  - `src/app.html`: đổi mức bootstrap mặc định của `--ui-font-scale` khi chưa có `localStorage.getItem('tutam_ui_font_scale')` từ `1` sang `0.9`.
+  - `src/lib/styles/tokens.css`: đồng bộ `--ui-font-scale: 0.9` và fallback `var(--ui-font-scale, 0.9)` trên toàn bộ token `--font-size-*`.
+  - `tests/unit/ui-font-scale.test.ts`: cập nhật TDD test (Red -> Green) cho mức mặc định `0.9` (`90%`).
+- Kiểm tra thực tế:
+  - `npx vitest run --config tests/unit/vitest.config.ts tests/unit/ui-font-scale.test.ts`: 15/15 passed.
+  - `npm run check`: 0 errors, 0 warnings.
+  - `npm run build:mobile`: exit 0, đã đồng bộ 1030 tài nguyên vào `android/` và `ios/`.
+
+
+---
+Cập nhật 18:20:30 +07:00 — Giữ mặc định tỷ lệ `100%` (`UI_FONT_SCALE_DEFAULT = 1`) và giảm trực tiếp 10% các token cỡ chữ gốc theo `px` trong `tokens.css`:
+- `src/lib/browser/ui-font-scale.ts` & `src/app.html`: giữ mặc định `--ui-font-scale = 1` (`100%`).
+- `src/lib/styles/tokens.css`: giảm 10% các giá trị `px` gốc ở mức `100%`:
+  - `--font-size-body`: `13.5px` -> `12.15px`
+  - `--font-size-meta`: `11.5px` -> `10.35px`
+  - `--font-size-label`: `12.5px` -> `11.25px`
+  - `--font-size-card-title`: `15px` -> `13.5px`
+  - `--font-size-section-title`: `17.5px` -> `15.75px`
+  - `--font-size-ritual-reading`: `17px` -> `15.3px`
+  - `--font-size-dialog-title`: `17px` -> `15.3px`
+  - `--font-size-dialog-count`: `28px` -> `25.2px`
+- Kiểm tra thực tế:
+  - `npx vitest run --config tests/unit/vitest.config.ts tests/unit/ui-font-scale.test.ts`: 16/16 passed.
+  - `npm run check`: 0 errors, 0 warnings.
+  - `npm run build:mobile`: exit 0, đã đồng bộ 1030 tài nguyên vào `android/` và `ios/`.
+
+
+---
+Cập nhật 18:42:00 +07:00 — Chuẩn hóa cỡ chữ, bỏ icon lặp và bỏ placeholder "Biệt danh đồng tu" trong phần Quán chiếu thiện ác trong ngày:
+- File sửa:
+  - `src/lib/i18n/personal-practice-copy.ts`: bỏ emoji `🌿 ` và `🌸 ` trùng lặp trong `repentanceMobileTab` và `goodDeedsMobileTab` (VI & EN) vì template `PersonalJournal.svelte` đã render sẵn icon trước text.
+  - `src/lib/components/practice/personal/PersonalJournal.svelte`: bỏ thuộc tính `placeholder={copy.nickname}` (`"Biệt danh đồng tu"`) trên ô nhập biệt danh; chuyển toàn bộ `font-size` hardcode (`0.72rem`–`1.35rem`) sang các token `--font-size-meta`, `--font-size-label`, `--font-size-body`, `--font-size-card-title`, `--font-size-section-title`.
+  - `src/lib/components/practice/personal/ReflectionGuide.svelte`: chuyển toàn bộ `font-size` hardcode (`clamp(1.2rem, 3.5vw, 1.6rem)`, `clamp(1.05rem, 2.5vw, 1.25rem)`, `0.75rem`–`0.9rem`) sang token `--font-size-*`.
+  - `src/lib/components/practice/community/MindfulCommunity.svelte`: chuyển toàn bộ `font-size` hardcode (`1.35rem`, `var(--font-size-input, 1.05rem)` trên `.content`, `0.72rem`–`0.95rem`) sang token `--font-size-*`.
+  - `tests/component/practice/personal-practice.test.ts`: bổ sung TDD test (Red -> Green) kiểm tra không còn placeholder `"Biệt danh đồng tu"`, không lặp icon tab và dùng đúng token `--font-size-*`.
+- Kiểm tra thực tế:
+  - `npx vitest run --config tests/unit/vitest.config.ts tests/component/practice/personal-practice.test.ts`: 3/3 passed.
+  - `npm run check`: 0 errors, 0 warnings.
+  - `npm run build:mobile`: exit 0, đã đồng bộ 1030 tài nguyên vào `android/` và `ios/`.

@@ -1,0 +1,19 @@
+Yêu cầu: đồng bộ bản UI Thanh Tịnh Tâm mới qua Android để usertest. Cho phépbuildmobilecầnthiết.
+Đã đọc logUI cuối và script build-mobile.mjs;dùng npm run build:android tự capsyncAndroid,không lặp sync/không dùng Cloudflareoutput.
+Chưa chạy build/sync lượt này;giữ source/configdirty,không sửa taynative.
+Tiếp:buildstatic+sync,vérify manifestSHA256 và config khôngliveReload. Không tựcài thiếtbị/khôngdeploy.
+User steering: tab cuộn ngang bị khuất,cho phép nút như bản cũ. Lượt lệnh trước bị userngắt,chưa có kếtquảbuild/sync;kiểm process khôngcòn build-mobile/vitebuild. Sửa riêng CSSnavthành2cộtmobile/3tablet/6desktop,nút vàngkem,min44px;giữ handler,tabstate và0API/D1tăngthêm,rồibuild/syncAndroid theo yêu cầu trước.
+User bổsungảnh:SOS bật còi làmnềntoànmànđỏ. Root sos-alarm-pulsing cóanimationkeyframeghinền đèlênCSSnormal. Tắt riênganimation/nềnrootthamchiếu,giữ cảnhbáođỏtrongcard,còiâmthanh/núttắt vàtimer. UI0API/D1tăngthêm. Cần testcòiđangbật,chứkhôngchỉtrạngtháiđãtắt nhưlượttrước.
+Userthêm:cắt9giâyđầu filechú dùngNghechú. ChỉThanhTinhScreenthực dùngasset assets/audio/chu-lang-nghiem-dieu-am-tinh-tuan-20261023.mp3; testsE2Edùnglàmfixture. FFmpeg/ffprobe đã càiquaWinGetGyan,dùngcôngcụcósẵn,khôngcài dependency. Sẽbackupignoredngoàigóiapp,cắtMP3copylossless theo frame,xácminhduration/decoder trướcthaynguồn. GiữURL/codec/playercontract;remote fallback trênwebsitechưa deploy,nên chỉfilebundlemới được sửa.
+Mốc audio/UI trước sync:
+- FFprobe gốc1023.721375s,MP3mono32kHz64kbps,SHA256 8D31B5F106F5747B1B75A55820CB40A58D79C5FFF6407999D400673F0774CAF8.
+- FFmpeg cósẵn WinGetGyan dùng -ss9 -c:a copy -write_xing1 (khôngreencode),kếtquả1014.739375s,cắt8.982s do granularityMP3frame,sai lệch18ms so với9s. Decode toàn filePASS,noerrors. NguồnmớiSHA256 F869609E11F4E630B3B65AF801F39B8B73629F6882D5E562A4A93E52FC8562BC.
+- Backupgốc .cache/chu-lang-nghiem-before-trim9-20261025.mp3 và bảnxácminh .cache/chu-lang-nghiem-trim9-20261025.mp3 giữngoàigóiapp để rollback,sẵnassetnguồn untrackedkhông cógitbackup. Khôngcắt lần2. Appbundle thayfilecũ,cùngcodec;localURL thêm?v=trim9-20261025 tránhWebViewcachecũ. RemotefallbackgiữURLcũ,chưa deployweb nên remotesource vẫnbảngốc.
+- IAB appđãnhậnduration16:54 (floor1014.739s),phátvàtiếnđộ16s;nav6nút2cột44pxđềunằmtrongviewport375,khôngtràn;SOSđangcòibật rootanimationnone/bg rgb250250248 khớptheme. Ảnh test-results/thanh-tinh-sos-grid-active-light.png.
+- 45unit liênquanThanhTinh/player PASS. E2Efixtures cậpnhậtroutequeryassetvàboundduration1014..1015s theo thayđổi yêu cầu,khôngrộngtimeout/retry;chưa chạy CLI E2E. Checkcuối lấy kếtquả riêng.
+- Chi phí API/D1 tăng0;MP3bundle ngắnhơn~72kB,khôngthêmassetbundled/request;fetchBlob/playowner giữnguyên. Nativepermissions/identity/auth khôngđổi.
+BÀN GIAO
+- npm run build:android PASS exit0,staticSPA+capcopy/update/syncAndroid.1275assetSHA256 PASS trongscript vàkiểmlạisausync. Nativemediahash khớpnguồnF869609E11F4E630B3B65AF801F39B8B73629F6882D5E562A4A93E52FC8562BC,duration1014.739375s. Configkhôngserver.url/liveReload. KhôngsyncCloudflareoutput/khôngsửataynative.
+- CheckPASS0errors105warnings;45unitliênquanPASS. Nav375lightIAB6nút44pxkhôngtràn,SOSactiveanimationnone đúngnền;appđọc16:54/timertựchạy. KhôngCLI E2E/thiếtbịAndroidthật. TestE2Eđãcậpnhậtassetquery/durationtheohànhvicắtđầumới,chưachạytronglượt này.
+- Người dùngmởAndroidStudio projectandroid vàRun đểbuild/càibảnvừa sync;không cầncapsynclại. ChưaassembleDebug/APKmới,chưa cài máy. Khôngdeployweb,push,commit,dependency/migration/quyềnmới. Remote fallbackwebvẫnbảngốcđếnkhiđượcdeployriêng.
+- Backup .cache/chu-lang-nghiem-before-trim9-20261025.mp3 giữđểphục hồiâmthanhkhicần;assetđầuvào untrackednênkhôngdựagit đểkhôiphục. Khôngcắt9s lần2. RollbackUIchỉhunknav/SOS,assetbackupvàqueryversion,khôngresettoànfilehoặccleardữliệu. GiữlogTXT.

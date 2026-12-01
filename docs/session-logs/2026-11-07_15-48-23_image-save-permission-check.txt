@@ -1,0 +1,4 @@
+Read-only question: does current image-save flow request storage permission?
+Read image-export.ts, QuoteCardModal caller, dedication-card caller, Android ImageExportPlugin/MainActivity/manifest, iOS Info.plist and unit source.
+Current generated PNG export: Android SDK>=29 MediaStore Pictures/TuTap without broad permission request; older Android ACTION_CREATE_DOCUMENT destination picker; iOS/web anchor/blob download fallback, no native Photos integration/permission request in this flow.
+No storage/media permissions in app Android manifest; no NSPhotoLibrary usage descriptions found in iOS plist. No app edits/build/test/sync or real-device verification this turn. Code inspection only; no main access/writes.

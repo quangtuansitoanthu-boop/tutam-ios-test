@@ -1,0 +1,2 @@
+Yêu cầu: cân đối thẻ GuestNoticeBanner, thêm kính bóng mờ. Nhật ký tutam-main ngày hiện tại dùng lại, chưa áp dụng gì.
+Dựng prototype tách biệt .artifacts/guest-glass. Chromium kiểm tra 320/375/1000 px, sáng/tối và nút Để sau. Mobbin search không khả dụng. Chờ duyệt mẫu theo mục 3b trước khi triển khai; 0 API/D1 mới dự kiến.

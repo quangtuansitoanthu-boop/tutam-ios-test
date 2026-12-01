@@ -1,0 +1,15 @@
+2026-11-27 21:37:35 +07:00
+Phạm vi:
+- Bổ sung quy tắc làm việc theo yêu cầu rõ ràng của người dùng vào cả tutam-mobile và tutam-main:
+  "Khi người dùng yêu cầu sửa phần nào, chỉ sửa đúng phần đó; tuyệt đối không làm ảnh hưởng, không động đến phần khác; nếu nhận thấy sửa phần này có nhiều nhược điểm thì phải báo cáo lại người dùng."
+- Chỉ sửa tài liệu quy tắc (không sửa code ứng dụng).
+
+Thay đổi đã thực hiện:
+- d:\CA NHAN\A.WEB_HP\tutam-mobile\AGENTS.md (Mục 0, điều 10)
+- d:\CA NHAN\A.WEB_HP\tutam-mobile\GEMINI.md (Mục 0, điều 13)
+- d:\CA NHAN\A.WEB_HP\tutam-main\AGENTS.md (Mục 0, điều 9)
+- d:\CA NHAN\A.WEB_HP\tutam-main\GEMINI.md (Mục 0, điều 11)
+
+Kiểm tra:
+- git diff --check trên AGENTS.md và GEMINI.md của cả tutam-mobile và tutam-main: PASS (không lỗi khoảng trắng/xung đột).
+- Không chạy build/test/cap sync vì chỉ sửa tài liệu quy tắc theo mục 0b/6 AGENTS.md.

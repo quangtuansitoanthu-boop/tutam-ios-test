@@ -1,0 +1,44 @@
+21/11/2026, 18:23–18:42 ICT — Android vẫn hiện clip63s sau khi thay video R2.
+
+Yêu cầu và xác nhận:
+- Người dùng hỏi vì sao app chưa tải video offline vẫn không nhận video mới; xác nhận Android vẫn hiện bản63giây.
+- Dùng lại nhật ký main21/11 và log thayvideo18:03; không quét/ghi main, không mở rộng quyền shared backend. Giữ WIP.
+
+Bằng chứng:
+- CDN canonical hiện trả đúng Range206/total12.598.348B/CORS cho iOS, Android và web. Worker fallback cũng trả đúng12.598.348B.
+- Cache-Control CDN: max-age14400 (4giờ); fallback: max-age86400. URL không đổi khi ghi đè R2 nên WebView có thể dùng response còn tươi dù chưa bấm tải offline.
+- Tái hiện bằng Chromium với chính clip cũ và mới, HTTP cache bật: trước63.133s; thay file server cùngURL vẫn63.133s và không có request mới; thêm tham số phiên bản trả2311s. Receipt http-cache-repro.json.
+- Trên AVD Pixel_7 đang chạy, dùng app debug đã cài, mở đúng article/chapter qua deep link. CacheStorage không có video này; player sourceCDN, duration2311s, label0.3MB do metadata binary cũ. MainActivity hiện cấu hình debug LOAD_NO_CACHE/clearCache, release LOAD_DEFAULT; máy ảo debug không chứng minh release cache đã đúng.
+- Chưa đọc được cache điện thoại thật của người dùng, nên không gọi đây là đo trực tiếp máy đó. Lỗi cùngURL đã tái hiện đúng triệu chứng; thay R2/purge CDN không tự xóa HTTP cache trong thiết bị.
+
+Thay đổi tối thiểu, UI/UX mới N/A:
+- src/lib/browser/quang-tu-facebook-videos.ts: nguồn phát và request tải dùng ?v=sha256; giữ nguyên cache keys/blob offline. Nhận diện filename cả khi nguồn đã có query/hash.
+- src/lib/browser/public-media-fallback.ts: giữ duy nhất mã v64hex hợp lệ khi chuyển CDN sang Worker; query khác tiếp tục bị bỏ như contract cũ.
+- Tests: tests/unit/reading/quang-tu-facebook-videos.test.ts; tests/unit/public-media-fallback.test.ts; tests/e2e/bundled-book-illustrations.spec.ts. E2E chỉ cập nhật URL mock/expected, không giảm assertion hay nới timeout/retry.
+- Không đổi bài/chapter/ID/storage key/offline data, không thêm dependency, không sửa native code hay source tutam-main. Phiên này không PUT R2, purge hay deploy production.
+
+Kiểm tra thực tế:
+-3 regression mới đỏ trước sửa,15/15 unit liên quan xanh sau sửa.
+- npm test lần1: check0/0; build fail ENOTEMPTY khi Vite dọn .svelte-kit/output/server/entries. Không reset/xóa source; lần chạy lại npm test exit0, check0errors0warnings, web build và11nhóm test pass:4.333lượt/3skip (API lặp giữa auth/API, không gọi là4.333ca phân biệt).
+- E2E lần1 fail trước media do immutable chunks404: dist-sveltekit client và .svelte-kit/output/client lệch bản sau core. Giữ trace/log, không sửa selector; build web lại với source không đổi rồi chạy cùng1E2E: PASS1/1(34.5s), online source mới -> download -> blob phát offline, không tăng request khi phát lại.
+- Versioned CDN và Worker fallback đều HTTP206, content-range0-1023/12598348. Không đổi backend.
+- npm run build:mobile tại D:/CA NHAN/A.WEB_HP/tutam-mobile exit0, sync cả2 nền tảng. Script và kiểm độc lập SHA-256 đều1.028tài nguyên mỗi nền tảng, đã thấy logic?v/hash và fallbackrevision trong JS:
+  Android: D:/CA NHAN/A.WEB_HP/tutam-mobile/android/app/src/main/assets/public; bootstrapg5qsc5; versionchunkD3FdBKXw2.js.
+  iOS: D:/CA NHAN/A.WEB_HP/tutam-mobile/ios/App/App/public; bootstrap1ugpw6z; versionchunkD_rPPrR_2.js.
+  Fallbackchunk cả2:DyZaqeNU.js. Lượt scan đầu dùng regex quote quá hẹp không nhận minifier dùng backtick; scan theo fragment code thực tế sau đó pass.
+- Không có sửa Svelte nên autofixer N/A. Không tạo/cài APK/AAB/IPA. Không commit/push. Windows thiếu CocoaPods/xcodebuild; không claim iOS native compile hoặc thiết bị thật.
+
+Ngân sách:
+Hành động | API tăng | D1 calls/SQL tăng | rows đọc/ghi tăng | cache/media
+Phát video |0 |0/0 |0/0 |1mediaGET khi lần đầu gặp revision; cùng revision vẫn HTTP cache.
+Tải video |0 |0/0 |0/0 |offline hit0HTTP; miss1mediaGET, lỗiCDN tối đa thêm1fallback như trước.
+Xem offline |0 |0/0 |0/0 |giữ key/blob và lựa chọn người dùng, không xóa dữ liệu.
+Không thêm lookup/polling/N+1. Runtime tăng0 API/D1/SQL/rows từ owner+test, chưa đo rows production. Build refresh3HTTP/690.667B/changedArticles0/talks64/writesToServer0; SQL/rows của endpoint read chưa đo. QA có media GET/Range; không D1 write chủ động trong phiên.
+
+Bàn giao và giới hạn:
+- Mã sửa và2native outputs đã cập nhật. App đang cài trên điện thoại không tự nhận JS mới chỉ qua build:mobile; cần bản cập nhật app để áp dụng cơ chế URLrevision. File R2 hiện đã là38:31; URL có?v=hash cho phép xem bản mới trực tiếp trong lúc chưa có bản app mới.
+- Bản63s đã lưu offline vẫn thuộc lựa chọn người dùng; không clear storage/cache/download để chữa lỗi. Không khuyên xóa dữ liệu app.
+- Dùng duy nhất AVD Pixel_7 hiện có, không tạo/clone/wipe/build/cài app. Chỉ tạo adb forward62433 để inspect rồi xóa đúng forward; không tắt AVD người dùng đang chạy, không clear logcat. Đã dọn XML/target/port tạm và bản trace giải nén; giữ log/trace ZIP cần tra cứu.
+- Bằng chứng trong .artifacts/android-stale-book-video-20261121/: http-cache-repro.json, native-before.json, native-online-3831.png, versioned-remote.json, native-synced.json, red/green-unit.log, core.log, core-retry.log, e2e.log, e2e-retry.log, mobile-sync.log.
+- Rollback chỉ hoàn tác hunks của2browserowners và3tests trên, rồi build/sync; không reset file WIP toàn bộ hoặc đổi dữ liệu người dùng/R2. Bước ngoài phạm vi hiện tại: đóng gói/cài/phát hành app mới chỉ khi user yêu cầu rõ định dạng theo AGENTS5.
+- Skill đã dùng: debugging-capacitor, capacitor-testing và android-emulator-qa. Không dùng lệnh build/install APK trong ví dụ skill vì quy tắc repo không cho phép.

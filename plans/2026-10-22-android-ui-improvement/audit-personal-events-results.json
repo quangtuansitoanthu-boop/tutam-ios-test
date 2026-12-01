@@ -1,0 +1,29 @@
+{
+  "solar": {
+    "requested": {
+      "calendarMode": "solar",
+      "solarDay": 20,
+      "solarMonth": 10
+    },
+    "saved": {
+      "title": "Sinh nhật thử nghiệm",
+      "lunarDay": 11,
+      "lunarMonth": 9,
+      "frequency": "yearly",
+      "type": "gio-chap",
+      "id": "ple_1792642937073_0is40",
+      "createdAt": "2026-10-22T04:22:17.073Z"
+    },
+    "retainsSolarInput": false
+  },
+  "typing": {
+    "typedCharacters": 10,
+    "personalEventsPostRequests": 11,
+    "clearInputEvents": 1
+  },
+  "accountSwitch": {
+    "activeUser": "QA-B",
+    "previousAccountEventVisible": true
+  },
+  "productionRequests": 0
+}

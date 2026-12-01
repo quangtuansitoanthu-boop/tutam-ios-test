@@ -1,0 +1,17 @@
+Pham vi: canh bao toi uu Android va luot phat album dong bo web.
+Bat dau: checkout co nhieu thay doi san co; giu nguyen. Dang dieu tra, chua sua source/chua test phien nay.
+Ngan sach: GET album totals 1 -> 1 moi lan refresh; SQL server giu nguyen; cache offline 0 request. Rows chua do. Android config 0 API/SQL.
+Con thieu: xac minh endpoint web/native, test hoi quy, sua tai owner, core gate va native build.
+15:42 API production va Workers tra cung 674/663 cho 2 album. Chi GET public, khong ghi production.
+Da tai hien 2 regression FAIL truoc sua: quota cache lam bo du lieu server; network error bo tong cache. Sau sua 15 tests popularity/reporter PASS.
+Sua src/lib/browser/album-plays.ts: giu ket qua server khi setItem fail, dung cache khi network/JSON fail; keys/POST/offline unchanged. Chua chung minh day la nguyen nhan truc tiep tren dien thoai.
+Android R8 test default FAIL truoc sua; da bat default true va shrinkResources tai android/app/build.gradle. Dang core gate; chua native build/retest device. Edge-to-edge chua sua.
+15:45 npm test PASS (core gom check/web build va cac suite). 1222 unit PASS/1 skipped theo suite san co; regression 15 PASS. Dang build:android static+sync, khong chay song song core.
+Android edge-to-edge: Cap7 co adjustMarginsForEdgeToEdge nhung mac dinh disable; StatusBar plugin goi API cu trong node_modules. Chua sua vi can kiem tra safe-area/native de tranh double padding. Khong nang dependency/patch node_modules.
+KET QUA 15:49: npm test PASS; check 0 errors/105 warnings. build:android PASS + SHA256 718 assets. Gradle :app:bundleRelease :app:assembleDebug PASS 1m33s, JBR21 + Windows ROOT trust.
+AAB release moi: android/app/build/outputs/bundle/release/app-release.aab; APK debug moi: android/app/build/outputs/apk/debug/app-debug.apk. Giu versionCode22/1.2.19, chua commit/deploy/upload Play/cai tren dien thoai.
+R8 tao mapping, 1 DEX 2987176 bytes. Artifact cu 2 DEX 15864140 bytes nhung khac thoi diem/source, khong coi la baseline so sanh co kiem soat. 5 custom plugin bridge con nguyen ten trong mapping. Chua xac minh runtime native/PlayConsole percentage.
+Ngan sach: Hanh dong mo/refresh totals | HTTP 1->1 | SQL unchanged 1 cau endpoint | rows chua do | cache offline0 HTTP/0 SQL | bang chung test transport1call. Khong doi backend/schema/keys/POST, khong them dependency.
+Con thieu: xac minh 2 album tren dien thoai sau cai APK; neu van0 can WebView/network logs de tim nguyen nhan truc tiep. 2 loi cache da tai hien va sua, khong khang dinh la nguyen nhan screenshot.
+Canh bao edge-to-edge/API deprecated chua sua: can kiem tra inset cua Cap7 + fixed CSS safe-top32px, StatusBar plugin API cu; tiep tuc native QA truoc khi thaydoi. Khong bao da xu ly het anh Play.
+Hoan tac chi cac hunk cua phien nay trong album-plays.ts, 2 tests va defaultR8/shrinkResources build.gradle; khong reset file vi co thay doi truoc. Khong anh huong du lieu server/offline.

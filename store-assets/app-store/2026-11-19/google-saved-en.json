@@ -1,0 +1,41 @@
+[
+  {
+    "files": [
+      "01-home-en-phone-20261119.jpg",
+      "02-routine-en-phone-20261119.jpg",
+      "03-tools-en-phone-20261119.jpg",
+      "04-rosary-en-phone-20261119.jpg",
+      "05-vegan-en-phone-20261119.jpg",
+      "06-recipe-en-phone-20261119.jpg",
+      "07-meditation-en-phone-20261119.jpg",
+      "08-copying-en-phone-20261119.jpg"
+    ],
+    "group": "phone-screenshots-holder"
+  },
+  {
+    "files": [
+      "01-home-en-tablet7-20261119.jpg",
+      "02-routine-en-tablet7-20261119.jpg",
+      "03-tools-en-tablet7-20261119.jpg",
+      "04-rosary-en-tablet7-20261119.jpg",
+      "05-vegan-en-tablet7-20261119.jpg",
+      "06-recipe-en-tablet7-20261119.jpg",
+      "07-meditation-en-tablet7-20261119.jpg",
+      "08-copying-en-tablet7-20261119.jpg"
+    ],
+    "group": "small-tablet-screenshots-holder"
+  },
+  {
+    "files": [
+      "01-home-en-tablet7-20261119.jpg",
+      "02-routine-en-tablet7-20261119.jpg",
+      "03-tools-en-tablet7-20261119.jpg",
+      "04-rosary-en-tablet7-20261119.jpg",
+      "05-vegan-en-tablet7-20261119.jpg",
+      "06-recipe-en-tablet7-20261119.jpg",
+      "07-meditation-en-tablet7-20261119.jpg",
+      "08-copying-en-tablet7-20261119.jpg"
+    ],
+    "group": "regular-tablet-screenshots-holder"
+  }
+]

@@ -1,0 +1,869 @@
+Yêu cầu: rà internet và bổ sung lời giải chuyên sâu riêng, đủ chi tiết, dễ hiểu cho đủ 100 quẻ Quan Âm Linh Xăm, gồm phần Hướng tu tâm trong ảnh. Baseline: 100 analysis khác chuỗi nhưng theo cùng mẫu ghép comment/omen, cultivationAdvice chỉ 3 đoạn dùng lại. Source quan-am-linh-xam.json và caller QuanAmDivinationScreen.svelte; nội dung được đóng gói, API/D1/SQL/rows tăng 0. Đọc getdesign, AGENTS và log rà main hôm nay, dùng lại log ngày theo quy định. Tác vụ sửa nội dung màn hiện có, không thêm chức năng hoặc bố cục mới. Root giữ quyền ghi dữ liệu/UI/gate, 4 nhóm tra cứu/soạn dữ liệu độc lập mỗi nhóm 25 quẻ. Giữ ID, thơ, phân hạng và aspects trừ lỗi được xác minh cụ thể; nguồn lưu nội bộ, không chèn link vào phần kinh/nghi thức hiển thị. Không vận hành Antigravity.
+09:12 +07:00 — Đã xác định ảnh là quẻ26 theo 7 dòng phương diện. CTC chính thức quẻ26 xác nhận 上下傳來事轉虛/天邊接得一封書/書中許我功名遂/直到終時亦是虛. https://www.ctc.org.hk/chim/觀音籤-第二十六籤/ . Cần diễn giải chủ đề thư/lời hứa thành hư và kiểm chứng, tránh gán lời tu chung chờ thời.
+- Bốn nhóm đã thực mở nguồn primary CTC và/hoặc MSTN (https://www.mstn.org/chace/k100/), đối chiếu với Cổ Học. Dị bản tên tích rất phổ biến, giữ phần không đủ căn cứ chọn bản khác. Root đã mở trực tiếp MSTN56/60/74/75. Phát hiện 10 'cầm đèn chờ lửa' khác ý tìm lửa; 56 quý nhân và câu chớ hái hoa; 60 tam thiên bị dịch ba ngày; 74 tiến thân bị đảo nghĩa. 75 giải thích 'cúng Ông Hổ thì khỏi' thêm kết quả chữa bệnh ngoài chữ 祭虎, cần sửa đúng lời cổ.
+- Đã sửa cách trình bày hai field string thành các đoạn văn với owner/component/gap cũ. Không thêm chức năng, token hoặc API. Dùng skill capacitor-testing cho hồi quy nội dung, lịch sử cũ và responsive. Ca unit baseline fail đúng ở nội dung cũ chỉ 1 đoạn và quẻ26 thiếu nghĩa thư/lời hứa. Đang chờ bốn nhóm hoàn tất dữ liệu, source repo chưa thay nội dung JSON.
+09:21 +07:00 — Người dùng mở rộng tác vụ sang phần giải nghĩa chuyên sâu và phần gắn HT Mộng Tham của Mộc Luân. Rà đủ189 tướng, giữ song song mục tiêu100quẻ Quan Âm. Tập8–9 của bản Lược Giảng2009 chuyển ngữNhưHòa ở https://niemphat.net/Kinh/chiemsat/chiemsat3.htm, bản trong app là chương13503/13504 sách tt_chiem_sat_thien_ac_nghiep_bao. Nội dung gốc người dùng đã cung cấp trong static/offline-data/chapters/tt_chiem_sat_thien_ac_nghiep_bao.json và moc-luan-chiem-sat.json. Dùng để tóm lược/biên tập, rà internet nhằm xác minh gánđoạn/câu, không sao chép thêm toàn văn bài giảng từweb. Ghi rõ tóm lược lờigiảng theođúngđoạn, phầnứngdụng mới đứngởmụcphântích/tu tập riêng. Bốn nhóm đã xong QuanÂm được giao nghiên cứu tiếp189tướng, root viết owner và chạy gate/sync saucùng.
+
+QUAN ÂM — NGUỒN ĐỐI CHIẾU TỪNG QUẺ (27/11/2026)
+Quẻ 1. https://cohoc.net/que-so-1-quan-am-linh-xam-qid-1282.html | https://www.mstn.org/chace/k100/k100_1.htm
+Đối chiếu. 開天開地作良縁，吉利良時万物厡，若得此簽非小可，人行忠正帝皇宣。 — Nguồn bộ hiện tại cohoc.net. Đã mở trực tiếp và đọc bản chữ Hán, phiên âm, dịch, tích cùng lời giải. Bốn câu cùng hệ, khác chữ 開天開地 và 開天闢地, 萬物厡 và 萬物全. MSTN gắn tích Tống Thái Tổ, không dùng tích ấy thay Chung Ly của bộ hiện tại. | 開天闢地作良緣，吉日良時萬物全，若得此籤非小可，人行忠正帝王宣。 — Nguồn đền chính thức Bắc Hải Quan Âm Minh Thiện Đường. Đã mở và đọc thơ trực tiếp, đối chiếu bằng câu chữ. Bốn câu cùng hệ, khác chữ 開天開地 và 開天闢地, 萬物厡 và 萬物全. MSTN gắn tích Tống Thái Tổ, không dùng tích ấy thay Chung Ly của bộ hiện tại.
+Quẻ 2. https://cohoc.net/que-so-2-quan-am-linh-xam-qid-1283.html | https://www.mstn.org/chace/k100/k100_2.htm
+Đối chiếu. 鯨魚未變守江河，不可升騰更望高，異日崢嶸身變化，許君一躍跳龍門。 — Nguồn bộ hiện tại cohoc.net. Đã mở trực tiếp và đọc bản chữ Hán, phiên âm, dịch, tích cùng lời giải. Bốn câu trùng ý và gần nguyên chữ, chỉ khác tự dạng 升 và 昇. Đối chiếu được rõ câu 一躍跳龍門. | 鯨魚未變守江河，不可昇騰更望高，異日崢嶸身變化，許君一躍跳龍門。 — Nguồn đền chính thức Bắc Hải Quan Âm Minh Thiện Đường. Đã mở và đọc thơ trực tiếp, đối chiếu bằng câu chữ. Bốn câu trùng ý và gần nguyên chữ, chỉ khác tự dạng 升 và 昇. Đối chiếu được rõ câu 一躍跳龍門.
+Ghi chú dị bản/lỗi phát hiện. poemPhonetic[1] có từ tiếng Việt chen vào câu âm Hán Việt. Đề nghị đối chiếu 不可升騰更望高 để sửa thành Bất khả thăng đằng cánh vọng cao. | poemPhonetic[3] đọc lệch 一躍跳龍門. Đề nghị Hứa quân nhất dược khiêu long môn theo nguyên văn của cohoc.net và MSTN.
+Quẻ 3. https://cohoc.net/que-so-3-quan-am-linh-xam-qid-1284.html | https://www.mstn.org/chace/k100/k100_3.htm
+Đối chiếu. 臨風冒雨去還郷，正是其身似燕兒，銜得泥来欲作壘，到頭壘壊復須泥。 — Nguồn bộ hiện tại cohoc.net. Đã mở và đọc HTML bằng Invoke-WebRequest sau khi công cụ web timeout hoặc từ chối URL. Bốn câu trùng hình tượng chim én ngậm bùn. Khác tự dạng 鄉, 泥 và 坭, tích của đền khác Đổng Vĩnh. | 臨風冒雨去還鄉，正是其身似燕兒，啣得坭來欲作壘，到頭壘壞復須坭。 — Nguồn đền chính thức Bắc Hải Quan Âm Minh Thiện Đường. Đã mở và đọc thơ trực tiếp, đối chiếu bằng câu chữ. Bốn câu trùng hình tượng chim én ngậm bùn. Khác tự dạng 鄉, 泥 và 坭, tích của đền khác Đổng Vĩnh.
+Ghi chú dị bản/lỗi phát hiện. poemPhonetic[1] hiện là cánh thị kỳ thân tự yến nhi, không khớp 正是其身似燕兒. Đề nghị Chính thị kỳ thân tự yến nhi. | poemPhonetic[3] hiện là đáo đầu hủy hoại phục tu nê, trong khi cả hai nguồn có 到頭壘壞復須泥. Đề nghị Đáo đầu lũy hoại phục tu nê.
+Quẻ 4. https://cohoc.net/que-so-4-quan-am-linh-xam-qid-1287.html | https://www.mstn.org/chace/k100/k100_4.htm
+Đối chiếu. 千年古镜復重光，女再求夫男再婚，自此門庭重改換，更添福祿在兒孫。 — Nguồn bộ hiện tại cohoc.net. Đã mở trực tiếp và đọc bản chữ Hán, phiên âm, dịch, tích cùng lời giải. Cohoc.net ghi 重光 trong chữ Hán nhưng phiên âm trùng viên, MSTN rõ 重圓. Hai câu tái hôn và hai câu cửa nhà cùng hệ. | 千年古鏡復重圓，女再求夫男再婚，自此門庭重改換，更添福祿在兒孫。 — Nguồn đền chính thức Bắc Hải Quan Âm Minh Thiện Đường. Đã mở và đọc thơ trực tiếp, đối chiếu bằng câu chữ. Cohoc.net ghi 重光 trong chữ Hán nhưng phiên âm trùng viên, MSTN rõ 重圓. Hai câu tái hôn và hai câu cửa nhà cùng hệ.
+Ghi chú dị bản/lỗi phát hiện. poem có lỗi chính tả vở, Cữa, rông, vui vẽ. Đề nghị sửa lần lượt vỡ, Cửa, rộng, vui vẻ nếu root chọn phạm vi hiệu đính. | story Ngọc Liên hội bằng hữu nhiều khả năng là tên tích 玉蓮會十朋, gặp Thập Bằng. Chưa đủ bằng chứng từ hai nguồn chính để tự đổi tên riêng, đề nghị giữ và rà chuyên biệt khi hiệu đính tích truyện.
+Quẻ 5. https://cohoc.net/que-so-5-quan-am-linh-xam-qid-1285.html | https://www.mstn.org/chace/k100/k100_5.htm
+Đối chiếu. 鐡錐草地要求泉，努カ求之得最難，無意俄然遇知已，相逢携手上靑天。 — Nguồn bộ hiện tại cohoc.net. Đã mở trực tiếp và đọc bản chữ Hán, phiên âm, dịch, tích cùng lời giải. Cùng bài tìm nước, gặp tri kỷ, nắm tay lên trời. Câu đầu 鐡錐 và 一錐 khác chữ, không đổi phương diện ứng dụng từ lời giải hiện đại. | 一錐草地要求泉，努力求之得最難，無意俄然遇知己，相逢攜手上青天。 — Nguồn đền chính thức Bắc Hải Quan Âm Minh Thiện Đường. Đã mở và đọc thơ trực tiếp, đối chiếu bằng câu chữ. Cùng bài tìm nước, gặp tri kỷ, nắm tay lên trời. Câu đầu 鐡錐 và 一錐 khác chữ, không đổi phương diện ứng dụng từ lời giải hiện đại.
+Ghi chú dị bản/lỗi phát hiện. poemPhonetic[1] Nổ lực nên là Nỗ lực. Trong bản Hán hiện có, câu đầu có dị văn 草地 và 鑿地, nên giữ ghi chú dị bản thay vì tự đồng nhất.
+Quẻ 6. https://cohoc.net/que-so-6-quan-am-linh-xam-qid-1286.html | https://www.mstn.org/chace/k100/k100_6.htm
+Đối chiếu. 投身岩下銅鳥居，須是還他大丈夫，拾得營謀誰可得，通行天地此人無。 — Nguồn bộ hiện tại cohoc.net. Đã mở trực tiếp và đọc bản chữ Hán, phiên âm, dịch, tích cùng lời giải. Câu đầu 銅鳥居 và 鵰鳥居, câu ba 拾得 và 及早 khác bản. Chỉ dùng phần chung về hoàn cảnh, khí chất và mưu việc, chưa quy thành tích xả thân nuôi hổ. | 投身巖下鵰鳥居，須是還他大丈夫，及早營謀誰可得，通行天地此人無。 — Nguồn đền chính thức Bắc Hải Quan Âm Minh Thiện Đường. Đã mở và đọc thơ trực tiếp, đối chiếu bằng câu chữ. Câu đầu 銅鳥居 và 鵰鳥居, câu ba 拾得 và 及早 khác bản. Chỉ dùng phần chung về hoàn cảnh, khí chất và mưu việc, chưa quy thành tích xả thân nuôi hổ.
+Ghi chú dị bản/lỗi phát hiện. poemPhonetic[0] đảo 銅鳥 thành điểu đồng trong khi cohoc.net ghi 投身岩下銅鳥居. MSTN dùng 投身巖下鵰鳥居. Có dị bản lớn hơn nữa ở hệ Long Sơn, nên chưa đủ cơ sở khẳng định chim đông là một loài chim. Đề nghị chú thích dị văn và tránh diễn giải chắc loài chim, không tự sửa sang tích xả thân nuôi hổ. | poem[0] mõm non có khả năng lỗi chính tả mỏm non. poem[1] rỏ nên là rõ. | poemPhonetic[2] cohoc.net 拾得 khác MSTN 及早. Đề nghị giữ dấu vết dị bản, chưa tự sửa toàn câu.
+Quẻ 7. https://cohoc.net/que-so-7-quan-am-linh-xam-qid-1288.html | https://www.mstn.org/chace/k100/k100_7.htm
+Đối chiếu. 奔波阻隔重重險，帶水拖泥去度山，更望他方求用事，千郷萬里未回還。 — Nguồn bộ hiện tại cohoc.net. Đã mở trực tiếp và đọc bản chữ Hán, phiên âm, dịch, tích cùng lời giải. Cùng bốn câu người đi đường vướng bùn nước. 他方 và 他鄉 khác chữ, có thể giải cùng mạch bôn ba. | 奔波阻隔重重險，帶水拖坭去度山，更望他鄉求用事，千鄉萬里未回還。 — Nguồn đền chính thức Bắc Hải Quan Âm Minh Thiện Đường. Đã mở và đọc thơ trực tiếp, đối chiếu bằng câu chữ. Cùng bốn câu người đi đường vướng bùn nước. 他方 và 他鄉 khác chữ, có thể giải cùng mạch bôn ba.
+Ghi chú dị bản/lỗi phát hiện. poemPhonetic[0] trộn phiên âm với dịch nghĩa, có thừa trở ngại cách. Theo 奔波阻隔重重險 đề nghị Bôn ba trở cách trùng trùng hiểm. | poemPhonetic[2] Cánh dụng không khớp 更望 hoặc 更用. MSTN 更望他鄉求用事, cohoc.net 更望他方求用事. Đề nghị đối chiếu để dùng Cánh vọng tha phương cầu dụng sự nếu giữ bản cohoc.net.
+Quẻ 8. https://cohoc.net/que-so-8-quan-am-linh-xam-qid-1289.html | https://www.mstn.org/chace/k100/k100_8.htm
+Đối chiếu. 荗林松栢正興旺，雨雪莫為總風霜，異日忽然成大用，功成名就材楝樑。 — Nguồn bộ hiện tại cohoc.net. Đã mở trực tiếp và đọc bản chữ Hán, phiên âm, dịch, tích cùng lời giải. Cùng bài tùng bách thành rường cột. Cohoc.net đảo chữ câu hai và câu bốn, MSTN cho thứ tự rõ. Không nhập tích Phạm Văn Công vào bản mobile. | 茂林松柏正興旺，雨雪風霜總莫為，異日忽然成大用，功名成就棟樑材。 — Nguồn đền chính thức Bắc Hải Quan Âm Minh Thiện Đường. Đã mở và đọc thơ trực tiếp, đối chiếu bằng câu chữ. Cùng bài tùng bách thành rường cột. Cohoc.net đảo chữ câu hai và câu bốn, MSTN cho thứ tự rõ. Không nhập tích Phạm Văn Công vào bản mobile.
+Ghi chú dị bản/lỗi phát hiện. poemPhonetic[1] đảo thứ tự chữ so với câu phổ biến 雨雪風霜總莫為 của MSTN. Bản cohoc.net cũng đảo chữ. Đề nghị Vũ tuyết phong sương tổng mạc vi nếu hiệu đính theo thứ tự cổ bản đối chứng. | story Diệu Năng có thể là phiên âm lệch 姚能, thường đọc Diêu Năng, nhưng MSTN gắn tích khác. Ghi khả năng để rà tên tích riêng, không tự coi dị bản là sai.
+Quẻ 9. https://cohoc.net/que-so-9-quan-am-linh-xam-qid-1291.html | https://www.mstn.org/chace/k100/k100_9.htm
+Đối chiếu. 煩君勿作私心事，此意徧宜說問公，ㄧ片明心光皎潔，宛如皎月正天心。 — Nguồn bộ hiện tại cohoc.net. Đã mở trực tiếp và đọc bản chữ Hán, phiên âm, dịch, tích cùng lời giải. Cùng lời tránh tư tâm và trăng sáng. 天心 và 天中 khác chữ cuối, giải theo minh bạch và công tâm. | 煩君勿作私心事，此意偏宜說問公，一片明心光皎潔，宛如皎月正天中。 — Nguồn đền chính thức Bắc Hải Quan Âm Minh Thiện Đường. Đã mở và đọc thơ trực tiếp, đối chiếu bằng câu chữ. Cùng lời tránh tư tâm và trăng sáng. 天心 và 天中 khác chữ cuối, giải theo minh bạch và công tâm.
+Ghi chú dị bản/lỗi phát hiện. poem[0] việc trái lòng dễ làm mất sắc thái 私心, tức lòng riêng hoặc vụ lợi, không chỉ điều trái cảm xúc. Nếu hiệu đính nghĩa, đề nghị Đừng làm công việc vì lòng riêng.
+Quẻ 10. https://cohoc.net/que-so-10-quan-am-linh-xam-qid-1292.html | https://www.mstn.org/chace/k100/k100_10.htm
+Đối chiếu. 石藏無價玉和珍，只管他鄉外客尋，宛似持燈更觅火，不如收拾枉勞心。 — Nguồn bộ hiện tại cohoc.net. Đã mở trực tiếp và đọc bản chữ Hán, phiên âm, dịch, tích cùng lời giải. Cả hai nguồn có chữ tìm lửa 覓火, không có chờ lửa. Đề xuất hiệu đính bản dịch và điềm trong issues. | 石藏無價玉和珍，只管他鄉外客尋，宛如持燈更覓火，不如收拾枉勞心。 — Nguồn đền chính thức Bắc Hải Quan Âm Minh Thiện Đường. Đã mở và đọc thơ trực tiếp, đối chiếu bằng câu chữ. Cả hai nguồn có chữ tìm lửa 覓火, không có chờ lửa. Đề xuất hiệu đính bản dịch và điềm trong issues.
+Ghi chú dị bản/lỗi phát hiện. poem[2] Ví tựa cầm đèn chờ lửa tới dịch sai 宛似持燈更觅火. Đề nghị Ví tựa cầm đèn còn tìm lửa. Nguồn https://cohoc.net/que-so-10-quan-am-linh-xam-qid-1292.html và https://www.mstn.org/chace/k100/k100_10.htm đều xác nhận ý tìm lửa. | omen Cầm đèn chờ lửa, mọi việc đợi thời mới thành trái hình tượng tìm điều đã có. Đề nghị Cầm đèn tìm lửa, nên xét điều sẵn có và bớt tìm cầu bên ngoài. Cùng hai URL đối chứng ở issue trước. | comment Nhân duyên hội ngộ, Việc chi không thành là lời giải không rõ, không rút trực tiếp từ bốn câu. Đề nghị Nhìn lại điều sẵn có, bớt chạy tìm bên ngoài. Thu xếp cho rõ việc, tránh hao tâm vô ích, dựa trên hai URL đã dẫn. | poem[3] sắp đặc là lỗi chính tả sắp đặt và chưa sát 不如收拾枉勞心. Đề nghị Chẳng bằng thu xếp bớt lao tâm nếu người dùng chấp thuận hiệu đính bản dịch.
+Quẻ 11. https://cohoc.net/que-so-11-quan-am-linh-xam-qid-1293.html | https://www.mstn.org/chace/k100/k100_11.htm
+Đối chiếu. 欲求勝事可非常，争奈親姻日暫忙，到頭更必成鹿箭，貴人指引貴人鄉。 — Nguồn bộ hiện tại cohoc.net. Đã mở trực tiếp và đọc bản chữ Hán, phiên âm, dịch, tích cùng lời giải. Cùng mạch mong việc lớn, quan hệ vướng, quý nhân chỉ dẫn. Câu ba 成鹿箭 và 成中箭 khác, chưa khẳng định chi tiết hươu trúng tên. | 欲求勝事可非常，爭奈親姻日暫忙，到頭竟必成中箭，貴人指引貴人鄉。 — Nguồn đền chính thức Bắc Hải Quan Âm Minh Thiện Đường. Đã mở và đọc thơ trực tiếp, đối chiếu bằng câu chữ. Cùng mạch mong việc lớn, quan hệ vướng, quý nhân chỉ dẫn. Câu ba 成鹿箭 và 成中箭 khác, chưa khẳng định chi tiết hươu trúng tên.
+Ghi chú dị bản/lỗi phát hiện. poem[0..3] có lỗi rõ mợi, hưu, Qúi và câu Có ngày hưu nhỏ nên tên ngắm khó hiểu. cohoc.net có 成鹿箭 trong khi MSTN có 成中箭, cần đối chiếu thêm cổ bản trước khi sửa nghĩa toàn câu thứ ba. | Không nên viết chắc câu chuyện hươu trúng tên hoặc coi gợi ý quý nhân là bảo đảm mọi chuyện thành công khi câu 3 còn dị bản.
+Quẻ 12. https://cohoc.net/que-so-12-quan-am-linh-xam-qid-1294.html | https://www.mstn.org/chace/k100/k100_12.htm
+Đối chiếu. 否去泰來咫尺間，暫交君子出于山，若逢虎兔佳音信，立志忙中事即閑。 — Nguồn bộ hiện tại cohoc.net. Đã mở trực tiếp và đọc bản chữ Hán, phiên âm, dịch, tích cùng lời giải. Bốn câu gần trùng, Dần Mão là lớp biểu tượng truyền thống. Không chuyển thành thời hạn chắc chắn. | 否去泰來咫尺間，暫交君子出於山，若逢虎兔佳音信，立志忙中事即閑。 — Nguồn đền chính thức Bắc Hải Quan Âm Minh Thiện Đường. Đã mở và đọc thơ trực tiếp, đối chiếu bằng câu chữ. Bốn câu gần trùng, Dần Mão là lớp biểu tượng truyền thống. Không chuyển thành thời hạn chắc chắn.
+Ghi chú dị bản/lỗi phát hiện. poemPhonetic[0] Bỉ nên là Bĩ theo nghĩa bế tắc của 否, không phải đại từ bỉ. | poem[3] trong gắp là lỗi trong gấp. Lập thân khác ý 立志, nên đề nghị Giữ chí giữa bận hóa thư nhàn nếu hiệu đính nghĩa.
+Quẻ 13. https://cohoc.net/que-so-13-quan-am-linh-xam-qid-1290.html | https://www.mstn.org/chace/k100/k100_13.htm
+Đối chiếu. 自小生於富貴家，眼前萬物總奢華，蒙君賜紫金角帶，四海清名定可夸。 — Nguồn bộ hiện tại cohoc.net. Đã mở và đọc HTML bằng Invoke-WebRequest sau khi công cụ web timeout hoặc từ chối URL. Cùng bài gia đình phú quý, đai ban thưởng, thanh danh. 角帶 và 腰帶 khác chữ, không tự thay tên tích. | 自小生在富貴家，眼前萬物總奢華，蒙君賜紫金腰帶，四海聲名定可誇。 — Nguồn đền chính thức Bắc Hải Quan Âm Minh Thiện Đường. Đã mở và đọc thơ trực tiếp, đối chiếu bằng câu chữ. Cùng bài gia đình phú quý, đai ban thưởng, thanh danh. 角帶 và 腰帶 khác chữ, không tự thay tên tích.
+Ghi chú dị bản/lỗi phát hiện. poemPhonetic[2] Mông quân thí thử kim giác đới không khớp 蒙君賜紫金角帶. Đề nghị Mông quân tứ tử kim giác đới nếu giữ nguyên bản Hán cohoc.net. | poem[3] bón biển là lỗi bốn biển. Nội dung hãy khoe mau dễ làm mất ý thanh danh được công nhận, nên cân nhắc Danh thơm bốn bể được truyền trao khi duyệt hiệu đính. | story La Thông bái sư có thể lệch tên tích 羅通拜帥 thường thấy trong cùng hệ. MSTN gắn tích khác, nên cần nguồn đúng tên tích trước khi quyết định sửa, không tự thay bằng một dị bản khác.
+Quẻ 14. https://cohoc.net/que-so-14-quan-am-linh-xam-qid-1295.html | https://www.mstn.org/chace/k100/k100_14.htm
+Đối chiếu. 宛如仙鶴出凡籠，脫得籠凡路路通，南北東西無阻隔，任君直上九霄宫。 — Nguồn bộ hiện tại cohoc.net. Đã mở và đọc HTML bằng Invoke-WebRequest sau khi công cụ web timeout hoặc từ chối URL. Cùng hình tượng hạc ra lồng, bốn phương thông. Cohoc.net đảo 籠凡, MSTN 凡籠, dùng hướng đọc tự chủ và bớt ràng buộc. | 宛如仙鶴出凡籠，脫得凡籠路路通，南北東西無阻隔，任君直上九霄宮。 — Nguồn đền chính thức Bắc Hải Quan Âm Minh Thiện Đường. Đã mở và đọc thơ trực tiếp, đối chiếu bằng câu chữ. Cùng hình tượng hạc ra lồng, bốn phương thông. Cohoc.net đảo 籠凡, MSTN 凡籠, dùng hướng đọc tự chủ và bớt ràng buộc.
+Ghi chú dị bản/lỗi phát hiện. poemPhonetic[1] lung phàm đảo thứ tự 凡籠. Đề nghị Thoát đắc phàm lung lộ lộ thông theo MSTN, trong khi cohoc.net bản Hán cũng đảo 籠凡. | poemPhonetic[2] vô trở ngại cách trộn âm và nghĩa, dư từ. Theo 南北東西無阻隔 đề nghị Nam bắc đông tây vô trở cách. | poemPhonetic[3] và poem[3] cữu tiêu nên là cửu tiêu theo 九霄.
+Quẻ 15. https://cohoc.net/que-so-15-quan-am-linh-xam-qid-1296.html | https://www.mstn.org/chace/k100/k100_15.htm
+Đối chiếu. 行人烈日氣難吞，忽有事灾勿近前，鳥破林巢無所宿，可尋深稳睡安身。 — Nguồn bộ hiện tại cohoc.net. Đã mở trực tiếp và đọc bản chữ Hán, phiên âm, dịch, tích cùng lời giải. Câu đầu và thứ tự tổ vỡ có dị văn rõ. Câu tránh tai sự và tìm nơi an thân đồng ý, không khẳng định nắng gắt là nguyên văn duy nhất. | 行人跘曰氣難吞，忽有災事勿近前，巢破林鳥無所宿，可尋深處穩安身。 — Nguồn đền chính thức Bắc Hải Quan Âm Minh Thiện Đường. Đã mở và đọc thơ trực tiếp, đối chiếu bằng câu chữ. Câu đầu và thứ tự tổ vỡ có dị văn rõ. Câu tránh tai sự và tìm nơi an thân đồng ý, không khẳng định nắng gắt là nguyên văn duy nhất.
+Ghi chú dị bản/lỗi phát hiện. poemPhonetic[2] và bản Hán cohoc.net 鳥破林巢 đảo hình tượng so với 巢破林鳥 của MSTN. Đề nghị Sào phá lâm điểu vô sở túc nếu hiệu đính theo bản đối chứng, ý tổ vỡ chim không chỗ trú. | poemPhonetic[3] khó đọc và khác thứ tự nguyên văn cohoc.net. MSTN 可尋深處穩安身 gợi bản rõ Khả tầm thâm xứ ổn an thân, đề nghị xét khi hiệu đính. | story Tô Tân có lỗi tên Tô Tần, nhưng cần giữ ghi chú dị bản tích, không tự dùng tích Thương Ưởng của MSTN để thay.
+Quẻ 16. https://cohoc.net/que-so-16-quan-am-linh-xam-qid-1297.html | https://www.mstn.org/chace/k100/k100_16.htm
+Đối chiếu. 愁眉思慮暫時開，啟出雲霄喜自來，宛如糞土中藏玉，良工善舉出塵埃。 — Nguồn bộ hiện tại cohoc.net. Đã mở trực tiếp và đọc bản chữ Hán, phiên âm, dịch, tích cùng lời giải. Cùng ngọc ẩn trong đất và người thợ giỏi. 善舉 và 薦舉 khác chữ, hiểu sự nâng đỡ cùng trau dồi giá trị. | 愁眉思慮暫時開，啟出雲霄喜自來，宛如糞土中藏玉，良工薦舉出塵埃。 — Nguồn đền chính thức Bắc Hải Quan Âm Minh Thiện Đường. Đã mở và đọc thơ trực tiếp, đối chiếu bằng câu chữ. Cùng ngọc ẩn trong đất và người thợ giỏi. 善舉 và 薦舉 khác chữ, hiểu sự nâng đỡ cùng trau dồi giá trị.
+Ghi chú dị bản/lỗi phát hiện. omen Âm dương hòa hợp không bám hình ảnh chủ đạo ngọc trong đất của bài. Đề nghị Ngọc quý vùi trong đất, nhờ người biết nhìn và nâng đỡ mà được nhận ra, đối chiếu https://www.mstn.org/chace/k100/k100_16.htm và https://cohoc.net/que-so-16-quan-am-linh-xam-qid-1297.html. | poem[0] bỏ dứt mọi ưu phiền mạnh hơn 暫時開, vốn là tạm giãn nỗi lo. Đề nghị Nét sầu tạm giãn bớt ưu phiền nếu hiệu đính nghĩa.
+Quẻ 17. https://cohoc.net/que-so-17-quan-am-linh-xam-qid-1300.html | https://www.mstn.org/chace/k100/k100_17.htm
+Đối chiếu. 莫聽閑言說是非，晨昏只好念阿彌，若将狂話為真實，畫餅如何止得饑。 — Nguồn bộ hiện tại cohoc.net. Đã mở trực tiếp và đọc bản chữ Hán, phiên âm, dịch, tích cùng lời giải. Cùng bài tránh thị phi, niệm A Di và bánh vẽ. MSTN đang gõ 書餅, cohoc.net 畫餅 giúp xác nhận hình tượng bánh vẽ. | 莫聽閑言說是非，晨昏只好念阿彌，若將狂話為真實，書餅如何止得饑。 — Nguồn đền chính thức Bắc Hải Quan Âm Minh Thiện Đường. Đã mở và đọc thơ trực tiếp, đối chiếu bằng câu chữ. Cùng bài tránh thị phi, niệm A Di và bánh vẽ. MSTN đang gõ 書餅, cohoc.net 畫餅 giúp xác nhận hình tượng bánh vẽ.
+Ghi chú dị bản/lỗi phát hiện. poem[2] điên dảo là lỗi điên đảo, poem[3] dấu ?. thừa. Có thể sửa thuần chính tả mà giữ nghĩa. | aspects bệnh tật Hoàn nguyện(cúng trả lễ) thì khỏi là khẳng định chữa bệnh không có cơ sở. Đề nghị giữ như dữ liệu lịch sử nếu cần nhưng không trình như hướng dẫn y tế, đổi lời hiển thị thành Cần chăm sóc và thăm khám phù hợp nếu phạm vi cho phép.
+Quẻ 18. https://cohoc.net/que-so-18-quan-am-linh-xam-qid-1301.html | https://www.mstn.org/chace/k100/k100_18.htm
+Đối chiếu. 金鳥墜西兔東升，日夜循環至古今，僧道得知無不利，工商農士各從心。 — Nguồn bộ hiện tại cohoc.net. Đã mở trực tiếp và đọc bản chữ Hán, phiên âm, dịch, tích cùng lời giải. Cùng nhật nguyệt tuần hoàn và các nghề nghiệp. Cohoc.net 金鳥 lệch 金烏 của MSTN, giải theo mặt trời và mặt trăng. | 金烏西墜兔東昇，日夜循環至古今，僧道得知無不利，士農工商各從心。 — Nguồn đền chính thức Bắc Hải Quan Âm Minh Thiện Đường. Đã mở và đọc thơ trực tiếp, đối chiếu bằng câu chữ. Cùng nhật nguyệt tuần hoàn và các nghề nghiệp. Cohoc.net 金鳥 lệch 金烏 của MSTN, giải theo mặt trời và mặt trăng.
+Ghi chú dị bản/lỗi phát hiện. poemPhonetic[0] Kim điểu trong cohoc.net khác hình tượng 金烏 của MSTN. Đề nghị Kim ô tây trụy thố đông thăng nếu chọn bản thơ đối chứng, ghi rõ đây là hiệu đính theo dị bản chứ không chỉ sửa chính tả. | story Tào quốc Cựu có lỗi tên và chữ hoa. Thường dùng Tào Quốc Cữu tương ứng 曹國舅, cần xác minh nguồn tích cùng hệ nếu quyết định chuẩn hóa.
+Quẻ 19. https://cohoc.net/que-so-19-quan-am-linh-xam-qid-1302.html | https://www.mstn.org/chace/k100/k100_19.htm
+Đối chiếu. 急水灘頭放船歸，風波作浪欲何為，若要安然求稳静，等待静安度此危。 — Nguồn bộ hiện tại cohoc.net. Đã mở trực tiếp và đọc bản chữ Hán, phiên âm, dịch, tích cùng lời giải. Cả hai mở bằng 急水灘頭, xác nhận ghềnh nước xiết chứ không phải mắc cạn. Câu hai 作波 ở MSTN và 作浪 ở cohoc.net khác chữ. | 急水灘頭放船歸，風波作波欲何為，若要安然求穩靜，等待浪靜過此危。 — Nguồn đền chính thức Bắc Hải Quan Âm Minh Thiện Đường. Đã mở và đọc thơ trực tiếp, đối chiếu bằng câu chữ. Cả hai mở bằng 急水灘頭, xác nhận ghềnh nước xiết chứ không phải mắc cạn. Câu hai 作波 ở MSTN và 作浪 ở cohoc.net khác chữ.
+Ghi chú dị bản/lỗi phát hiện. poem[0] Bãi cạn làm lệch 急水灘頭, vốn là đầu ghềnh dòng nước xiết. Đề nghị Đầu ghềnh nước xiết thuyền về khó nếu hiệu đính nghĩa. | omen Thuyền gặp bãi cạn cũng lệch hình tượng 急水灘頭, đề nghị Thuyền trước ghềnh nước xiết, nên giữ ổn định và đợi sóng yên. Nguồn https://cohoc.net/que-so-19-quan-am-linh-xam-qid-1302.html và https://www.mstn.org/chace/k100/k100_19.htm.
+Quẻ 20. https://cohoc.net/que-so-20-quan-am-linh-xam-qid-1298.html | https://www.mstn.org/chace/k100/k100_20.htm
+Đối chiếu. 當春久雨喜開晴，兔玉鳥金漸漸明，舊事散消新事遂，看看ㄧ跳過龍亭。 — Nguồn bộ hiện tại cohoc.net. Đã mở trực tiếp và đọc bản chữ Hán, phiên âm, dịch, tích cùng lời giải. Cùng bài mưa tạnh sáng dần. Cohoc.net đảo 兔玉鳥金 và ghi 龍亭, MSTN rõ 玉兔金烏 và 龍門, lưu dị bản trong issues. | 當春久雨喜開晴，玉兔金烏漸漸明，舊事消散新事遂，看看一跳遇龍門。 — Nguồn đền chính thức Bắc Hải Quan Âm Minh Thiện Đường. Đã mở và đọc thơ trực tiếp, đối chiếu bằng câu chữ. Cùng bài mưa tạnh sáng dần. Cohoc.net đảo 兔玉鳥金 và ghi 龍亭, MSTN rõ 玉兔金烏 và 龍門, lưu dị bản trong issues.
+Ghi chú dị bản/lỗi phát hiện. poemPhonetic[1] tiệm tiệm sinh không khớp 明, nên là tiệm tiệm minh. Bản cohoc.net có lỗi đảo 兔玉鳥金, MSTN rõ 玉兔金烏漸漸明. Đề nghị Ngọc thố kim ô tiệm tiệm minh nếu chuẩn hóa bản đối chứng. | poemPhonetic[3] nhất khiếu không khớp 一跳, nên là nhất khiêu. Câu cuối có dị bản 龍亭 ở cohoc.net và 龍門 ở MSTN, cần ghi rõ bản chọn trước khi sửa Long đình thành Long môn.
+Quẻ 21. https://cohoc.net/que-so-21-quan-am-linh-xam-qid-1304.html | https://www.mstn.org/chace/k100/k100_21.htm
+Đối chiếu. 陰陽道合總由天，女嫁男婚喜自然，但見龍蛇相會合，熊熊入夢喜圑圓。 — Nguồn bộ hiện tại cohoc.net. Đã mở trực tiếp và đọc bản chữ Hán, phiên âm, dịch, tích cùng lời giải. Cùng bài âm dương hòa hợp, long xà và mộng đoàn viên. Cohoc.net 熊熊 khác MSTN 熊羆, tránh dịch thành tình dục hoặc dự đoán thai sản. | 陰陽道合總由天，女嫁男婚喜偎然，但見龍蛇相會合，熊羆入夢樂團圓。 — Nguồn đền chính thức Bắc Hải Quan Âm Minh Thiện Đường. Đã mở và đọc thơ trực tiếp, đối chiếu bằng câu chữ. Cùng bài âm dương hòa hợp, long xà và mộng đoàn viên. Cohoc.net 熊熊 khác MSTN 熊羆, tránh dịch thành tình dục hoặc dự đoán thai sản.
+Ghi chú dị bản/lỗi phát hiện. poem[2] rồng mây không sát 龍蛇, tức rồng rắn. Đề nghị Như thể rồng rắn cùng hội ngộ nếu hiệu đính sát chữ. | poem[3] Hừng hực động phòng thỏa ước mong không phải nghĩa của câu giấc mộng và đoàn viên. MSTN 熊羆入夢樂團圓, cohoc.net 熊熊入夢喜圑圓. Đề nghị Mộng gấu báo vui cảnh đoàn viên, đồng thời chú thích đây là hình tượng dân gian sinh con, không dự báo thai sản. Nguồn https://www.mstn.org/chace/k100/k100_21.htm và https://cohoc.net/que-so-21-quan-am-linh-xam-qid-1304.html. | poemPhonetic[3] Hùng hùng theo bản cohoc.net 熊熊, MSTN 熊羆 đọc Hùng bi. Đây là dị văn cần chọn bản trước, không tự coi mọi lần xuất hiện Hùng hùng là lỗi đánh máy.
+Quẻ 22. https://cohoc.net/que-so-22-quan-am-linh-xam-qid-1305.html | https://www.mstn.org/chace/k100/k100_22.htm
+Đối chiếu. 旱時田里皆枯槁，謝天甘雨落淋淋，草木果花皆潤澤，始知ㄧ雨直千金。 — Nguồn bộ hiện tại cohoc.net. Đã mở trực tiếp và đọc bản chữ Hán, phiên âm, dịch, tích cùng lời giải. Bốn câu cùng ý mưa nhuận sau hạn. Thứ tự 花果草木 khác, 值 của MSTN đối chiếu 直 ở cohoc.net, không có sấm trong nguyên văn. | 旱時田裏皆枯槁，謝天甘雨落淋淋，花果草木皆潤澤，始知一雨值千金。 — Nguồn đền chính thức Bắc Hải Quan Âm Minh Thiện Đường. Đã mở và đọc thơ trực tiếp, đối chiếu bằng câu chữ. Bốn câu cùng ý mưa nhuận sau hạn. Thứ tự 花果草木 khác, 值 của MSTN đối chiếu 直 ở cohoc.net, không có sấm trong nguyên văn.
+Ghi chú dị bản/lỗi phát hiện. poem[1] thêm sấm rền vang không có trong câu 謝天甘雨落淋淋. Nếu hiệu đính sát nghĩa, đề nghị Ơn trời mưa ngọt thấm tràn lan. | poemPhonetic[3] Thủy tri sai âm 始知, đề nghị Thỉ tri nhất vũ trị thiên kim theo cách đọc 值 trong MSTN. Bản cohoc.net dùng 直 nên cần ghi lựa chọn dị bản khi đổi trực thành trị.
+Quẻ 23. https://cohoc.net/que-so-23-quan-am-linh-xam-qid-1306.html | https://www.mstn.org/chace/k100/k100_23.htm
+Đối chiếu. 桂仙欲扳入蟾宮，豈慮天門不任君，忽遇一般音信好，皆笑人人領頂花。 — Nguồn bộ hiện tại cohoc.net. Đã mở trực tiếp và đọc bản chữ Hán, phiên âm, dịch, tích cùng lời giải. Cùng bài cành quế cung trăng và tin tốt. Câu hai 豈慮 khác 普開, câu cuối 領頂花 khác 嶺頂花, nên không khẳng định bản dịch lẵng hoa. | 欲扳仙桂入蟾宮，普開天門不任君，忽遇一般音信好，人人皆笑嶺頂花。 — Nguồn đền chính thức Bắc Hải Quan Âm Minh Thiện Đường. Đã mở và đọc thơ trực tiếp, đối chiếu bằng câu chữ. Cùng bài cành quế cung trăng và tin tốt. Câu hai 豈慮 khác 普開, câu cuối 領頂花 khác 嶺頂花, nên không khẳng định bản dịch lẵng hoa.
+Ghi chú dị bản/lỗi phát hiện. poem[0] quẻ quế có thể là lỗi gõ bẻ quế. Bản Hán cohoc.net 桂仙欲扳入蟾宮 và MSTN 欲扳仙桂入蟾宮 cùng có ý vin hoặc bẻ cành quế tiên nơi cung trăng. Đề nghị Ước bẻ cành quế chốn cung trăng nếu hiệu đính. | poem[3] Lẵng hoa tươi đẹp không có căn cứ chắc từ 領頂花 của cohoc.net hoặc 嶺頂花 của MSTN. Câu cuối có dị văn, chỉ nên diễn giải niềm vui chung và ghi vấn đề chờ bản cổ rõ. | poemPhonetic[0] bản thay vì phàn cho 扳 cần rà theo từ điển Hán Việt khi hiệu đính. Câu thứ hai cohoc.net 豈慮 khác MSTN 普開, chưa tự gộp thành một bản chuẩn.
+Quẻ 24. https://cohoc.net/que-so-24-quan-am-linh-xam-qid-1299.html | https://www.mstn.org/chace/k100/k100_24.htm
+Đối chiếu. 不成論理不成家，水性痴人似落花，若問君思須得力，到頭方見事如麻。 — Nguồn bộ hiện tại cohoc.net. Đã mở trực tiếp và đọc bản chữ Hán, phiên âm, dịch, tích cùng lời giải. Cùng mạch thiếu ổn định, hoa trôi và việc rối như tơ. 君思 ở cohoc.net khác 君恩 của MSTN, giải thận trọng việc mong trợ lực. | 不成理論不成家，水性癡人似落花，若問君恩須得力，到頭方見事如麻。 — Nguồn đền chính thức Bắc Hải Quan Âm Minh Thiện Đường. Đã mở và đọc thơ trực tiếp, đối chiếu bằng câu chữ. Cùng mạch thiếu ổn định, hoa trôi và việc rối như tơ. 君思 ở cohoc.net khác 君恩 của MSTN, giải thận trọng việc mong trợ lực.
+Ghi chú dị bản/lỗi phát hiện. poem[0] Người đần bơi nước dịch sai 水性癡人似落花, không có động tác bơi. Đề nghị Người thiếu định tâm tựa hoa trôi nếu hiệu đính nghĩa theo hướng không kỳ thị. | poem[1] Cửa nhà chẳng thiết chạy muôn nơi không sát 不成論理不成家, đề nghị Việc chưa thông tỏ nhà chưa yên. | poem[2] Nếu người có ý trao luân lý không sát 若問君恩須得力 của MSTN hoặc 若問君思須得力 của cohoc.net. Đề nghị Nếu mong ơn giúp nên xét kỹ, ghi đây là diễn nghĩa thận trọng do 君恩 và 君思 dị văn. Nguồn https://www.mstn.org/chace/k100/k100_24.htm và https://cohoc.net/que-so-24-quan-am-linh-xam-qid-1299.html. | omen Người khùng cản lối không có hình ảnh cản lối trong thơ và có sắc thái kỳ thị. Đề nghị Hoa rơi theo nước, việc rối cần giữ tâm vững và gỡ từng đầu mối.
+Quẻ 25. https://cohoc.net/que-so-25-quan-am-linh-xam-qid-1303.html | https://www.mstn.org/chace/k100/k100_25.htm
+Đối chiếu. 過了憂危事幾重，從今在立永無空，寛心自有寛心計，得遇高人立大功。 — Nguồn bộ hiện tại cohoc.net. Đã mở trực tiếp và đọc bản chữ Hán, phiên âm, dịch, tích cùng lời giải. Bốn câu gần trùng về qua nguy, tái lập, khoan tâm và người hiểu biết. MSTN gắn Ngũ Tử Tư, khác tích của bộ hiện tại, chỉ dùng thơ để giải. | 過了憂危事幾重，從今再立永無空，寬心自有寬心計，得遇高人立大功。 — Nguồn đền chính thức Bắc Hải Quan Âm Minh Thiện Đường. Đã mở và đọc thơ trực tiếp, đối chiếu bằng câu chữ. Bốn câu gần trùng về qua nguy, tái lập, khoan tâm và người hiểu biết. MSTN gắn Ngũ Tử Tư, khác tích của bộ hiện tại, chỉ dùng thơ để giải.
+Ghi chú dị bản/lỗi phát hiện. story Diệu Năng ái chức không khớp tên tích thường lưu hành Lý Quảng cơ trí và cũng khác MSTN 伍子胥過昭關. Đây có thể là nhầm tên hoặc dị bản chưa rõ. Chưa đủ hai nguồn cùng xác nhận tên thay thế nên ghi chờ rà, không tự đổi. | omen Giếng cũ đầy nước không xuất hiện trong bốn câu thơ, dù là biểu tượng ở lời giải truyền thống. Khi giải thích nên ghi đây là lời giải phụ, không mô tả như hình ảnh của chính bài thơ. | poemPhonetic[0] Qúa liểu nên là Quá liễu về chính tả và âm của 了.
+Quẻ 26. https://www.ctc.org.hk/chim/觀音籤-第二十六籤/ | https://www.mstn.org/chace/k100/k100_26.htm | https://cohoc.net/que-so-26-quan-am-linh-xam-qid-1308.html
+Đối chiếu. 上下傳來事轉虛／天邊接得一封書／書中許我功名遂／直到終時亦是虛 — Nguồn chính thức Hoa Nhân Miếu Vũ Ủy Viên Hội, đã mở. Bốn câu khớp bản Hán tại cohoc26. Tích ghi 鍾馗得道, khác mobile. | 上下傳來事轉虛／天邊接得一封書／書中許我功名遂／直到終時亦是虛 — Nguồn trực tiếp Bắc Hải Quan Âm Minh Thiện Đường, đã mở. Bốn câu trùng CTC. Tích ghi 桓溫得殷浩書, là dị bản khác. | 上下傳來事轉虚／天邊接得ㄧ封書／書中許我功名遂／直到終時亦是虚 — Đã mở và đọc toàn trang. Nguồn hiện tại của dữ liệu, ghi Tích Cổ Chung Ly đắc đạo. Không sao chép bình giảng hiện đại.
+Ghi chú dị bản/lỗi phát hiện. title/story hiện ghi Chung Ly đắc đạo, nhưng CTC ghi 鍾馗得道, nên đề nghị kiểm lại khả năng nhầm Chung Quỳ với Chung Ly. MSTN dùng tích Hoàn Ôn nhận thư Ân Hạo, chưa có hai primary cùng xác nhận một tên để tự sửa. | poemPhonetic câu cuối ghi trung thời, trong bản Hán 終時 phải đọc chung thời. | aspects Bệnh cầu khấn thì khỏi là khẳng định y tế dân gian, không có bằng chứng bảo đảm. Nội dung mới không lặp cam kết ấy.
+Quẻ 27. https://www.ctc.org.hk/chim/觀音籤-第二十七籤/ | https://www.mstn.org/chace/k100/k100_27.htm
+Đối chiếu. 一謀一用一番思／慮後思前不敢為／時到貴人相助力／如山牆立可安居 — Đã mở. Tích 劉基諫主 khớp Lưu Cơ can chủ hiện tại. Câu một kết 思, khác 書 trong mobile/MSTN. | 一謀一用一番書／慮後思前不敢為／時到貴人相助力／如山牆立可安居 — Đã mở. Tích 李鄴侯白衣宰相, là Lý Nghiệp Hầu Lý Bí, không phải Lý Bạch. Bốn câu cùng hệ, ba câu cuối khớp.
+Ghi chú dị bản/lỗi phát hiện. Source hiện tại title/story Lưu Cơ can chủ, không phải Lý Bạch như thông tin giao việc ban đầu. CTC cùng tên, MSTN dùng 李鄴侯白衣宰相. Không ghép hai nhân vật vào một tích. | poemPhonetic câu hai Bất cảm vi tiền lự hậu tư đảo trật tự so với 慮後思前不敢為 ở cả hai primary. Giữ nguyên chờ quyết định hiệu đính.
+Quẻ 28. https://www.ctc.org.hk/chim/觀音籤-第二十八籤/ | https://www.mstn.org/chace/k100/k100_28.htm
+Đối chiếu. 東邊月上正嬋娟／頃刻雲遮亦暗存／或有圓時還有缺／更言非者亦閒言 — Đã mở. CTC ghi 包公尋李后, thứ tự chủ thể khác tên mobile nhưng cùng nhóm truyện. Thơ có ám tồn thay vì ám hôn của phiên âm mobile. | 東邊月上正蟬娟／頃刻雲遮亦暗存／或有圓時還有缺／更言非者亦閑言 — Đã mở. Cùng bốn câu với dị tự 蟬/嬋 và 閑/閒. Tích Mạnh Thường Quân kê minh độ quan là dị bản khác.
+Ghi chú dị bản/lỗi phát hiện. level mobile Hạ Xăm, CTC Trung籤, MSTN Thượng thượng. Không dùng hạng để bảo đảm kết quả, không tự đổi dữ liệu. | poemPhonetic câu hai ám hôn khác 暗存 ở cả hai primary. Tên tích đảo chiều Lý Hậu tìm Bao Công so với CTC Bao Công tìm Lý Hậu, cần chọn đúng bản truyện trước khi kể chi tiết.
+Quẻ 29. https://www.ctc.org.hk/chim/觀音籤-第二十九籤/ | https://www.mstn.org/chace/k100/k100_29.htm
+Đối chiếu. 寶劍出匣耀光明／在匣全然不染塵／今得貴人攜出現／有威有勢眾人欽 — Đã mở. Tích 趙子龍救阿斗 khớp mobile. Câu hai 染塵 và câu ba 攜出現 khác một số chữ phiên âm mobile, ý không đổi. | 寶劍出匣耀光明／在匣全然不惹塵／今得貴人攜出現／有威有勢眾人欽 — Đã mở. Tích Bách Lý Hề thực ngưu nhập tướng khác CTC. Bốn câu cùng hệ, 惹塵 là dị bản câu hai.
+Ghi chú dị bản/lỗi phát hiện. level mobile Trung Cát, CTC Thượng籤, MSTN Đại cát. Giữ hạng hiện tại. | aspects Hôn nhân Các có khả năng lỗi gõ Cát. Không sửa trong phạm vi nội dung mới.
+Quẻ 30. https://www.ctc.org.hk/chim/觀音籤-第三十籤/ | https://www.mstn.org/chace/k100/k100_30.htm
+Đối chiếu. 勸君切莫向他求／似鶴飛來暗箭投／若去採薪蛇在草／恐遭毒口也憂愁 — Đã mở. CTC ghi 棋盤大會 khớp tên mobile. Bốn câu trùng MSTN. | 勸君切莫向他求／似鶴飛來暗箭投／若去採薪蛇在草／恐遭毒口也憂愁 — Đã mở. Tích Sở Hoài Vương vào Vũ Quan khác CTC, không trộn truyện.
+Ghi chú dị bản/lỗi phát hiện. poemPhonetic câu ba Nhạ khứ có khả năng sai phiên âm 若去, nên là Nhược khứ. Bản dịch cản tên bay chưa diễn rõ ý trúng mũi tên lén. Giữ nguyên chờ hiệu đính.
+Quẻ 31. https://www.ctc.org.hk/chim/觀音籤-第三十一籤/ | https://www.mstn.org/chace/k100/k100_31.htm
+Đối chiếu. 清閒無憂靜處坐／飽後吃茶時坐卧／放下身心不用忙／必定不招冤與禍 — Đã mở. Tích 佛印會東坡 khớp mobile. Câu hai/ba đổi thứ tự so với phiên âm mobile. | 清閑無憂靜處儈／飽後喫茶時坐臥／汝下身心不用忙／必定不招冤與禍 — Đã mở. Tích Đạt Ma diện bích khác CTC. Có các chữ 儈, 汝 khác bản CTC, không lấy làm chuẩn hiệu đính.
+Ghi chú dị bản/lỗi phát hiện. poemPhonetic câu đầu Thanh tịnh vô ưu tọa xứ nhàn khác thứ tự và chữ của hai primary 清閒無憂靜處坐. Hai câu giữa cũng đổi thứ tự, nên hiệu đính theo bản được chọn thay vì ghép.
+Quẻ 32. https://www.ctc.org.hk/chim/觀音籤-第三十二籤/ | https://www.mstn.org/chace/k100/k100_32.htm
+Đối chiếu. 前程杳杳定無疑／石中藏玉有誰知／一朝良匠分明剖／始覺安然碧玉奇 — Đã mở. Tích 劉備求賢 khớp mobile. Câu đầu và cuối có dị bản so với MSTN. | 渺渺前途事可疑／石中藏玉有誰知／一朝良匠分明剖／始覺其中碧玉奇 — Đã mở. Tích Thường Hà tiến cử Mã Chu khác CTC. Hai câu giữa trùng, các câu còn lại cùng hình ảnh ngọc trong đá.
+Ghi chú dị bản/lỗi phát hiện. poemPhonetic Tiền trình tra sát định vô nghi không khớp 杳杳 của CTC hoặc 渺渺 của MSTN. Dịch Đường tới dò tra chưa được hai primary này xác nhận. Không tự sửa.
+Quẻ 33. https://www.ctc.org.hk/chim/觀音籤-第三十三籤/ | https://www.mstn.org/chace/k100/k100_33.htm
+Đối chiếu. 內藏無價寶和珍／得玉何須外界尋／不如等待高人識／寬心猶且更寬心 — Đã mở bằng HTTP trực tiếp, đọc phần cổ nhân, bốn câu thơ và giải. Tích 咬金聘仁貴 khớp tên mobile. | 內藏無價寶和珍／得玉何須外界尋／不如等待高人識／寬心猶且更寬心 — Đã mở bằng HTTP trực tiếp. Thơ trùng toàn bộ CTC, tích Bào Thúc tiến cử Quản Trọng là dị bản khác.
+Quẻ 34. https://www.ctc.org.hk/chim/觀音籤-第三十四籤/ | https://www.mstn.org/chace/k100/k100_34.htm
+Đối chiếu. 行藏出入禮義恭／言必忠良信必聰／心事了然俱靜徹／光明紅日正當中 — Đã mở bằng HTTP trực tiếp. Tích 桃園結義 khớp mobile. Câu ba là lòng đã rõ, khác nghĩa phủ định chưa rõ của mobile/MSTN. | 行藏出入禮義恭／言必忠良信必從／心不了然且靜澈／光明紅日正當中 — Đã mở bằng HTTP trực tiếp. Tích Văn Trung Tử dâng Thái Bình sách. Câu ba 心不了然且靜澈 khớp ý phiên âm mobile.
+Ghi chú dị bản/lỗi phát hiện. Hai primary khác câu ba giữa 心事了然俱靜徹 và 心不了然且靜澈. Đây là dị bản thực, không tự kết luận mobile sai. Bản phân tích nêu được phần chung là minh bạch và xét kỹ.
+Quẻ 35. https://www.ctc.org.hk/chim/觀音籤-第三十五籤/ | https://www.mstn.org/chace/k100/k100_35.htm
+Đối chiếu. 衣冠重整舊家風／道是無窮卻有功／掃卻當途荊棘刺／三人若議事和同 — Đã mở bằng HTTP trực tiếp. Tích 唐僧取經 khớp mobile. Ba câu đầu trùng hệ, câu cuối có dị bản. | 衣冠重整舊家風／道是無穹卻有功／掃卻當途荊棘刺／三人約議再和同 — Đã mở bằng HTTP trực tiếp. Tích Lưu Quan Trương cổ thành tương hội khác CTC. Câu cuối 約議再和同 gần phiên âm mobile tái hòa đồng.
+Ghi chú dị bản/lỗi phát hiện. poemPhonetic câu hai Đạo thị vô cùng không được bản dịch Lời phải tới cùng diễn đạt rõ. Nên chọn bản Hán và dịch đầy đủ khi có nhiệm vụ hiệu đính.
+Quẻ 36. https://www.ctc.org.hk/chim/觀音籤-第三十六籤/ | https://www.mstn.org/chace/k100/k100_36.htm
+Đối chiếu. 眼前病訟不須憂／實地資財儘可求／恰似猿猴今鎖脫／自歸山洞去來遊 — Đã mở bằng HTTP trực tiếp. Tích 湘子遇賓 khớp nhóm tên mobile. CTC 今鎖脫 khác 金鎖脫 của mobile/MSTN. | 眼前病訟不須憂／寶地資財盡可求／恰似猿猴金鎖脫／自歸山洞去來悠 — Đã mở bằng HTTP trực tiếp. Tích Lưu Tiên chủ tiến Gia Bằng quan khác CTC. Có dị bản 寶地/實地 và 悠/遊.
+Ghi chú dị bản/lỗi phát hiện. Bản dịch câu hai Muốn thu tài vật có trời phò thêm ý trời phò không có trong 實地資財儘可求 hay 寶地資財盡可求. Chưa tự sửa. | Không diễn câu bệnh tụng bất tu ưu thành cam kết khỏi bệnh hoặc thắng kiện.
+Quẻ 37. https://www.ctc.org.hk/chim/觀音籤-第三十七籤/ | https://www.mstn.org/chace/k100/k100_37.htm
+Đối chiếu. 欲待身安運泰時／風中燈燭不相宜／不如收拾深堂坐／庶免光搖靜處期 — Đã mở bằng HTTP trực tiếp. Tích 李靖歸山 khớp mobile. Phần cốt lõi đèn trước gió và thu xếp vào nhà sâu trùng hai nguồn. | 欲待身安動泰時／風中燈燭不相宜／不如收拾深堂坐／庶免光搖靜處明 — Đã mở bằng HTTP trực tiếp. Tích Quản Công Minh tránh ở Liêu Đông là dị bản khác. Câu đầu 動/運 và cuối 明/期 khác CTC.
+Ghi chú dị bản/lỗi phát hiện. poem Việt câu một Ngọc quỳnh nơi tối tỏa quang chi và câu hai Tựa cửa ngồi nhàn để nghĩ suy không tương ứng bốn câu Hán ở CTC/MSTN hoặc phiên âm mobile. Đề nghị hiệu đính bản dịch theo thơ đèn trước gió. Chưa sửa.
+Quẻ 38. https://www.ctc.org.hk/chim/觀音籤-第三十八籤/ | https://www.mstn.org/chace/k100/k100_38.htm
+Đối chiếu. 月照天書靜處期／忽遭雲霧又昏迷／寬心祈待雲霞散／此時更改好施為 — Đã mở bằng HTTP trực tiếp. Tích 何文秀遇難 khớp mobile. CTC 天書 và 祈待 gần phiên âm hiện tại. | 月照天宅靜處期／忽遭雲霧又昏迷／寬心祈信雲霞散／此時更改好施為 — Đã mở bằng HTTP trực tiếp. Tích Hoài Âm Hầu bỏ Sở theo Hán khác CTC. 天宅/天書, 祈信/祈待 là dị tự, ba hình ảnh chính nhất quán.
+Ghi chú dị bản/lỗi phát hiện. aspects hiện lẫn cả đoạn comment, nhãn Điềm quẻ ứng, Tích Cổ và Giải trước danh sách thật, cho thấy lỗi tách dữ liệu nguồn. Không sửa trong tác vụ này.
+Quẻ 39. https://www.ctc.org.hk/chim/觀音籤-第三十九籤/ | https://www.mstn.org/chace/k100/k100_39.htm
+Đối chiếu. 天邊消息實難思／切莫多心望強求／若把石頭磨作鏡／曾知枉費己工夫 — Đã mở bằng HTTP trực tiếp. Tích 姜女尋夫 khớp mobile. Bốn câu cùng hệ với MSTN. | 天邊消息實難思／切莫多心望強求／若把石頭磨作鏡／曾知枉費己功夫 — Đã mở bằng HTTP trực tiếp. Tích Tào Tháo sai Nễ Hành đến Hoàng Tổ khác CTC. 工夫/功夫 là dị tự, ý không đổi.
+Ghi chú dị bản/lỗi phát hiện. poemPhonetic câu cuối Tăng tri có khả năng sai 曾知, nên đọc Tằng tri. Chưa sửa.
+Quẻ 40. https://www.ctc.org.hk/chim/觀音籤-第四十籤/ | https://www.mstn.org/chace/k100/k100_40.htm
+Đối chiếu. 紅輪西墜兔東昇／陰長陽消百事亨／若是女人宜望用／增添財祿福其心 — Đã mở bằng HTTP trực tiếp. Tích 武則天登位 khớp mobile. Ngôn ngữ âm dương/nam nữ thuộc văn cảnh cổ. | 紅輪西墜兔東昇／陰長陽消百事亨／是若女人宜望用／增添財祿福其心 — Đã mở bằng HTTP trực tiếp. Tích con gái Mã Viện làm hoàng hậu khác CTC. Bốn câu trùng hệ, câu ba đảo 是若/若是.
+Ghi chú dị bản/lỗi phát hiện. Phiên âm câu hai và câu ba mobile khác bản Hán hai primary về trật tự và các chữ tài/vọng dụng. Không tự hiệu đính. | comment phân loại âm lợi nữ nhân/chẳng hợp nam tử là quan niệm bói truyền thống, nội dung mới không khẳng định vận mệnh theo giới.
+Quẻ 41. https://www.ctc.org.hk/chim/觀音籤-第四十一籤/ | https://www.mstn.org/chace/k100/k100_41.htm
+Đối chiếu. 無限好言君記取／卻為認賊將作子／莫貪眼下有些甜／更慮他年萬樣苦 — Đã mở bằng HTTP trực tiếp. Tích 董卓收呂布 khớp mobile. Thứ tự và câu cuối khác bản phiên âm mobile nhưng cùng chủ đề nhận giặc làm con. | 無限好言君記取／卻為認賊將作子／莫貪眼下有些甜／更慮他年前樣看 — Đã mở bằng HTTP trực tiếp. Tích Đổng Trác giấu vàng ở Mi Ổ khác tên CTC. Ba câu đầu trùng CTC, câu cuối là dị bản khác.
+Ghi chú dị bản/lỗi phát hiện. poemPhonetic hiện có bốn câu khác thứ tự, câu cuối khác hẳn hai primary đã đọc. Cần đối chiếu bản Hán của đúng nguồn cohoc trước khi hiệu đính. Không trộn các câu thành một bản.
+Quẻ 42. https://www.ctc.org.hk/chim/觀音籤-第四十二籤/ | https://www.mstn.org/chace/k100/k100_42.htm
+Đối chiếu. 君皇聖后總為恩／復待祈禳無損增／一切有情皆受用／人間天上得期亨 — Đã mở bằng HTTP trực tiếp. Tích 目蓮見母 khớp mobile. Đặc biệt câu ba mọi hữu tình đều thụ dụng là trọng tâm rộng hơn bản dịch Việt hiện tại. | 君皇聖後終為恩／復待祈禳無損增／一切有情皆受用／人間天上得期亨 — Đã mở bằng HTTP trực tiếp. Tích Ôn Công nhập tướng bỏ Tân pháp khác CTC. 總/終 và 后/後 là dị bản hoặc chữ khác của nguồn.
+Ghi chú dị bản/lỗi phát hiện. Bản dịch câu ba Mọi điều lòng thiện ra làm việc không diễn rõ 一切有情皆受用, nghĩa mọi loài hữu tình đều được hưởng dùng. Cần hiệu đính riêng, chưa sửa. | Không diễn chữ cầu nhương thành bảo đảm nghi lễ có thể làm thay đổi bệnh hay tai nạn.
+Quẻ 43. https://www.ctc.org.hk/chim/觀音籤-第四十三籤/ | https://www.mstn.org/chace/k100/k100_43.htm
+Đối chiếu. 天地變通萬物全／自榮自養自安然／森羅萬象皆精彩／事事如心謝聖賢 — Đã mở bằng HTTP trực tiếp. Tích 行者得道 khớp mobile. Giải CTC ghi 謀望皆通, trái với comment Mưu vọng điều không hiện tại. | 天地變通萬物全／自營自養自安然／生羅萬象皆精彩／事事如心謝聖賢 — Đã mở bằng HTTP trực tiếp. Tích đình trưởng Tứ Thủy làm thiên tử khác CTC. 榮/營 và 森/生 là dị bản, cả hai giữ ý vạn vật sinh động.
+Ghi chú dị bản/lỗi phát hiện. comment Mưu vọng điều không có khả năng sai nghĩa hoặc lỗi nhập liệu nghiêm trọng so với 謀望皆通 ở CTC, nghĩa mọi điều mưu vọng thông suốt. Đề nghị sửa có đối chiếu, chưa sửa. | poemPhonetic 萬物原/萬物全, 包羅/森羅 và 自榮/自營 có dị bản. Cần chọn bản Hán nhất quán khi hiệu đính.
+Quẻ 44. https://www.ctc.org.hk/chim/觀音籤-第四十四籤/ | https://www.mstn.org/chace/k100/k100_44.htm
+Đối chiếu. 棋逢敵手着相宜／黑白盤中未決時／皆因一着知勝敗／須教自有好推宜 — Đã mở bằng HTTP trực tiếp. Tích 姜維鄧艾鬥陣 cụ thể hơn Khương Duy xem trận của mobile. Bốn câu trùng MSTN ngoài 著/着. | 棋逢敵手著相宜／黑白盤中未決時／皆因一著知勝敗／須教自有好推宜 — Đã mở bằng HTTP trực tiếp. Tích Chu Du phá Tào ở Xích Bích khác CTC, không dùng để kể truyện Khương Duy.
+Ghi chú dị bản/lỗi phát hiện. poemPhonetic câu ba Giai nhân dễ bị hiểu thành 佳人, nhưng hai primary đều 皆因, nghĩa đều bởi. Bản mới diễn theo hình ảnh một nước cờ, chưa sửa phiên âm.
+Quẻ 45. https://www.ctc.org.hk/chim/觀音籤-第四十五籤/ | https://www.mstn.org/chace/k100/k100_45.htm
+Đối chiếu. 溫柔自古勝剛強／積善之門大吉昌／若是有人占此卦／宛如正渴遇瓊漿 — Đã mở bằng HTTP trực tiếp. Tích 仁宗遇仙 khớp mobile. Thơ nhấn mềm thắng cứng, bản dịch hiện tại chưa rõ ý ấy. | 溫柔自古勝剛強／積善之門大吉昌／若是有人占此卦／宛如正渴遇瑤漿 — Đã mở bằng HTTP trực tiếp. Tích Trương Lương nhận sách của lão nhân Cầu Dĩ khác CTC. 瓊漿/瑤漿 là dị bản cuối câu.
+Ghi chú dị bản/lỗi phát hiện. comment hiện chứa cả Điêm quẻ ứng Tích thiện ôn nhu..., còn omen rỗng, có khả năng tách trường sai khi nhập dữ liệu. | poem Việt đảo hai câu đầu và câu Cương nhu tự cổ đã phân minh bỏ ý 溫柔勝剛強. Chưa sửa.
+Quẻ 46. https://www.ctc.org.hk/chim/觀音籤-第四十六籤/ | https://www.mstn.org/chace/k100/k100_46.htm
+Đối chiếu. 勸君耐守舊生涯／把定心腸勿起歹／直待有人輕着力／枯枝老樹再生花 — Đã mở bằng HTTP trực tiếp. Tích 渭水釣魚 khớp mobile. Câu cuối 枯枝老樹, cành khô cây già, khác phiên âm Cô chi. | 勸君耐守舊生涯／把定心腸勿起歹／直待有人輕著力／枯枝老樹再生花 — Đã mở bằng HTTP trực tiếp. Tích Triệu Hàn Vương làm thầy làng khác CTC. Thơ trùng toàn bộ ngoài 著/着.
+Ghi chú dị bản/lỗi phát hiện. poemPhonetic Cô chi lão thụ khác 枯枝老樹, nên đọc Khô chi lão thụ. Câu hai khởi đài khác 起歹, nên là khởi đãi. Không sửa source.
+Quẻ 47. https://www.ctc.org.hk/chim/觀音籤-第四十七籤/ | https://www.mstn.org/chace/k100/k100_47.htm
+Đối chiếu. 錦上添花色愈鮮／運來祿馬喜雙全／時人莫恨功名晚／一舉登科四海傳 — Đã mở bằng HTTP trực tiếp. Tích 梁灝登科, đọc Lương Hạo đăng khoa, khác Lương Hiệu trong mobile. | 錦上添花色愈鮮／運來祿馬喜雙全／時人莫恨功名晚／一舉登科四海傳 — Đã mở bằng HTTP trực tiếp. Tích Cao Viễn Phu năm mươi tuổi nổi danh khác CTC. Thơ trùng cả bốn câu.
+Ghi chú dị bản/lỗi phát hiện. title/story Lương Hiệu đăng khoa không khớp chữ 梁灝 ở CTC, đề nghị Lương Hạo đăng khoa. MSTN dùng tích khác nên chưa có hai primary cùng tên để tự sửa.
+Quẻ 48. https://www.ctc.org.hk/chim/觀音籤-第四十八籤/ | https://www.mstn.org/chace/k100/k100_48.htm
+Đối chiếu. 鵾鳥秋來化作鵬／好遊快樂喜飛騰／翱翔萬里雲霄去／餘外諸禽總不能 — Đã mở bằng HTTP trực tiếp. Tích 韓信掛帥 là Hàn Tín được giao làm soái. Hình tượng chim 鵾, không tự đồng nhất mọi chi tiết với cá 鯤 của Trang Tử. | 昆鳥秋來化作鵬／好游快樂喜飛騰／翱翔萬里雲霄去／餘外諸禽終不能 — Đã mở bằng HTTP trực tiếp. Tích Ban Siêu vạn lý phong hầu khác CTC. Có dị tự 昆/鵾, 終/總, cùng hình ảnh hóa bằng.
+Ghi chú dị bản/lỗi phát hiện. title/story Hàn Tín treo ấn soái dễ bị hiểu là treo ấn từ chức. CTC 韓信掛帥 nghĩa nhận/gánh chức thống soái, đề nghị đổi Hàn Tín được phong soái hoặc Hàn Tín bái soái nếu được duyệt. | Không tự sửa Côn điểu thành cá côn vì primary CTC ghi 鵾鳥 và MSTN 昆鳥, cần nghiên cứu riêng cổ bản nếu hiệu đính.
+Quẻ 49. https://www.ctc.org.hk/chim/觀音籤-第四十九籤/ | https://www.mstn.org/chace/k100/k100_49.htm
+Đối chiếu. 天寒地凍水成冰／何須貪求取功名／只好守己靜處坐／待時興變自然明 — Đã mở bằng HTTP trực tiếp. Tích 王祥求鯉 khớp mobile. Câu hai nói chớ tham cầu công danh, khác bần tiện trong phiên âm hiện tại. | 天寒地凍水成冰／何須貪吝取功名／只好守己靜處坐／待葉興盛自然明 — Đã mở bằng HTTP trực tiếp. Tích thái tử Đan kính trọng Kinh Kha khác CTC. Câu bốn 待葉興盛 khác 待時興變, được ghi là dị bản.
+Ghi chú dị bản/lỗi phát hiện. poemPhonetic Hà tu bần tiện thủ công danh không khớp 何須貪求取功名 ở CTC hoặc 何須貪吝取功名 ở MSTN. Bản dịch Khổ nghèo ý vọng công danh thành có thể làm lệch lời khuyên tiết chế tham cầu. Chưa sửa.
+Quẻ 50. https://www.ctc.org.hk/chim/觀音籤-第五十籤/ | https://www.mstn.org/chace/k100/k100_50.htm
+Đối chiếu. 五湖四海任君行／高掛帆蓬自在撑／若得順風隨即至／滿船寶貝喜層層 — Đã mở bằng HTTP trực tiếp. Tích 陶朱歸五湖 khớp mobile. Thơ trùng MSTN ngoài 撐/撑. | 五湖四海任君行／高掛帆蓬自在撐／若得順風隨即至／滿船寶貝喜層層 — Đã mở bằng HTTP trực tiếp. Tích Tam Bảo thái giám hạ Tây Dương khác CTC. Cùng bốn câu về buồm và gió thuận.
+Ghi chú dị bản/lỗi phát hiện. level mobile Thượng Cát nhưng một số hệ gán Trung hoặc Đại cát. Hai nguồn đã đọc cùng thơ, không tự đổi hạng. | poemPhonetic Cao quải phàm bồng tự tại xanh diễn chữ 撐, đọc xanh là một cách phiên âm cần đối chiếu từ điển khi có tác vụ hiệu đính.
+Quẻ 51. https://www.ctc.org.hk/chim/觀音籤-第五十一籤/ | https://www.mstn.org/chace/k100/k100_51.htm | https://cohoc.net/que-so-51-quan-am-linh-xam-qid-1337.html
+Đối chiếu. 夏日炎天日最長
+人人愁熱悶非常
+天地也解知人意
+薰風拂拂自然涼 — Đã mở trang 華人廟宇委員會, mục 細味好籤. Đối chiếu bốn câu của hệ 100 quẻ và tên tích theo bản Hong Kong. Chỉ dùng thơ cổ/lời giải cổ, diễn giải tiếng Việt mới do người biên soạn viết. | 夏日炎天日最長
+人人愁熱悶非常
+天地也解知人意
+薰風拂拂自然涼 — Đã mở bản trực tiếp 北海觀音明善堂. Cùng bài thơ/hình ảnh chính, có dị tự và tên tích, phân hạng khác CTC. Không lấy bình giảng hiện đại và không dùng tích của bản này thay tích đang có trong app. | 夏日炎天日最長
+人人愁熱悶非常
+也解知人天地意
+薰風拂拂自然凉 — Đã mở trang Cổ Học thuộc bộ dữ liệu app đang dùng. Đối chiếu nguyên văn/phiên âm/bản dịch và ghi các lệch nghĩa trong issues, không sao chép lời bình hiện đại.
+Ghi chú dị bản/lỗi phát hiện. Dị bản câu ba. Cổ Học ghi 也解知人天地意, CTC và MSTN ghi 天地也解知人意. Cùng ý thơ, không tự sửa dữ liệu. | Aspects bệnh tật gắn hoàn nguyện với bệnh. Lời giải mới không suy diễn việc cúng lễ có tác dụng điều trị.
+Quẻ 52. https://www.ctc.org.hk/chim/觀音籤-第五十二籤/ | https://www.mstn.org/chace/k100/k100_52.htm | https://cohoc.net/que-so-52-quan-am-linh-xam-qid-1338.html
+Đối chiếu. 水中捉月費工夫
+費盡工夫卻又無
+莫說閒言並亂語
+枉勞心力也難圖 — Đã mở trang 華人廟宇委員會, mục 細味好籤. Đối chiếu bốn câu của hệ 100 quẻ và tên tích theo bản Hong Kong. Chỉ dùng thơ cổ/lời giải cổ, diễn giải tiếng Việt mới do người biên soạn viết. | 水中捉月費功夫
+費盡功夫卻又無
+莫說閑言並亂語
+枉勞心力強身枯 — Đã mở bản trực tiếp 北海觀音明善堂. Cùng bài thơ/hình ảnh chính, có dị tự và tên tích, phân hạng khác CTC. Không lấy bình giảng hiện đại và không dùng tích của bản này thay tích đang có trong app. | 水中捉月費功夫
+費盡功夫却又無
+莫說閑言并亂語
+枉勞心力强身孤 — Đã mở trang Cổ Học thuộc bộ dữ liệu app đang dùng. Đối chiếu nguyên văn/phiên âm/bản dịch và ghi các lệch nghĩa trong issues, không sao chép lời bình hiện đại.
+Ghi chú dị bản/lỗi phát hiện. Câu cuối có dị bản. Cổ Học 强身孤, MSTN 強身枯, CTC 也難圖. Phần giải thích giữ ý hao tâm phí lực chung, không chốt riêng dị tự.
+Quẻ 53. https://www.ctc.org.hk/chim/觀音籤-第五十三籤/ | https://www.mstn.org/chace/k100/k100_53.htm | https://cohoc.net/que-so-53-quan-am-linh-xam-qid-1323.html
+Đối chiếu. 失意翻成得意時
+龍吟虎嘯兩相宜
+青天自有通霄路
+許我功名再有期 — Đã mở trang 華人廟宇委員會, mục 細味好籤. Đối chiếu bốn câu của hệ 100 quẻ và tên tích theo bản Hong Kong. Chỉ dùng thơ cổ/lời giải cổ, diễn giải tiếng Việt mới do người biên soạn viết. | 失意番成得意時
+龍吟虎嘯兩相宜
+青天自有通霄路
+許我功名再有期 — Đã mở bản trực tiếp 北海觀音明善堂. Cùng bài thơ/hình ảnh chính, có dị tự và tên tích, phân hạng khác CTC. Không lấy bình giảng hiện đại và không dùng tích của bản này thay tích đang có trong app. | 失意番成得意時
+龍吟虎嘯兩相宜
+青天自有通霄路
+許我功名再有期 — Đã mở trang Cổ Học thuộc bộ dữ liệu app đang dùng. Đối chiếu nguyên văn/phiên âm/bản dịch và ghi các lệch nghĩa trong issues, không sao chép lời bình hiện đại.
+Ghi chú dị bản/lỗi phát hiện. Phân hạng khác nguồn. App/Cổ Học là Xâm Trung, CTC là 上籤 và MSTN 上上. Giữ phân hạng hiện tại. | Bản dịch câu hai thêm giỡn trăng, cưỡi mây, trong khi Hán văn là rồng ngâm hổ khiếu. Câu cuối dịch đã đến ngày mạnh hơn ý 再有期. Chưa sửa poem.
+Quẻ 54. https://www.ctc.org.hk/chim/觀音籤-第五十四籤/ | https://www.mstn.org/chace/k100/k100_54.htm | https://cohoc.net/que-so-54-quan-am-linh-xam-qid-1339.html
+Đối chiếu. 夢中得寶醒來無
+自謂南山只是鋤
+若問婚姻並問病
+別尋條路為相扶 — Đã mở trang 華人廟宇委員會, mục 細味好籤. Đối chiếu bốn câu của hệ 100 quẻ và tên tích theo bản Hong Kong. Chỉ dùng thơ cổ/lời giải cổ, diễn giải tiếng Việt mới do người biên soạn viết. | 夢中得寶醒來無
+自謂南山只是鋤
+若問婚姻並問病
+別尋來路為相扶 — Đã mở bản trực tiếp 北海觀音明善堂. Cùng bài thơ/hình ảnh chính, có dị tự và tên tích, phân hạng khác CTC. Không lấy bình giảng hiện đại và không dùng tích của bản này thay tích đang có trong app. | 夢中得寳醒來無
+移自南山只是鋤
+若問婚姻并問病
+別尋條路為相扶 — Đã mở trang Cổ Học thuộc bộ dữ liệu app đang dùng. Đối chiếu nguyên văn/phiên âm/bản dịch và ghi các lệch nghĩa trong issues, không sao chép lời bình hiện đại.
+Ghi chú dị bản/lỗi phát hiện. Câu hai có dị bản/khả năng sai chữ tại nguồn. Cổ Học Hán văn 移自南山只是鋤 nhưng phiên âm Tự vị..., CTC 自謂南山只是鋤. Lời mới giải hình ảnh núi và cuốc, không khẳng định một bản duy nhất.
+Quẻ 55. https://www.ctc.org.hk/chim/觀音籤-第五十五籤/ | https://www.mstn.org/chace/k100/k100_55.htm | https://cohoc.net/que-so-55-quan-am-linh-xam-qid-1341.html
+Đối chiếu. 父賢傳子子傳孫
+衣食豐隆只靠天
+堂上椿萱人快樂
+飢飧渴飲睏時眠 — Đã mở trang 華人廟宇委員會, mục 細味好籤. Đối chiếu bốn câu của hệ 100 quẻ và tên tích theo bản Hong Kong. Chỉ dùng thơ cổ/lời giải cổ, diễn giải tiếng Việt mới do người biên soạn viết. | 父賢傳子子傳孫
+衣食豐隆只靠天
+堂上椿萱人快樂
+饑飯渴飲困時眠 — Đã mở bản trực tiếp 北海觀音明善堂. Cùng bài thơ/hình ảnh chính, có dị tự và tên tích, phân hạng khác CTC. Không lấy bình giảng hiện đại và không dùng tích của bản này thay tích đang có trong app. | 父腎傳子子流傳
+衣食豐隆只靠天
+堂上樁萱人快樂
+飯饑渴飲進因眠 — Đã mở trang Cổ Học thuộc bộ dữ liệu app đang dùng. Đối chiếu nguyên văn/phiên âm/bản dịch và ghi các lệch nghĩa trong issues, không sao chép lời bình hiện đại.
+Ghi chú dị bản/lỗi phát hiện. Phiên âm câu một và bốn lệch bản CTC/MSTN. Bản đền có 子傳孫 và 飢飧渴飲睏時眠, bản app theo Cổ Học có 子流傳 và Phạn cơ khát ẩm tấn nhân miên. Chưa sửa poem/poemPhonetic. | Aspects bệnh tật ghi Cầu khấn thì khỏi là khẳng định không có căn cứ y khoa. Nội dung mới không lặp lại.
+Quẻ 56. https://www.ctc.org.hk/chim/觀音籤-第五十六籤/ | https://www.mstn.org/chace/k100/k100_56.htm | https://cohoc.net/que-so-56-quan-am-linh-xam-qid-1342.html
+Đối chiếu. 灘小石溪流水響
+風清明月貴人忙
+路須借問何方去
+管取林中花草香 — Đã mở trang 華人廟宇委員會, mục 細味好籤. Đối chiếu bốn câu của hệ 100 quẻ và tên tích theo bản Hong Kong. Chỉ dùng thơ cổ/lời giải cổ, diễn giải tiếng Việt mới do người biên soạn viết. | 灘小石溪流水響
+風清明月貴人忙
+路須借問何方去
+莫取林中花草香 — Đã mở bản trực tiếp 北海觀音明善堂. Cùng bài thơ/hình ảnh chính, có dị tự và tên tích, phân hạng khác CTC. Không lấy bình giảng hiện đại và không dùng tích của bản này thay tích đang có trong app. | 灘小石溪流水方
+風清明月貴人鄉
+路須借問何方去
+管取林中花草香 — Đã mở trang Cổ Học thuộc bộ dữ liệu app đang dùng. Đối chiếu nguyên văn/phiên âm/bản dịch và ghi các lệch nghĩa trong issues, không sao chép lời bình hiện đại.
+Ghi chú dị bản/lỗi phát hiện. poem[1] hiện là Trăng trong gió mát người vắng tanh. Đề xuất Trăng sáng gió trong, quý nhân bận, đối chiếu CTC 風清明月貴人忙 tại https://www.ctc.org.hk/chim/觀音籤-第五十六籤/ và MSTN cùng câu. Cổ Học dùng 貴人鄉 cũng không có nghĩa người vắng tanh. | poem[3] hiện Thơm ngát hoa rừng tới hái nhanh. CTC và Cổ Học cùng 管取林中花草香, nên tới hái nhanh thêm hành động vội không có trong bản này. Đề xuất Hương hoa trong rừng rồi sẽ gặp. MSTN dùng 莫取林中花草香 là dị bản trái nghĩa, không tự dùng dị bản ấy thay nguyên bản hiện tại.
+Quẻ 57. https://www.ctc.org.hk/chim/觀音籤-第五十七籤/ | https://www.mstn.org/chace/k100/k100_57.htm
+Đối chiếu. 說是說非風過耳
+好衣好祿自然豐
+君莫記取當年事
+汝意還如我意同 — Đã mở trang 華人廟宇委員會, mục 細味好籤. Đối chiếu bốn câu của hệ 100 quẻ và tên tích theo bản Hong Kong. Chỉ dùng thơ cổ/lời giải cổ, diễn giải tiếng Việt mới do người biên soạn viết. | 說是說非風過耳
+好衣好祿自然豐
+君莫記取當年事
+汝意還如我意同 — Đã mở bản trực tiếp 北海觀音明善堂. Cùng bài thơ/hình ảnh chính, có dị tự và tên tích, phân hạng khác CTC. Không lấy bình giảng hiện đại và không dùng tích của bản này thay tích đang có trong app.
+Ghi chú dị bản/lỗi phát hiện. Aspects bệnh tật ghi Cầu phước thì khỏi. Lời mới không trình bày cầu phước như biện pháp chữa bệnh.
+Quẻ 58. https://www.ctc.org.hk/chim/觀音籤-第五十八籤/ | https://www.mstn.org/chace/k100/k100_58.htm
+Đối chiếu. 直言說話君須記
+莫在他鄉求別藝
+切須守己舊生涯
+除是其餘都不利 — Đã mở trang 華人廟宇委員會, mục 細味好籤. Đối chiếu bốn câu của hệ 100 quẻ và tên tích theo bản Hong Kong. Chỉ dùng thơ cổ/lời giải cổ, diễn giải tiếng Việt mới do người biên soạn viết. | 直言說話君須記
+莫在他鄉求別藝
+切須守己舊生涯
+除是其餘都不利 — Đã mở bản trực tiếp 北海觀音明善堂. Cùng bài thơ/hình ảnh chính, có dị tự và tên tích, phân hạng khác CTC. Không lấy bình giảng hiện đại và không dùng tích của bản này thay tích đang có trong app.
+Ghi chú dị bản/lỗi phát hiện. poem=[] hiện thiếu bản dịch, giữ nguyên theo phạm vi giao. Phân tích dựa poemPhonetic và Hán văn đã đối chiếu. | poemPhonetic[3] hiện Thiết tu giữ như cũ dĩ sinh tồn, lẫn tiếng Việt. Bản app tương ứng 切須守舊以生存, âm Hán Việt tương ứng Thiết tu thủ cựu dĩ sinh tồn. CTC/MSTN dùng 切須守己舊生涯 ở câu ba và 除是其餘都不利 ở câu bốn, thứ tự/diễn đạt dị bản, không thay cả bài theo số quẻ.
+Quẻ 59. https://www.ctc.org.hk/chim/觀音籤-第五十九籤/ | https://www.mstn.org/chace/k100/k100_59.htm
+Đối chiếu. 直上重樓去藏身
+四圍荊棘遶為林
+天高君命長和短
+得一番成失二人 — Đã mở trang 華人廟宇委員會, mục 細味好籤. Đối chiếu bốn câu của hệ 100 quẻ và tên tích theo bản Hong Kong. Chỉ dùng thơ cổ/lời giải cổ, diễn giải tiếng Việt mới do người biên soạn viết. | 直上重樓去藏身
+四圍荊棘繞為林
+天高君命長和短
+得一番成失二人 — Đã mở bản trực tiếp 北海觀音明善堂. Cùng bài thơ/hình ảnh chính, có dị tự và tên tích, phân hạng khác CTC. Không lấy bình giảng hiện đại và không dùng tích của bản này thay tích đang có trong app.
+Ghi chú dị bản/lỗi phát hiện. Câu cuối CTC/MSTN 得一番成失二人, bản dịch app diễn thành được một mất hai, lược chữ nhân. Không suy đoán cái chết hay số người mất từ câu này. | Aspects gia đạo và bệnh tật có Cầu phước thì khỏi. Không lặp khẳng định chữa bệnh bằng nghi lễ.
+Quẻ 60. https://www.ctc.org.hk/chim/觀音籤-第六十籤/ | https://www.mstn.org/chace/k100/k100_60.htm
+Đối chiếu. 抱薪救火火皆燃
+燒遍三千亦復然
+若問榮華並出入
+不如收拾枉勞心 — Đã mở trang 華人廟宇委員會, mục 細味好籤. Đối chiếu bốn câu của hệ 100 quẻ và tên tích theo bản Hong Kong. Chỉ dùng thơ cổ/lời giải cổ, diễn giải tiếng Việt mới do người biên soạn viết. | 抱薪救火大皆燃
+燒遍三千亦復然
+若問榮華並出入
+不如收拾枉勞心 — Đã mở bản trực tiếp 北海觀音明善堂. Cùng bài thơ/hình ảnh chính, có dị tự và tên tích, phân hạng khác CTC. Không lấy bình giảng hiện đại và không dùng tích của bản này thay tích đang có trong app.
+Ghi chú dị bản/lỗi phát hiện. poem[1] hiện Âm ỷ ba ngày bổng ngút cao. Đề xuất Cháy lan ba nghìn, lửa vẫn cao, hoặc Cháy lan khắp chốn vẫn còn thiêu. CTC/MSTN 燒遍三千亦復然 tại https://www.ctc.org.hk/chim/觀音籤-第六十籤/ và https://www.mstn.org/chace/k100/k100_60.htm. 三千 là ba nghìn/quy mô lan rộng, không phải ba ngày.
+Quẻ 61. https://www.ctc.org.hk/chim/觀音籤-第六十一籤/ | https://www.mstn.org/chace/k100/k100_61.htm
+Đối chiếu. 日上吟詩月下歌
+逢場作戲笑呵呵
+相逢會遇難藏避
+喝彩齊唱連哩囉 — Đã mở trang 華人廟宇委員會, mục 細味好籤. Đối chiếu bốn câu của hệ 100 quẻ và tên tích theo bản Hong Kong. Chỉ dùng thơ cổ/lời giải cổ, diễn giải tiếng Việt mới do người biên soạn viết. | 日落吟詩月下歌
+逢場作戲笑呵呵
+相逢會遇難藏避
+唱彩齊唱連理羅 — Đã mở bản trực tiếp 北海觀音明善堂. Cùng bài thơ/hình ảnh chính, có dị tự và tên tích, phân hạng khác CTC. Không lấy bình giảng hiện đại và không dùng tích của bản này thay tích đang có trong app.
+Ghi chú dị bản/lỗi phát hiện. Câu đầu CTC 日上吟詩月下歌, MSTN 日落吟詩月下歌. Dị bản ngày lên/ngày xuống, giữ dữ liệu app theo bản đang có. | Tên tích CTC 蘇小妹難夫 mang nghĩa thử/làm khó chồng, không nhất thiết trách chồng. Lời mới gọi thử tài, không sửa story.
+Quẻ 62. https://www.ctc.org.hk/chim/觀音籤-第六十二籤/ | https://www.mstn.org/chace/k100/k100_62.htm
+Đối chiếu. 晨昏全賴佛扶持
+須是逢危卻不危
+若得貴人相引處
+那時財帛亦相隨 — Đã mở trang 華人廟宇委員會, mục 細味好籤. Đối chiếu bốn câu của hệ 100 quẻ và tên tích theo bản Hong Kong. Chỉ dùng thơ cổ/lời giải cổ, diễn giải tiếng Việt mới do người biên soạn viết. | 晨昏傳籟佛扶持
+須是逢危卻不危
+若得貴人相引處
+那時財帛亦相隨 — Đã mở bản trực tiếp 北海觀音明善堂. Cùng bài thơ/hình ảnh chính, có dị tự và tên tích, phân hạng khác CTC. Không lấy bình giảng hiện đại và không dùng tích của bản này thay tích đang có trong app.
+Ghi chú dị bản/lỗi phát hiện. poem[3] Tiền tài tơ gấm mặc xài đi mạnh hơn 那時財帛亦相隨, chỉ nói tài vật cũng theo sau khi được dẫn đường. Lời giải mới không cổ vũ chi tiêu tùy ý. | Aspects bệnh tật Cầu phước thì khỏi không được dùng như hướng điều trị.
+Quẻ 63. https://www.ctc.org.hk/chim/觀音籤-第六十三籤/ | https://www.mstn.org/chace/k100/k100_63.htm
+Đối chiếu. 昔日行船失了針
+今朝依舊海中尋
+若然尋得原針在
+也費工夫也費心 — Đã mở trang 華人廟宇委員會, mục 細味好籤. Đối chiếu bốn câu của hệ 100 quẻ và tên tích theo bản Hong Kong. Chỉ dùng thơ cổ/lời giải cổ, diễn giải tiếng Việt mới do người biên soạn viết. | 昔然行船失了針
+今朝依舊海中尋
+若然尋得原針在
+也費工夫也費心 — Đã mở bản trực tiếp 北海觀音明善堂. Cùng bài thơ/hình ảnh chính, có dị tự và tên tích, phân hạng khác CTC. Không lấy bình giảng hiện đại và không dùng tích của bản này thay tích đang có trong app.
+Ghi chú dị bản/lỗi phát hiện. Aspects Di dời đang gộp Nên Vật mất tìm không gặp, có dấu hiệu lỗi tách trường. Chưa sửa trong nhiệm vụ nội dung giải thích.
+Quẻ 64. https://www.ctc.org.hk/chim/觀音籤-第六十四籤/ | https://cohoc.net/que-so-64-quan-am-linh-xam-qid-1351.html
+Đối chiếu. 遊魚卻在碧波池
+撞遭羅網四邊圍
+思量無計番身出
+事到頭來惹是非 — Đã mở trang 華人廟宇委員會, mục 細味好籤. Đối chiếu bốn câu của hệ 100 quẻ và tên tích theo bản Hong Kong. Chỉ dùng thơ cổ/lời giải cổ, diễn giải tiếng Việt mới do người biên soạn viết. | 游魚却在碧波池
+撞遭羅網四邊圍
+思量無計翻身出
+事到頭來惹是非 — Đã mở trang Cổ Học thuộc bộ dữ liệu app đang dùng. Đối chiếu nguyên văn/phiên âm/bản dịch và ghi các lệch nghĩa trong issues, không sao chép lời bình hiện đại.
+Ghi chú dị bản/lỗi phát hiện. MSTN64 có bài dị bản khá xa ở câu một và bốn. Dùng CTC64 và Cổ Học64 làm hai nguồn chính trùng đúng bài hiện tại, không ghép các bản. | Tên tích Mã tiền bạt thủy trong app/Cổ Học khác dạng 馬前覆水 của CTC. Chưa sửa title/story.
+Quẻ 65. https://www.ctc.org.hk/chim/觀音籤-第六十五籤/ | https://www.mstn.org/chace/k100/k100_65.htm
+Đối chiếu. 眼前歡喜未為歡
+亦不危時亦不安
+割肉成瘡為甚事
+不如守舊待時光 — Đã mở trang 華人廟宇委員會, mục 細味好籤. Đối chiếu bốn câu của hệ 100 quẻ và tên tích theo bản Hong Kong. Chỉ dùng thơ cổ/lời giải cổ, diễn giải tiếng Việt mới do người biên soạn viết. | 眼前歡喜未為歡
+亦不危時亦不安
+割肉補瘡為甚事
+不如守舊待時光 — Đã mở bản trực tiếp 北海觀音明善堂. Cùng bài thơ/hình ảnh chính, có dị tự và tên tích, phân hạng khác CTC. Không lấy bình giảng hiện đại và không dùng tích của bản này thay tích đang có trong app.
+Ghi chú dị bản/lỗi phát hiện. Câu ba CTC 割肉成瘡 trùng nghĩa bản app, MSTN 割肉補瘡 là dị bản cắt thịt vá lở. Lời mới phân biệt rõ, không tự thay câu thơ.
+Quẻ 66. https://www.ctc.org.hk/chim/觀音籤-第六十六籤/ | https://www.mstn.org/chace/k100/k100_66.htm
+Đối chiếu. 路險馬羸人行急
+失群軍卒困相當
+灘高風浪船棹破
+日暮花殘天降霜 — Đã mở trang 華人廟宇委員會, mục 細味好籤. Đối chiếu bốn câu của hệ 100 quẻ và tên tích theo bản Hong Kong. Chỉ dùng thơ cổ/lời giải cổ, diễn giải tiếng Việt mới do người biên soạn viết. | 路險馬嬴人行急
+失群軍卒困相當
+灘高風浪船棹破
+日暮花殘天降霜 — Đã mở bản trực tiếp 北海觀音明善堂. Cùng bài thơ/hình ảnh chính, có dị tự và tên tích, phân hạng khác CTC. Không lấy bình giảng hiện đại và không dùng tích của bản này thay tích đang có trong app.
+Ghi chú dị bản/lỗi phát hiện. poemPhonetic[0] của app kết Nhân cấp phương trong khi CTC/MSTN 人行急. Lời mới theo ý người vội, chưa sửa phiên âm. | comment kết Tự có tin vui khác CTC 自在優遊, nghĩa thong dong tự tại. Chưa sửa field trong bản nghiên cứu.
+Quẻ 67. https://www.ctc.org.hk/chim/觀音籤-第六十七籤/ | https://www.mstn.org/chace/k100/k100_67.htm
+Đối chiếu. 一條金線秤君心
+無減無增無重輕
+為人平生心正直
+文章全具藝光明 — Đã mở trang 華人廟宇委員會, mục 細味好籤. Đối chiếu bốn câu của hệ 100 quẻ và tên tích theo bản Hong Kong. Chỉ dùng thơ cổ/lời giải cổ, diễn giải tiếng Việt mới do người biên soạn viết. | 一條金線秤君心
+無減無增無重輕
+為人平生心正直
+文章全貝藝光明 — Đã mở bản trực tiếp 北海觀音明善堂. Cùng bài thơ/hình ảnh chính, có dị tự và tên tích, phân hạng khác CTC. Không lấy bình giảng hiện đại và không dùng tích của bản này thay tích đang có trong app.
+Ghi chú dị bản/lỗi phát hiện. Tên tích app Kim Tinh độ Đậu Nhi, CTC 金星試竇兒 là Kim Tinh thử Đậu Nhi. Lời mới dùng thử theo nguồn chính thức, chưa sửa title/story. | Aspects bệnh tật Cầu phước thì khỏi không được giải như hiệu quả điều trị.
+Quẻ 68. https://www.ctc.org.hk/chim/觀音籤-第六十八籤/ | https://www.mstn.org/chace/k100/k100_68.htm
+Đối chiếu. 門庭吉慶喜非常
+積善之門大吉昌
+婚姻田蠶諸事遂
+病逢妙藥即安康 — Đã mở trang 華人廟宇委員會, mục 細味好籤. Đối chiếu bốn câu của hệ 100 quẻ và tên tích theo bản Hong Kong. Chỉ dùng thơ cổ/lời giải cổ, diễn giải tiếng Việt mới do người biên soạn viết. | 門廷吉慶喜非常
+積善之門大吉昌
+婚姻田蠶諸事遂
+病逢妙藥即安康 — Đã mở bản trực tiếp 北海觀音明善堂. Cùng bài thơ/hình ảnh chính, có dị tự và tên tích, phân hạng khác CTC. Không lấy bình giảng hiện đại và không dùng tích của bản này thay tích đang có trong app.
+Ghi chú dị bản/lỗi phát hiện. omen hiện rỗng, giữ nguyên. CTC/MSTN xác nhận bài 門庭吉慶...病逢妙藥即安康, không tự điền omen.
+Quẻ 69. https://www.ctc.org.hk/chim/觀音籤-第六十九籤/ | https://www.mstn.org/chace/k100/k100_69.htm
+Đối chiếu. 冬來嶺上一枝梅
+葉落枝枯總不催
+但得陽春消息至
+依然還我作花魁 — Đã mở trang 華人廟宇委員會, mục 細味好籤. Đối chiếu bốn câu của hệ 100 quẻ và tên tích theo bản Hong Kong. Chỉ dùng thơ cổ/lời giải cổ, diễn giải tiếng Việt mới do người biên soạn viết. | 冬來嶺上一枝梅
+葉落枝枯終不摧
+但得陽春悄急至
+依然還我作花魁 — Đã mở bản trực tiếp 北海觀音明善堂. Cùng bài thơ/hình ảnh chính, có dị tự và tên tích, phân hạng khác CTC. Không lấy bình giảng hiện đại và không dùng tích của bản này thay tích đang có trong app.
+Ghi chú dị bản/lỗi phát hiện. Câu hai CTC 總不催, MSTN 終不摧, app phiên âm tổng bất thôi. Câu ba CTC 消息至, MSTN 悄急至, app tiêu cấp chí. Có dị bản/khả năng sai chữ, giữ thơ hiện có và giải ý mùa đông/chờ xuân chung. | Phân hạng khác. App Trung Cát, CTC 上籤, MSTN 中上. Không tự đổi level.
+Quẻ 70. https://www.ctc.org.hk/chim/觀音籤-第七十籤/ | https://www.mstn.org/chace/k100/k100_70.htm
+Đối chiếu. 朝朝恰似採花蜂
+飛出西南又走東
+春盡花殘無覓處
+此心不變舊行蹤 — Đã mở trang 華人廟宇委員會, mục 細味好籤. Đối chiếu bốn câu của hệ 100 quẻ và tên tích theo bản Hong Kong. Chỉ dùng thơ cổ/lời giải cổ, diễn giải tiếng Việt mới do người biên soạn viết. | 朝朝恰似採花蜂
+飛出西南又走東
+春盡花殘無覓處
+此心不變舊行蹤 — Đã mở bản trực tiếp 北海觀音明善堂. Cùng bài thơ/hình ảnh chính, có dị tự và tên tích, phân hạng khác CTC. Không lấy bình giảng hiện đại và không dùng tích của bản này thay tích đang có trong app.
+Ghi chú dị bản/lỗi phát hiện. Aspects Vật mất đang gộp Tìm không gặp; Bệnh trở, có dấu hiệu hai mục bị gộp. Chưa sửa dữ liệu khác.
+Quẻ 71. https://www.ctc.org.hk/chim/觀音籤-第七十一籤/ | https://www.mstn.org/chace/k100/k100_71.htm | https://cohoc.net/que-so-71-quan-am-linh-xam-qid-1349.html
+Đối chiếu. 誰知蒼龍上九衢
+女子當年嫁二夫
+自是一弓架兩箭
+切恐龍馬上安居 — Đã mở trang 華人廟宇委員會, mục 細味好籤. Đối chiếu bốn câu của hệ 100 quẻ và tên tích theo bản Hong Kong. Chỉ dùng thơ cổ/lời giải cổ, diễn giải tiếng Việt mới do người biên soạn viết. | 誰知愛寵遇強徒
+女子當年嫁二夫
+自是一弓架兩箭
+切恐龍馬上安居 — Đã mở bản trực tiếp 北海觀音明善堂. Cùng bài thơ/hình ảnh chính, có dị tự và tên tích, phân hạng khác CTC. Không lấy bình giảng hiện đại và không dùng tích của bản này thay tích đang có trong app. | 誰曉蒼龍十九衝
+女子當年嫁二夫
+自是ㄧ弓架兩箭
+馬龍切恐上安居 — Đã mở trang Cổ Học thuộc bộ dữ liệu app đang dùng. Đối chiếu nguyên văn/phiên âm/bản dịch và ghi các lệch nghĩa trong issues, không sao chép lời bình hiện đại.
+Ghi chú dị bản/lỗi phát hiện. poemPhonetic[0] Thùy hiểu thương long thập bát xung không khớp Cổ Học Hán văn 誰曉蒼龍十九衝 (thập cửu), CTC 誰知蒼龍上九衢, MSTN 誰知愛寵遇強徒. Dị bản lớn, không tự chỉnh câu thơ dựa một nguồn. | Câu cuối app Mã long thiết khủng thượng an cư khác CTC/MSTN 切恐龍馬上安居. Giữ phiên âm hiện có, giải trọng tâm cung hai tên được các bản xác nhận.
+Quẻ 72. https://www.ctc.org.hk/chim/觀音籤-第七十二籤/ | https://www.mstn.org/chace/k100/k100_72.htm
+Đối chiếu. 養蜂須用求他蜜
+只怕遭觸尾上針
+雖是眼前有異路
+暗裏深如荊棘林 — Đã mở trang 華人廟宇委員會, mục 細味好籤. Đối chiếu bốn câu của hệ 100 quẻ và tên tích theo bản Hong Kong. Chỉ dùng thơ cổ/lời giải cổ, diễn giải tiếng Việt mới do người biên soạn viết. | 養蜂須用求他蜜
+只怕遭觸尾上針
+須是眼前有異路
+暗驚深如荊棘林 — Đã mở bản trực tiếp 北海觀音明善堂. Cùng bài thơ/hình ảnh chính, có dị tự và tên tích, phân hạng khác CTC. Không lấy bình giảng hiện đại và không dùng tích của bản này thay tích đang có trong app.
+Ghi chú dị bản/lỗi phát hiện. poemPhonetic[1] Chỉ phá súc tao mao thượng châm có dấu hiệu sai phiên âm so CTC/MSTN 只怕遭觸尾上針. Âm gần tương ứng Chỉ phạ tao xúc vĩ thượng châm. Chưa sửa. | poem[2] Trước mặt đường đi năm bảy nẻo thêm số lượng, CTC 雖是眼前有異路 và MSTN 須是眼前有異路 chỉ nói đường khác/đường lạ. Chưa sửa.
+Quẻ 73. https://www.ctc.org.hk/chim/觀音籤-第七十三籤/ | https://www.mstn.org/chace/k100/k100_73.htm
+Đối chiếu. 春來雷震百蟲鳴
+番身一轉離泥中
+始知出入還來往
+一朝變化便成龍 — Đã mở trang 華人廟宇委員會, mục 細味好籤. Đối chiếu bốn câu của hệ 100 quẻ và tên tích theo bản Hong Kong. Chỉ dùng thơ cổ/lời giải cổ, diễn giải tiếng Việt mới do người biên soạn viết. | 春來雷震百蟲鳴
+番身一轉離泥中
+始知出入還來往
+一朝變化便成龍 — Đã mở bản trực tiếp 北海觀音明善堂. Cùng bài thơ/hình ảnh chính, có dị tự và tên tích, phân hạng khác CTC. Không lấy bình giảng hiện đại và không dùng tích của bản này thay tích đang có trong app.
+Ghi chú dị bản/lỗi phát hiện. poem[1] Chuyển mình trời đất dạo tiêu diêu lược ý rời bùn của 番身一轉離泥中. Phân tích mới làm rõ hình ảnh này, chưa sửa poem. | poem[2] Côn trùng bay lượn nào ai hiểu diễn khác 始知出入還來往, ý bắt đầu biết ra vào qua lại. Chưa sửa.
+Quẻ 74. https://www.ctc.org.hk/chim/觀音籤-第七十四籤/ | https://www.mstn.org/chace/k100/k100_74.htm
+Đối chiếu. 似鵠飛來自入籠
+欲得翻身卻不通
+南北東西都難出
+此卦誠恐恨無窮 — Đã mở trang 華人廟宇委員會, mục 細味好籤. Đối chiếu bốn câu của hệ 100 quẻ và tên tích theo bản Hong Kong. Chỉ dùng thơ cổ/lời giải cổ, diễn giải tiếng Việt mới do người biên soạn viết. | 似鵠飛來自入籠
+欲得番身卻不通
+南北東西都難出
+此卦誠恐恨無穹 — Đã mở bản trực tiếp 北海觀音明善堂. Cùng bài thơ/hình ảnh chính, có dị tự và tên tích, phân hạng khác CTC. Không lấy bình giảng hiện đại và không dùng tích của bản này thay tích đang có trong app.
+Ghi chú dị bản/lỗi phát hiện. comment hiện Tiến thân thời được, Thối lui là khó. Chẵng cần lo nghĩ, Biết việc ở trong. CTC ghi 進身不得 / 退步為難 / 低頭直去 / 悉在其中 tại https://www.ctc.org.hk/chim/觀音籤-第七十四籤/. MSTN cùng ý 進身不得. Đề xuất Tiến lên chưa được, Lùi bước cũng khó. Cúi đầu đi thẳng, Xét kỹ bên trong. Ít nhất đổi được thành chưa được để tránh đảo nghĩa. | poem[3] Lo sợ âu sầu cũng như không làm nhẹ cảnh báo 此卦誠恐恨無窮 của CTC và 此卦誠恐恨無穹 của MSTN. Chưa sửa bản dịch, lời mới giữ ý cần thận trọng.
+Quẻ 75. https://www.ctc.org.hk/chim/觀音籤-第七十五籤/ | https://www.mstn.org/chace/k100/k100_75.htm | https://cohoc.net/que-so-75-quan-am-linh-xam-qid-1360.html
+Đối chiếu. 恰如抱虎過高山
+戰戰兢兢膽碎寒
+不覺忽然成好事
+切須保守一身安 — Đã mở trang 華人廟宇委員會, mục 細味好籤. Đối chiếu bốn câu của hệ 100 quẻ và tên tích theo bản Hong Kong. Chỉ dùng thơ cổ/lời giải cổ, diễn giải tiếng Việt mới do người biên soạn viết. | 恰如拖虎過高山
+戰戰競競膽碎寒
+不覺忽然從好事
+切須保守一身安 — Đã mở bản trực tiếp 北海觀音明善堂. Cùng bài thơ/hình ảnh chính, có dị tự và tên tích, phân hạng khác CTC. Không lấy bình giảng hiện đại và không dùng tích của bản này thay tích đang có trong app. | 恰如抱虎過高山
+戰戰兢兢膽碎寒
+不覺忽然徙好事
+切須保守ㄧ安身 — Đã mở trang Cổ Học thuộc bộ dữ liệu app đang dùng. Đối chiếu nguyên văn/phiên âm/bản dịch và ghi các lệch nghĩa trong issues, không sao chép lời bình hiện đại.
+Ghi chú dị bản/lỗi phát hiện. aspects[label=Bệnh tật].value hiện Tế hổ (cúng Ông Hổ thì khỏi). Đề xuất Tế hổ, nghi thức cầu an trong tín ngưỡng cổ. MSTN ghi 疾病→祭虎 tại https://www.mstn.org/chace/k100/k100_75.htm, không có nghĩa chắc khỏi bệnh. Phần chú thích cúng thì khỏi có ở Cổ Học75, không phải kết luận y khoa. | poem[2] Bổng ý muốn mưu làm việc lớn theo nguồn hiện tại có chữ 徙好事. CTC 不覺忽然成好事, MSTN 不覺忽然從好事 là dị bản. Lời giải mới không suy đoán cố định từ chữ chưa thống nhất.
+Quẻ 76. https://cohoc.net/que-so-76-quan-am-linh-xam-qid-1361.html | https://www.mstn.org/chace/k100/k100_76.htm
+Đối chiếu. 魚龍混雜意相同／耐守深潭待運通／不覺一朝頭聳出／禹門一跳過龍宮 — Đã mở trang và đối chiếu bốn câu Hán cùng phiên âm, bản dịch, tích và lời bình với dữ liệu app. Đây là nguồn của bộ hiện tại, chỉ dùng văn bản cổ để đối chiếu, diễn giải mới được viết riêng. | 魚龍混雜意相同／耐守深潭待運通／不覺一朝頭聳出／禹門一跳過龍宮 — Đã mở trực tiếp trang Bắc Hải Quan Âm Minh Thiện Đường và đọc đủ bốn câu. Cùng bài theo hình ảnh và mạch thơ, có dị tự và phối tích hoặc thứ hạng khác, không trộn lời bình hiện đại vào nội dung mới.
+Ghi chú dị bản/lỗi phát hiện. Story 'Hồng Võ xem ngựa' khác phối tích 洪武看牛 trong bộ Chung Ly–Tam giáo, nghĩa là Hồng Võ chăn bò. Giữ nguyên theo phạm vi chỉ bổ sung diễn giải. | Phiên âm câu2 'thân đàm' khác chữ 深潭, thường đọc thâm đàm. Câu4 'nhất khiếu ... long môn' khác 一跳過龍宮, nhất khiêu quá long cung.
+Quẻ 77. https://cohoc.net/que-so-77-quan-am-linh-xam-qid-1362.html | https://www.mstn.org/chace/k100/k100_77.htm
+Đối chiếu. 夢中説得是多財／聲名雲外總虚來／水遠山遥難信實／貴人點指笑顏開 — Đã mở trang và đối chiếu bốn câu Hán cùng phiên âm, bản dịch, tích và lời bình với dữ liệu app. Đây là nguồn của bộ hiện tại, chỉ dùng văn bản cổ để đối chiếu, diễn giải mới được viết riêng. | 夢中說得是多財／聲名雲外終虛來／水遠山遙難信實／貴人指點笑顏開 — Đã mở trực tiếp trang Bắc Hải Quan Âm Minh Thiện Đường và đọc đủ bốn câu. Cùng bài theo hình ảnh và mạch thơ, có dị tự và phối tích hoặc thứ hạng khác, không trộn lời bình hiện đại vào nội dung mới.
+Quẻ 78. https://cohoc.net/que-so-78-quan-am-linh-xam-qid-1336.html | https://www.mstn.org/chace/k100/k100_78.htm
+Đối chiếu. 冷水末燒白涕湯／不寒不熱有温凉／要行天下無他事／為有身中百藝強 — Đã mở trang và đối chiếu bốn câu Hán cùng phiên âm, bản dịch, tích và lời bình với dữ liệu app. Đây là nguồn của bộ hiện tại, chỉ dùng văn bản cổ để đối chiếu, diễn giải mới được viết riêng. | 冷水未燒白沸湯／不寒不熱有溫涼／要行天下無他事／為有身中百藝強 — Đã mở trực tiếp trang Bắc Hải Quan Âm Minh Thiện Đường và đọc đủ bốn câu. Cùng bài theo hình ảnh và mạch thơ, có dị tự và phối tích hoặc thứ hạng khác, không trộn lời bình hiện đại vào nội dung mới.
+Ghi chú dị bản/lỗi phát hiện. Story 'Lâm Xung cứu giá' có khả năng sai tên, bản hệ100quẻ đối chiếu ghi 臨潼救駕 là Lâm Đồng cứu giá, không phải nhân vật Lâm Xung. | Thơ Hán của cohoc có 白涕湯 trong khi MSTN ghi 白沸湯. Không cố khẳng định một cách dịch chữ chưa ổn định.
+Quẻ 79. https://cohoc.net/que-so-79-quan-am-linh-xam-qid-1363.html | https://www.mstn.org/chace/k100/k100_79.htm
+Đối chiếu. 虛空結願保平安／保得身安願不還／莫忘神聖宜還了／豈知神語莫輕漫 — Đã mở trang và đối chiếu bốn câu Hán cùng phiên âm, bản dịch, tích và lời bình với dữ liệu app. Đây là nguồn của bộ hiện tại, chỉ dùng văn bản cổ để đối chiếu, diễn giải mới được viết riêng. | 虛空結願保平安／保得身安願不還／莫忘神聖宜還了／此知神語莫輕慢 — Đã mở trực tiếp trang Bắc Hải Quan Âm Minh Thiện Đường và đọc đủ bốn câu. Cùng bài theo hình ảnh và mạch thơ, có dị tự và phối tích hoặc thứ hạng khác, không trộn lời bình hiện đại vào nội dung mới.
+Ghi chú dị bản/lỗi phát hiện. Tên tích 'Ám phò đảo Đồng kỳ' có dấu hiệu phiên dịch hoặc chép sai so 暗扶倒銅旗. Chưa sửa do ngoài phạm vi.
+Quẻ 80. https://cohoc.net/que-so-80-quan-am-linh-xam-qid-1364.html | https://www.mstn.org/chace/k100/k100_80.htm
+Đối chiếu. 直上仙岩要學仙／豈知一旦帝王宣／青天日月常明照／心正聲名四海傳 — Đã mở trang và đối chiếu bốn câu Hán cùng phiên âm, bản dịch, tích và lời bình với dữ liệu app. Đây là nguồn của bộ hiện tại, chỉ dùng văn bản cổ để đối chiếu, diễn giải mới được viết riêng. | 直上仙巖要學仙／此知一旦帝王宣／青天日月常明照／心正聲名四海傳 — Đã mở trực tiếp trang Bắc Hải Quan Âm Minh Thiện Đường và đọc đủ bốn câu. Cùng bài theo hình ảnh và mạch thơ, có dị tự và phối tích hoặc thứ hạng khác, không trộn lời bình hiện đại vào nội dung mới.
+Quẻ 81. https://cohoc.net/que-so-81-quan-am-linh-xam-qid-1340.html | https://www.mstn.org/chace/k100/k100_81.htm
+Đối chiếu. 梧桐葉落秋當暮／行客歸程去似雲／謝得天公高助力／顺風船載寳珍歸 — Đã mở trang và đối chiếu bốn câu Hán cùng phiên âm, bản dịch, tích và lời bình với dữ liệu app. Đây là nguồn của bộ hiện tại, chỉ dùng văn bản cổ để đối chiếu, diễn giải mới được viết riêng. | 梧桐葉落秋將暮／行客歸程去似雲／謝得天公高著力／順風船載寶珍歸 — Đã mở trực tiếp trang Bắc Hải Quan Âm Minh Thiện Đường và đọc đủ bốn câu. Cùng bài theo hình ảnh và mạch thơ, có dị tự và phối tích hoặc thứ hạng khác, không trộn lời bình hiện đại vào nội dung mới.
+Quẻ 82. https://cohoc.net/que-so-82-quan-am-linh-xam-qid-1365.html | https://www.mstn.org/chace/k100/k100_82.htm
+Đối chiếu. 炎炎烈火焰連天／焰里還生ㄧ朵蓮／到底得成終不害／依然生葉長根枝 — Đã mở trang và đối chiếu bốn câu Hán cùng phiên âm, bản dịch, tích và lời bình với dữ liệu app. Đây là nguồn của bộ hiện tại, chỉ dùng văn bản cổ để đối chiếu, diễn giải mới được viết riêng. | 炎炎烈火焰連天／焰裏還生一朵蓮／到底得成終不害／依然生葉長根枝 — Đã mở trực tiếp trang Bắc Hải Quan Âm Minh Thiện Đường và đọc đủ bốn câu. Cùng bài theo hình ảnh và mạch thơ, có dị tự và phối tích hoặc thứ hạng khác, không trộn lời bình hiện đại vào nội dung mới.
+Ghi chú dị bản/lỗi phát hiện. Lỗi quan trọng tại poemPhonetic câu3 'Đáo để đắc thành chung thất bại' trái với 到底得成終不害 trên cả cohoc Hán văn và MSTN, nghĩa cuối cùng không hại. Chỉ ghi nhận, chưa sửa. | Poem câu3 có từ lặp 'đã đã'.
+Quẻ 83. https://cohoc.net/que-so-83-quan-am-linh-xam-qid-1366.html | https://www.mstn.org/chace/k100/k100_83.htm
+Đối chiếu. 譬如初三四五缺／半無半有未圓全／等待良宵十五夜／到處光明到處圓 — Đã mở trang và đối chiếu bốn câu Hán cùng phiên âm, bản dịch, tích và lời bình với dữ liệu app. Đây là nguồn của bộ hiện tại, chỉ dùng văn bản cổ để đối chiếu, diễn giải mới được viết riêng. | 譬若初三四五缺／半無半有未圓全／等待十五良宵夜／到處光明到處圓 — Đã mở trực tiếp trang Bắc Hải Quan Âm Minh Thiện Đường và đọc đủ bốn câu. Cùng bài theo hình ảnh và mạch thơ, có dị tự và phối tích hoặc thứ hạng khác, không trộn lời bình hiện đại vào nội dung mới.
+Quẻ 84. https://cohoc.net/que-so-84-quan-am-linh-xam-qid-1344.html | https://www.mstn.org/chace/k100/k100_84.htm
+Đối chiếu. 因名喪德如何事／切恐吉中變化凶／洒醉不知何處去／青松影里夢朦朧 — Đã mở trang và đối chiếu bốn câu Hán cùng phiên âm, bản dịch, tích và lời bình với dữ liệu app. Đây là nguồn của bộ hiện tại, chỉ dùng văn bản cổ để đối chiếu, diễn giải mới được viết riêng. | 因名喪德如何事／切恐吉中變化凶／酒醉不知何處去／青松影裏夢朦朧 — Đã mở trực tiếp trang Bắc Hải Quan Âm Minh Thiện Đường và đọc đủ bốn câu. Cùng bài theo hình ảnh và mạch thơ, có dị tự và phối tích hoặc thứ hạng khác, không trộn lời bình hiện đại vào nội dung mới.
+Ghi chú dị bản/lỗi phát hiện. Thứ tự và hình ảnh bản dịch khác Hán văn. Câu3 Hán nói say không biết đi đâu, câu4 bóng tùng mộng mơ, bản Việt đưa bóng tùng lên câu3 và thêm trăng khuyết không có trong Hán văn. Chưa sửa. | PoemPhonetic có 'các trung' thay cát trung 吉中, 'Sái túy' thay tửu túy 酒醉, 'hàn xứ' thay hà xứ 何處.
+Quẻ 85. https://cohoc.net/que-so-85-quan-am-linh-xam-qid-1367.html | https://www.mstn.org/chace/k100/k100_85.htm
+Đối chiếu. 雲開霧散山前路／萬物圓中月再圓／若得詩書沉夢醒／貴人指引歩天臺 — Đã mở trang và đối chiếu bốn câu Hán cùng phiên âm, bản dịch, tích và lời bình với dữ liệu app. Đây là nguồn của bộ hiện tại, chỉ dùng văn bản cổ để đối chiếu, diễn giải mới được viết riêng. | 雲闇霧罩山前路／萬物圓中月再圓／若得詩書沉夢醒／貴人指引步天臺 — Đã mở trực tiếp trang Bắc Hải Quan Âm Minh Thiện Đường và đọc đủ bốn câu. Cùng bài theo hình ảnh và mạch thơ, có dị tự và phối tích hoặc thứ hạng khác, không trộn lời bình hiện đại vào nội dung mới. Câu1 雲闇霧罩 khác 雲開霧散, ba câu sau khớp. Trang vẫn có 春盡花開之象／春殘再開 nên chưa đủ căn cứ coi lời bình xuân tàn hoa nở là gán nhầm.
+Ghi chú dị bản/lỗi phát hiện. Cohoc/app câu1 雲開霧散山前路, MSTN 雲闇霧罩山前路, genshuxue 雲開霧罩山前路. Đây là dị bản sáng/tối đáng kể, diễn giải bám bản app, chưa tự sửa. | Đã kiểm tra nghi vấn comment/omen xuân tàn hoa nở. MSTN cùng bài có 此卦春盡花開之象 và 春殘再開, nên chưa có căn cứ kết luận gán nhầm phần bình. | Story 'Hàn công nộ tuyết' khác 韓文公遇雪, Hàn Văn Công gặp tuyết. Omen đang dính nhãn 'Tích Cổ Hàn công nộ tuyết'.
+Quẻ 86. https://cohoc.net/que-so-86-quan-am-linh-xam-qid-1345.html | https://www.mstn.org/chace/k100/k100_86.htm
+Đối chiếu. 春來花發映陽臺／萬里車來進寶財／若得禹門三級浪／恰如平地ㄧ聲雷 — Đã mở trang và đối chiếu bốn câu Hán cùng phiên âm, bản dịch, tích và lời bình với dữ liệu app. Đây là nguồn của bộ hiện tại, chỉ dùng văn bản cổ để đối chiếu, diễn giải mới được viết riêng. | 春來花發映陽臺／萬里車來進寶財／若得禹門三級浪／恰如平地一聲雷 — Đã mở trực tiếp trang Bắc Hải Quan Âm Minh Thiện Đường và đọc đủ bốn câu. Cùng bài theo hình ảnh và mạch thơ, có dị tự và phối tích hoặc thứ hạng khác, không trộn lời bình hiện đại vào nội dung mới.
+Ghi chú dị bản/lỗi phát hiện. Story 'Thượng lộ trúng tam nguyên' khác 商輅中三元, tên người thường đọc Thương Lộ. Giữ nguyên source theo phạm vi.
+Quẻ 87. https://cohoc.net/que-so-87-quan-am-linh-xam-qid-1368.html | https://www.mstn.org/chace/k100/k100_87.htm
+Đối chiếu. 人行半嶺日銜山／峻嶺崖岩末可安／仰望上天為護佑／此身猶在太平間 — Đã mở trang và đối chiếu bốn câu Hán cùng phiên âm, bản dịch, tích và lời bình với dữ liệu app. Đây là nguồn của bộ hiện tại, chỉ dùng văn bản cổ để đối chiếu, diễn giải mới được viết riêng. | 人行半嶺日西山／竣嶺崖巖未可安／仰望上天為護佑／此身猶在太平世 — Đã mở trực tiếp trang Bắc Hải Quan Âm Minh Thiện Đường và đọc đủ bốn câu. Cùng bài theo hình ảnh và mạch thơ, có dị tự và phối tích hoặc thứ hạng khác, không trộn lời bình hiện đại vào nội dung mới.
+Ghi chú dị bản/lỗi phát hiện. Câu1 Việt 'Nắng trời che chở bóng người đi' không thể hiện 人行半嶺日銜山 là người ở lưng núi lúc mặt trời sắp khuất. Đây là lệch nghĩa cần rà riêng, chưa sửa. | Aspect Kiện tụng đang gộp 'Thua.Di dời giữ như cũ'.
+Quẻ 88. https://cohoc.net/que-so-88-quan-am-linh-xam-qid-1369.html | https://www.mstn.org/chace/k100/k100_88.htm
+Đối chiếu. 木為ㄧ虎在當門／須是有成不害人／分明說是無妨事／憂惱遲疑恐懼心 — Đã mở trang và đối chiếu bốn câu Hán cùng phiên âm, bản dịch, tích và lời bình với dữ liệu app. Đây là nguồn của bộ hiện tại, chỉ dùng văn bản cổ để đối chiếu, diễn giải mới được viết riêng. | 林為一虎在當門／須是有威不害人／分明說是無防事／憂惱遲疑恐驚心 — Đã mở trực tiếp trang Bắc Hải Quan Âm Minh Thiện Đường và đọc đủ bốn câu. Cùng bài theo hình ảnh và mạch thơ, có dị tự và phối tích hoặc thứ hạng khác, không trộn lời bình hiện đại vào nội dung mới.
+Ghi chú dị bản/lỗi phát hiện. Aspect bệnh 'Tế hổ (cúng Ông Hổ thì khỏi)' là lời truyền thống không có cơ sở xác nhận điều trị. Không dùng làm lời khuyên hoặc cam kết khỏi bệnh trong nội dung mới.
+Quẻ 89. https://cohoc.net/que-so-89-quan-am-linh-xam-qid-1370.html | https://www.mstn.org/chace/k100/k100_89.htm
+Đối chiếu. 出入營謀大吉昌／似玉無瑕石里藏／若得貴人來指引／斯時得寶喜風光 — Đã mở trang và đối chiếu bốn câu Hán cùng phiên âm, bản dịch, tích và lời bình với dữ liệu app. Đây là nguồn của bộ hiện tại, chỉ dùng văn bản cổ để đối chiếu, diễn giải mới được viết riêng. | 出入營謀大吉昌／似玉無瑕石裏藏／若得貴人來指引／斯時得寶喜風光 — Đã mở trực tiếp trang Bắc Hải Quan Âm Minh Thiện Đường và đọc đủ bốn câu. Cùng bài theo hình ảnh và mạch thơ, có dị tự và phối tích hoặc thứ hạng khác, không trộn lời bình hiện đại vào nội dung mới.
+Ghi chú dị bản/lỗi phát hiện. Omen rỗng, trong comment đang dính 'Điêm quẻ ứng Đá ẩn ngọc quí. Mọi việc như ý đại cát'. Chưa thay đổi dữ liệu khác. | Tên tích 'Đại khán Quỳnh hoa' khác phối tích 智服姜維 trong một số bản hệ100quẻ. MSTN lại phối 姜太公渭水遇文王. Không đủ căn cứ chốt một tích duy nhất nên diễn giải theo thơ.
+Quẻ 90. https://cohoc.net/que-so-90-quan-am-linh-xam-qid-1371.html | https://www.mstn.org/chace/k100/k100_90.htm
+Đối chiếu. 忽言ㄧ信向天飛／泰山寶貝滿船歸／若問路途成好事／前頭仍有貴人推 — Đã mở trang và đối chiếu bốn câu Hán cùng phiên âm, bản dịch, tích và lời bình với dữ liệu app. Đây là nguồn của bộ hiện tại, chỉ dùng văn bản cổ để đối chiếu, diễn giải mới được viết riêng. | 忽言一信向天飛／泰山寶貝滿船歸／若問路途成好事／前頭仍有貴人推 — Đã mở trực tiếp trang Bắc Hải Quan Âm Minh Thiện Đường và đọc đủ bốn câu. Cùng bài theo hình ảnh và mạch thơ, có dị tự và phối tích hoặc thứ hạng khác, không trộn lời bình hiện đại vào nội dung mới.
+Ghi chú dị bản/lỗi phát hiện. Poem câu1 'Chữ tín ngàn vàng đã thốt ra' không sát Hán 忽言一信向天飛. 信 ở mạch này có thể là tin báo, không chắc là đức tín. Nội dung mới nhắc cả mạch tin tức và lời tín, chưa sửa thơ. | Story 'Vi Phối gặp tiên' có dị bản 葦佩遇仙. Chưa xác minh chắc nhân vật để kể chi tiết.
+Quẻ 91. https://cohoc.net/que-so-91-quan-am-linh-xam-qid-1372.html | https://www.mstn.org/chace/k100/k100_91.htm
+Đối chiếu. 好展愁眉出衆來／前途改變喜多財／ㄧ條大路如天闊／凡有施財盡暢懷 — Đã mở trang và đối chiếu bốn câu Hán cùng phiên âm, bản dịch, tích và lời bình với dữ liệu app. Đây là nguồn của bộ hiện tại, chỉ dùng văn bản cổ để đối chiếu, diễn giải mới được viết riêng. | 好展愁眉出眾來／前途改變喜多財／一條大路如天闊／凡有施財盡暢懷 — Đã mở trực tiếp trang Bắc Hải Quan Âm Minh Thiện Đường và đọc đủ bốn câu. Cùng bài theo hình ảnh và mạch thơ, có dị tự và phối tích hoặc thứ hạng khác, không trộn lời bình hiện đại vào nội dung mới.
+Ghi chú dị bản/lỗi phát hiện. Poem câu1 'Sầu mi bày rỏ chúng coi chi' lệch ý 好展愁眉出眾來 là giãn nét mày sầu, bước ra. Câu4 'Tay xách tiền tài' chưa thể hiện 施財 có nghĩa cho/san sẻ của cải. | PoemPhonetic câu2 'Tiên đề' khác 前途 tiền đồ, câu3 'thiên hoạt' khác 天闊 thiên khoát.
+Quẻ 92. https://cohoc.net/que-so-92-quan-am-linh-xam-qid-1373.html | https://www.mstn.org/chace/k100/k100_92.htm
+Đối chiếu. 自幼為商任設謀／財祿豐盈不用求／若是只身謀望事／秀才出去狀元回 — Đã mở trang và đối chiếu bốn câu Hán cùng phiên âm, bản dịch, tích và lời bình với dữ liệu app. Đây là nguồn của bộ hiện tại, chỉ dùng văn bản cổ để đối chiếu, diễn giải mới được viết riêng. | 自幼為商任設謀／財祿盈豐不用求／若是雙身謀望事／秀才出去狀元回 — Đã mở trực tiếp trang Bắc Hải Quan Âm Minh Thiện Đường và đọc đủ bốn câu. Cùng bài theo hình ảnh và mạch thơ, có dị tự và phối tích hoặc thứ hạng khác, không trộn lời bình hiện đại vào nội dung mới.
+Ghi chú dị bản/lỗi phát hiện. MSTN câu3 若是雙身謀望事 khác cohoc/app 若是只身謀望事, song thân/chỉ thân. Diễn giải tránh chốt số người hợp tác từ dị bản này. | Story 'Thái Khanh báo ân' cần rà phiên âm 蔡卿報恩, không kể chi tiết khi chưa chắc.
+Quẻ 93. https://cohoc.net/que-so-93-quan-am-linh-xam-qid-1374.html | https://www.mstn.org/chace/k100/k100_93.htm
+Đối chiếu. 鸞鳯翔毛雨淋灕／當時却被雀兒欺／終到雲開ㄧ日逹／依舊還君整羽衣 — Đã mở trang và đối chiếu bốn câu Hán cùng phiên âm, bản dịch, tích và lời bình với dữ liệu app. Đây là nguồn của bộ hiện tại, chỉ dùng văn bản cổ để đối chiếu, diễn giải mới được viết riêng. | 鸞鳳翔毛雨淋漓／當時卻被雀兒欺／驚教一日雲開遠／依舊還君整羽衣 — Đã mở trực tiếp trang Bắc Hải Quan Âm Minh Thiện Đường và đọc đủ bốn câu. Cùng bài theo hình ảnh và mạch thơ, có dị tự và phối tích hoặc thứ hạng khác, không trộn lời bình hiện đại vào nội dung mới.
+Ghi chú dị bản/lỗi phát hiện. Aspect Di dời đang gộp thêm Vật mất. Giữ nguyên theo phạm vi.
+Quẻ 94. https://cohoc.net/que-so-94-quan-am-linh-xam-qid-1375.html | https://www.mstn.org/chace/k100/k100_94.htm
+Đối chiếu. 君子莫如小人為／事若差遲各是非／琴鳴須用知音聽／守常安静得依然 — Đã mở trang và đối chiếu bốn câu Hán cùng phiên âm, bản dịch, tích và lời bình với dữ liệu app. Đây là nguồn của bộ hiện tại, chỉ dùng văn bản cổ để đối chiếu, diễn giải mới được viết riêng. | 君子莫體小人為／事若差池惹是非／琴鳴須用知音聽／守常安靜得依稀 — Đã mở trực tiếp trang Bắc Hải Quan Âm Minh Thiện Đường và đọc đủ bốn câu. Cùng bài theo hình ảnh và mạch thơ, có dị tự và phối tích hoặc thứ hạng khác, không trộn lời bình hiện đại vào nội dung mới.
+Ghi chú dị bản/lỗi phát hiện. PoemPhonetic câu3 'Cầm minh tri dụng' khác 琴鳴須用, thường đọc cầm minh tu dụng. Câu4 cohoc Hán 得依然, phiên âm app y hy theo dị bản 得依稀.
+Quẻ 95. https://cohoc.net/que-so-95-quan-am-linh-xam-qid-1377.html | https://www.mstn.org/chace/k100/k100_95.htm
+Đối chiếu. 業功志氣在朝朝／酒色今將不勝饒／金鷄若見通君語／錢財福祿與君招 — Đã mở trang và đối chiếu bốn câu Hán cùng phiên âm, bản dịch, tích và lời bình với dữ liệu app. Đây là nguồn của bộ hiện tại, chỉ dùng văn bản cổ để đối chiếu, diễn giải mới được viết riêng. | 志氣功業在朝朝／今將酒色不勝饒／若見金雞報君語／錢財福祿與君招 — Đã mở trực tiếp trang Bắc Hải Quan Âm Minh Thiện Đường và đọc đủ bốn câu. Cùng bài theo hình ảnh và mạch thơ, có dị tự và phối tích hoặc thứ hạng khác, không trộn lời bình hiện đại vào nội dung mới.
+Ghi chú dị bản/lỗi phát hiện. Poem Việt đổi thứ tự ý chí khí/tửu sắc so poemPhonetic. Các bản Trung văn cũng có dị thứ tự chữ, giữ ý chuyên cần/tiết chế chứ không dựa chi tiết tuổi hoặc năm gà.
+Quẻ 96. https://cohoc.net/que-so-96-quan-am-linh-xam-qid-1378.html | https://www.mstn.org/chace/k100/k100_96.htm
+Đối chiếu. 巍巍寳塔不尋常／八面瓏玲照萬方／勸君立志勤頂禮／作善蒼天降福祥 — Đã mở trang và đối chiếu bốn câu Hán cùng phiên âm, bản dịch, tích và lời bình với dữ liệu app. Đây là nguồn của bộ hiện tại, chỉ dùng văn bản cổ để đối chiếu, diễn giải mới được viết riêng. | 巍峨寶塔不尋常／八面玲瓏盡放光／勸君立志勤頂禮／作善蒼天降福祥 — Đã mở trực tiếp trang Bắc Hải Quan Âm Minh Thiện Đường và đọc đủ bốn câu. Cùng bài theo hình ảnh và mạch thơ, có dị tự và phối tích hoặc thứ hạng khác, không trộn lời bình hiện đại vào nội dung mới.
+Ghi chú dị bản/lỗi phát hiện. Poem[0] 'bảo tháo' có khả năng lỗi gõ của bảo tháp. | Aspect bệnh 'Cầu phúc thì khỏi' là lời truyền thống, không dùng thành cam kết chữa bệnh trong phân tích mới.
+Quẻ 97. https://cohoc.net/que-so-97-quan-am-linh-xam-qid-1379.html | https://www.mstn.org/chace/k100/k100_97.htm
+Đối chiếu. 當風點燭空疎影／恍惚鋪成楊里花／累被竟兒求牧拾／怎知只是自浮槎 — Đã mở trang và đối chiếu bốn câu Hán cùng phiên âm, bản dịch, tích và lời bình với dữ liệu app. Đây là nguồn của bộ hiện tại, chỉ dùng văn bản cổ để đối chiếu, diễn giải mới được viết riêng. | 當風點燭空疏影／恍惚鋪成鏡裡花／累被兒童求收拾／怎知只是幻浮槎 — Đã mở trực tiếp trang Bắc Hải Quan Âm Minh Thiện Đường và đọc đủ bốn câu. Cùng bài theo hình ảnh và mạch thơ, có dị tự và phối tích hoặc thứ hạng khác, không trộn lời bình hiện đại vào nội dung mới. Hai dòng cuối bản này rõ nghĩa hơn chữ chép méo ở cohoc, chỉ ghi issue, chưa sửa poem/poemPhonetic.
+Ghi chú dị bản/lỗi phát hiện. Sai lệch đáng chú ý từ nguồn cohoc. poemPhonetic[1..3] hiện 'Hoảng hốt phố thành đương lý hoa'/'Lũy bị cảnh nhi cầu mục thập'/'Thậm tri chỉ thị tự phù tra'. MSTN ghi 恍惚鋪成鏡裡花／累被兒童求收拾／怎知只是幻浮槎, có thể phiên Hoảng hốt phô thành kính lý hoa／Lũy bị nhi đồng cầu thu thập／Chẩm tri chỉ thị huyễn phù tra. Cần người dùng duyệt hiệu đính riêng. | Poem[1..3] Việt 'Phố hóa vườn hoa...'/'Dành nuôi con nhỏ mục đồng cắp'/'Như mãng bè trôi...' không giữ nghĩa hình ảnh hoa trong gương và trẻ cố gom bóng ảnh của bản MSTN. Chưa sửa các field gốc.
+Quẻ 98. https://cohoc.net/que-so-98-quan-am-linh-xam-qid-1381.html | https://www.mstn.org/chace/k100/k100_98.htm
+Đối chiếu. 出入求謀事宜遲／只恐閑愁若是非／如鳥飛中羅網里／相逢能有幾多時 — Đã mở trang và đối chiếu bốn câu Hán cùng phiên âm, bản dịch, tích và lời bình với dữ liệu app. Đây là nguồn của bộ hiện tại, chỉ dùng văn bản cổ để đối chiếu, diễn giải mới được viết riêng. | 出入求謀事宜遲／急恐憂愁惹是非／如鳥飛入羅網內／脫困能有幾多時 — Đã mở trực tiếp trang Bắc Hải Quan Âm Minh Thiện Đường và đọc đủ bốn câu. Cùng bài theo hình ảnh và mạch thơ, có dị tự và phối tích hoặc thứ hạng khác, không trộn lời bình hiện đại vào nội dung mới.
+Ghi chú dị bản/lỗi phát hiện. Story 'Các Bình ngộ nạn' khác 吉平遇難, thường đọc Cát Bình gặp nạn. | MSTN câu4 脫困能有幾多時 khác cohoc/app 相逢能有幾多時. Giữ mạch chung thận trọng trước ràng buộc, không chốt chi tiết tương lai từ câu dị bản.
+Quẻ 99. https://cohoc.net/que-so-99-quan-am-linh-xam-qid-1380.html | https://www.mstn.org/chace/k100/k100_99.htm
+Đối chiếu. 勒馬持鞭直過來／半有憂危半有灾／恰似火遭焚燒屋／天時降雨蕩成灰 — Đã mở trang và đối chiếu bốn câu Hán cùng phiên âm, bản dịch, tích và lời bình với dữ liệu app. Đây là nguồn của bộ hiện tại, chỉ dùng văn bản cổ để đối chiếu, diễn giải mới được viết riêng. | 勒馬持鞭直過來／半有憂危半有災／恰似遭火焚燒屋／天降時雨蕩成灰 — Đã mở trực tiếp trang Bắc Hải Quan Âm Minh Thiện Đường và đọc đủ bốn câu. Cùng bài theo hình ảnh và mạch thơ, có dị tự và phối tích hoặc thứ hạng khác, không trộn lời bình hiện đại vào nội dung mới.
+Ghi chú dị bản/lỗi phát hiện. Câu cuối Hán 天時降雨蕩成灰 có dị giải. Việt app thêm 'mưa muộn', MSTN 天降時雨蕩成灰. Nội dung mới bám cảnh tro trong bản app, không khẳng định một kết quả tai nạn cụ thể.
+Quẻ 100. https://cohoc.net/que-so-100-quan-am-linh-xam-qid-1376.html | https://www.mstn.org/chace/k100/k100_100.htm
+Đối chiếu. 佛神靈變與君知／痴人說事轉昏迷／老人求得靈簽去／不知守舊待時來 — Đã mở trang và đối chiếu bốn câu Hán cùng phiên âm, bản dịch, tích và lời bình với dữ liệu app. Đây là nguồn của bộ hiện tại, chỉ dùng văn bản cổ để đối chiếu, diễn giải mới được viết riêng. | 佛神靈變與君知／癡人說事轉昏迷／老人求得靈籤去／不如守舊待時來 — Đã mở trực tiếp trang Bắc Hải Quan Âm Minh Thiện Đường và đọc đủ bốn câu. Cùng bài theo hình ảnh và mạch thơ, có dị tự và phối tích hoặc thứ hạng khác, không trộn lời bình hiện đại vào nội dung mới.
+Ghi chú dị bản/lỗi phát hiện. PoemPhonetic[3] 'Bất tri thủ cựu đãi thời lai' theo cohoc 不知, trong MSTN 不如守舊待時來 là bất như, chẳng bằng giữ nếp cũ đợi thời. Bản dịch app gần ý 不如 hơn 不知. | Thơ chính MSTN có đoạn khác bổ sung 欲就東兮欲就西..., ghi nhận có nhiều bản, nội dung mới dựa đoạn 佛神靈變... trùng app.
+
+Các sửa nền đã chọn. [{"id":10,"changes":{"poem":{"2":"Ví tựa cầm đèn còn tìm lửa","3":"Chẳng bằng thu xếp bớt lao tâm"},"omen":"Cầm đèn tìm lửa, nên xét điều sẵn có và bớt tìm cầu bên ngoài"},"reason":"持燈更覓火 là cầm đèn đi tìm lửa, không phải chờ lửa. 收拾枉勞心 là thu xếp để bớt nhọc tâm.","urls":["https://www.mstn.org/chace/k100/k100_10.htm","https://cohoc.net/que-so-10-quan-am-linh-xam-qid-1292.html"]},{"id":37,"changes":{"poem":["Muốn thân yên, đợi lúc vận hanh thông","Đèn nến trước gió thật chẳng hợp","Chi bằng thu xếp, ngồi trong nhà sâu","Nơi yên tĩnh, ánh đèn khỏi chao"]},"reason":"Bốn câu nói đèn trước gió và thu xếp vào nhà yên, bản dịch cũ thêm ngọc quỳnh không có trong thơ.","urls":["https://www.mstn.org/chace/k100/k100_37.htm","https://www.ctc.org.hk/chim/觀音籤-第三十七籤/"]},{"id":43,"changes":{"comment":"Trời sinh vạn vật, Mưu vọng đều thông. Phước đức tương trợ, Điềm lành trùng trùng"},"reason":"謀望皆通 bị đảo nghĩa thành 'Mưu vọng điều không'.","urls":["https://www.mstn.org/chace/k100/k100_43.htm","https://www.ctc.org.hk/chim/觀音籤-第四十三籤/"]},{"id":56,"changes":{"poem":{"1":"Trăng trong gió mát, quý nhân bận","3":"Hương hoa trong rừng rồi sẽ gặp"},"poemPhonetic":{"0":"Than tiểu thạch khê lưu thủy hưởng","1":"Phong thanh minh nguyệt quý nhân mang"}},"reason":"響 là hưởng, 貴人忙 là quý nhân bận. Giữ 管取 của CTC/Cổ Học ở câu cuối, không đổi sang 莫取 của MSTN.","urls":["https://www.mstn.org/chace/k100/k100_56.htm","https://www.ctc.org.hk/chim/觀音籤-第五十六籤/"]},{"id":60,"changes":{"poem":{"1":"Cháy lan khắp chốn, lửa còn cao"},"poemPhonetic":{"1":"Thiêu biến tam thiên diệc phục nhiên"}},"reason":"燒遍三千 nói lửa cháy lan rộng, không có 'ba ngày'.","urls":["https://www.mstn.org/chace/k100/k100_60.htm","https://www.ctc.org.hk/chim/觀音籤-第六十籤/"]},{"id":74,"changes":{"comment":"Tiến thân chẳng được, Lui bước chẳng xong. Cúi đầu mà đi, Mọi điều trong đó"},"reason":"進身不得, 退步不能 trái bản cũ 'Tiến thân thời được'.","urls":["https://www.mstn.org/chace/k100/k100_74.htm","https://www.ctc.org.hk/chim/觀音籤-第七十四籤/"]},{"id":75,"changes":{"health":"Tế hổ, một nghi thức cầu an trong tục xưa"},"reason":"疾病祭虎 là ghi nghi thức cổ, không có lời hứa 'cúng Ông Hổ thì khỏi'.","urls":["https://www.mstn.org/chace/k100/k100_75.htm","https://www.ctc.org.hk/chim/觀音籤-第七十五籤/"]},{"id":82,"changes":{"poemPhonetic":{"2":"Đáo để đắc thành chung bất hại"},"poem":{"2":"Nay đã thành công, chẳng hại gì"}},"reason":"終不害 là rốt cuộc không bị hại, trái 'chung thất bại'.","urls":["https://www.mstn.org/chace/k100/k100_82.htm","https://www.ctc.org.hk/chim/觀音籤-第八十二籤/"]},{"id":97,"changes":{"poemPhonetic":{"1":"Hoảng hốt phô thành kính lý hoa","2":"Lũy bị nhi đồng cầu thu thập","3":"Chẩm tri chỉ thị huyễn phù tra"},"poem":{"1":"Chập chờn hoa hiện ở trong gương","2":"Mấy phen nhờ trẻ thu gom lại","3":"Nào hay chỉ bóng bè hư ảo"}},"reason":"Đối chiếu ba câu 鏡裡花/兒童求收拾/幻浮槎 của MSTN, sửa phiên âm và nghĩa bị chép méo. Giữ câu mở đầu đèn trước gió của bản app/MSTN, không nhập bản trăng vườn ở nguồn khác.","urls":["https://www.mstn.org/chace/k100/k100_97.htm"]}]
+
+Đã cập nhật 100 analysis và 100 cultivationAdvice, 209 URL đối chiếu. Kích thước JSON UTF-8 428436 byte. Đang chờ rà biên tập độc lập và làm tiếp189MộcLuân, chưa chạy core/build/sync mới.
+09:24 +07:00 — Người dùng bổ sung sửa lời kết do gieo trên điện thoại. Đã thay lời thu dọn Mộc Luân bằng tri ân Tam Bảo/Địa Tạng, trở về chánh niệm, giữ ngũ giới và hành thập thiện tại MocLuanDivinationScreen.svelte. Rà soát189tướng vẫn đang tiếp tục song song với biên tập100QuanÂm, chưa bàn giao phần chờ.
+
+RÀ ĐỘC LẬP QUAN ÂM
+RÀ SOÁT BIÊN TẬP QUAN ÂM 100 QUẺ — 2026-11-27
+
+Phạm vi: 100/100 records, IDs 001–100, hai field analysis/cultivationAdvice trong bốn file interpretations-*.json. Nhóm review chia phạm vi 001–050 và 051–100, đọc đủ từng bản rồi đối chiếu thơ/phiên âm/comment/omen/aspects và metadata sources/issues; điều phối rà lại điểm nghi vấn, chữ Hán và primary liên quan. Không sửa source hoặc file nháp, không chạy build/test/sync. Kiểm tra máy bổ sung: IDs đủ 1–100; không có câu trùng nguyên văn dài >65 ký tự giữa hai field của các quẻ khác nhau.
+
+1. {ID: 99; vấn đề: SAI Ý ĐÁNG SỬA. Analysis đoạn 2 khẳng định mưa đến muộn, căn nhà đã thành tro; poem[3] hiện cũng thêm “muộn”. Chữ 時雨 là mưa kịp thời. Primary MSTN chính trang metadata giải mưa kịp thời dập lửa, phù hợp omen nửa lo nửa mừng. Analysis đoạn 1 còn nối việc đi ngựa nhanh với hậu quả cháy nhà thành quan hệ nhân quả, trong khi thơ dùng cảnh cháy nhà làm ví dụ so sánh; đề xuất cụ thể: đổi poem[3] thành “Trời ban mưa kịp, dập tắt lửa”; thay hai đoạn analysis đầu bằng nội dung trong quan-am-review-corrections.json, giữ đoạn thực hành cuối và cultivationAdvice; mức chắc chắn: cao.}
+Nguồn: https://www.mstn.org/chace/k100/k100_99.htm — thơ 天降時雨蕩成灰; bạch thoại giải mưa đúng lúc dập lửa (lines 41–43 khi mở trực tiếp trong lượt review).
+
+2. {ID: 90; vấn đề: analysis mở bằng “chữ tín”, tiếp tục nâng lỗi dịch gốc thành mạch nghĩa trực tiếp của thơ. 一信 ở đây là tin báo, primary cũng giải tin tốt bất ngờ; đề xuất cụ thể: thay đoạn analysis đầu bằng đoạn tin báo/thuyền đầy vật quý/người trợ giúp trong corrections JSON. Giữ các liên hệ thực hành về uy tín ở phần sau như lời khuyên mở rộng. Cân nhắc hiệu đính poem[0] theo nghĩa tin báo, không dùng “chữ tín ngàn vàng”; mức chắc chắn: cao.}
+Nguồn: https://www.mstn.org/chace/k100/k100_90.htm — bạch thoại nói tin tốt bất ngờ và thuyền đầy vật quý.
+
+3. {ID: 27; vấn đề: câu “Hình ảnh quyển sách trong bản dịch...” nâng đỡ hình ảnh “quyển sách dầy” chưa có căn cứ rõ; CTC dùng 一番思, MSTN dùng 一番書 nhưng bạch thoại diễn mưu tính/suy trước nghĩ sau, không có quyển sách dày; đề xuất cụ thể: đổi cả câu thành “Trọng tâm của quẻ là sự do dự trước việc chưa đủ điều kiện.”; mức chắc chắn: cao về việc nên tránh khẳng định quyển sách, mức độ sửa nhẹ.}
+Nguồn: https://www.ctc.org.hk/chim/觀音籤-第二十七籤/ ; https://www.mstn.org/chace/k100/k100_27.htm .
+
+4. {ID: 87; vấn đề: “mặt trời đã ngậm bên sườn núi” khó hiểu; đề xuất cụ thể: “mặt trời đã sắp khuất sau núi”; mức chắc chắn: cao; mức độ: biên tập nhẹ.}
+
+Các điểm đã xét và không yêu cầu sửa thêm:
+- ID23: câu đứng trước cửa chưa rõ có mở phù hợp phần bạch thoại MSTN; không chốt lỗi chỉ dựa dị văn 豈慮/普開.
+- ID85: mây tan so mây phủ là dị bản đã ghi rõ; bản analysis bám app/cohoc, không coi là sai nghĩa chỉ vì MSTN khác.
+- ID48,63,71,78: đã mở lại primary liên quan các nghi vấn hình tượng/chữ cổ, chưa thấy căn cứ đủ để kết luận analysis đang sai.
+- Không bắt nội dung mới khớp các lỗi gốc root đã nhận xử lý: 10,37,43,56,60,74,75,82,97.
+- Chưa thấy lộn số quẻ, đoạn sao chép sang quẻ khác làm sai nghĩa, kể chắc điển tích khác dị bản, hoặc hứa chắc bệnh khỏi/định mệnh trong 100 analysis và cultivationAdvice mới. Đây là kết quả rà soát nội dung, không phải xác nhận mọi dị bản đã được định bản học thuật.
+
+File gợi ý thay thế cụ thể: quan-am-review-corrections.json cùng thư mục. Các thay thế để root chọn và tích hợp; reviewer chưa tự ghi vào nguồn.
+Đã áp dụng 5 đề xuất review vào source, đồng thời đổi poem[0]90 về nghĩa tin lành, chỉnh âm câu4 số99 theo 天降時雨. Root đã mở trực tiếp MSTN90/99 để xác nhận.
+
+09:35 +07:00 — Tích hợp 189 tướng Mộc Luân. Mỗi tướng có tóm lược lời giảng, phân tích ba đoạn, điều nên giữ và pháp thực hành riêng. Giữ nguyên directLecture, dữ liệu nghi thức, IDs và contract lưu lịch sử. Resolver không ghép cluster/closing rộng vào mọi quẻ. Sửa nghĩa134 theo 觀所夢精進安. Giữ các sửa146/147,118/119 và tư liệu gốc của luồng09:23.
+RÀ SOÁT ĐỘC LẬP lectureSummary MỘC LUÂN — ĐÃ HOÀN TẤT 189/189
+Ngày 2026-11-27, giờ Việt Nam.
+
+PHẠM VI VÀ NGUỒN
+- Đã đọc đủ 189/189 lectureSummary, IDs1–189, không thiếu số. Nhóm review chia 1–99 và100–189; điều phối rà lại các nhóm chung, điểm nghi vấn và kiểm tập hợp189ID từ file nháp cuối.
+- Nguồn chính người dùng cung cấp: static/offline-data/chapters/tt_chiem_sat_thien_ac_nghiep_bao.json, chapter13503(Tập8)/13504(Tập9). Đối chiếu thêm directLecture tương ứng ở src/lib/data/moc-luan-chiem-sat.json. Các ghi chú biên tập trong ngoặc vuông ở raw không được coi là nguyên lời HT.
+- Chỉ rà tóm lược lời HT Mộng Tham: đúng câu/nhóm, không gán lời vế kề, không gọi ứng dụng tự biên là lời Ngài. Không rà lại Quan Âm hoặc application, không sửa nháp/source, không chạy gate/build/test/sync.
+
+KẾT QUẢ CHÍNH
+Không phát hiện lỗi mapping/attribution nghiêm trọng hoặc ứng dụng tự biên được trình thành lời HT trong189lectureSummary cuối đã đọc. Các nhóm chung được tách rõ, không lấy nghĩa đối nhau làm lời riêng:24/25,47–49,65–67,71/72,73–75,81/82,92/93,104–107,113–116,133–135,141–144,146/147,150/151,156/157,177–180,182/183.
+Đặc biệt:47/48 không nhận lời phát tài của49;65/66 không nhận lời không gặp lại của67;104 không nhận chướng nạn105;106/107 ghi giới hạn ví dụ ở lại;113/114 không nhận cảnh báo116;156 không nhận bất năng trị157;177–179 không nhận Cực Lạc của180;182 không nhận Đâu Suất của183.141–144 ghi đúng lời giảng chung, không biến phần khuyến tấn chung thành lời đoán riêng cho cá nhân144.
+
+CORRECTIONS CỤ THỂ
+1. {ID:173–175; vấn đề: dùng “ít gặp” làm lệch tiểu tiết trải nghiệm HT nêu; local13504 viết “Tôi đã gặp người dùng Chiêm Sát Luân, trước nay chẳng hề có mấy con số này”; đề xuất cụ thể: đổi sang chưa từng gặp, gắn rõ với những đạo hữu mà Ngài đã gặp; mức chắc chắn:cao; mức độ:nhỏ, nên sửa sát nguồn.}
+-173: thay “Ngài nói những người dùng Chiêm Sát Luân mà mình từng gặp ít gặp các số ấy.” bằng “Ngài nói trong những người dùng Chiêm Sát Luân mình từng gặp, chưa có người gieo ra các số ấy.”
+-174: thay “Ngài cũng kể mình ít gặp các luân tướng này nơi những đạo hữu đang sử dụng Chiêm Sát Luân.” bằng “Ngài cũng kể chưa gặp các luân tướng này nơi những đạo hữu sử dụng Chiêm Sát Luân mà mình từng gặp.”
+-175: thay “Ngài kể trải nghiệm ít gặp các con số này nơi đạo hữu dùng luân.” bằng “Ngài kể chưa gặp các con số này nơi những đạo hữu dùng luân mà mình từng gặp.”
+Không biến nhận xét về trải nghiệm Ngài nêu thành thống kê hoặc kết luận cho mọi người dùng luân tướng.
+
+2. {ID:101; vấn đề: “Ngài phân biệt kết quả này với tướng trước...” gán phép so sánh biên tập cho HT; directLecture/local101 chỉ giải riêng “Tự nhiên xuất hiện.”; đề xuất cụ thể: thay “Ngài phân biệt kết quả này với tướng trước nói tìm mà chẳng được.” bằng “Kết quả này khác tướng100 nói tìm mà chẳng được.”; mức chắc chắn:cao; mức độ:biên tập nhẹ về attribution.}
+
+3. {ID:52,54,57,59,64,70,175,177,178,182,187,189; vấn đề: có thuật ngữ “đoạn local” trong nội dung hiển thị; đề xuất cụ thể: đổi “đoạn local” thành “đoạn giảng này” hoặc “đoạn nguồn này” theo câu; mức chắc chắn:cao; mức độ:biên tập nhẹ, không ảnh hưởng mapping.}
+Danh sách trên quét từ189nháp cuối; không dùng danh sách sơ bộ trước khi các đuôi hoàn tất.
+
+TẬP FILE ĐÃ ĐỌC ĐỦ189ID
+- moc-luan-001-049.json:1–25 (25)
+- moc-luan-026-049.json:26–49 (24)
+- moc-luan-050-099.json:50–74 (25)
+- moc-luan-075-079.json:75–79 (5)
+- moc-luan-080-084.json:80–84 (5)
+- moc-luan-085-089.json:85–89 (5)
+- moc-luan-090-094.json:90–94 (5)
+- moc-luan-095-099.json:95–99 (5)
+- moc-luan-100-144.json:100–122 (23), snapshotmtime09:28:57
+- moc-luan-123-144.json:123–144 (22), snapshotmtime09:33:10
+- moc-luan-145-189.json:145–167 (23), snapshotmtime09:28:36
+- moc-luan-168-189.json:168–189 (22), snapshotmtime09:33:41
+Tổng:189 mục, số duy nhất1–189. Root có thể gộp75–99 sang một file sau đó; lượt review này đã đọc đủ5mảnh cuối tương ứng.
+
+GIỚI HẠN
+Đây là kiểm nội dung tóm lược và gán nguồn trong các file nháp đã liệt kê, không phải xác nhận gate/runtime. Root cần tích hợp các corrections và xác minh số189với resolver cuối. Reviewer không tự ghi thay đổi vào source hay chạy kiểm tra dự án.
+Root đã áp dụng sửa101 và bỏ thuật ngữ local trong lời hiển thị. Bản cuối173–175 đã được tác giả sửa thành chưa gặp trước lúc merge.
+
+NGUỒN MỘC LUÂN
+S1. D:/CA NHAN/A.WEB_HP/tutam-mobile/static/offline-data/chapters/tt_chiem_sat_thien_ac_nghiep_bao.json
+S2. https://niemphat.net/Kinh/chiemsat/chiemsat3.htm
+S3. https://dlbs.liberal.ntu.edu.tw/BDLM/sutra/html/T17/T17n0839.htm
+S4. https://raw.githubusercontent.com/cbeta-org/xml-p5/master/T/T17/T17n0839.xml
+S5. https://cbetaonline.dila.edu.tw/zh/T0839_001
+Tướng 1. S1 chapter 13503, Tập 8, noi_dung, nhóm 1, đoạn bắt đầu Nhất giả, cầu Thượng Thừa đắc bất thoái | S2 Tập 8, nhóm 1, Nhất giả, cầu Thượng Thừa đắc bất thoái; Hán văn 一者求上乘得不退 | S3 CBETA T17 no.839, quyển thượng, đoạn p.0905b04–0905b17, tướng 1, 一者求上乘得不退
+Tướng 2. S1 chapter 13503, Tập 8, noi_dung, nhóm 2, đoạn bắt đầu Nhị giả, sở cầu quả hiện đương chứng | S2 Tập 8, nhóm 2, Nhị giả, sở cầu quả hiện đương chứng; Hán văn 二者所求果現當證 | S3 CBETA T17 no.839, quyển thượng, đoạn p.0905b04–0905b17, tướng 2, 二者所求果現當證
+Tướng 3. S1 chapter 13503, Tập 8, noi_dung, nhóm 3, đoạn bắt đầu Tam giả, cầu Trung Thừa đắc bất thoái | S2 Tập 8, nhóm 3, Tam giả, cầu Trung Thừa đắc bất thoái; Hán văn 三者求中乘得不退 | S3 CBETA T17 no.839, quyển thượng, đoạn p.0905b04–0905b17, tướng 3, 三者求中乘得不退
+Tướng 4. S1 chapter 13503, Tập 8, noi_dung, nhóm 4, đoạn bắt đầu Tứ giả, cầu Hạ Thừa đắc bất thoái | S2 Tập 8, nhóm 4, Tứ giả, cầu Hạ Thừa đắc bất thoái; Hán văn 四者求下乘得不退 | S3 CBETA T17 no.839, quyển thượng, đoạn p.0905b04–0905b17, tướng 4, 四者求下乘得不退
+Ghi chú. Cần phân biệt lời giảng riêng câu 4 bao gồm nhân thiên với cách phân ba thừa ở câu 3 gọi Tiểu Thừa là Thanh Văn. Không tự đổi rawtext hoặc gán một định nghĩa duy nhất cho mọi đoạn.
+Tướng 5. S1 chapter 13503, Tập 8, noi_dung, nhóm 5, đoạn bắt đầu Ngũ giả, cầu thần thông đắc thành tựu | S2 Tập 8, nhóm 5, Ngũ giả, cầu thần thông đắc thành tựu; Hán văn 五者求神通得成就 | S3 CBETA T17 no.839, quyển thượng, đoạn p.0905b04–0905b17, tướng 5, 五者求神通得成就
+Tướng 6. S1 chapter 13503, Tập 8, noi_dung, nhóm 6, đoạn bắt đầu Lục giả, tu tứ phạm đắc thành tựu | S2 Tập 8, nhóm 6, Lục giả, tu tứ phạm đắc thành tựu; Hán văn 六者修四梵得成就 | S3 CBETA T17 no.839, quyển thượng, đoạn p.0905b04–0905b17, tướng 6, 六者修四梵得成就
+Tướng 7. S1 chapter 13503, Tập 8, noi_dung, nhóm 7, đoạn bắt đầu Thất giả, tu thế Thiền đắc thành tựu | S2 Tập 8, nhóm 7, Thất giả, tu thế Thiền đắc thành tựu; Hán văn 七者修世禪得成就 | S3 CBETA T17 no.839, quyển thượng, đoạn p.0905b04–0905b17, tướng 7, 七者修世禪得成就
+Tướng 8. S1 chapter 13503, Tập 8, noi_dung, nhóm 8, đoạn bắt đầu Bát giả, sở dục thọ đắc diệu giới | S2 Tập 8, nhóm 8, Bát giả, sở dục thọ đắc diệu giới; Hán văn 八者所欲受得妙戒 | S3 CBETA T17 no.839, quyển thượng, đoạn p.0905b04–0905b17, tướng 8, 八者所欲受得妙戒
+Tướng 9. S1 chapter 13503, Tập 8, noi_dung, nhóm 9, đoạn bắt đầu Cửu giả, sở tằng thọ đắc cụ giới | S2 Tập 8, nhóm 9, Cửu giả, sở tằng thọ đắc cụ giới; Hán văn 九者所曾受得戒具 | S3 CBETA T17 no.839, quyển thượng, đoạn p.0905b04–0905b17, tướng 9, 九者所曾受得戒具
+Tướng 10. S1 chapter 13503, Tập 8, noi_dung, nhóm 10, đoạn bắt đầu Thập giả, cầu Thượng Thừa vị trụ tín | S2 Tập 8, nhóm 10, Thập giả, cầu Thượng Thừa vị trụ tín; Hán văn 十者求上乘未住信 | S3 CBETA T17 no.839, quyển thượng, đoạn p.0905b04–0905b17, tướng 10, 十者求上乘未住信
+Ghi chú. Kinh câu 10 là 未住信, chưa trụ tín. Lời bình local có cách nói chỉ có thể cầu đắc tín tâm, cần tóm theo hướng vun bồi tín, không đảo thành đã đạt tín tâm.
+Tướng 11. S1 chapter 13503, Tập 8, noi_dung, nhóm 11–12, đoạn bắt đầu Thập nhất giả ... Thập nhị giả, cầu Trung/Hạ Thừa vị trụ tín | S2 Tập 8, nhóm 11–12, Thập nhất giả ... Thập nhị giả, cầu Trung/Hạ Thừa vị trụ tín; Hán văn 十一者求中乘未住信 | S3 CBETA T17 no.839, quyển thượng, đoạn p.0905b04–0905b17, tướng 11, 十一者求中乘未住信
+Tướng 12. S1 chapter 13503, Tập 8, noi_dung, nhóm 11–12, đoạn bắt đầu Thập nhất giả ... Thập nhị giả, cầu Trung/Hạ Thừa vị trụ tín | S2 Tập 8, nhóm 11–12, Thập nhất giả ... Thập nhị giả, cầu Trung/Hạ Thừa vị trụ tín; Hán văn 十二者求下乘未住信 | S3 CBETA T17 no.839, quyển thượng, đoạn p.0905b04–0905b17, tướng 12, 十二者求下乘未住信
+Tướng 13. S1 chapter 13503, Tập 8, noi_dung, nhóm 13, đoạn bắt đầu Thập tam giả, sở quán nhân vi thiện hữu | S2 Tập 8, nhóm 13, Thập tam giả, sở quán nhân vi thiện hữu; Hán văn 十三者所觀人為善友 | S3 CBETA T17 no.839, quyển thượng, đoạn p.0905b04–0905b17, tướng 13, 十三者所觀人為善友
+Tướng 14. S1 chapter 13503, Tập 8, noi_dung, nhóm 14, đoạn bắt đầu Thập tứ giả, tùy sở văn thị chánh pháp | S2 Tập 8, nhóm 14, Thập tứ giả, tùy sở văn thị chánh pháp; Hán văn 十四者隨所聞是正法 | S3 CBETA T17 no.839, quyển thượng, đoạn p.0905b04–0905b17, tướng 14, 十四者隨所聞是正法
+Ghi chú. Bản CBETA điện tử 2001 tại NTU có 隨所聞是正信, khác 正法 trong bản giảng local và các bản khác. Cần ghi dị văn, không tự đổi rawtext chánh pháp theo một bản cũ.
+Tướng 15. S1 chapter 13503, Tập 8, noi_dung, nhóm 15, đoạn bắt đầu Thập ngũ giả, sở quán nhân vi ác hữu | S2 Tập 8, nhóm 15, Thập ngũ giả, sở quán nhân vi ác hữu; Hán văn 十五者所觀人為惡友 | S3 CBETA T17 no.839, quyển thượng, đoạn p.0905b04–0905b17, tướng 15, 十五者所觀人為惡友
+Tướng 16. S1 chapter 13503, Tập 8, noi_dung, nhóm 16, đoạn bắt đầu Thập lục giả, tùy sở văn phi chánh giáo | S2 Tập 8, nhóm 16, Thập lục giả, tùy sở văn phi chánh giáo; Hán văn 十六者隨所聞非正教 | S3 CBETA T17 no.839, quyển thượng, đoạn p.0905b04–0905b17, tướng 16, 十六者隨所聞非正教
+Tướng 17. S1 chapter 13503, Tập 8, noi_dung, nhóm 17, đoạn bắt đầu Thập thất giả, sở quán nhân hữu thật đức | S2 Tập 8, nhóm 17, Thập thất giả, sở quán nhân hữu thật đức; Hán văn 十七者所觀人有實德 | S3 CBETA T17 no.839, quyển thượng, đoạn p.0905b04–0905b17, tướng 17, 十七者所觀人有實德
+Tướng 18. S1 chapter 13503, Tập 8, noi_dung, nhóm 18, đoạn bắt đầu Thập bát giả, sở quán nhân vô thật đức | S2 Tập 8, nhóm 18, Thập bát giả, sở quán nhân vô thật đức; Hán văn 十八者所觀人無實德 | S3 CBETA T17 no.839, quyển thượng, đoạn p.0905b04–0905b17, tướng 18, 十八者所觀人無實德
+Ghi chú. Không được đồng nhất câu 18 vô thật đức với bạn ác câu 15. Local HT giải rõ đức chưa đủ, chẳng phải là người xấu.
+Tướng 19. S1 chapter 13503, Tập 8, noi_dung, nhóm 19–20, đoạn bắt đầu Thập cửu giả ... Nhị thập giả, sở quán nghĩa bất/thị thác mậu | S2 Tập 8, nhóm 19–20, Thập cửu giả ... Nhị thập giả, sở quán nghĩa bất/thị thác mậu; Hán văn 十九者所觀義不錯謬 | S3 CBETA T17 no.839, quyển thượng, đoạn p.0905b04–0905b17, tướng 19, 十九者所觀義不錯謬
+Ghi chú. Câu 19 所觀義不錯謬 là nghĩa được quán không sai, mang ý thuận. Không phân loại xấu bằng từ khóa sai lầm trong bản Việt hoặc 錯謬 khi phía trước có 不.
+Tướng 20. S1 chapter 13503, Tập 8, noi_dung, nhóm 19–20, đoạn bắt đầu Thập cửu giả ... Nhị thập giả, sở quán nghĩa bất/thị thác mậu | S2 Tập 8, nhóm 19–20, Thập cửu giả ... Nhị thập giả, sở quán nghĩa bất/thị thác mậu; Hán văn 二十者所觀義是錯謬 | S3 CBETA T17 no.839, quyển thượng, đoạn p.0905b04–0905b17, tướng 20, 二十者所觀義是錯謬
+Tướng 21. S1 chapter 13503, Tập 8, noi_dung, nhóm 21–22, đoạn bắt đầu Nhị thập nhất giả ... Nhị thập nhị giả, hữu sở tụng bất/thị thác mậu | S2 Tập 8, nhóm 21–22, Nhị thập nhất giả ... Nhị thập nhị giả, hữu sở tụng bất/thị thác mậu; Hán văn 二十一者有所誦不錯謬 | S3 CBETA T17 no.839, quyển thượng, đoạn p.0905b04–0905b17, tướng 21, 二十一者有所誦不錯謬
+Ghi chú. Câu 21 有所誦不錯謬 là đọc tụng không sai, mang ý thuận. Regex phải xét toàn cụm bất thác mậu hoặc chẳng sai lầm, không gán xấu vì xuất hiện từ sai.
+Tướng 22. S1 chapter 13503, Tập 8, noi_dung, nhóm 21–22, đoạn bắt đầu Nhị thập nhất giả ... Nhị thập nhị giả, hữu sở tụng bất/thị thác mậu | S2 Tập 8, nhóm 21–22, Nhị thập nhất giả ... Nhị thập nhị giả, hữu sở tụng bất/thị thác mậu; Hán văn 二十二者有所誦是錯謬 | S3 CBETA T17 no.839, quyển thượng, đoạn p.0905b04–0905b17, tướng 22, 二十二者有所誦是錯謬
+Tướng 23. S1 chapter 13503, Tập 8, noi_dung, nhóm 23, đoạn bắt đầu Nhị thập tam giả, sở tu hành bất thác mậu | S2 Tập 8, nhóm 23, Nhị thập tam giả, sở tu hành bất thác mậu; Hán văn 二十三者所修行不錯謬 | S3 CBETA T17 no.839, quyển thượng, đoạn p.0905b04–0905b17, tướng 23, 二十三者所修行不錯謬
+Ghi chú. Câu 23 所修行不錯謬 là thực hành không sai, mang ý thuận. Phải phân biệt với câu 26 điều học sai và câu 28 sở chứng phi chánh pháp, không phân loại xấu chỉ vì chuỗi sai lầm.
+Tướng 24. S1 chapter 13503, Tập 8, noi_dung, nhóm 24–25, đoạn bắt đầu Nhị thập tứ giả ... Nhị thập ngũ giả, sở kiến văn thị thiện tướng / sở chứng vi chân thật | S2 Tập 8, nhóm 24–25, Nhị thập tứ giả ... Nhị thập ngũ giả, sở kiến văn thị thiện tướng / sở chứng vi chân thật; Hán văn 二十四者所見聞是善相 | S3 CBETA T17 no.839, quyển thượng, đoạn p.0905b04–0905b17, tướng 24, 二十四者所見聞是善相
+Ghi chú. directLecture câu 24 đang dùng trọn đoạn 24–25, nhưng lời bình về chứng đắc, đoạn phiền não hoặc khai ngộ chủ yếu ứng câu 25. Không gán rằng riêng tướng 24 xác nhận người đọc đã khai ngộ hoặc chứng quả.
+Tướng 25. S1 chapter 13503, Tập 8, noi_dung, nhóm 24–25, đoạn bắt đầu Nhị thập tứ giả ... Nhị thập ngũ giả, sở kiến văn thị thiện tướng / sở chứng vi chân thật | S2 Tập 8, nhóm 24–25, Nhị thập tứ giả ... Nhị thập ngũ giả, sở kiến văn thị thiện tướng / sở chứng vi chân thật; Hán văn 二十五者有所證為真實 | S3 CBETA T17 no.839, quyển thượng, đoạn p.0905b04–0905b17, tướng 25, 二十五者有所證為真實
+Ghi chú. Kinh bản local ghi sở chứng vi chân thật, CBETA bản 2001 ghi 有所證為正實. Ý đối chiếu là tính chân thật của sở chứng, không sửa rawtext chỉ vì khác tự dạng.
+Tướng 26. S2 Tập 8, Nhị thập lục giả | S4 T17, no. 839, p. 905b17
+Tướng 27. S2 Tập 8, Nhị thập thất giả | S4 T17, no. 839, p. 905b17–18
+Tướng 28. S2 Tập 8, Nhị thập bát giả | S4 T17, no. 839, p. 905b18
+Tướng 29. S2 Tập 8, Nhị thập cửu giả | S4 T17, no. 839, p. 905b18–19
+Tướng 30. S2 Tập 8, Tam thập giả | S4 T17, no. 839, p. 905b19
+Tướng 31. S2 Tập 8, Tam thập nhất giả | S4 T17, no. 839, p. 905b19–20
+Ghi chú. Lời giảng câu 31 nhắc cả tà thần gia trì và Phật/Bồ Tát gia trì. Giữ điểm cần làm rõ, không biên tập thành kết luận chắc chắn về nguồn của hiện tượng.
+Tướng 32. S2 Tập 8, Tam thập nhị giả | S4 T17, no. 839, p. 905b20–21
+Tướng 33. S2 Tập 8, Tam thập tam giả | S4 T17, no. 839, p. 905b21
+Tướng 34. S2 Tập 8, Tam thập tứ giả | S4 T17, no. 839, p. 905b21–22
+Tướng 35. S2 Tập 8, Tam thập ngũ giả và Tam thập lục giả | S4 T17, no. 839, p. 905b22
+Tướng 36. S2 Tập 8, nhóm Tam thập ngũ giả và Tam thập lục giả | S4 T17, no. 839, p. 905b22–23
+Tướng 37. S2 Tập 8, Tam thập thất giả và Tam thập bát giả | S4 T17, no. 839, p. 905b23–24
+Tướng 38. S2 Tập 8, nhóm Tam thập thất giả và Tam thập bát giả | S4 T17, no. 839, p. 905b24
+Tướng 39. S2 Tập 8, Tam thập cửu giả | S4 T17, no. 839, p. 905b24–25
+Tướng 40. S2 Tập 8, Tứ thập giả và Tứ thập nhất giả | S4 T17, no. 839, p. 905b25
+Tướng 41. S2 Tập 8, nhóm Tứ thập giả và Tứ thập nhất giả | S4 T17, no. 839, p. 905b25–26
+Tướng 42. S2 Tập 8, Tứ thập nhị giả | S4 T17, no. 839, p. 905b26
+Tướng 43. S2 Tập 8, Tứ thập tam giả | S4 T17, no. 839, p. 905b26–27
+Tướng 44. S2 Tập 8, Tứ thập tứ giả | S4 T17, no. 839, p. 905b27–28
+Tướng 45. S2 Tập 8, Tứ thập ngũ giả | S4 T17, no. 839, p. 905b28
+Tướng 46. S2 Tập 8, Tứ thập lục giả | S4 T17, no. 839, p. 905b28–29
+Tướng 47. S2 Tập 8, nhóm Tứ thập thất giả đến Tứ thập cửu giả | S4 T17, no. 839, p. 905b29
+Ghi chú. DirectLecture được lặp nguyên nhóm 47–49, nhưng phần giải về cầu của cải thuộc chủ yếu câu 49. câu 47 chỉ có nghĩa kinh văn, chưa có lời bình riêng trong đoạn local này.
+Tướng 48. S2 Tập 8, nhóm Tứ thập thất giả đến Tứ thập cửu giả | S4 T17, no. 839, p. 905c01
+Ghi chú. Lời giảng được gắn chung 47–49 nhưng phần bình cầu tài thuộc chủ yếu 49. câu 48 chưa có giải thích riêng về nguyên nhân hay phương pháp khắc phục trong nguồn local.
+Tướng 49. S2 Tập 8, Tứ thập cửu giả trong nhóm 47–49 | S4 T17, no. 839, p. 905c01–02
+Tướng 50. S2 Tập 8, đoạn câu 50–52, đối chiếu 求官位當得獲 | S4 T17n0839_p0905c02 — 求官位當得獲
+Tướng 51. S2 Tập 8, đoạn câu 50–52, đối chiếu 求壽命得延年 | S4 T17n0839_p0905c02–03 — 求壽命得延年
+Ghi chú. Câu kinh là cách diễn đạt của văn bản tôn giáo. Phần mới không chuyển thành bảo đảm tăng tuổi thọ hay hiệu quả y khoa.
+Tướng 52. S2 Tập 8, đoạn câu 50–52, đối chiếu 求世仙當得獲 | S4 T17n0839_p0905c03 — 求世仙當得獲
+Tướng 53. S2 Tập 8, đoạn câu 53–60, đối chiếu 觀學問多所達 | S4 T17n0839_p0905c03–04 — 觀學問多所達
+Ghi chú. directLecture giảng gộp53–60. Không gán các lời giải về cầu thầy, con cái hoặc bạn đời thành lời giảng riêng cho học vấn53.
+Tướng 54. S2 Tập 8, đoạn câu 53–60, đối chiếu 觀學問少所達 | S4 T17n0839_p0905c04 — 觀學問少所達
+Ghi chú. directLecture giảng gộp53–60, không có lời quy nguyên nhân học ít cho nghiệp cá nhân của người hỏi.
+Tướng 55. S2 Tập 8, đoạn câu 53–60, đối chiếu 求師友得如意 | S4 T17n0839_p0905c05 — 求師友得如意
+Tướng 56. S2 Tập 8, đoạn câu 53–60, đối chiếu 求弟子得如意 | S4 T17n0839_p0905c05–06 — 求弟子得如意
+Tướng 57. S2 Tập 8, đoạn câu 53–60, đối chiếu 求父母得如意 | S4 T17n0839_p0905c06 — 求父母得如意
+Tướng 58. S2 Tập 8, đoạn câu 53–60, đối chiếu 求男女得如意 | S4 T17n0839_p0905c06–07 — 求男女得如意
+Ghi chú. Câu kinh không nêu phương pháp sinh sản hoặc bảo đảm giới tính con. Phần ứng dụng giữ ở trách nhiệm và lòng từ, không gán nội dung ấy cho HT.
+Tướng 59. S2 Tập 8, đoạn câu 53–60, đối chiếu 求妻妾得如意 | S4 T17n0839_p0905c07 — 求妻妾得如意
+Tướng 60. S2 Tập 8, đoạn câu 53–60, đối chiếu 求同伴得如意 | S4 T17n0839_p0905c07–08 — 求同伴得如意
+Tướng 61. S2 Tập 8, đoạn câu 61, đối chiếu 觀所慮得和合 | S4 T17n0839_p0905c08–09 — 觀所慮得和合
+Tướng 62. S2 Tập 8, đoạn câu 62, đối chiếu 所觀人心懷恚 | S4 T17n0839_p0905c09 — 所觀人心懷恚
+Ghi chú. Không dùng tướng làm bằng chứng đọc tâm hoặc kết tội người khác. Nguy cơ trả đũa trong lời giảng được tóm như cảnh báo ứng xử, không khẳng định chắc xảy ra.
+Tướng 63. S2 Tập 8, đoạn câu 63–64, đối chiếu 求無恨得歡喜 | S4 T17n0839_p0905c09–10 — 求無恨得歡喜
+Tướng 64. S2 Tập 8, đoạn câu 63–64, đối chiếu 求和合得如意 | S4 T17n0839_p0905c10 — 求和合得如意
+Tướng 65. S2 Tập 8, đoạn câu 65–67, đối chiếu 所觀人心歡喜 | S4 T17n0839_p0905c10–11 — 所觀人心歡喜
+Ghi chú. directLecture chứa ghi chú biên tập trong ngoặc vuông cho65. Không coi ghi chú ấy là lời nguyên giảng. Đoạn giải về mất hoặc hết duyên chỉ thuộc67.
+Tướng 66. S2 Tập 8, đoạn câu 65–67, đối chiếu 所思人得會見 | S4 T17n0839_p0905c11–12 — 所思人得會見
+Ghi chú. directLecture chứa ghi chú biên tập cho66. Phần HT giải chẳng gặp nữa thuộc67, không gán vào66.
+Tướng 67. S2 Tập 8, đoạn câu 65–67, đối chiếu 所思人不復會 | S4 T17n0839_p0905c12 — 所思人不復會
+Ghi chú. Không suy từ tướng ra xác nhận người khác đã chết. Bản analysis cũ gọi chưa có duyên thành có thể làm nhẹ nghĩa 不復會, nội dung mới giữ rõ không gặp lại ở cấp văn bản.
+Tướng 68. S2 Tập 8, đoạn câu 68–70, đối chiếu 所請喚得來集 | S4 T17n0839_p0905c12–13 — 所請喚得來集
+Tướng 69. S2 Tập 8, đoạn câu 68–70, đối chiếu 所憎惡得離之 | S4 T17n0839_p0905c13 — 所憎惡得離之
+Tướng 70. S2 Tập 8, đoạn câu 68–70, đối chiếu 所愛敬得近之 | S4 T17n0839_p0905c13–14 — 所愛敬得近之
+Tướng 71. S2 Tập 8, đoạn câu 71–72, đối chiếu 觀欲聚得和集 | S4 T17n0839_p0905c14 — 觀欲聚得和集
+Ghi chú. Xác minhCBETA71 觀欲聚得和集 và localTập8 giảng tụ họp vợ con/bằng hữu/thân thuộc. Không diễn thành tụ tài hoặc một tướng khác.
+Tướng 72. S2 Tập 8, đoạn câu 71–72, đối chiếu 觀欲聚不和集 | S4 T17n0839_p0905c14–15 — 觀欲聚不和集
+Ghi chú. Xác minhCBETA72 觀欲聚不和集 và localTập8 là không tụ họp. Không suy thành cáo buộc đạo đức hay kết luận quan hệ chấm dứt.
+Tướng 73. S2 Tập8, đoạn73–74 và phần nối đầuTập9 — 所請喚不得來 | S4 T17n0839_p0905c15–16 — 所請喚不得來
+Ghi chú. directLecture73–74 gộp cả đoạn nốiTập9 chứa cách nói bất nhất về75. Không dùng phần75 làm lời riêng của73.
+Tướng 74. S2 Tập8, đoạn73–74 và phần nối đầuTập9 — 所期人必當至 | S4 T17n0839_p0905c16 — 所期人必當至
+Ghi chú. Đoạn gộp73–74 có câu tới ngay rồi lại khuyên đợi thêm. Nội dung mới không ấn định thời điểm hoặc biến cách nói ấy thành bảo đảm cuộc hẹn thực tế.
+Tướng 75. S2 Cuối Tập 8 và đầu Tập 9, tướng 75 | S4 T17n0839, 0905c16–0905c17, tướng 75
+Ghi chú. Đầu Tập 9 có câu kể người ấy nhận lời ở lại chỗ người mời, ngay sau đó lại nói ở nơi khác. Diễn đạt này chưa thống nhất với câu kinh và lời giải cuối Tập 8. Giữ nguyên raw, không dùng chi tiết nhận lời làm kết luận.
+Tướng 76. S2 Tập 9, đoạn giảng chung tướng 76–77 | S4 T17n0839, 0905c17, tướng 76
+Tướng 77. S2 Tập 9, đoạn giảng chung tướng 76–77 | S4 T17n0839, 0905c17–0905c18, tướng 77
+Tướng 78. S2 Tập 9, tướng 78, phần giải vô thân | S4 T17n0839, 0905c18–0905c19, tướng 78
+Ghi chú. Cần giữ rõ ranh giới giữa nghĩa kinh ngắn và cách giải về tu chứng của Hòa thượng. Tướng này không cung cấp bằng chứng thực tế để xác nhận một người đã qua đời hoặc chứng đạo.
+Tướng 79. S2 Tập 9, đoạn giảng chung tướng 79–80 | S4 T17n0839, 0905c19, tướng 79
+Ghi chú. Đoạn giảng chung 79–80 kết bằng câu mang nghĩa chẳng được thấy, trái với hai câu kinh và lời giải liền trước. Giữ nguyên raw và đánh dấu khả năng lỗi chép hoặc thiếu ngữ cảnh, chưa tự sửa nguồn.
+Tướng 80. S2 Tập 9, nhóm tướng 79–80 và phần tâm chủ niệm | S4 T17n0839, 0905c19–0905c20, tướng 80
+Ghi chú. Câu cuối của lời giảng chung 79–80 mang nghĩa chẳng được thấy, trái phần kinh và phần bình trước đó. Chưa xác định là lỗi chép hay thiếu ngữ cảnh, không lấy câu ấy đảo nghĩa tướng 80.
+Tướng 81. S2 Tập 9, nhóm tướng 81–82, lời bình về nghe kinh | S4 T17n0839, 0905c20, tướng 81
+Ghi chú. Lời bình nghe kinh nằm sau cặp 81–82 và không tách rõ từng vế. Tóm lược nêu giảng chung, tránh chuyển việc nghe thành nghĩa riêng của câu 82.
+Tướng 82. S2 Tập 9, cặp tướng 81–82 và lời chỉ dẫn chung | S4 T17n0839, 0905c20–0905c21, tướng 82
+Ghi chú. Nguồn local lặp cùng đoạn giảng cho 81 và 82. Đoạn bình chủ yếu nói nghe kinh, chưa có giải thích riêng về trường hợp thấy chẳng như ý. Nội dung ứng dụng ở đây được tách khỏi lời Hòa thượng.
+Tướng 83. S2 Tập 9, tướng 83, ví dụ kết giao và cầu trợ giúp | S4 T17n0839, 0905c21, tướng 83
+Ghi chú. Cần tránh đọc chữ thật thành xác nhận rằng người bị nghi là có lỗi. Câu kinh xét nội dung hoài nghi, chưa cung cấp sự kiện hay bằng chứng để kết luận về người khác.
+Tướng 84. S2 Tập 9, tướng 84, đoạn giải điều nghi không thật | S4 T17n0839, 0905c21–0905c22, tướng 84
+Ghi chú. Lời giảng về hoài nghi người khác có thể bị đọc thành xác nhận tính chân thật của một người. Cần giữ điều được xét là nội dung nghi vấn, không dùng tướng để xác nhận vô tội hoặc kết tội.
+Tướng 85. S2 Tập 9, tướng 85 và chỉ dẫn chung về tâm chủ niệm | S4 T17n0839, 0905c22–0905c23, tướng 85
+Tướng 86. S2 Tập 9, lời giảng chung tướng 86–87 | S4 T17n0839, 0905c23, tướng 86
+Tướng 87. S2 Tập 9, cặp tướng 86–87, vế cầu cúng cụ | S4 T17n0839, 0905c23–0905c24, tướng 87
+Tướng 88. S2 Tập 9, tướng 88, giải tư sanh chúng cụ | S4 T17n0839, 0905c24, tướng 88
+Tướng 89. S2 Tập 9, tướng 88–89, phần tư sanh và ít phần | S4 T17n0839, 0905c24–0905c25, tướng 89
+Tướng 90. S2 Tập 9, tướng 90 và nhóm kết quả sở cầu | S4 T17n0839, 0905c25, tướng 90
+Tướng 91. S2 Tập 9, tướng 91 và đoạn các mức sở cầu | S4 T17n0839, 0905c26, tướng 91
+Tướng 92. S2 Tập 9, cặp tướng 92–93 | S4 T17n0839, 0905c26–0905c27, tướng 92
+Ghi chú. directLecture 92 có ghi chú đối chiếu do biên tập nguồn local thêm, chưa phải lời Hòa thượng. Câu bình ngắn khen như ý trong cặp 92–93 chỉ thuộc vế 93.
+Tướng 93. S2 Tập 9, cặp tướng 92–93, vế như ý | S4 T17n0839, 0905c27, tướng 93
+Tướng 94. S2 Tập 9, tướng 94, hồi ức tìm kinh và Chiêm Sát Luân | S4 T17n0839, 0905c27–0905c28, tướng 94
+Tướng 95. S2 Tập 9, tướng 95, đối chiếu đoạn tướng 94 liền trước | S4 T17n0839, 0905c28, tướng 95
+Tướng 96. S2 Tập 9, tướng 96, lời giải về tổn thất | S4 T17n0839, 0905c28–0905c29, tướng 96
+Tướng 97. S2 Tập 9, tướng 97, trong nhóm 96–98 | S4 T17n0839, 0905c29–0905c30, tướng 97
+Tướng 98. S2 Tập 9, tướng 98, lời nhắc dừng sở cầu gây khổ | S4 T17n0839, 0905c30, tướng 98
+Tướng 99. S2 Tập 9, tướng 99 và nhóm vật thất lạc 99–101 | S4 T17n0839, 0905c30–0906a01, tướng 99
+Tướng 100. S2 Tập 9, nhóm câu 100, tướng 100 | S5 T17n0839_p0906a01 · 觀所失永不得
+Ghi chú. Dị bản kinh. CBETA chính văn 永不得, có dị bản 求不得 trong tống/nguyên/minh/cung; bản giảng và app dùng cầu bất đắc. Cùng trọng tâm không lấy lại được, giữ raw text theo bản người dùng.
+Tướng 101. S2 Tập 9, nhóm câu 101, tướng 101 | S5 T17n0839_p0906a02 · 觀所失自還得
+Tướng 102. S2 Tập 9, nhóm câu 102, tướng 102 | S5 T17n0839_p0906a02–0906a03 · 求離厄得脫難
+Tướng 103. S2 Tập 9, nhóm câu 103, tướng 103 | S5 T17n0839_p0906a03 · 求離病得除愈
+Tướng 104. S2 Tập 9, nhóm câu 104–105, tướng 104 | S5 T17n0839_p0906a03–0906a04 · 觀所去無障礙
+Ghi chú. directLecture là đoạn chung104–105. Vế 'Nếu quán chỗ muốn đến có chướng nạn...' và câu hỏi cuối thuộc105, không dùng để kết luận104 có chướng nạn.
+Tướng 105. S2 Tập 9, nhóm câu 104–105, tướng 105 | S5 T17n0839_p0906a04 · 觀所去有障礙
+Ghi chú. directLecture104–105 là đoạn chung. Phần mở nói làm được dù tưởng khó thuộc104; phần có chướng nạn mới thuộc105. Câu hỏi cuối không phải kết quả riêng hoặc lời hứa vượt nạn cho105.
+Tướng 106. S2 Tập 9, nhóm câu 106–107, tướng 106 | S5 T17n0839_p0906a04–0906a05 · 觀所住得安止
+Ghi chú. Giảng chung106–107, ví dụ ở yên liên tục minh họa106. Cần ghi nhóm câu và tách ý107 để tránh biến107 thành lời bảo không rời chỗ ở.
+Tướng 107. S2 Tập 9, nhóm câu 106–107, tướng 107 | S5 T17n0839_p0906a05 · 觀所住不得安
+Ghi chú. directLecture107 hiện lặp ví dụ 'đừng nên rời đi' của đoạn106–107. Đây không phải lời giải riêng cho câu 觀所住不得安. LectureSummary mới ghi rõ phạm vi, không gán lời ở lại cho107.
+Tướng 108. S2 Tập 9, nhóm câu 108, tướng 108 | S5 T17n0839_p0906a06 · 所向處得安快
+Tướng 109. S2 Tập 9, nhóm câu 109, tướng 109 | S5 T17n0839_p0906a06–0906a07 · 所向處有厄難
+Tướng 110. S2 Tập 9, nhóm câu 110, tướng 110 | S5 T17n0839_p0906a07 · 所向處為魔網
+Tướng 111. S2 Tập 9, nhóm câu 111, tướng 111 | S5 T17n0839_p0906a07–0906a08 · 所向處難開化
+Tướng 112. S2 Tập 9, nhóm câu 112, tướng 112 | S5 T17n0839_p0906a08–0906a09 · 所向處可開化
+Tướng 113. S2 Tập 9, nhóm câu 113–116, tướng 113 | S5 T17n0839_p0906a09–0906a10 · 所向處自獲利
+Ghi chú. directLecture113 dùng cả nhóm113–116 và đoạn 'Người nơi ấy chẳng tốt lành...đói kém và bệnh dịch' sau đó. Đoạn bình này thuộc chủ đề116, không phải lời giảng riêng của113 về tự hoạch lợi.
+Tướng 114. S2 Tập 9, nhóm câu 113–116, tướng 114 | S5 T17n0839_p0906a10 · 所遊路無惱害
+Ghi chú. directLecture114 đang mang bình giảng về đói kém/dịch của nhóm113–116. Câu114 所遊路無惱害 không có lời giảng riêng về quốc gia ác; lectureSummary mới ghi rõ giảng chung.
+Tướng 115. S2 Tập 9, nhóm câu 113–116, tướng 115 | S5 T17n0839_p0906a10–0906a11 · 所遊路有惱害
+Ghi chú. directLecture115 là khối113–116, phần bình đói kém/dịch hướng116. Không gán đoạn xã hội này thành loại tai nạn riêng hoặc nguồn gây hại cụ thể trên hành trình115.
+Tướng 116. S2 Tập 9, nhóm câu 113–116, tướng 116 | S5 T17n0839_p0906a11–0906a12 · 君民惡饑饉起
+Ghi chú. Phần bình sau nhóm113–116 thuộc chủ đề116 rõ nhất. Giữ sự phân biệt giữa diễn giải nghiệp báo của bài giảng và nguyên nhân thực tế của đói kém; tránh suy rộng người thiếu ăn là người ác.
+Tướng 117. S2 Tập 9, nhóm câu 117, tướng 117 | S5 T17n0839_p0906a12 · 君民惡多疾疫
+Ghi chú. Câu117 thuộc quân dân/quốc gia và dịch bệnh chung. Không suy đoạn 'tâm thuật bất hảo' thành lỗi đạo đức của từng bệnh nhân hoặc lý do bỏ chăm sóc y tế.
+Tướng 118. S2 Tập 9, nhóm câu 118, tướng 118 | S5 T17n0839_p0906a12–0906a13 · 君民好國豐樂
+Tướng 119. S2 Tập 9, nhóm câu 119, tướng 119 | S5 T17n0839_p0906a13–0906a14 · 君無道國災亂
+Tướng 120. S2 Tập 9, nhóm câu 120, tướng 120 | S5 T17n0839_p0906a14 · 君修德災亂滅
+Tướng 121. S2 Tập 9, nhóm câu 121, tướng 121 | S5 T17n0839_p0906a14–0906a15 · 君行惡國將破
+Tướng 122. S2 Tập 9, nhóm câu 122, tướng 122 | S5 T17n0839_p0906a15–0906a16 · 君修善國還立
+Ghi chú. directLecture122 chỉ nhắc bối cảnh hỏi việc quốc gia/du hành sau khi đọc câu kinh. Không có giảng riêng về quá trình tái thiết; phần ứng dụng xây lại lòng tin được tách khỏi lectureSummary.
+Tướng 123. S2 Nhất bách nhị thập tam | S4 T17n0839, quyển thượng, 0906a16
+Tướng 124. S2 Nhất bách nhị thập tứ | S4 T17n0839, quyển thượng, 0906a17
+Tướng 125. S2 Nhất bách nhị thập ngũ | S4 T17n0839, quyển thượng, 0906a17–18
+Tướng 126. S2 Nhất bách nhị thập lục | S4 T17n0839, quyển thượng, 0906a18–19
+Ghi chú. Lời giảng trực tiếp dùng chung 126–127. Khi ghép nội dung cần giữ ghi chú giảng chung, tránh dựng thành hai bài giảng riêng của Hòa thượng.
+Tướng 127. S2 Nhất bách nhị thập thất | S4 T17n0839, quyển thượng, 0906a19–20
+Ghi chú. Giảng chung 126–127. Nội dung biên tập cần phân biệt bất an của đại chúng ở 127 với chướng nạn nơi cư trú ở 126.
+Tướng 128. S2 Nhất bách nhị thập bát | S4 T17n0839, quyển thượng, 0906a20
+Tướng 129. S2 Nhất bách nhị thập cửu | S4 T17n0839, quyển thượng, 0906a20–21
+Ghi chú. Giảng chung 129–130. Giữ riêng nghĩa không tổn hại của 129, tránh dùng chung toàn bộ phần diễn giải thành kết luận cả hai tướng có hậu quả như nhau.
+Tướng 130. S2 Nhất bách tam thập giả | S4 T17n0839, quyển thượng, 0906a21
+Ghi chú. Giảng chung 129–130. Lời khuyên kiểm tra nguy cơ vật lý và tìm trợ giúp là phần ứng dụng biên tập, không trình bày như lời giảng nguyên văn.
+Tướng 131. S2 Nhất bách tam thập nhất | S4 T17n0839, quyển thượng, 0906a21–22
+Ghi chú. Hồi ức về quỷ thần trong directLecture là lời kể tôn giáo của Hòa thượng, không được chuyển thành xác nhận nguyên nhân khách quan cho hiện tượng hiện tại của người dùng.
+Tướng 132. S2 Nhất bách tam thập nhị | S4 T17n0839, quyển thượng, 0906a22–23
+Tướng 133. S2 Nhất bách tam thập tam | S4 T17n0839, quyển thượng, 0906a23
+Ghi chú. Giảng chung 133–135, không tách lời giải về mộng có tổn hại thành ba bài riêng. | CBETA đọc 觀所夢有所損, bản giảng đọc 觀所夢有損害. Ghi nhận khác chữ cùng hướng nghĩa, giữ nguyên raw text. | Lời giảng có cách diễn đạt mộng báo nạn và lễ bái tiêu trừ. Tóm lược giữ quy thuộc vào ngữ cảnh tôn giáo, phần ứng dụng không biến thành dự báo tất định.
+Tướng 134. S2 Nhất bách tam thập tứ | S4 T17n0839, quyển thượng, 0906a24
+Ghi chú. Text hiện có Quán giấc mộng là tinh tấn, an lạc dễ sai quan hệ nghĩa. Đề xuất diễn nghĩa Quán về giấc mộng, do tinh tấn mà được an ổn. Chỉ ghi đề xuất, không sửa raw text. | Giảng chung 133–135. CBETA 觀所夢精進安 tại 0906a24 được dùng để đối chiếu nghĩa, không gán phần ứng dụng mới cho Hòa thượng.
+Tướng 135. S2 Nhất bách tam thập ngũ | S4 T17n0839, quyển thượng, 0906a24–25
+Ghi chú. Giảng chung 133–135. Phần giảng không có lời hứa riêng về tài lộc, thành công hay kết quả đời sống cho tướng 135, nên không thêm các nội dung ấy vào lectureSummary.
+Tướng 136. S2 Nhất bách tam thập lục | S4 T17n0839, quyển thượng, 0906a25–26
+Ghi chú. clusterIdx 3 hiện chứa lời giảng Tứ Đại và bệnh thuộc 145 trở đi. Đề xuất tách ngữ cảnh chướng loạn, tai nạn 136–144 khỏi nhóm bệnh. Không sửa raw hoặc index trong đợt biên tập này.
+Tướng 137. S2 Nhất bách tam thập thất | S4 T17n0839, quyển thượng, 0906a26
+Ghi chú. CBETA ghi 觀障亂漸得離, cùng nhóm chướng loạn. Raw Việt dùng chướng nạn. Giữ raw, ghi nhận khác cách gọi để tránh lẫn nhóm tai nạn 140–144. | clusterIdx 3 hiện gắn đoạn Tứ Đại, bệnh 145 trở đi nên lệch phạm vi với 137.
+Tướng 138. S2 Nhất bách tam thập bát | S4 T17n0839, quyển thượng, 0906a26–27
+Ghi chú. Raw bất đắc ly và CBETA 不能離 đều chỉ tình trạng chưa lìa được trong điều đang xét. Tránh diễn thành bản án vĩnh viễn. | clusterIdx 3 chứa ngữ cảnh Tứ Đại, bệnh 145 trở đi. Đề xuất sửa mapping ở bước triển khai riêng.
+Tướng 139. S2 Nhất bách tam thập cửu | S4 T17n0839, quyển thượng, 0906a27–28
+Ghi chú. Lời giải về nhất tâm thuộc câu 139, không nên thay bằng lời giảng Tứ Đại đang nằm trong clusterIdx 3. | Phần hướng dẫn thực hành là biên tập ứng dụng, giữ riêng với lời Hòa thượng về tu Quán và định lực.
+Tướng 140. S2 Nhất bách tứ thập giả | S4 T17n0839, quyển thượng, 0906a28
+Ghi chú. Câu 140 thuộc nhóm tai nạn sở nạn. clusterIdx 3 hiện lấy lời giải Tứ Đại ở 145 trở đi làm ngữ cảnh, nên cần sửa mapping riêng. | Chữ mau không có thời hạn định lượng trong câu kinh. Phần ứng dụng không đặt lịch hứa thoát nạn.
+Tướng 141. S2 Nhất bách tứ thập nhất | S4 T17n0839, quyển thượng, 0906a28–29
+Ghi chú. Giảng chung 141–144, không có lời giải dài riêng cho 141. | Mốc tối đa bảy ngày xuất hiện trong raw lời giảng. Giữ quy thuộc nguồn trong summary và không dùng làm thời hạn chắc chắn cho người sử dụng. | clusterIdx 3 đang lấy đoạn Tứ Đại, bệnh 145 trở đi, cần tách ngữ cảnh tai nạn 136–144.
+Tướng 142. S2 Nhất bách tứ thập nhị | S4 T17n0839, quyển thượng, 0906a29–0906b01
+Ghi chú. Giảng chung 141–144. Câu 142 nhấn chịu suy tổn và phiền não, không thay bằng nghĩa chờ lâu của 141 hoặc nguy cơ sinh mạng của 144. | Mốc bảy ngày của lời giảng chung không được chuyển thành cam kết hết khổ hay phục hồi. | clusterIdx 3 gắn lời giải bệnh Tứ Đại 145 trở đi, lệch phạm vi tai nạn của 142.
+Tướng 143. S2 Nhất bách tứ thập tam | S4 T17n0839, quyển thượng, 0906b01
+Ghi chú. Giảng chung 141–144. Giữ nghĩa do tinh tấn mà thoát nạn, không dùng thành bảo đảm kết quả hay yêu cầu tăng công phu đến kiệt sức. | Mốc bảy ngày thuộc raw lời giảng chung, không dùng làm hạn thoát nạn cá nhân. | clusterIdx 3 hiện chứa Tứ Đại, bệnh từ 145, cần tách khỏi câu 143.
+Tướng 144. S2 Nhất bách tứ thập tứ | S4 T17n0839, quyển thượng, 0906b01–02
+Ghi chú. Giảng chung 141–144. Raw Quán do tai nạn sẽ mất mạng có thể khiến người dùng hiểu thành phán quyết cá nhân. Đề xuất phần diễn giải nhấn mức nguy cơ nghiêm trọng và bảo toàn sinh mạng, giữ nguyên raw text. | Không sử dụng mốc bảy ngày trong lời giảng chung như bảo đảm sống còn hoặc lý do trì hoãn cứu hộ. | clusterIdx 3 đang lấy ngữ cảnh Tứ Đại, bệnh 145 trở đi. Tướng 144 thuộc sở nạn, khác tướng bệnh 160 dù đều dùng 命當盡.
+Tướng 145. S2 Tập9, câu 145, đoạn giảng 145 | S4 T17n0839 quyểnThượng, p0906b02–03, câu145
+Tướng 146. S2 Tập9, câu 146, đoạn giảng 146–147 | S4 T17n0839 quyểnThượng, p0906b03, câu146
+Ghi chú. Chapter13504 và bản web dịch146 'chẳng phải do con người não loạn', dễ làm 非人 thành phủ định. CBETA0906b03 là 觀所患非人惱, phi nhân là danh từ. Raw text app đã ghi phi nhân não loạn, giữ nguyên.
+Tướng 147. S2 Tập9, câu 147, đoạn giảng 146–147 | S4 T17n0839 quyểnThượng, p0906b04, câu147
+Ghi chú. CBETA0906b04 là 觀所患合非人. App rawtext diễn rộng thành bệnh thân kết hợp phi nhân. HTgiảngchung146–147 và không giải riêng chữ 合, nên không gán phần diễn rộng này như lờiHT riêng của147.
+Tướng 148. S2 Tập9, câu 148, đoạn giảng 148 | S4 T17n0839 quyểnThượng, p0906b04–05, câu148
+Tướng 149. S2 Tập9, câu 149, đoạn giảng 149 | S4 T17n0839 quyểnThượng, p0906b05–06, câu149
+Tướng 150. S2 Tập9, câu 150, đoạn giảng 150–151 | S4 T17n0839 quyểnThượng, p0906b06, câu150
+Ghi chú. HTgiảngchung150–151, đoạn thọ mạng tận/tiếp dẫn là triển nở khi nói bệnh kéo dài, không được gán riêng150. CBETA150 觀所患精進差 là bệnh nhờtinh tấn mà thuyên giảm, khác143 觀所難精進脫 về tai nạn.
+Tướng 151. S2 Tập9, câu 151, đoạn giảng 150–151 | S4 T17n0839 quyểnThượng, p0906b06–07, câu151
+Ghi chú. Lời tiếp dẫn khi thọ mạng tận thuộc quan điểm tôn giáo trong đoạn giảngchung150–151, không suy thành tiên lượng tử vong người hỏi.
+Tướng 152. S2 Tập9, câu 152, đoạn giảng 152 | S4 T17n0839 quyểnThượng, p0906b07–08, câu152
+Tướng 153. S2 Tập9, câu 153, đoạn giảng 153 | S4 T17n0839 quyểnThượng, p0906b08, câu153
+Tướng 154. S2 Tập9, câu 154, đoạn giảng 154 | S4 T17n0839 quyểnThượng, p0906b09, câu154
+Tướng 155. S2 Tập9, câu 155, đoạn giảng 155 | S4 T17n0839 quyểnThượng, p0906b09–10, câu155
+Tướng 156. S2 Tập9, câu 156, đoạn giảng 156–157 | S4 T17n0839 quyểnThượng, p0906b10–11, câu156
+Ghi chú. HTđọc kinh156–157 chung nhưng lời giải 'bác sĩ chẳng thể chữa trị' chỉ giải157 所向醫不能治.156 觀所患得除愈 mang nghĩa trừ dũ, cần táchđúng.
+Tướng 157. S2 Tập9, câu 157, đoạn giảng 156–157 | S4 T17n0839 quyểnThượng, p0906b11, câu157
+Tướng 158. S2 Tập9, câu 158, đoạn giảng 158 | S4 T17n0839 quyểnThượng, p0906b11–12, câu158
+Ghi chú. Lời giảng tâm bệnh/tâm dược/tuQuán là quan điểm tu học đối trị phiềnnão, không chuyển thành chỉ dẫn dừng chăm sóc sức khỏe tinh thần.
+Tướng 159. S2 Tập9, câu 159, đoạn giảng 159 | S4 T17n0839 quyểnThượng, p0906b12–13, câu159
+Tướng 160. S2 Tập9, câu 160, đoạn giảng 160 | S4 T17n0839 quyểnThượng, p0906b13, câu160
+Ghi chú. Giữ nghĩa 觀所患命當盡, không gán tiên lượng hay ngày chết cho người dùng. Các liên hệ TứĐại/bệnh và lời kéo dài thọmạng là quan điểm bản giảng, không dùng thay đánh giá ykhoa.
+Tướng 161. S2 Tập9, câu 161, đoạn giảng 161–164 | S4 T17n0839 quyểnThượng, p0906b13–14, câu161
+Tướng 162. S2 Tập9, câu 162, đoạn giảng 161–164 | S4 T17n0839 quyểnThượng, p0906b14–15, câu162
+Tướng 163. S2 Tập9, câu 163, đoạn giảng 161–164 | S4 T17n0839 quyểnThượng, p0906b15, câu163
+Tướng 164. S2 Tập9, câu 164, đoạn giảng 161–164 | S4 T17n0839 quyểnThượng, p0906b16, câu164
+Tướng 165. S2 Tập9, câu 165, đoạn giảng 165–166 | S4 T17n0839 quyểnThượng, p0906b16–17, câu165
+Tướng 166. S2 Tập9, câu 166, đoạn giảng 165–166 | S4 T17n0839 quyểnThượng, p0906b17–18, câu166
+Tướng 167. S2 Tập9, câu 167, đoạn giảng 167–168 | S4 T17n0839 quyểnThượng, p0906b18–19, câu167
+Tướng 168. S2 Tập 9, câu 167–168, Nhất bách lục thập bát | S4 0906b18–19, câu 168 從出家中而來
+Ghi chú. Đoạn giảng local dùng tập khí để suy nguồn tái sinh. Bản biên tập giữ mục đích hiểu người và giúp người, tránh biến đặc điểm hiện tại thành kết luận cố định về một cá nhân.
+Tướng 169. S2 Tập 9, cụm câu 169–171, tằng trị Phật cúng dường lai | S4 0906b19–20, câu 169 曾值佛供養來
+Ghi chú. Phần giảng chung local có nhận xét khái quát về tập khí, nhóm người và nguồn tái sinh. Bản tóm lược ghi ý nhân duyên, không dùng các nhận xét ấy làm nhãn đánh giá con người hiện tại.
+Tướng 170. S2 Tập 9, cụm câu 169–171, tằng thân cúng dường hiền thánh lai | S4 0906b20, câu 170 曾親供養賢聖來
+Ghi chú. Chương 13504 có chữ cùng dường tại một chỗ, trong khi directLecture và kinh văn dùng cúng dường. Giữ rawtext hiện tại, bản biên tập dùng cách viết cúng dường.
+Tướng 171. S2 Tập 9, cụm câu 169–171, tằng đắc văn thâm pháp lai | S4 0906b20–21, câu 171 曾得聞深法來
+Tướng 172. S2 Tập 9, câu 172, xả thân dĩ nhập địa ngục | S4 0906b21–22, câu 172 捨身已入地獄
+Ghi chú. clusterLectures[4] khái quát từ số 161 trở đi là quá khứ. Phạm vi đúng của nhóm quá khứ là 161–171, câu 172 trở đi chuyển sang sau khi xả thân. Đề nghị giới hạn lời dẫn của cluster, giữ nguyên IDs và rawtext. | Tin báo được kể trong lời giảng chưa được kiểm chứng độc lập. Bản tóm lược ghi rõ là ví dụ Hòa thượng kể, tránh trình bày như dữ kiện đã xác minh.
+Tướng 173. S2 Tập 9, cụm câu 173–175, xả thân dĩ tác súc sanh | S4 0906b22–23, câu 173 捨身已作畜生
+Ghi chú. Đoạn giảng chung có lời khẳng định về người dùng Chiêm Sát Luân và ba ác đạo. Tóm lược ghi dưới dạng kinh nghiệm được kể, không chuyển thành cam kết rằng chỉ cần sử dụng công cụ sẽ tránh mọi ác đạo.
+Tướng 174. S2 Tập 9, cụm câu 173–175, xả thân dĩ tác ngạ quỷ | S4 0906b23, câu 174 捨身已作餓鬼
+Tướng 175. S2 Tập 9, cụm câu 173–175, xả thân dĩ tác A Tu La | S4 0906b23–24, câu 175 捨身已作阿修羅
+Ghi chú. Lời bình cụm 173–175 chủ yếu nói ba ác đạo, trong khi kinh văn câu 175 nêu A Tu La riêng. Cần giữ đúng tên tướng và không nhập câu này thành ngạ quỷ hoặc súc sinh.
+Tướng 176. S2 Tập 9, câu 176, xả thân dĩ sanh nhân đạo | S4 0906b24–25, câu 176 捨身已生人道
+Tướng 177. S2 Tập 9, cụm câu 177–180, vi nhân vương | S4 0906b25, câu 177 捨身已為人王
+Ghi chú. directLecture local có ghi chú biên tập trong ngoặc vuông sau lời giảng. Bản tóm lược nhận diện đúng phạm vi chung 177–180 và không coi ghi chú ấy là lời Hòa thượng.
+Tướng 178. S2 Tập 9, cụm 177–180, câu 178 sanh thiên đạo | S4 0906b25–26, câu 178 捨身已生天道
+Ghi chú. Giữ phân biệt 178 sinh thiên đạo và 179 làm thiên vương. Ghi chú đối chiếu trong directLecture là chú thích biên tập, không đưa vào phần lời giảng của Hòa thượng.
+Tướng 179. S2 Tập 9, cụm 177–180, câu 179 vi thiên vương | S4 0906b26–27, câu 179 捨身已為天王
+Ghi chú. Nguồn không nêu một vị thiên vương cụ thể. Giữ tên tướng chung, không tự đồng nhất với Đế Thích, Phạm thiên hoặc tầng trời xác định.
+Tướng 180. S2 Tập 9, cụm câu 177–180, câu 180 văn thâm pháp | S4 0906b27, câu 180 捨身已聞深法
+Tướng 181. S2 Tập 9, câu 181, xả thân dĩ đắc xuất gia | S4 0906b28, câu 181 捨身已得出家
+Ghi chú. Đoạn local dẫn một câu kệ và gán là đức Phật dạy, chưa xác minh xuất xứ kinh. Bản biên tập chỉ tóm ý khuyến tu, không đưa câu dẫn ấy thành lời kinh nguyên văn.
+Tướng 182. S2 Tập 9, cụm câu 182–183, câu 182 trị thánh tăng | S4 0906b28–29, câu 182 捨身已值聖僧
+Ghi chú. directLecture có ghi chú biên tập chen sau lời giảng để phân biệt 182 và 183. Bản tóm lược giữ sự phân biệt ấy và không coi ghi chú là lời Hòa thượng.
+Tướng 183. S2 Tập 9, cụm 182–183, câu 183 sanh Đâu Suất Thiên | S4 0906b29–0906c01, câu 183 捨身已生兜率天
+Ghi chú. Lời giảng local nối sinh Đâu Suất với việc gặp Di Lặc ở nội viện và thành Bồ Tát khi Ngài hạ sinh. Bản biên tập giữ đây là lời khuyến nguyện của Hòa thượng, không hứa mọi trường hợp sinh Đâu Suất đều có cùng kết quả.
+Tướng 184. S2 Tập 9, câu 184, sanh tịnh Phật quốc | S4 0906c01, câu 184 捨身已生淨佛國
+Ghi chú. Lời giảng local có khẳng định về vãng sinh trong không quá mười đời. Kinh văn câu 184 không nêu thời hạn này. Bản biên tập tóm ý tín nguyện và chủng tử, không dùng mốc ấy như dự báo chắc chắn cho từng người.
+Tướng 185. S2 Tập 9, câu 185, tầm kiến Phật | S4 0906c01–02, câu 185 捨身已尋見佛
+Tướng 186. S2 Tập 9, câu 186, trụ Hạ Thừa | S4 0906c02–03, câu 186 捨身已住下乘
+Ghi chú. Tránh dùng thuật ngữ Hạ Thừa làm lời chê hoặc đồng nhất với giá trị của người tu hiện tại. Nguồn chỉ giải tên thừa trong mạch kinh, không xác nhận quả vị của người sử dụng ứng dụng.
+Tướng 187. S2 Tập 9, câu 187, trụ Trung Thừa | S4 0906c03–04, câu 187 捨身已住中乘
+Tướng 188. S2 Tập 9, câu 188, hoạch quả chứng | S4 0906c04, câu 188 捨身已獲果證
+Ghi chú. Câu 188 để ngỏ bậc quả. Không đồng nhất với A La Hán, Bồ Tát hoặc quả vị xác định, cũng không biến luân tướng thành chứng nhận thành tựu hiện tại.
+Tướng 189. S2 Tập 9, câu 189, trụ Thượng Thừa | S4 0906c04–05, câu 189 捨身已住上乘
+
+09:38 +07:00 — TDD Mộc Luân trước tích hợp báo3 lỗi đúng phần ghép giảng rộng và thiếu nội dung riêng. Sau tích hợp, kiểm tra domain/storage đạt15/15. Đã đọc lại getdesign, kiểm tra nguồn/caller và diff, không đổi contract, RNG, storage key hay dữ liệu nghi thức. So với backup ngay trước merge, tất cả field ngoài phần diễn giải mới và hiệu đính134 giữ nguyên. Quan Âm giữ các field khác ngoài11hiệu đính đã ghi. Ngân sách trước/sau tăng0HTTP API,0D1,0SQL,0rows vì dữ liệu đóng gói tĩnh, không thêm fetch. Svelte-check trong npm test đạt0errors/0warnings, web build/core đang chạy. Autofixer không khả dụng, dùng check và E2E thay thế. Chưa build/sync mới, chưa bàn giao.
+
+09:40 +07:00 — npm test dừng ở unit. Check0errors/0warnings; build Cloudflare đạt; migration9pass2skip; parity22pass; unit3440pass1skip1fail. Failure duy nhất tests/unit/localized-article.test.ts:227 thiếu metadata tiếng Anh cho luong-hoang-sam và tu-bi-thuy-sam-phap. Test chỉ đọc localized-article cùng offline-books-en/vi, chapters-en-availability, offline-bundled-articles và articles-en, không đọc corpus divination vừa sửa. Các owner dữ liệu này ngoài phạm vi tác vụ, không tự sửa. Không gọi toàn bộ core pass. Đang chạy tuần tự8nhóm core còn lại vì npm test đã short-circuit. Cần tiếp tục E2E và sync2nền tảng.
+
+09:43 +07:00 — Tám nhóm core tiếp theo chạy độc lập tuần tự đều đạt. Component391, auth275, API234, server, PWA28, jobs14, deployment154, worker55. Không lặp build/check đã đạt. Core tổng thể vẫn fail duy nhất bài metadata tiếng Anh đã ghi, không sửa ngoài phạm vi. Đã bắt đầu Playwright practice-divination trên runtime local18947, proxy local-only18948, không gọi production. Có kiểm quẻ26 và143 từ lịch sử bản cũ ở375pxdark và1440pxlight, không ghi thay đổi vào lịch sử khi chỉ xem. Chưa có kết quả E2E ở mốc này.
+
+09:45 +07:00 — E2E lượt1 đạt6case đầu (homepage320dark/375light/1440light, header375dark/1440light, animation/coin), dừng case7 vì selector test tìm Số26 trong khi legacyfixture có title Quẻ số26. Snapshot xác nhận history1mục còn nguyên, không phải lỗi app. Đã sửa selector theo đúng title đã lưu, cả Quan Âm/Mộc Luân và script preview native. Chỉ chạy lại3case còn lại, vì6case đã đạt và appsource không đổi. Kết quả đang chờ.
+
+09:46 +07:00 — E2E retry chưa vào test vì runtime thiếu .svelte-kit/output/server. Kiểm tra process xác nhận tác vụ khác PID13784 đang chạy Playwright library.spec.ts/tu-tap.spec.ts và build web PID29216 trong cùng checkout, ghi lại output giữa lúc khởi động runtime của phiên này. Không dừng tiến trình khác. Chờ lượt gate/build đó hoàn tất rồi mới chạy tiếp3case và sync, tránh đụng output. Appsource không thay đổi sau core. Chưa báo E2E cuối pass.
+
+09:51 +07:00 — E2E3case cuối PASS sau khi checkout hết tiến trình khác. Tổng9tìnhhuống đã pass qua2lượt, cùng appsource. Đã xem ảnh chụp nội dung. Bắt đầu mobile android/iOS tuần tự, giữ cùng BUILD_VERSION và TUTAM_BUNDLE_SYNCED=1 để không tải lại offline. Android build bị ENOENT output/client khi một tác vụ khác lại khởi động build tu-tap.spec.ts giữa chừng (PID33812). Chưa syncAndroid và chưa chạyiOS, không báo thành công. Không sửa config hoặc dừng tiến trình khác, chờ lượt retry.
+
+09:56 +07:00 — Retry mobile thành công sau khi phiên khác xong. npm run build:mobile -- --platform android và --platform ios chạy tuần tự với TUTAM_BUNDLE_SYNCED=1, cùng BUILD_VERSION. Exit0 cảhai. Mỗi nền tảng1061asset SHA-256 đạt, bootstrapu3dvrs đạt. Đã sync code mới vào public của Android vàiOS, không tạoAPK/AAB/IPA và không chạyGradle. Windows không có CocoaPods/xcodebuild nên bước pods/Xcode bịskip theo cap sync, chưa xác minh trên iPhone/Androidthật. Đang preview trực tiếp các bundle native tĩnh qua HTTP local, không mô phỏng đã kiểm bridge native.
+
+09:58 +07:00 — Preview trực tiếp bundle Android/iOS cũ đãpass4case375dark/1440light,0pageerror,0trànngang; fontreaderBookerly400/15px đúngstylehiệncó. Xemảnhpháthiệnh3 cóemtrực tiếp trởthànhflexitemriêng, làm tênHT thànhcột ở375px. Đã bọc nội dungheading trong1span đểemchạycùngdòngvăn bản, giữngoặcinnghiêng. Đây là sửa trìnhbày cuối, không đổi dữliệu/domain/storage. npm run check sau sửa đạt0errors/0warnings. Bắt đầu buildmobile/sync lại2nền tảng với versionmới rồi kiểm4preview lầncuối. Coretrướcsửaheadingđãghikếtquả, không gọi toànbộcorepass.
+
+10:03 +07:00 — Tranhchấp lặp lại gâybootstrapmismatch ởretryhiệnthịcuối, chưa syncbảnspanmới. ĐểkhôngsửaAPI/buildlâudài, tạmthêm1dòng svelte.config.js dùng TUTAM_TEMP_BUILD_OUT_DIR làm kit.outDir. APIđãđối chiếu node_modules/@sveltejs/kit/types/index.d.ts:599 vàcore/config/index.js:214, hỗtrợ đườngdẫntuyệtđối. Backup confignguyênbản tạiTemp/svelte-config-original.js. Tiếntrình55837 đợi hếtgatekhác rồi buildAndroid/iOS tuần tự với outDirTemp/svelte-kit-isolated. KHÔNG KẾT THÚC trước khi bỏ dòngtạm và soSHAconfigkhớpbackup. Giữ nguyên originalsource/buildscripts/token/dependency. Cần preview4case từnativepublic, xácminhhashvàbốtụcspanrồicleanupoutDirtạm. Khôngđãpasscoretrênconfigtạm vàkhôngdùngconfigtạmtrongbảncodecuối.
+
+10:06 +07:00 — OutDirTemp ngoài checkout không resolveđượcgói devalue khi prerender nên buildisolatedlượt1 failtrước sync. Không cài haycopydependency/symlink. Đổi env tạm sang .svelte-kit-divination-20261127-090704 ngaydướimobile đểgeneratedservertìmnode_moduleschađúngchuẩnNode. Vẫngiữoutdirriêng vàđợi gatekháchết trước khi bắtđầu. Tiếntrình55837 đãdừng; dùngsessionmới, cầnhoàn tất2sync/restoreconfig/cleanupcả2outdirTempvàtrongrepo.
+
+10:08 +07:00 — Confirmed tácvụkhácđangbuildmobileiOS PID24884, nêngaycảbuild/ cũngbịxóa; outDirriêngchưađủ, AndroidfailMissingindextrướcsync. Đãtạmcáchlycảweboutputtheonềntảng vào .divination-mobile-build-20261127-090704/android|ios. BaownertạmđềucóbackuptrongTemp: svelte-config-original.js, build-mobile-original.mjs, capacitor-config-original.ts. Envunsetvẫngiữnguyênmặcdịnhbuild. BẮTBUỘChoànnguyêncả3filevàsoSHAkhớpbackuptrướcbàngiao. Nativecapacitor.config.jsonsẽmangwebDirtempdoCapCLIghi; saukhisync2bảnphảirestore3config, stagebảnwebđãverifycủatừngnềntảngvềbuild/, npxcapcopytừngnềntảngđểCapCLIghiwebDirbuildchuẩn, khôngsửataygeneratedconfig. Verifymanifest/bootstrap/nativeUIlầncuốirồixóacảoutdircache/outputtạm. KhôngbuildAPK/deploy/đụngmain.
+
+10:10 +07:00 — Bộoutputriêngđãbuildxongnhưngassetslàmộtfilefallback9bytes; Vitepluginhiệntạichỉsửaroot.svelte-kit nênkhôngsửacachetaskriêng. Thêmguardtạmtrongbuild-mobile xóafileassetsđãxácminhđúngtaskoutputtrướckhicopythưmụcassetsgốc, chỉkhiTUTAM_TEMP_WEB_DIRđượcbật. KhôngsửaViteconfig, khôngcàidependency. Phảigỡcảguardtạmvà3envmappingbằngsoSHA3backupsaubuild. Đangretry2platform, chưađượcghifinalpass.
+
+10:13 +07:00 — CẢHAI buildmobilevàsync bảnspancuốiPASS, mỗi nền tảng1061SHA-256 vàbootstrap1q2os67. Đã gỡmọicấuhìnhtạm, soSHA-256cảsvelte.config.js/capacitor.config.ts/scripts/build-mobile.mjskhớp100%backupbanđầu, khôngcòndòngenvtạm. Đãstageweboutputđãverifycủatừngnềntảngvềbuildsaukhiverifypathtrongmobilevàkhôngreparse; npxcapcopyAndroid/iOS thànhcôngđểCapCLItựghiwebDirbuildchuẩnsauphụchồiconfig, khôngsửataygeneratedJSON. Đangpreviewnativepublicsaucopylầncuối, cầnxemảnh375pxvàcleanupcache/outputtasktạmsauPASS. ChưakếtthúckhioutDirtạmcònlại.
+
+KẾT QUẢ BÀN GIAO — 2026-11-27 10:16:26 +07:00
+- Đã hoàn tất100QuanÂm và189MộcLuân trong2JSONtĩnh. Nội dung riêng từngquẻ, QuanÂm3đoạnphântích+2đoạnthựchành, MộcLuânmỗitướngtómlượclờiHT+3đoạnphântích+guidance+practice. Đã rà100phầngiảinghĩaQuanÂm và189tómlượclờigiảng độc lập. Nguồn/chỗdịbản/hiệuđính được ghi ở các mục trên.
+- MộcLuân143 phânbiệt đúngtai nạn/tinh tấn so với nhóm bệnh145–160. Không ghép cluster/closing chung vào từngtướng. Heading ghi rõ Tóm lược lời giảng, giữ ngoặc in nghiêng và một luồng chữ trong span, đã xem lại ảnh375px sau sửa. Lời kết đã bỏ thu dọn Mộc Luân, thay bằng tri ân/chánh niệm/ngũ giới/thập thiện phù hợp gieo điện thoại.
+- Các file ứng dụng đã sửa trong phiên này: src/lib/data/quan-am-linh-xam.json; src/lib/data/moc-luan-chiem-sat.json; src/lib/domain/practice/divination.ts; src/lib/components/practice/divination/QuanAmDivinationScreen.svelte; src/lib/components/practice/divination/MocLuanDivinationScreen.svelte. Tests tương ứng tại tests/unit/practice/practice-divination.test.ts và tests/e2e/practice-divination.spec.ts. Không ghi tutam-main, không thay dependency/API/storage key/RNG/ID/phép tính. Các sửa directLecture và146/147 của tác vụ09:23 được giữ.
+- Kiểm tra domain/storage15/15PASS. Core đã chạy với check0errors/0warnings và buildCloudflarePASS, migration9pass2skip, parity22pass, unit3440pass1skip1fail. Támnhómcoretiếp theo đềuPASS qua lệnh tuần tự, gồm component391/auth275/API234/PWA28/jobs14/deployment154/worker55 cùng server. Core tổng thể KHÔNG PASS vì tests/unit/localized-article.test.ts:227 thiếu metadataEN của luong-hoang-sam và tu-bi-thuy-sam-phap, ngoài ownerdivination, chưa sửa.
+- Playwright9tìnhhuống đạt qua2lượt thànhcông cuối, gồm6casecũ320/375/1440sángtối và3casecuối đọc quẻ26/tướng143 từlegacyhistory375dark/1440light + luồngnghithức/gieo/lưumởlại. Có1lượt lỗi selector fixture đã sửa,1lượt runtime không khởiđộng do buildkhác đang xóa output. Phần heading span được sửa SAU core/E2E, đã check0errors/0warnings và được biên dịch, kiểm browsertrực tiếp từbundle native4case sau cùng, không chạy lại corebackend cho thayđổimarkup này. Không nói tấtcảcore đãpass trênheadcuối.
+- Mobilecuối: npm run build:mobile -- --platform android vàios thànhcông tuần tự bằng cache/outputriêng tạm. Cap syncPASS,1061assetSHA-256 mỗi nền, version1795748303902 vàbootstrap1q2os67 cho cảhai. Đã gỡmọiđiềukiệnenvtạm ở svelte.config.js/capacitor.config.ts/scripts/build-mobile.mjs, SHA-256cả3khớpbackup100%. Đã dùng npxcapcopy từweboutputđãverify vềnativepublic đểCapCLIghi generatedconfigwebDirbuildchuẩn sauphụchồiconfig, khôngsửataygeneratedJSON.
+- Xácminh cuối trên chính Androidpublic vàiOSpublic qua serverHTTPlocal, chặn mạngngoài.4case375dark/1440light đềuPASS,0pageerror,khôngtrànngang. Đã xem ảnh375px thực từbundle sau sửa span. FontBookerly400/15px giữ nguyên, chỗ tóm lượcHT đã nối dòng tự nhiên. Đây là browserpreviewwebbundle, không phải testbridge hoặc thiết bịnative thật.
+- Nền tảng Windows không có CocoaPods/xcodebuild, các bước đó bịskip bởiCapacitor; chưa testthiếtbịAndroid/iOS thật. Không tạoAPK/AAB/IPA, không deploy/push. Chưa commit vì các ownerdivination làWIP/untrackedcósẵn, tránh commit gộp thayđổi ngoài phiên.
+- Skill đã dùng capacitor-testing tại .claude/skills/capacitor-testing/SKILL.md, giữ Capacitor7. Không có svelte-autofixer khả dụng, dùng svelte-check + runtime/E2E. Ngân sách gia tăng theo kiểmsource0HTTPAPI/0D1/0SQL/0rows vì dữliệu đónggói, không thêmfetch/runtimeAI; đây là hạch toán code, không phải số đo tổngrequeststartup vốn có.
+- So baseline trước merge, toàn bộfieldngoàiphầndiễngiảimới vàhiệuđính134MộcLuân/11QuanÂmđãghi giữ nguyên. IDs/historyschema và dữliệunghi thức không đổi. Mở history cũ vẫnresolvevề nội dung mới, không migration dữliệu.
+- Dọn cache BỊ CHẶN bởi automatic approval review. Cả lệnh có guard nhiều path và lệnh Remove-Item -LiteralPath từng thưmục đã xácminh đều bị từ chối CreateProcess với thông báo blocked by policy, không có lý do chi tiết. Không có xóa nào được thực thi, không thử công cụ khác để vượt chặn. Còn thưmục D:/CA NHAN/A.WEB_HP/tutam-mobile/.svelte-kit-divination-20261127-090704, D:/CA NHAN/A.WEB_HP/tutam-mobile/.divination-mobile-build-20261127-090704 và C:/Users/Admin/AppData/Local/Temp/tutam-quan-am-2026-11-27_09-07-04/svelte-kit-isolated. Scratch, backup, log và ảnh kiểm tra trongTemp còn giữ. Cache không còn được config cuối tham chiếu; việc còn lại này chỉ là dọn artifact bị môi trường chặn, không phải source/UI/sync chưa xong.
+- Mã nguồn, lời văn, corpus vànativeassets đã hoàn thành phạmvi. Giới hạn bàn giao là1failure dữliệuEN ngoài phạmvi, chưakiểm máy thật và cachechưa xóa vìchặn tựđộng. Không có build/runtime của phiên này còn chạy. Có thể xem nguồn/hiệuđính và kếtquả thật trong log này, không dựa vào báo cáo pass của tác vụ khác.

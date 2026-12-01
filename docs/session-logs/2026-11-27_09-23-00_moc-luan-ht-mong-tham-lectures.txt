@@ -1,0 +1,32 @@
+Thời gian (Asia/Ho_Chi_Minh): 2026-11-27 09:23:00 +07:00
+Chủ đề: Rà soát và chuẩn hóa phần giảng nghĩa của HT. Thích Mộng Tham cho 189 quẻ Mộc Luân Chiêm Sát.
+
+Phạm vi & Quyết định đã chốt:
+- Đối chiếu toàn bộ 189 câu trong src/lib/data/moc-luan-chiem-sat.json với nguồn Lược Giảng Kinh Chiêm Sát Thiện Ác Nghiệp Báo · Tập 8 & Tập 9 (static/offline-data/chapters/tt_chiem_sat_thien_ac_nghiep_bao.json) và nguyên văn Hán–Việt của kinh.
+- Thay thế 23 đoạn clusterLectures cũ (bị gắn nhầm chéo bài giảng của quẻ khác, gây mâu thuẫn như gắn "bạn ác" vào #13, "đã chết" vào #76, "mạng sẽ hết" vào #153/#155/#156, "sanh tịnh Phật quốc" vào #173) bằng 6 đoạn khai thị tổng quan thực sự của HT. Thích Mộng Tham từ Tập 8 & Tập 9 tương ứng với 6 phân vùng/chủ đề: 1–49, 50–75, 76–135, 136–160, 161–171, 172–189.
+- Chuẩn hóa directLecture cho các câu bị lỗi bóc tách:
+  + Tách sạch #118 và #119 (trước đó #118 nuốt cả #119), bổ sung câu Hán–Việt chuẩn cho #119 ("Nhất bách nhất thập cửu giả, quân vô đạo, quốc tai loạn.").
+  + Ghép đoạn giảng nối tiếp của #73–#75 ở đầu Tập 9 vào đúng #73, #74, #75 và tách đoạn tổng kết chung cuối Tập 8 khỏi #75.
+  + Sửa nghĩa kinh văn & phân tích cặp #146 ("Quán thân tâm bất an là do phi nhân não loạn" — 觀所患非人惱) và #147 ("Quán thân tâm bất an do bệnh thân kết hợp phi nhân quấy nhiễu" — 觀所患合非人) theo Phương án A đã được người dùng duyệt.
+  + Thêm ghi chú đối chiếu ngắn gọn cho các cụm gộp mà Hòa thượng chỉ giảng vắn tắt một vế (#65, #66, #92, #104, #105, #150, #156, #177–179, #182).
+  + Sửa các lỗi chính tả sót từ bản nguồn ("quý vị đi", "cúng dường", "liễu sanh tử", "sẽ", bỏ dấu chấm thừa sau ": " ở closingPositive).
+- Cập nhật src/lib/domain/practice/divination.ts (resolveMocLuanEntry) để hiển thị đúng nhãn "Khai thị tổng quan theo phân vùng (HT. Thích Mộng Tham — Tập 8–9)" và bổ sung closingNegative ("Lời căn dặn chuyển nghiệp của HT. Thích Mộng Tham (Tập 9)") vốn trước đây chưa được dùng.
+- Bổ sung unit test TDD chống hồi quy tại tests/unit/practice/practice-divination.test.ts.
+- Ngân sách API / D1 / SQL: tăng 0 (dữ liệu đóng gói tĩnh). Không chỉnh sửa tutam-main.
+
+File đã sửa:
+- src/lib/data/moc-luan-chiem-sat.json
+- src/lib/domain/practice/divination.ts
+- tests/unit/practice/practice-divination.test.ts
+- docs/session-logs/2026-11-27_09-23-00_moc-luan-ht-mong-tham-lectures.txt (mới)
+
+Kết quả kiểm tra thực tế (sau chỉnh sửa cuối):
+- TDD Red: npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/practice-divination.test.ts -> test mới của Mộc Luân FAIL đúng kỳ vọng trước khi sửa code/dữ liệu.
+- Filtered Unit Test (Mộc Luân): npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/practice-divination.test.ts -t "Mộc Luân" -> PASS (7 passed | 5 skipped Quan Âm).
+- Full practice-divination + storage unit run: tests/unit/practice/divination-storage.test.ts PASS (2/2); tests/unit/practice/practice-divination.test.ts có 7/7 test Mộc Luân + 3 test Quan Âm PASS, 2 test Quan Âm ("bundles all 100 contiguous sticks..." và "explains the promised letter... in stick 26") FAIL do quan-am-linh-xam.json thuộc luồng tác vụ Quan Âm khác chưa đụng tới.
+- Type/Svelte check: npm run check -> PASS (0 errors, 0 warnings).
+- Playwright E2E (luồng tu tập & Mộc Luân số 153): npx playwright test --config tests/e2e/playwright.config.ts tests/e2e/practice-divination.spec.ts -g "opens both divination flows" -> PASS (1/1 passed).
+- Mobile build & native sync: npm run build:mobile -> PASS (exit 0; đồng bộ sang android và ios; kiểm tra SHA-256 1061 tài nguyên & bootstrap cho cả Android và iOS).
+
+Blocker: Không có.
+Bước tiếp theo: Không có thay đổi thêm cho Mộc Luân Chiêm Sát.

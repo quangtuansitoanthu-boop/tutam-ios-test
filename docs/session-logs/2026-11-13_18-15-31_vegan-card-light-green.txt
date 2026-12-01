@@ -1,0 +1,3 @@
+Đổi riêng thẻ Ăn Chay Thanh Tịnh sang nền xanh lá nhạt, chữ xanh đậm bằng token hiện có trong practice-theme.css. 0 HTTP/D1. Chạy core gate và đồng bộ Android/iOS.
+Yêu cầu bổ sung trong phiên: phần đọc Nguyên liệu/Cách nấu dùng token Bookerly đóng gói sẵn; các bước căn đều hai bên. Sửa CSS trước build mobile.
+Kết quả npm test=0, build:mobile=0. Không tạo APK mới.

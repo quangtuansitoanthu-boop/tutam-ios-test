@@ -1,0 +1,5 @@
+Yêu cầu: build và đồng bộ source hiện tại sang Android để người dùng test.
+Đã đọc log audit mới nhất, package scripts và build-mobile. Checkout có thay đổi sẵn, giữ nguyên. Không sửa source, không deploy/D1, không ký AAB.
+Đang chạy npm run build:android; không lặp cap sync vì script tự gọi.
+Hoàn tất: npm run build:android exit 0; cap sync Android thành công, SHA-256 1277 assets khớp, không server.url. Không sửa source nên không chạy lại core test; chưa chạy app trên thiết bị, chưa tạo APK/AAB mới. Không deploy/commit. Tiếp theo: mở Android Studio và Run trên thiết bị để test.
+Tư vấn tiếp: 5000 người nghe/tháng qua Google Drive AI Pro. Đã tra Google Drive Help download và trang Google AI plans chính thức; quota tải file khác dung lượng lưu trữ, không có ngưỡng người nghe bảo đảm. Ước tính minh họa audio 64kbps: 1h=28.8MB, 5000h=144GB, 5000 người x30h=4.32TB/tháng. Không đo traffic thực, không thay source/deploy hoặc D1. Khuyến nghị hosting media chuyên dụng nếu phục vụ công khai ổn định.

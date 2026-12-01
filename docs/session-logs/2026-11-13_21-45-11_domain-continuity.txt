@@ -1,0 +1,1 @@
+Đọc cấu hình phụ thuộc tên miền và kiểm tra chỉ đọc health. Không sửa mã hoặc triển khai.

@@ -1,0 +1,51 @@
+NHẬT KÝ PHIÊN LÀM VIỆC — SỬA UI/UX VÀ KIỂM DUYỆT CỘNG ĐỒNG
+Thời gian: 2026-11-22 19:47:00 (Giờ Việt Nam, Asia/Ho_Chi_Minh)
+Mục tiêu: 
+1. Tối ưu lại toàn bộ giao diện Kiểm duyệt nội dung (/admin/community -> AdminModerationQueue.svelte) theo đúng chuẩn UX di động:
+   - Thẻ hiển thị trực tiếp thông tin và cho phép Thu gọn / Mở rộng ngữ cảnh tại chỗ (Accordion).
+   - Nút hành động trực tiếp [✓ Phê duyệt], [✕ Từ chối] ngay trên thẻ.
+   - Thêm nút "Duyệt tất cả" cho danh sách trên trang (hỗ trợ cả Bình luận, Tên & Ảnh và Bài chia sẻ).
+   - Biến thanh tabs thành thanh cuộn ngang (horizontal scrollable pills) êm ái, không bị ngắt thành 3 dòng lộn xộn.
+   - Sửa triệt để lỗi đè chữ / chữ trôi bên dưới xuyên qua topbar khi cuộn trên di động (admin-layout.css).
+2. Kiểm tra toàn bộ luồng gửi, duyệt và giải thích nguyên nhân tab "Bài chia sẻ" báo "Không thể tải hàng đợi" trên bản di động production.
+
+CÁC FILE ĐÃ CHỈNH SỬA:
+1. src/lib/components/admin/community/AdminModerationQueue.svelte:
+   - Thêm state `expandedId` và cơ chế accordion in-place (`select(item)` / `toggleExpand(item.id, item)`).
+   - Thiết kế lại thẻ kiểm duyệt `.admin-moderation-card`:
+     + Hàng đầu: Tag trạng thái (Chờ duyệt, Sám hối, Tùy hỷ, Báo cáo) + thời gian gửi + thời gian còn lại (đối với bài chia sẻ 48h).
+     + Hàng thân: Avatar (hoặc ký tự fallback) + tên người gửi / hồ sơ đề xuất và hồ sơ cũ.
+     + Hàng nút hành động: [✓ Phê duyệt] (primary), [✕ Từ chối] (danger-outline) và nút [▼ Xem chi tiết / ▲ Thu gọn].
+     + Khối mở rộng chi tiết `.mod-card-expanded`: Hiển thị trọn vẹn ngữ cảnh (bài viết, bình luận cha, so sánh hồ sơ ảnh/tên, mốc 48 giờ và nút đình chỉ tài khoản nếu vi phạm).
+   - Thêm tính năng "Duyệt tất cả":
+     + Hàng đợi "Bài chia sẻ": Sử dụng chuẩn bulk của hệ thống (`prepareBulk()` & `submitBulk()`).
+     + Hàng đợi "Bình luận" và "Tên/ảnh công khai": Bổ sung `prepareBatchCurrentPage()` và `submitBatchCurrentPage()` để duyệt nhanh toàn bộ danh sách trên trang chỉ với 1 lần xác nhận.
+   - CSS Scoped: Thanh tab cuộn ngang mượt mà (`overflow-x: auto; flex-wrap: nowrap`), pill buttons, khoảng cách chuẩn touch target >= 44x44px.
+2. src/lib/styles/admin-layout.css:
+   - Sửa nền `.admin-topbar` từ trong suốt `color-mix(in srgb, var(--card) 92%, transparent)` thành nền đặc `var(--card)`.
+   - Loại bỏ hoàn toàn hiện tượng text nội dung trôi phía dưới bị đè/xuyên thấu qua thanh header khi cuộn màn hình.
+
+KẾT QUẢ KIỂM TRA THỰC TẾ (VERIFICATION EVIDENCE):
+1. `npm run check`:
+   - 0 errors, 0 warnings (100% sạch).
+2. `npm run build`:
+   - Web SSR/Worker build hoàn thành thành công trong 19s (Client) và 1m19s (Server Cloudflare).
+3. `npm run build:mobile`:
+   - Hoàn thành xuất bản SPA tĩnh, đồng bộ trọn vẹn mã nguồn web đã sửa vào hai thư mục native:
+     + Android: android/app/src/main/assets/public/ (1029 tài nguyên, bootstrap: sfr89n)
+     + iOS: ios/App/App/public/ (1029 tài nguyên, bootstrap: 15db5a4)
+4. `npm run test:unit`:
+   - 344/344 test files PASSED, 3,245/3,245 tests PASSED (1 skipped).
+5. `npm run test:server`:
+   - 12/12 test files PASSED, 164/164 tests PASSED (bao gồm `admin-mindful-moderation-routes.test.js` và `community-moderation-routes.test.js`).
+6. `npm run test:api`:
+   - 18/18 test files PASSED, 232/232 tests PASSED (bao gồm `community-moderation.test.js` và `mindful-review.test.js`).
+
+GIẢI TRÌNH NGUYÊN NHÂN LỖI TRÊN PRODUCTION:
+- Tab "Bài chia sẻ" trên remote production (`https://quangtu.vn`) báo "Không thể tải hàng đợi. Vui lòng thử lại" vì máy chủ remote Cloudflare D1 production chưa chạy lệnh áp dụng migration `migrations/0046-mindful-review.sql` (bổ sung các cột `review_state`, `review_due_at`, `policy_state`, bảng `mindful_moderation_operations` và `mindful_moderation_audit`). Khi gọi API `/api/admin/community/moderation?kind=mindful`, câu truy vấn SQLite báo lỗi thiếu cột -> trả về 500.
+- Trên môi trường local/test, migration 0046 đã được apply đầy đủ và tất cả 23/23 tests `mindful-review.test.js` đều PASS 100%. Khi nào deploy production worker, cần chạy `npm run migrate:production` (theo quy trình phê duyệt) thì tab Bài chia sẻ trên máy chủ thật sẽ hoạt động mượt mà.
+
+BẢO TOÀN NGUYÊN TẮC:
+- Không chỉnh sửa, ghi đè hoặc ảnh hưởng đến tutam-main (100% phạm vi tutam-mobile).
+- Không tự ý thêm dependency.
+- Đã sync toàn bộ tài nguyên sang Android và iOS theo Rule 12.

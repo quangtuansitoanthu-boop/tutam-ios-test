@@ -74,5 +74,21 @@
 
 <style>
   .daily-reminder-message{display:block;min-width:0;text-align:justify;text-align-last:start;text-justify:inter-word;overflow-wrap:break-word}
-  strong{color:var(--brown)}.warning{display:block;margin-top:8px;padding-top:6px;border-top:1px dashed rgba(200,150,62,.4);color:var(--red);font-weight:600}
+  strong{color:var(--brown)}
+  .warning {
+    display: block;
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-inline-start: 3px solid var(--danger-text);
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--danger-text) 9%, var(--card));
+    color: color-mix(in srgb, var(--danger-text) 88%, var(--text));
+    font-weight: 600;
+    line-height: 1.55;
+    text-align: start;
+  }
+  :global([data-theme='dark']) .warning {
+    background: color-mix(in srgb, var(--danger-text) 16%, var(--bg));
+    color: var(--danger-text);
+  }
 </style>

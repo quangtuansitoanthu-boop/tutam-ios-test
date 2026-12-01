@@ -1,0 +1,6 @@
+Yêu cầu: build bản mới nhất Android/iOS cho người dùng thử lại lần hạt và thông báo thời khóa.
+Đã đọc log daily-reminder/rosary mới nhất và log release/TestFlight1.0(4) ngày 2026-11-01, log rà main hôm nay; không quét lại/sửa main.
+Baseline: source đang WIP nhiều owner từ các phiên trước; giữ nguyên. Android1.2.22(25), iOSmarketing1.0, CI dùng github.run_number. Native tests9+1 Android/corePASS, iOS SDK integration/syncPASS, thiếu thử iPhone thật.
+Kế hoạch: Android1.2.23(26) signed APK đúng appId/khóa có sẵn; check/core/build mobile; verify assets/signature/metadata và lưu artifact riêng. iOS curated export clone .artifacts/ios-handoff/source private repo/codex/ios-testflight đang clean64d2232; chuẩn bị snapshot đúng sửa, không stage parentWIP. Có thể cần push snapshot/dispatch CI để TestFlight; AGENTS yêu cầu không git push khi chưa được yêu cầu, sẽ chuẩn bị cụ thể trước khi xin xác nhận phạm vi này nếu chưa đủ quyền.
+D1runtime tăng0 HTTP/SQL/rows; build snapshot public như trước; administrative GitHub/TestFlight requests riêng chưa đo. Không deploy web/backend hoặc sửa binding/schema/signing.
+Skill: computer-use dùng browserCI nếu connector không có dispatch workflow. Không cài skill/dependency mới.

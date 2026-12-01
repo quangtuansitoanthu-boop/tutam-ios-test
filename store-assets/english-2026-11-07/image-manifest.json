@@ -1,0 +1,114 @@
+[
+  {
+    "device": "iphone",
+    "file": "iphone/01-home-calendar.png",
+    "width": 1206,
+    "height": 2622,
+    "alpha": false
+  },
+  {
+    "device": "iphone",
+    "file": "iphone/02-library.png",
+    "width": 1206,
+    "height": 2622,
+    "alpha": false
+  },
+  {
+    "device": "iphone",
+    "file": "iphone/03-practice.png",
+    "width": 1206,
+    "height": 2622,
+    "alpha": false
+  },
+  {
+    "device": "iphone",
+    "file": "iphone/04-talks.png",
+    "width": 1206,
+    "height": 2622,
+    "alpha": false
+  },
+  {
+    "device": "iphone",
+    "file": "iphone/05-practice-tools.png",
+    "width": 1206,
+    "height": 2622,
+    "alpha": false
+  },
+  {
+    "device": "iphone",
+    "file": "iphone/06-rosary.png",
+    "width": 1206,
+    "height": 2622,
+    "alpha": false
+  },
+  {
+    "device": "iphone",
+    "file": "iphone/07-personal.png",
+    "width": 1206,
+    "height": 2622,
+    "alpha": false
+  },
+  {
+    "device": "iphone",
+    "file": "iphone/08-guide.png",
+    "width": 1206,
+    "height": 2622,
+    "alpha": false
+  },
+  {
+    "device": "ipad",
+    "file": "ipad/01-home-calendar.png",
+    "width": 2064,
+    "height": 2752,
+    "alpha": false
+  },
+  {
+    "device": "ipad",
+    "file": "ipad/02-library.png",
+    "width": 2064,
+    "height": 2752,
+    "alpha": false
+  },
+  {
+    "device": "ipad",
+    "file": "ipad/03-practice.png",
+    "width": 2064,
+    "height": 2752,
+    "alpha": false
+  },
+  {
+    "device": "ipad",
+    "file": "ipad/04-talks.png",
+    "width": 2064,
+    "height": 2752,
+    "alpha": false
+  },
+  {
+    "device": "ipad",
+    "file": "ipad/05-practice-tools.png",
+    "width": 2064,
+    "height": 2752,
+    "alpha": false
+  },
+  {
+    "device": "ipad",
+    "file": "ipad/06-rosary.png",
+    "width": 2064,
+    "height": 2752,
+    "alpha": false
+  },
+  {
+    "device": "ipad",
+    "file": "ipad/07-personal.png",
+    "width": 2064,
+    "height": 2752,
+    "alpha": false
+  },
+  {
+    "device": "ipad",
+    "file": "ipad/08-guide.png",
+    "width": 2064,
+    "height": 2752,
+    "alpha": false
+  }
+]

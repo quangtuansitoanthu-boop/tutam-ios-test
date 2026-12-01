@@ -1,0 +1,17 @@
+<vi>
+• Bổ sung nghi thức trì chú Dược Sư và Phật Đảnh Tôn Thắng để đọc ngoại tuyến.
+• Cập nhật Kinh Địa Tạng, Pháp Hoa, nghi thức Đại Bi và Lăng Nghiêm.
+• Đồng bộ giao diện công cụ đọc sách, biểu tượng và nhãn Xem nhiều nhất.
+• Sửa hộp thoại tràng hạt và bố cục Chép kinh bị chồng lấn.
+• Thêm bước xin quyền Báo thức và lời nhắc khi mở app Android lần đầu.
+• Cải thiện hiển thị tràn viền Android và khả năng đọc ngoại tuyến.
+</vi>
+<en-US>
+• Added Medicine Buddha and Ushnisha Vijaya mantra rituals for offline reading.
+• Updated Ksitigarbha and Lotus sutras, Great Compassion and Shurangama rituals.
+• Refreshed reading tools, icons and the Most viewed badge.
+• Fixed overlapping layouts in rosary dialogs and sutra copying.
+• Added a one-time Alarms & reminders access request on Android startup.
+• Improved Android edge-to-edge display and offline reading.
+</en-US>
+

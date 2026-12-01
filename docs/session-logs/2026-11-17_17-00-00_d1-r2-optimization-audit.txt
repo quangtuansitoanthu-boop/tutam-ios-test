@@ -1,0 +1,26 @@
+Thời gian: 2026-11-17 17:00:00 (Asia/Ho_Chi_Minh)
+Chủ đề: Tổng rà soát và đề xuất tối ưu hóa request Read/Write lên D1 và R2
+Phạm vi: Toàn bộ codebase tutam-mobile (Worker, SvelteKit endpoints, Repositories, Services, Client Cache, Jobs, Migrations)
+
+1. Tóm tắt kết quả rà soát:
+- Rà soát kiến trúc truy cập Cloudflare D1 và Cloudflare R2 trên toàn bộ ứng dụng.
+- Phát hiện các điểm nghẽn nghiêm trọng:
+  + /api/media và /api/public-media: Mỗi lượt đọc ảnh/media tốn 1-2 D1 queries + 1 R2 Class B GET; hoàn toàn chưa có Cloudflare Cache API (caches.default) và ETag 304.
+  + /api/practice/leaderboard: Vòng lặp quét 31 ngày dữ liệu bảng practice_sessions với 4 JOINs mà không có cache header hoặc Worker memory cache; bảng snapshot trong migration 0025 không được sử dụng.
+  + /api/vegan-week: Đọc R2 trực tiếp trên mỗi lượt truy cập thực đơn tuần dù dữ liệu tĩnh trong cả tuần.
+  + /api/articles (catalog): Tải cả cột noi_dung lớn của toàn bộ bài viết và tải toàn bộ bảng luot_xem về client; thiếu Cache-Control header.
+  + incrementView và recordAlbumPlay: Đang chạy UPSERT rồi chạy SELECT riêng biệt (2 queries); có thể rút gọn bằng SQLite RETURNING.
+  + 8 triggers từ migration 0025 chạy ngầm tạo write overhead trên D1 cho các bảng snapshot không được sử dụng.
+  + Một số câu truy vấn vẫn sử dụng SELECT * vi phạm Rule 6.2 GEMINI.md.
+
+2. Sản phẩm tạo ra:
+- Báo cáo phân tích chuyên sâu tại Artifact: C:/Users/Admin/.gemini/antigravity/brain/7bd6abe3-af47-4cb6-aae5-241f42202ad0/d1-r2-optimization-audit.md
+- Bảng ma trận 10 giải pháp theo độ ưu tiên từ P0 đến P3.
+
+3. Ranh giới & Quy tắc:
+- Không chỉnh sửa tutam-main.
+- Chưa can thiệp sửa đổi code ứng dụng trước khi người dùng phê duyệt phương án.
+
+4. Bước tiếp theo:
+- Trình bày tóm lược kết quả rà soát cho người dùng.
+- Chờ phản hồi và chỉ đạo từ người dùng về việc triển khai các hạng mục P0/P1 đã đề xuất.

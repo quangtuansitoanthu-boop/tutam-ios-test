@@ -1,0 +1,55 @@
+NHẬT KÝ PHIÊN LÀM VIỆC — SỬA LỖI ẢNH BÌA THỌ KHANG BẢO GIÁM
+Thời gian: 2026-11-05 16:15:00 (Asia/Ho_Chi_Minh)
+Chủ đề: Sửa lỗi thiếu ảnh bìa sách Thọ Khang Bảo Giám & bổ sung kiểm thử tự động toàn diện
+
+1. PHẠM VI & VẤN ĐỀ
+- Người dùng phát hiện trên app mobile, sách "THỌ KHANG BẢO GIÁM" không hiển thị ảnh bìa thật (mà hiện card màu kem với biểu tượng 3 quyển sách 📚), trong khi các sách khác như "ĐỊA NGỤC DU KÝ" hiển thị bình thường.
+- Thắc mắc của người dùng: "tại sao nãy rà mà không tìm thấy lỗi này?"
+
+2. NGUYÊN NHÂN GỐC (ROOT CAUSE)
+- Trong đợt rà soát trước: Mục tiêu rà soát tập trung vào pipeline đóng gói native (Gradle wrapper, AGP 8.9.2, Java 21, R8 ProGuard, signing release APK/AAB) và các bộ test gate tự động.
+- Điểm mù của bộ test cũ: Không có bài unit test nào duyệt qua mảng dữ liệu `offline-bundled-articles.json` để kiểm tra tính toàn vẹn của URL ảnh bìa (`anh_url`) đối với từng đầu sách.
+- Trong 100 đầu bài/sách đóng gói offline, chỉ duy nhất "THỌ KHANG BẢO GIÁM" (`id: "tt_1783429280091_jcrra"`) bị sót `anh_url` trỏ về web ngoài:
+  `"anh_url": "https://tinhdotong.com/wp-content/uploads/2024/12/tho-khang-bao-giam.jpg#pos=54%25%206%25"`
+- Trên WebView mobile và chế độ ngoại tuyến:
+  + Offline: không thể kết nối tới host ngoài.
+  + Online: host `tinhdotong.com` bị lỗi chứng chỉ SSL / không thể truy cập từ WebView di động.
+  + Thẻ `<img>` kích hoạt `onerror` -> `coverFailed = true` -> chuyển sang render placeholder màu kem `📚`.
+- Tệp ảnh bìa thật `tho-khang-bao-giam.jpg` (65.330 bytes) thực tế đã có sẵn trong dự án tại `static/covers/tho-khang-bao-giam.jpg`.
+- Ngoài ra, trong `scripts/sync-offline-content.mjs`, khi tải ảnh từ remote CDN `media.quangtu.vn`, logic URL chưa gán `url.pathname = '/' + relative`, dẫn tới các ảnh có tiền tố `/api/media/covers/...` bị 404 khi sync.
+
+3. QUY TRÌNH THỰC HIỆN (TDD RED-GREEN-REFACTOR)
+- RED: Tạo unit test `tests/unit/bundled-covers.test.ts` kiểm tra 2 điều kiện:
+  1. Toàn bộ bài/sách trong `offline-bundled-articles.json` không được dùng link `http://` hoặc `https://`.
+  2. Sách "THỌ KHANG BẢO GIÁM" phải resolve về local asset `/covers/tho-khang-bao-giam.jpg` và tệp phải tồn tại trên ổ đĩa.
+  -> Chạy test: FAIL cả 2 bài test như dự kiến (RED).
+- GREEN:
+  + Cập nhật `anh_url` của `tt_1783429280091_jcrra` thành `covers/tho-khang-bao-giam.jpg#pos=54%25%206%25` trong:
+    * `src/lib/data/offline-bundled-articles.json`
+    * `static/offline-bundled-articles.json`
+  + Thêm map an toàn trong `src/lib/data/book-cover-overrides.json`:
+    `"tho-khang-bao-giam.jpg": "/covers/tho-khang-bao-giam.jpg"`
+  + Sửa logic `scripts/sync-offline-content.mjs`:
+    * Bảo vệ `tho-khang-bao-giam.jpg` không bị snapshot web ghi đè về link web ngoài.
+    * Thêm `url.pathname = '/' + relative` trước khi gọi CDN `media.quangtu.vn`.
+  -> Chạy lại `tests/unit/bundled-covers.test.ts`: PASS 100% (GREEN).
+- SYNC & ASSETS:
+  + Chạy `scripts/sync-offline-content.mjs` -> tải đủ asset thành công (40 requests, 0 lỗi).
+  + Chạy `build:mobile` và `build-mobile.mjs --platform android` -> sync đầy đủ vào:
+    * `build/covers/tho-khang-bao-giam.jpg`
+    * `android/app/src/main/assets/public/offline-bundled-articles.json`
+    * `ios/App/App/public/offline-bundled-articles.json`
+
+4. KẾT QUẢ KIỂM TRA THỰC TẾ (VERIFICATION EVIDENCE)
+- `tests/unit/bundled-covers.test.ts`: PASS (2/2 tests)
+- `tests/unit/cover-url.test.ts`: PASS (6/6 tests)
+- `npm run check`: PASS (0 errors, 121 warnings)
+- `npm run build`: PASS (built cleanly)
+- `npm run build:mobile`: PASS (828 tài nguyên iOS, bootstrap 57tpqx)
+- `node scripts/build-mobile.mjs --platform android`: PASS (836 tài nguyên Android, bootstrap 1ow33lm)
+- `npm run test:unit`: PASS (277 test files passed, 2347 tests passed, 0 failed)
+
+5. TÁC ĐỘNG VÀ BẢO TOÀN KIẾN TRÚC
+- Minimal diff, không ảnh hưởng cấu trúc ứng dụng.
+- Tuyệt đối không can thiệp hay ảnh hưởng tới thư mục `tutam-main`.
+- Đảm bảo tương thích hoàn toàn trên cả 3 nền tảng Web, Android và iOS.

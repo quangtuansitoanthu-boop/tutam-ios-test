@@ -1,0 +1,1297 @@
+{
+  "status": "discovery-only",
+  "archive": "https://monngonmoingay.com/an-chay/",
+  "entries": [
+    {
+      "url": "https://monngonmoingay.com/cha-hap-chay-2/",
+      "name": "Chả Hấp Chay",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/bong-cai-xao-nuoc-tuong/",
+      "name": "Bông cải xào nước tương",
+      "screening": {
+        "status": "manual-required",
+        "reason": "no-recipe-schema"
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/dong-co-bach-hoa-chay/",
+      "name": "Đông cô bách hoa chay",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boaro",
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/mi-efu-xao-nam-tra/",
+      "name": "Mì EFU xào nấm trà",
+      "screening": {
+        "status": "manual-required",
+        "reason": "no-recipe-schema"
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/sup-bat-tran-chay/",
+      "name": "Súp bát trân chay",
+      "screening": {
+        "status": "manual-required",
+        "reason": "no-recipe-schema"
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/canh-chan-nam-tao-do/",
+      "name": "Canh chân nấm táo đỏ",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boaro",
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/com-gao-lut-hat-sen/",
+      "name": "Cơm gạo lứt hạt sen",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boaro",
+          "hành"
+        ],
+        "animal": [
+          "\"sữa tươi",
+          "sữa tươi"
+        ],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/canh-bach-qua-bi-do/",
+      "name": "Canh bạch quả bí đỏ",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boaro",
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/dau-hu-xao-lan/",
+      "name": "Đậu hũ xào lăn",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boa ro",
+          "boaro",
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/com-gao-lut-tron/",
+      "name": "Cơm gạo lứt trộn",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boaro",
+          "hành"
+        ],
+        "animal": [
+          "\"sữa tươi",
+          "sữa tươi"
+        ],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/com-gao-lut-bi-do-hap/",
+      "name": "Cơm gạo lứt bí đỏ hấp",
+      "screening": {
+        "status": "manual-required",
+        "reason": "no-recipe-schema"
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/nam-mo-khia-nuoc-dua/",
+      "name": "Nấm mỡ khìa nước dừa",
+      "screening": {
+        "status": "manual-required",
+        "reason": "no-recipe-schema"
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/suon-chay-kho-dau-hu/",
+      "name": "Sườn chay kho đậu hũ",
+      "screening": {
+        "status": "manual-required",
+        "reason": "no-recipe-schema"
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/tau-hu-ky-xao-nam/",
+      "name": "Tàu hũ ky xào nấm",
+      "screening": {
+        "status": "manual-required",
+        "reason": "no-recipe-schema"
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/nam-dui-ga-hap-cai-xanh/",
+      "name": "Nấm đùi gà hấp cải xanh",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boaro",
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/tau-hu-ky-rim-nam/",
+      "name": "Tàu hủ ky rim nấm",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "boaro",
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/nam-dui-ga-hap-tia-to/",
+      "name": "Nấm đùi gà hấp tía tô",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/cuon-rong-bien-dau-hu/",
+      "name": "Cuốn rong biển đậu hũ",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boaro",
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/com-tam-suon-chay/",
+      "name": "Cơm tấm sườn chay",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "boaro",
+          "hẹ",
+          "kiệu",
+          "tỏi"
+        ],
+        "animal": [
+          "\"sữa tươi",
+          "sữa tươi"
+        ],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/sup-gao-lut-toc-tien/",
+      "name": "Súp gạo lứt tóc tiên",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/tet-3-mien-mien-nam-cai-be-xanh-cuon-cu-hu-dua/",
+      "name": "TẾT 3 MIỀN &#8211; Miền Nam: Cải bẹ xanh cuốn củ hủ dừa",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boaro",
+          "hành",
+          "hẹ"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/nam-xao-bi-ngoi/",
+      "name": "Nấm xào bí ngòi",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "\"hành tây",
+          "boaro",
+          "hành",
+          "hành tây",
+          "poaro"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/chao-hat-sen-bach-qua/",
+      "name": "Cháo hạt sen bạch quả",
+      "screening": {
+        "status": "manual-required",
+        "reason": "no-recipe-schema"
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/mi-nua-tron-suon-chay/",
+      "name": "Mì nưa trộn sườn chay",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boa ro",
+          "boaro",
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/cha-chay-rim-ngu-vi/",
+      "name": "Chả chay rim ngũ vị",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boaro",
+          "hành"
+        ],
+        "animal": [
+          "nước mắm"
+        ],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/dau-hu-nhoi-nam-bao-ngu/",
+      "name": "Đậu hũ nhồi nấm bào ngư",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boaro",
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/rong-bien-cuon-dau-hu/",
+      "name": "Rong biển cuộn đậu hũ",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/chao-chay-sa-cay/",
+      "name": "Chạo chay sả cây",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boaro",
+          "hành",
+          "poaro"
+        ],
+        "animal": [
+          "nước mắm"
+        ],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/salad-ngu-sac-chay/",
+      "name": "Salad ngũ sắc chay",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boaro",
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/salad-bo-rau-dang/",
+      "name": "Salad bò rau đắng",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành tây",
+          "hành tây"
+        ],
+        "animal": [
+          "mayonnaise"
+        ],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/cuon-rau-dau-hu/",
+      "name": "Cuốn rau đậu hũ",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/kho-qua-xao-chay/",
+      "name": "Khổ qua xào chay",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/goi-buoi-chay/",
+      "name": "Gỏi bưởi chay",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [],
+        "animal": [
+          "nước mắm"
+        ],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/banh-quy-chay-tam-sac/",
+      "name": "Bánh qui chay tam sắc",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"kiệu",
+          "hành",
+          "kiệu"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/kho-quet-chay/",
+      "name": "Kho quẹt chay",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "boa-ro",
+          "boaro",
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/mi-can-xao-sa-ot/",
+      "name": "Mì căn xào sả ớt",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/goi-la-coc/",
+      "name": "Gỏi lá cóc",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [],
+        "animal": [
+          "nước mắm"
+        ],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/bi-bun-chay/",
+      "name": "Bì bún chay",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"tỏi",
+          "hành",
+          "hành lá",
+          "tỏi"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/nom-ga-chay-hoa-chuoi/",
+      "name": "Nộm gà chay hoa chuối",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/cuon-rau-rung-thit-khia-chay/",
+      "name": "Cuốn rau rừng thịt khìa chay",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hẹ",
+          "boa-ro",
+          "hành",
+          "hẹ",
+          "kiệu"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/mi-vit-tiem-chay/",
+      "name": "Mì vịt tiềm chay",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/bo-ne-chay/",
+      "name": "Bò né chay",
+      "servings": "0 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "boaro"
+        ],
+        "animal": [],
+        "hasUsableServing": false
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/pho-chay/",
+      "name": "Phở chay",
+      "servings": "0 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "boa-ro"
+        ],
+        "animal": [],
+        "hasUsableServing": false
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/canh-rong-bien-hat-sen/",
+      "name": "Canh rong biển hạt sen",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/canh-bi-do-rong-bien/",
+      "name": "Canh bí đỏ rong biển",
+      "servings": "0 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boaro",
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": false
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/goi-ot-chuong-cay-tay/",
+      "name": "Gỏi ớt chuông cần tây",
+      "servings": "0 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boa-ro",
+          "boaro",
+          "hành"
+        ],
+        "animal": [
+          "nước mắm"
+        ],
+        "hasUsableServing": false
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/bong-bi-chien-gion-chay/",
+      "name": "Bông bí chiên giòn chay",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "\"kiệu",
+          "boaro",
+          "hành",
+          "kiệu",
+          "tỏi"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/cha-lua-chay/",
+      "name": "Chả lụa chay",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boaro"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/suon-chay-nau-dau/",
+      "name": "Sườn chay nấu đậu",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boaro",
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/com-sen-com/",
+      "name": "Cơm sen cốm",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boaro",
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/ra-gu-chay/",
+      "name": "Ra-gu chay",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boaro",
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/tau-hu-ky-chien-xa-ot/",
+      "name": "Tàu hủ ky chiên xả ớt",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boaro",
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/salad-trai-cay/",
+      "name": "Salad trái cây",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [],
+        "animal": [
+          "\"sữa đặc",
+          "mayonnaise",
+          "sữa đặc"
+        ],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/sup-hot-luu-chay/",
+      "name": "Súp hột lựu chay",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành tây",
+          "boaro",
+          "hành",
+          "hành tây"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/ca-tim-hap-nuoc-tuong-toi/",
+      "name": "Cà tím hấp nước tương tỏi",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành lá",
+          "\"tỏi",
+          "hành lá",
+          "tỏi"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/dau-hu-khia/",
+      "name": "Đậu hũ khìa",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boaro",
+          "hành",
+          "hẹ"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/tom-xao-hanh-nhan-chay/",
+      "name": "Tôm xào hạnh nhân chay",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "boaro"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/bun-chay-la-chanh-2/",
+      "name": "Bún chay lá chanh",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/dau-hu-hap-la-han/",
+      "name": "Đậu hũ hấp la hán",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/rau-cu-xao-hy-lac/",
+      "name": "Rau củ xào hỷ lạc",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boaro",
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/mi-quang-xao-chay/",
+      "name": "Mì Quảng xào chay",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boaro",
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/kiem/",
+      "name": "Kiểm",
+      "screening": {
+        "status": "manual-required",
+        "reason": "no-recipe-schema"
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/cha-gio-chay/",
+      "name": "Chả giò chay",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "boaro",
+          "kiệu"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/dau-hu-xot-nam/",
+      "name": "Đậu hũ xốt nấm",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "boaro",
+          "hành lá"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/nam-hap-sa/",
+      "name": "Nấm hấp sả",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành tây",
+          "hành",
+          "hành tây"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/salad-dau-giam-tron-mayonnaise/",
+      "name": "Salad dầu giấm trộn Mayonnaise",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [],
+        "animal": [
+          "-mayonnaise",
+          "mayonnaise"
+        ],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/mit-non-tron-tau-hu-ky/",
+      "name": "Mít non trộn đậu hũ ky",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "boaro",
+          "kiệu"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/lac-xa-chay/",
+      "name": "Lạc xá chay",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "boaro"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/chao-thap-cam/",
+      "name": "Cháo thập cẩm",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boaro",
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/mien-xao-dau-ngu/",
+      "name": "Miến xào đậu ngự",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "boaro",
+          "hẹ"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/canh-du-du-la-lot/",
+      "name": "Canh đu đủ lá lốt",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/goi-dua-leo-kho-ca/",
+      "name": "Gỏi dưa leo khô cá",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "\"kiệu",
+          "boaro",
+          "hành",
+          "kiệu"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/goi-bong-thien-ly-chay/",
+      "name": "Gỏi bông thiên lý chay",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boaro",
+          "hành",
+          "kiệu"
+        ],
+        "animal": [
+          "nước mắm"
+        ],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/banh-bong-lan-xot-dau-mayonnaise-2/",
+      "name": "Bánh bông lan xốt dâu mayonnaise",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [],
+        "animal": [
+          "\"sữa tươi",
+          "\"sữa đặc",
+          "\"trứng gà",
+          "-mayonnaise",
+          "mayonnaise",
+          "sữa tươi",
+          "sữa đặc"
+        ],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/goi-nam-bao-ngu/",
+      "name": "Gỏi nấm bào ngư",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "\"hành tây",
+          "hành tây"
+        ],
+        "animal": [
+          "nước mắm"
+        ],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/rong-bien-tron-nam-tuyet/",
+      "name": "Rong biển trộn nấm tuyết",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "hành",
+          "tỏi"
+        ],
+        "animal": [
+          "nước mắm"
+        ],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/suon-chay-rim-mat-ong-2/",
+      "name": "Sườn chay rim mật ong",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "boaro"
+        ],
+        "animal": [
+          "\"mật ong",
+          "mật ong"
+        ],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/nam-bao-ngu-xao-sa-ot/",
+      "name": "Nấm bào ngư xào sả ớt",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "boaro"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/salad-dau/",
+      "name": "Salad đậu",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [],
+        "animal": [
+          "\"sữa tươi",
+          "mayonnaise"
+        ],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/dau-hu-nhoi-xot-me-2/",
+      "name": "Đậu hũ nhồi xốt me",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "boaro",
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/dau-hu-kho-nam-rom/",
+      "name": "Đậu hũ kho nấm rơm",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "\"hành",
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    },
+    {
+      "url": "https://monngonmoingay.com/cha-hap-chay/",
+      "name": "Chả hấp chay",
+      "servings": "4 người",
+      "hasIngredients": true,
+      "hasInstructions": true,
+      "screening": {
+        "status": "manual-required",
+        "alliums": [
+          "hành"
+        ],
+        "animal": [],
+        "hasUsableServing": true
+      }
+    }
+  ]
+}

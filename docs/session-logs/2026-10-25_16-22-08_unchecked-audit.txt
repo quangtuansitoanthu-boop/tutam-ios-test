@@ -1,0 +1,18 @@
+Yêu cầu: chỉ rà phần chưa kiểm/fix,không build/sync.
+Đọc log metadata mới nhất và báo cáo cũ; giữ checkout dirty, tránh ThanhTinh đang sửa phiên khác.
+Đang chọn owner/caller chưa audit; chưa sửa mã, chưa test. Không npm test/core/release vì có build.
+MỐC CHIA SẺ NATIVE
+- Chọn luồng tạo link chia sẻ sách/album chưa có bằng chứng trong audit trước; không lặp kiểm reader/playback/nội dung. Owner URL native-api.ts; caller ReaderBoundary.svelte getShareUrl và AudioCatalog.svelte shareAlbum. Đã đọc source/import/caller,design/tokens và contract trước sửa. File component có thay đổi sẵn,chỉ hunk import+URL.
+- Baseline chạy riêng thân getShareUrl hiện có với origin https://localhost và capacitor://localhost: cả2trả link local không phải web. Gom cùng phép tạo URL cũ vào resolvePublicUrl rồi2test native fail/9pass; đây là baseline giữ logic cũ,không coi helper thiếu là lỗi app.
+- Sửa resolver dùng host công khai https://quangtu.vn trong native/SSR,web giữ origin hiện tại; không dùng backend Worker/failover hoặc userAgent để tạo link công khai. Giữ đường dẫn/?article và /phap-thoai?album,encodingID,nút/cơ chế share/clipboard cũ. Không sửa metadata đã kiểm lượt trước.
+- Targeted tests PASS73/4file:native-api,native-mutation-origin,audio-catalog-parity,reader-phase5. Có giữ API routing/Origin/CSRF cũ,web devpreview và SSR; native test có ID tiếng Việt/ký tự đặc biệt.
+- Ngân sách Hành động | HTTP trước->sau | D1calls/SQL trước->sau | rows đọc/ghi | cache/invalidation | bằng chứng: bấm chia sẻ sách/album |0->0|0/0->0/0|0/0 tăng thêm|không fetch/refresh/invalidate|resolver+sourcecaller+unit. Không sửa API/middleware/catalog; DTO/payload mạng giữ nguyên. Chỉ URL gửi cho người dùng đổi,không gửi ra ngoài trong QA.
+- npm run check và npm run test:unit chuẩn bị chạy; không build/core/release,sync hoặc deploy. Chưa E2E UI/native share sheet thật.
+- Các ứng viên app-stats/session-cover/image-export/admin-date-range đã có test/bằng chứng trước nên không sửa lan; helper không có caller route không chỉnh.
+KẾT THÚC
+- npm run check PASS exit0:0lỗi,105warnings/10file. npm run test:unit PASS exit0:179file pass/1skipped;1158test pass/1skipped sẵn có. Không thêm skip/hạ assertion. git diff --check PASS,chỉ cảnh báo LF/CRLF ở component.
+- Kết quả: link chia sẻ sách và album native là https://quangtu.vn,không localhost/capacitor hoặc Worker API host. Web/devpreview/SSR giữ hành vi đúng;6case mới trong native-api.test.ts,11case file này pass. Không thêm request/SQL/storage.
+- File sửa src/lib/browser/native-api.ts (thêm resolvePublicUrl),ReaderBoundary.svelte (import/call thay origin),AudioCatalog.svelte (import/call thay origin),tests/unit/native-api.test.ts. Không markup/CSS,tokens,native/API contract. Không skill mới cần thiết cho sửa logic URL.
+- Không build,sync,Gradle,npm test/core/release,deploy,push,commit. Owner component có thay đổi sẵn nên không gom commit. APK/native hiện chưa chứa bản sửa này. Không file tạm cần dọn.
+- Chưa kiểm Android/iOS thật,share sheet/clipboard của hệ điều hành hoặc người nhận mở link thật. Unit chứng minh URL/dedupe route/encoding và giữ API resolver; không coi đó là E2E native. Không gửi link/message cho ai trong QA.
+- Hoàn tác chỉ hunk resolverpublic và2caller/testmới;không ghi đè toànfile đang dirty,không reset/dọn storage. Không migration/dữ liệu cần rollback. Tiếp nếu user yêu cầu: test share sách/album từ thiết bị và mở ở trình duyệt khác sau bản build mới; không tự build. Các domain audit cũ không rà lại,unitfull chỉ chống hồi quy. Không kết luận toàn app hết lỗi.

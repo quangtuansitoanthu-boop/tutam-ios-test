@@ -1,0 +1,164 @@
+{
+  "sourceCommit": "7acde9da0b504fcceb02e489e2329f66aaac25f7",
+  "footage": "native iOS Simulator recording",
+  "raw": "559.651667",
+  "extraction": [
+    {
+      "id": "01-home-calendar",
+      "source": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\.artifacts\\store-preview-video-20261128\\raw\\raw-simulator.mp4",
+      "rawOffset": 131.0442379951477,
+      "rawSeconds": 7.2,
+      "playbackSpeed": 1.2,
+      "seconds": 6,
+      "clip": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\.artifacts\\store-preview-video-20261128\\clips\\01.mp4"
+    },
+    {
+      "id": "02-library",
+      "source": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\.artifacts\\store-preview-video-20261128\\raw\\raw-simulator.mp4",
+      "rawOffset": 178.15885105133057,
+      "rawSeconds": 7.2,
+      "playbackSpeed": 1.2,
+      "seconds": 6,
+      "clip": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\.artifacts\\store-preview-video-20261128\\clips\\02.mp4"
+    },
+    {
+      "id": "03-reader",
+      "source": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\.artifacts\\store-preview-video-20261128\\raw\\raw-simulator.mp4",
+      "rawOffset": 316.72576489448545,
+      "rawSeconds": 7.2,
+      "playbackSpeed": 1.2,
+      "seconds": 6,
+      "clip": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\.artifacts\\store-preview-video-20261128\\clips\\03.mp4"
+    },
+    {
+      "id": "04-dharma-talks",
+      "source": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\.artifacts\\store-preview-video-20261128\\raw\\raw-simulator.mp4",
+      "rawOffset": 352.5269299983978,
+      "rawSeconds": 7.2,
+      "playbackSpeed": 1.2,
+      "seconds": 6,
+      "clip": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\.artifacts\\store-preview-video-20261128\\clips\\04.mp4"
+    },
+    {
+      "id": "05-practice-tools",
+      "source": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\.artifacts\\store-preview-video-20261128\\raw\\raw-simulator.mp4",
+      "rawOffset": 382.7278238773346,
+      "rawSeconds": 7.2,
+      "playbackSpeed": 1.2,
+      "seconds": 6,
+      "clip": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\.artifacts\\store-preview-video-20261128\\clips\\05.mp4"
+    },
+    {
+      "id": "06-prayer-beads",
+      "source": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\.artifacts\\store-preview-video-20261128\\raw\\raw-simulator.mp4",
+      "rawOffset": 413.39946093559263,
+      "rawSeconds": 7.2,
+      "playbackSpeed": 1.2,
+      "seconds": 6,
+      "clip": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\.artifacts\\store-preview-video-20261128\\clips\\06.mp4"
+    },
+    {
+      "id": "07-meditation",
+      "source": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\.artifacts\\store-preview-video-20261128\\raw\\raw-simulator.mp4",
+      "rawOffset": 462.705545091629,
+      "rawSeconds": 7.2,
+      "playbackSpeed": 1.2,
+      "seconds": 6,
+      "clip": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\.artifacts\\store-preview-video-20261128\\clips\\07.mp4"
+    },
+    {
+      "id": "08-scripture-copying",
+      "source": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\.artifacts\\store-preview-video-20261128\\raw\\raw-simulator.mp4",
+      "rawOffset": 487.27,
+      "rawSeconds": 7.2,
+      "playbackSpeed": 1.2,
+      "seconds": 6,
+      "clip": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\.artifacts\\store-preview-video-20261128\\clips\\08.mp4"
+    },
+    {
+      "id": "09-new-tools",
+      "source": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\.artifacts\\store-preview-video-20261128\\raw-supplement\\raw-simulator.mp4",
+      "rawOffset": 116.58527507781983,
+      "rawSeconds": 7.2,
+      "playbackSpeed": 1.2,
+      "seconds": 6,
+      "clip": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\.artifacts\\store-preview-video-20261128\\clips\\09.mp4"
+    },
+    {
+      "id": "10-dream-library",
+      "source": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\.artifacts\\store-preview-video-20261128\\raw\\raw-simulator.mp4",
+      "rawOffset": 542.6831461429596,
+      "rawSeconds": 7.2,
+      "playbackSpeed": 1.2,
+      "seconds": 6,
+      "clip": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\.artifacts\\store-preview-video-20261128\\clips\\10.mp4"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\store-assets\\app-store\\2026-11-28\\video\\tutam-core-features-60s-vi-en.mp4",
+      "seconds": 60,
+      "bytes": 3762619,
+      "width": 886,
+      "height": 1920,
+      "fps": "30/1",
+      "video": "h264",
+      "audio": "aac",
+      "decode": "PASS",
+      "sha256": "9cf6517bfcf0524105aff23280c4205d3e40d6c85fcce90366592f20f186eec4",
+      "preservedUploadedFile": false
+    },
+    {
+      "file": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\store-assets\\app-store\\2026-11-28\\video\\tutam-app-preview-vi-part1.mp4",
+      "seconds": 29.9,
+      "bytes": 2139470,
+      "width": 886,
+      "height": 1920,
+      "fps": "30/1",
+      "video": "h264",
+      "audio": "aac",
+      "decode": "PASS",
+      "sha256": "df3dd8f72b633af7f7ae18174ef7d7c5f9d058e081be9e0bc4a1231ed253adb2",
+      "preservedUploadedFile": true
+    },
+    {
+      "file": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\store-assets\\app-store\\2026-11-28\\video\\tutam-app-preview-vi-part2.mp4",
+      "seconds": 29.9,
+      "bytes": 1528374,
+      "width": 886,
+      "height": 1920,
+      "fps": "30/1",
+      "video": "h264",
+      "audio": "aac",
+      "decode": "PASS",
+      "sha256": "8235a796dbb991b23ba53dce95557a74132f1d0e26dbdf84428ba45cf5e3bdf7",
+      "preservedUploadedFile": false
+    },
+    {
+      "file": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\store-assets\\app-store\\2026-11-28\\video\\tutam-app-preview-en-part1.mp4",
+      "seconds": 29.9,
+      "bytes": 2140275,
+      "width": 886,
+      "height": 1920,
+      "fps": "30/1",
+      "video": "h264",
+      "audio": "aac",
+      "decode": "PASS",
+      "sha256": "f32bd13797759dc14d1f4eb897177dfb61beff035fe14eecfc7dffbd74e64416",
+      "preservedUploadedFile": true
+    },
+    {
+      "file": "D:\\CA NHAN\\A.WEB_HP\\tutam-mobile\\store-assets\\app-store\\2026-11-28\\video\\tutam-app-preview-en-part2.mp4",
+      "seconds": 29.9,
+      "bytes": 1518878,
+      "width": 886,
+      "height": 1920,
+      "fps": "30/1",
+      "video": "h264",
+      "audio": "aac",
+      "decode": "PASS",
+      "sha256": "32f722ca3d07684afdd8545933035d06fd5b7044031e7f6c90e79d4ea65df6fc",
+      "preservedUploadedFile": false
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+Thời gian: 23/11/2026 16:57:00 ICT (Asia/Ho_Chi_Minh)
+Chủ đề: Sửa lại cover cho Nghi thức trì chú Dược Sư (phân biệt Trì chú và Kinh)
+Phạm vi: static/covers/, src/lib/data/book-cover-overrides.json, offline-bundled-articles.json, scripts/make-tri-chu-duoc-su-cover.mjs
+
+Nguyên nhân gốc:
+Trước đây khi bổ sung nghi thức Dược Sư vào ứng dụng, bài "nghi-thuc-tri-chu-duoc-su" tạm dùng chung ảnh bìa với "tt_kinh_duoc_su" (covers/kinh-duoc-su.webp -> tu-tap-kinh-duoc-su-20261022.webp). Bìa này mang tiêu đề "KINH DƯỢC SƯ", khiến cho card mục Trì chú hiển thị chữ "Kinh" thay vì "Trì chú".
+
+Các bước đã thực hiện:
+1. Tạo script render Playwright giữ nguyên 100% bố cục, họa tiết viền kép hoàng kim, hoa sen đỉnh đầu và tôn tượng Phật Dược Sư tôn nghiêm từ bản gốc, thay phần tiêu đề thành:
+   NGHI THỨC
+   TRÌ CHÚ
+   DƯỢC SƯ
+2. Đóng gói ra file webp chất lượng cao: static/covers/tu-tap-nghi-thuc-tri-chu-duoc-su-20261123.webp (và đồng bộ sang build/, android/..., ios/...).
+3. Cập nhật ánh xạ book-cover-overrides.json và cập nhật trường anh_url của nghi-thuc-tri-chu-duoc-su trong offline-bundled-articles.json.
+4. Bảo toàn tt_kinh_duoc_su vẫn dùng bìa KINH DƯỢC SƯ cũ.
+5. Kiểm tra svelte-check: 0 errors, 0 warnings. Đồng bộ mã nguồn web sang Android và iOS qua build:mobile.
+
+Chi phí: 0 request D1, 0 SQL query, 0 row đọc/ghi. Không can thiệp tutam-main.

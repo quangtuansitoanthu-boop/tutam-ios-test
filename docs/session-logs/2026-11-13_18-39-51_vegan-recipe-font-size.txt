@@ -1,0 +1,2 @@
+Duyệt mockup A−/A+. Cập nhật trang chi tiết công thức và i18n. Lưu cỡ Bookerly 90–150% bằng settings hiện có, giữ dữ liệu cũ và căn đều. 0 HTTP/D1.
+npm test=0, build:mobile=1. Không tạo APK.

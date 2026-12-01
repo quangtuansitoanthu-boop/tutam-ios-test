@@ -1,0 +1,6 @@
+User explicitly authorized publishing the six Google Play screenshot changes.
+Read prior session log; no source edits/build/main/backend changes required.
+In signed-in integrated browser, app4973440238585896179 publishing overview verified exactly6ready changes: EN-US andVI, phone/7-inch/10-inch screenshots only. Clicked Phát hành6thay đổi, then Xuất bản các thay đổi.
+Verified result: ready-to-publish queue empty; last publication date changed from3Nov2026 to4Nov2026. Managed publishing remainsON. Google confirmation says changes normally appear within1hour, sometimeslonger. Did not publishbinary/newtrack or changeApple.
+Screenshot: .artifacts/google-play-images-published-2026-11-04.jpg.
+No code tests needed (store metadata-only operation). No commit/push/deploy of app source. Publication complete; public install-page propagation not yet verified.

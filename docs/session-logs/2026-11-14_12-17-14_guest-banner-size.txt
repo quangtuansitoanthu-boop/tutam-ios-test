@@ -1,0 +1,2 @@
+14/11/2026 ICT. Chỉnh CSS banner hiện có theo yêu cầu: tiêu đề 14→16, mô tả/nút 13→14 theo token scale; icon 22→26; giảm đệm dọc 12→8, gap hàng 8→6 và khoảng cách tiêu đề/mô tả từ 4 xuống 2. Dùng tông và bố cục hiện có. Vùng chạm ≥44px. Đọc nhật ký main hiện có trong ngày. 0 HTTP/D1/SQL/rows mới. Đang build/sync và kiểm tra.
+Sync Android k13fui, iOS hol0vz, 961 tài nguyên mỗi bên. Chromium/WebKit kiểm tra banner 320/375/1024, sáng/tối, 44px, nút Để sau; chưa kiểm tra bản cài native. Core được khởi chạy.

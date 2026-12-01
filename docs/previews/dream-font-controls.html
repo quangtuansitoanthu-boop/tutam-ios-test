@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Xem trước — Cỡ chữ Giải mộng</title>
+  <link rel="stylesheet" href="../../src/lib/styles/tokens.css">
+  <link rel="stylesheet" href="../../src/lib/components/practice/divination/divination-shared.css">
+  <link rel="stylesheet" href="../../src/lib/styles/dream-interpretation.css">
+  <style>
+    @font-face { font-family:'San Francisco Web'; font-style:normal; font-weight:400; src:url('../../static/fonts/san-francisco/SanFranciscoText-Regular.otf') format('opentype'); }
+    @font-face { font-family:'San Francisco Web'; font-style:normal; font-weight:700; src:url('../../static/fonts/san-francisco/SanFranciscoText-Bold.otf') format('opentype'); }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:var(--font-app); font-size:var(--font-size-body); }
+    button,select { font:inherit; }
+    button:focus-visible,select:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+    .preview-controls { padding:var(--notice-padding); display:flex; flex-wrap:wrap; align-items:center; gap:var(--notice-gap); border-bottom:1px solid var(--border); background:var(--bg2); }
+    .preview-controls strong { font-size:var(--font-size-card-title); margin-right:auto; }
+    .preview-controls label { display:flex; align-items:center; gap:var(--notice-gap); }
+    .preview-controls select { min-height:var(--touch-target-size); padding:var(--notice-gap); background:var(--card); color:var(--text); border:1px solid var(--border); border-radius:var(--radius-sm); font-size:var(--font-size-input); }
+    .preview-caption { padding:var(--notice-gap) var(--notice-padding); margin:0; color:var(--text2); font-size:var(--font-size-label); }
+    .preview-stage { max-width:60rem; margin:auto; }
+    .preview-stage[data-width='mobile'] { max-width:375px; }
+    .preview-app-header { display:flex; align-items:center; gap:var(--notice-gap); padding:var(--notice-gap) var(--notice-padding); border-bottom:1px solid var(--border); }
+    .preview-app-header strong { margin:auto; font-size:var(--font-size-card-title); }
+    .preview-app-header span:last-child { width:var(--touch-target-size); }
+    .preview-app-header .div-btn { padding:var(--notice-gap); }
+    .preview-stage[data-width='mobile'] .dream-workspace { display:block; }
+    .preview-stage[data-width='mobile'] .dream-list-col { display:none; }
+    .dream-reading-controls { display:flex; align-items:center; justify-content:space-between; gap:var(--notice-gap); }
+    .dream-reading-controls > span { font-size:var(--font-size-card-title); font-weight:700; }
+    .dream-reading-buttons { display:flex; align-items:center; gap:var(--notice-gap); }
+    .dream-reading-buttons .div-btn { width:var(--touch-target-size); min-height:var(--touch-target-size); padding:0; }
+    .dream-reading-buttons output { min-width:3.5em; text-align:center; font-size:var(--font-size-card-title); font-variant-numeric:tabular-nums; }
+    .dream-page .dream-sheet-title { font-size:calc(var(--font-size-section-title) * var(--dream-reading-scale,1)); }
+    .dream-page .dream-sheet-hero p { font-size:calc(var(--font-size-label) * var(--dream-reading-scale,1)); }
+    .dream-page .dream-detail-section:not(.dream-note-form) p,
+    .dream-page .dream-detail-section:not(.dream-note-form) h4,
+    .dream-page .dream-detail-section:not(.dream-note-form) h5 { font-size:calc(var(--font-size-card-title) * var(--dream-reading-scale,1)); }
+    .dream-page .dream-detail-section h3 { font-size:calc(var(--font-size-label) * var(--dream-reading-scale,1)); }
+    .dream-page .dream-sutra-ref-label,
+    .dream-page .dream-sutra-ref small { font-size:calc(var(--font-size-label) * var(--dream-reading-scale,1)); }
+    .preview-notice { margin:0; color:var(--text2); font-size:var(--font-size-label); line-height:1.6; padding:var(--notice-gap) var(--notice-padding); }
+    @media(max-width:767px) { .dream-list-col { display:none!important; } }
+  </style>
+</head>
+<body>
+  <header class="preview-controls">
+    <strong>Bản xem trước · Cỡ chữ Giải mộng</strong>
+    <label>Khổ xem <select id="preview-width"><option value="mobile">Điện thoại 375px</option><option value="desktop">Màn hình rộng</option></select></label>
+    <label>Giao diện <select id="preview-theme"><option value="light">Sáng</option><option value="dark">Tối</option></select></label>
+  </header>
+  <p class="preview-caption">Các lựa chọn trên chỉ dùng xem bản mẫu. Nút A− / A+ bên dưới là phần bổ sung vào bài đọc.</p>
+  <div class="preview-stage" id="preview-stage" data-width="mobile">
+    <header class="preview-app-header">
+      <button class="div-btn" type="button" aria-label="Quay lại tra cứu" disabled>←</button>
+      <strong>TU TẬP CÙNG QUANG TỪ</strong><span aria-hidden="true"></span>
+    </header>
+    <main class="div-page dream-page">
+      <div class="div-subbar">
+        <div class="div-subbar-title-wrap"><span class="div-subbar-eyebrow">Cảm ứng tâm linh</span><h1 class="div-subbar-title">Giải Mộng</h1></div>
+        <button type="button" class="div-guide-btn" disabled>? Hướng dẫn</button>
+      </div>
+      <div class="dream-workspace">
+        <section class="dream-list-col" aria-label="Tra cứu giấc mơ">
+          <h2 class="div-section-accent-heading">Giấc mơ được tra cứu nhiều</h2>
+          <span class="dream-result-count">10 bài</span>
+          <button class="dream-row-btn" aria-pressed="true" type="button"><span class="dream-row-main"><span class="dream-reference">Tham khảo</span><strong>Mơ thấy người thân đã mất</strong><span>Gặp lại người thân, trò chuyện, nhận lời dặn hoặc nói lời từ biệt.</span></span><span aria-hidden="true">→</span></button>
+          <button class="dream-row-btn" type="button" disabled><span class="dream-row-main"><span class="dream-reference">Tham khảo</span><strong>Mơ thấy rắn cắn</strong></span><span aria-hidden="true">→</span></button>
+        </section>
+        <article class="dream-article div-card" id="dream-article" aria-labelledby="dream-article-title">
+          <header class="dream-sheet-hero">
+            <span class="dream-reference">Tham khảo</span>
+            <h2 id="dream-article-title" class="dream-sheet-title">Mơ thấy người thân đã mất</h2>
+            <p>Gặp lại người thân, trò chuyện, nhận lời dặn hoặc nói lời từ biệt.</p>
+          </header>
+          <div class="dream-reading-controls" role="group" aria-label="Điều chỉnh cỡ chữ bài giải mộng">
+            <span>Cỡ chữ</span>
+            <div class="dream-reading-buttons">
+              <button class="div-btn" id="font-minus" type="button" aria-label="Giảm cỡ chữ bài giải mộng" disabled>A−</button>
+              <output id="font-percent" aria-live="polite">100%</output>
+              <button class="div-btn" id="font-plus" type="button" aria-label="Tăng cỡ chữ bài giải mộng">A+</button>
+            </div>
+          </div>
+          <section class="dream-detail-section">
+            <h3 class="div-section-accent-heading">I. Tổng quan ý nghĩa tham khảo</h3>
+            <p>Giấc mơ gặp lại người đã khuất thường để lại cảm xúc rất thật. Người hiện về là ai, mối quan hệ trước đây và cảm giác sau khi tỉnh có ý nghĩa với việc tự nhìn lại nỗi nhớ. Các cách giải trong dân gian là những lối liên tưởng văn hóa cần được đặt trong bối cảnh riêng của người mơ.</p>
+          </section>
+          <section class="dream-detail-section">
+            <h3 class="div-section-accent-heading">II. Giải mã chi tiết từng trường hợp</h3>
+            <div class="dream-scenarios-group">
+              <h4>Các trường hợp thường gặp</h4>
+              <div class="dream-scenario-item"><h5>Người đã mất hiện ra như còn sống</h5><p>Cảnh sinh hoạt quen thuộc có thể tái hiện ký ức về một thời gia đình còn đầy đủ. Sự bình thường trong mơ đôi khi khiến nỗi mất mát rõ hơn khi tỉnh giấc.</p></div>
+            </div>
+          </section>
+          <section class="dream-detail-section">
+            <h3 class="div-section-accent-heading">III. Góc nhìn Phật giáo &amp; đối chiếu Kinh điển</h3>
+            <div class="dream-sutra-ref"><span class="dream-sutra-ref-label">Diễn ý theo kinh</span><h4>Phẩm 6 — Như Lai Tán Thán · Diễn ý</h4><p>Trong đoạn nói với Bồ Tát Phổ Quảng, kinh đề cập đến chiêm bao thấy các hình ảnh quỷ thần hoặc quyến thuộc quá khứ mang vẻ buồn khổ, sợ sệt. Lời dạy hướng người thân đến việc tạo phước và hồi hướng cho quyến thuộc.</p><small>KINH ĐỊA TẠNG BỒ TÁT BỔN NGUYỆN · HT. Thích Trí Tịnh Việt dịch</small></div>
+          </section>
+          <section class="dream-detail-section">
+            <h3 class="div-section-accent-heading">IV. Lời khuyên an tâm</h3>
+            <p class="dream-disclaimer"><em>Tất cả nội dung giải mộng chỉ mang tính tham khảo, không khẳng định bất kỳ điều gì.</em></p>
+          </section>
+          <div class="dream-detail-section dream-note-form"><label for="dream-note">Ghi chú giấc mơ của bạn</label><textarea id="dream-note" rows="3" placeholder="Chiêm bao lúc nào? Bạn cảm thấy ra sao khi tỉnh dậy?"></textarea><button type="button" class="div-btn div-btn--primary div-btn--full" disabled>Lưu vào nhật ký trên thiết bị</button></div>
+        </article>
+      </div>
+    </main>
+  </div>
+  <p class="preview-notice">Mức mẫu: 100–160%, mỗi lần 10%. Chỉ chữ bài đọc thay đổi; các nút và ô ghi chú giữ cỡ hiện có.</p>
+  <script>
+    const article = document.getElementById('dream-article');
+    const minus = document.getElementById('font-minus');
+    const plus = document.getElementById('font-plus');
+    const percent = document.getElementById('font-percent');
+    let scale = 100;
+    function updateScale(value) {
+      scale = Math.max(100,Math.min(160,value));
+      article.style.setProperty('--dream-reading-scale',String(scale/100));
+      minus.disabled = scale === 100;
+      plus.disabled = scale === 160;
+      percent.value = `${scale}%`;
+    }
+    minus.addEventListener('click',() => updateScale(scale-10));
+    plus.addEventListener('click',() => updateScale(scale+10));
+    document.getElementById('preview-width').addEventListener('change',event => {
+      document.getElementById('preview-stage').dataset.width = event.target.value;
+    });
+    document.getElementById('preview-theme').addEventListener('change',event => {
+      document.documentElement.dataset.theme = event.target.value;
+    });
+  </script>
+</body>
+</html>

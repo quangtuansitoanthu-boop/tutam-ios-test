@@ -1,0 +1,10 @@
+Scope: child date_stats; owner stats.ts + stats.test.ts. Fix future/invalid dates breaking current practice streak; preserve existing period contracts and persisted records.
+Baseline: read current stats/source/callers and daily main log; existing WIP retained. No main scan/writes. API/D1/SQL/rows delta0; local pure calculation only.
+Tests pending; coordinator owns core/build/mobile sync. Locale helper integration pending summary_locale owner.
+RED baseline: 2 new regressions fail current streak expected2 actual0 with future/invalid dates.
+GREEN date-only change: npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/stats.test.ts =>8testsPASS.
+Integrated optional locale forwarding to summary_locale-owned buildPracticeSummary helper. Default vi remains backward-compatible; helper readiness pending. No global gates/build/sync run.
+FINAL: stats.ts current streak filters malformed/calendar-invalid/future dates without modifying logs; period totals/windows preserved. Optional locale args on buildSummarySentence and summarizePracticeStats default vi forward to helper owned by summary_locale. Root authorized week text clarification7days; helper now uses Trong7ngày gần nhất/past7days.
+PASS final npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/stats.test.ts tests/unit/practice/summary-locale.test.ts =>2files26tests. Integration covers default vi, selected en, rollingweek copy and unchanged metrics.
+One intermediate integration assertion used last7days whereas helper correctly uses past7days; adjusted test to agreed helper wording, no implementation/test behavior weakened.
+Files owned edited: src/lib/domain/practice/stats.ts; tests/unit/practice/stats.test.ts. No native/build/global/core gate, no main writes, no API/schema/storage changes. Budget delta0HTTP/D1/SQL/rows, local calculation only. Ready for coordinator core+mobile sync. Rollback only this session streak filter/locale wrapper and regression additions; preserve priorWIP.

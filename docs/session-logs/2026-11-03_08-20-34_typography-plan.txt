@@ -1,0 +1,74 @@
+Thời gian: 03/11/2026, giờ Việt Nam.
+Yêu cầu: ghi kế hoạch sửa nhãn Thiền bị xuống hai dòng trên một số máy; bổ sung giảm chữ toàn app 1–2 cỡ tùy vị trí, trừ bottom nav.
+Đã làm: thêm mục 15 vào kế hoạch.md, ghi phạm vi, tiêu chí, duyệt preview trước code, bảo toàn cỡ chữ đọc tùy chỉnh và ngân sách UI tăng 0 HTTP/D1/SQL/rows.
+Trạng thái: chỉ cập nhật tài liệu; chưa sửa code, chưa chạy test/build/sync vì không thay code. Chưa commit/deploy; không tác động tutam-main.
+Tiếp theo: khi triển khai, xác minh owner và baseline, chuẩn bị preview mức giảm cụ thể để duyệt, kiểm tra web/Android/iOS theo rủi ro.
+Bổ sung: đã thêm mục 16, dropdown toàn app lấy dropdown Lần tràng hạt làm mẫu; giữ nghiệp vụ từng nơi, preview các trường hợp đại diện trước code. Chỉ tài liệu, chưa test/build/sync.
+Bổ sung mục 17: ít nhất 8 nền trích dẫn mới chủ đề hoa sen/cảnh trời, thay và xóa nền cũ đúng phạm vi; ảnh xuất có logo Tu tập thật. Cập nhật phạm vi mục 9; chưa tạo/xóa ảnh hay sửa code. Cần preview duyệt trước triển khai, bảo toàn lựa chọn đã lưu và consumer tài nguyên.
+Bổ sung mục 18 theo ảnh người dùng: nút Tạo ảnh dưới trích dẫn trang chủ; mở công cụ hiện có với đúng nội dung/nguồn đang hiển thị, dùng bộ nền/logo mục 17. Chỉ ghi kế hoạch, chưa code; cần preview duyệt. Ngân sách dự kiến tăng 0 API/D1/SQL/rows.
+
+Bắt đầu triển khai theo yêu cầu “triển khai” ngày 03/11/2026:
+- Phạm vi mục 15–18; đang chuẩn bị preview theo gate 3b, chưa sửa code ứng dụng.
+- Đã đọc lại getdesign, tokens, design-guidelines, architecture/API/code-standards; dùng lại journal main ngày 03/11, không quét lại hay ghi main.
+- Source: nhãn Thiền ở MeditationChooser.svelte dùng 4 cột với overflow-wrap:anywhere; mẫu RosarySelect mở sheet mobile/popover desktop, có modal stack/focus/keyboard. QuoteCardModal hiện đã tải/vẽ logo, 4 theme; cần giữ renderer/layout/export owner. DailyDhammapadaCard lấy quote local, không cần API mới.
+- Có nhiều WIP sẵn trong checkout; giữ nguyên, không reset/clean/commit tự động. Tìm bước đầu có native select ở 24 file gồm trang công khai, reader, thực hành và admin; chưa coi đây là toàn bộ inventory custom dropdown.
+- Skill dùng: imagegen cho bản xem trước, built-in tool; không dùng Product Design workflow vì đây là triển khai theo source hiện có.
+- Ngân sách đề xuất typography/open dropdown/create quote local: tăng 0 HTTP API/0 D1 calls/0 SQL/0 rows đọc ghi; asset request/dung lượng tính riêng, chưa đo. Bộ lọc có dữ liệu server giữ contract/query owner, cần đo theo caller khi triển khai.
+- Chưa chạy check/test/build/sync vì chưa thay code. Đang tạo mockup để người dùng duyệt trước code ứng dụng theo AGENTS.md mục 3b.
+Chuẩn bị duyệt:
+- Mức token đề xuất và ngoại lệ input 16px, bảo toàn reader setting, luồng và ngân sách đã ghi mục 19 kế hoạch.md.
+- Đã xác định test hiện có: tests/component/reader/quote-export.browser.spec.ts, tests/e2e/practice-control-layout.spec.ts và tests/e2e/meditation-completion.spec.ts; chưa chạy vì chưa triển khai code.
+- Bản ảnh đầu tiên do imagegen dựng sai thứ tự bottom nav và biến tab Thiền thành menu dọc/nền sáng; không lấy bản đó làm chuẩn. Đang yêu cầu chỉnh về tab ngang/nền tím, bottom nav có Pháp thoại. Hình chỉ minh họa, không chứng minh app chạy hoặc đúng metrics.
+- Yêu cầu tiếp theo sau duyệt: triển khai tại owner có sẵn, tạo đủ tám asset riêng biệt, kiểm tra consumer trước khi xóa nền cũ, giữ contracts/export và chạy core/mobile gate tuần tự; không chạy script main.
+Kết thúc giai đoạn chuẩn bị: đã lưu bản minh họa chỉnh lại ở docs/design-previews/typography-dropdown-quotes-review-2026-11-03.png và dẫn tại mục 19. Chờ duyệt bản UI/mức chữ theo AGENTS 3b; chưa code, chưa tạo tám asset cuối, chưa xóa nền cũ, chưa test/build/sync/commit/deploy. Sau khi người dùng duyệt, tiếp tục triển khai mục 15–18; giữ header/nav/nội dung source, không áp sai khác hình minh họa.
+
+Chốt triển khai cập nhật 03/11/2026:
+- Người dùng duyệt mục tạo ảnh từ trích dẫn; phần Thiền giữ giao diện hiện tại, chỉ chỉnh cỡ chữ cho vừa.
+- Bổ sung được xác nhận qua câu hỏi: ảnh nhỏ trong từng ô âm thanh/nhạc cạnh tên lựa chọn, giữ nguyên hàng tab. Người dùng xác nhận “các mục khác ok rồi”. Không triển khai redesign Thiền trong mockup.
+- Đã sửa token typography, giữ input16/nav12.5, body dùng token; thêm nút trang chủ dùng QuoteCardModal với verse=true, giữ prose renderer/nguồn reader cũ; bỏ bộ theme cũ, dùng 8 nền mới và logo gốc.
+- Bộ 8 ảnh do imagegen built-in tạo riêng từng ảnh; brief chung: hoa sen/cảnh trời, vùng chữ giữa thoáng, không chữ/logo AI, ghép logo thật lúc xuất. Thư mục static/images/quote-cards, tổng8WebP349488bytes; prompt từng cảnh: lotus-dawn trắng sớm, lotus-pink hồng hồ, lotus-sunrise nắng sớm, lotus-moon trăng, sky-clouds mây trắng, sky-sunset hoàng hôn, sky-pastel bình minh, sky-stars đêm sao. Đã xem ảnh kết quả.
+- Thiền dùng lại một số nền local làm thumbnail dưới icon cũ, không đổi grid/tab/callback. Mở các tab không thêm HTTP API/D1/SQL/rows; có asset GET trên web/cache miss, native dùng file đóng gói.
+- Dropdown: dùng NativeSelectPicker tại root chuyển native select một lựa chọn sang RosarySelect, giữ native select làm owner bind:value/FormData/validation/events; không rewrite 24 consumer. Multiple/listbox chưa có trong source, giữ fallback native. Đang kiểm thử chọn/hủy/Back/focus/disabled và0fetch.
+- Baseline export trước sửa:11/11 pass; sau renderer mới:11/11 pass. svelte-autofixer không khả dụng; sẽ dùng check/core và kiểm tra runtime. Chưa kết luận gate cuối.
+
+Mốc kiểm tra sau khi mở rộng toàn bộ dropdown:
+- RosarySelect hỗ trợ anchor/children để dùng chung khung cho native select, tốc độ/hẹn giờ audio, nhạc khi đọc và lọc ngày admin. Giữ callback/link/FormData/validation; menu mobile nay là sheet modal, cần đóng sheet trước mở bộ chọn khác, đúng mẫu đã chọn. E2E audio được cập nhật theo hành vi này; không bỏ kiểm tra timer/speed/Back/focus.
+- Native picker xóa lựa chọn đang mở khi đổi route/principal. Regression kiểm tra0fetch, FormData/change chỉ1lần, hủy bằngBack, disabled/multiple, route/principal.
+- Core cuối: npm test exit0, tổng2615pass/3skip; Svelte check0errors120warnings. Không khẳng định warning cũ toàn bộ chỉ từ count; warning mới do trigger Admin đã sửa tại owner.
+- E2E audio-expanded-layout:4pass ở375x667/320x568/667x375/1440x900. E2E quote-image-layout cuối:4pass,375/1440px sáng/tối,8nền đều tải được, xuấtPNG, focus khiđóng, tab Thiền1dòng, thumbnail và native dropdown/hủy/focus.
+- Hai lượt đầu test E2E mới thất bại do setup sai: deep link không tự mở chooser và filter còn đóng; đã sửa test đi bằng thẻ Thiền và mở bộlọc thật, không sửa app để né lỗi. Kết quả cuối4pass; log .artifacts/typography-quote-e2e-final.log.
+- Đã xem screenshot runtime quote mobile/desktop, Thiền và shared dropdown. Bằng chứng giữ ở .artifacts/typography-quote-qa/, không phải ảnhmock/native.
+- Đang build:mobile tuần tự Android/iOS. Đồng bộ nội dung trướcbuild:2GET/561478bytes,134catalog/2300chapter revisions,changedArticles0,talks48,writesToServer0; không gọi đây là0request tổng thể. Không build/phát hành cửa hàng.
+
+Bàn giao cuối đợt triển khai trước yêu cầu Settings mới:
+- Đã hoàn thành mục15–18 theo duyệt/correction và thumbnail trong ô nhạc/âm thanh. Files chính: tokens.css/master-shell.css/ui-refresh.css; DailyDhammapadaCard,QuoteCardModal; domain/quote-card-themes.ts,i18n/quote-card.ts; RosarySelect,NativeSelectPicker,+layout; AudioMiniPlayer,AdminDateRangeFilter,PracticeFloatingControls,MeditationChooser; i18n/ui-copy.ts; test component/E2E liên quan. Xóa nền cũ bach-lien.webp sau khi hết consumer source, giữ logo tu-tap-mark.webp.
+- Nền mới: static/images/quote-cards/{lotus-dawn,lotus-pink,lotus-sunrise,lotus-moon,sky-clouds,sky-sunset,sky-pastel,sky-stars}.webp. Tạo bằng imagegen built-in, từng ảnh riêng, brief/prompt từng cảnh đã ghi mốc trước; không chữ/logo AI, logo thật ghép trong renderer.349488bytes tổng8nền. Không dependency mới.
+- npm test cuối exit0,2615passed3skipped; check0errors120warnings. Đã chạy core2lượt vì mở rộng custom dropdown sau lượt đầu, không coi lượt cũ là kiểm tra source mới. svelte-autofixer không khả dụng.
+- E2E final8ca ghép kết quả2lượt: audio4pass trong typography-quote-e2e.log, quote4pass trong typography-quote-e2e-final.log. Các lỗi setup test trước đó đã ghi riêng, không báo các lượt thất bại là pass.
+- build:mobile exit0, Android824/iOS816tài nguyên SHA256 verified. Android assembleDebug đầu thất bại vì PowerShell tách argument -P suffix; chạy lại argument quoted đúng exit0 BUILD SUCCESSFUL16s,187tasks. Không sửa native config/source bằng tay.
+- Android emulator Pixel_7: APK suffix .typographyqa cô lập, mạng tắt trướclaunch. Offline preview đủ8nền và canvas1080; Back đóng đúng modal; tab Thiền fits ở fontScale1.0/1.3 với viewport411x814,dpr2.625. JSON/screencaps tại .artifacts/typography-quote-qa/. UIAutomator không trả cây HTML; dùng WebViewCDP cho thao tác/đoDOM, adb screencap để chụp native. Prompt Alarms & reminders sẵn có ở lần mở QA được Back, không cấp quyền hoặc sửa logic permission ngoài phạm vi.
+- Đã khôi phục font_scale1.0,wifi1,mobile_data1; force-stop và gỡ đúng app QA do phiên tạo, giữ toàn bộ app/data cũ. Xóa script QA tạm và XML tạm trên emulator; giữ log/bằng chứng.
+- Chưa có kiểm tra Android/iPhone thật, chưa compile nativeiOS; xcodebuild không có trên Windows. Cap sync/static build không chứng minh native iOS chạy đúng. Không commit/push/deploy/uploadstore; không sửa tutam-main/backend/schema/API.
+- Phát sinh yêu cầu mới: tăng/giảm cỡ chữ UI trong Cài đặt. Đã đọc Settings owner, phân biệt tutam_read_fontsize với UI mới; ghi mục20. Prototype tách biệt HTML/screenshot sáng/tối đã tạo và kiểm tra tăng110%,reset100%,theme; chưa triển khai control/storage/root scaling vào app vì cần duyệt theo AGENTS3b.
+- Đề xuất mới90–120%,bước10%,A−/100%/A+/Mặc định; nav và font đọc riêng giữ nguyên, input min16. Dự kiến0API/D1/SQL/rows tăng thêm; localkey tutam_ui_font_scale, owner browser/root theo pattern ui-motion. Bước tiếp theo: nhận duyệt hàng cài đặt mới rồi code/kiểm thử phạm vi đó; không làm lại phần đã hoàn thành.
+Bổ sung theo phản hồi: khung mẫu Settings phải có nhãn rõ. Đã thêm tiêu đề Khung minh họa cỡ chữ và chú thích các mục/nút không thực hiện chức năng; render lại ảnh sáng/tối và kiểm tra đủ2region có nhãn. Chỉ sửa prototype, chưa triển khai control vào app; không chạy build app.
+
+Bắt đầu mục20 sau duyệt ngày03/11/2026:
+- Người dùng đã yêu cầu triển khai A−/A+,10% mỗi bước,90–120%,Mặc định100%; khung minh họa phải có nhãn rõ và chú thích không thực hiện chức năng. Duyệt mới nhất: “ok triển khai đi”.
+- Bổ sung: Giao diện ứng dụng mặc định Tự động theo thiết bị. Source theme.svelte.ts,+layout.svelte và app.html hiện đã auto khi chưa lưu; giữ hành vi và thêm kiểm chứng theme mặc định/đổi hệ thống/giữ saved light/dark, không reset lựa chọn cũ.
+- File dự kiến: browser/ui-font-scale.ts,i18n/ui-font-scale.ts,tokens.css,+layout.svelte,app.html,ca-nhan/+page.svelte; test unit/E2E tương ứng. Dùng pattern owner ui-motion đã có, không thêm dependency/native plugin hoặc đổi read setting keys.
+- UI→root local state→localStorage(tutam_ui_font_scale)→CSS tokens; không có API→auth/service→D1 mới. Tăng/giảm/reset/khởi động/mởCàiđặt: tăng0HTTP API/0D1calls/0SQL/0rows đọc ghi, không cache invalidation; đây là ngân sách trước code, các request route cũ giữ nguyên và không gọi tổng bằng0.
+- Baseline đã có mục15–18/core2615pass3skip, buildmobile/nativeAndroidQA và8E2E; các kiểm tra đó không thay kiểm tra control mới. Cần xác minh scale clamp/dữ liệu hỏng/storageblocked/cleanup, reload,cross-tab,nav/reader giữ cỡ, input min16, mobile/desktop sáng/tối và native theo rủi ro.
+- Dùng lại nhật ký tutam-main ngày03/11, không quét/sửa main. Skill Android emulator QA đã đọc sẽ dùng khi xác minh native; frontend bám source/tokens/Svelte hiện có. Không nạp skill thiết kế hoặc thư viện ngoài phạm vi.
+
+Bàn giao hoàn tất mục20/21 ngày03/11/2026:
+- Yêu cầu và UI đã duyệt được triển khai: Cỡ chữ giao diện A−/A+10%,90–120%,Mặc định100%,lưu thiết bị; có Khung minh họa cỡ chữ và chú thích rõ, không phải chức năng thật. Giữ nav/cỡđọc riêng và mininput16.
+- Files: src/lib/browser/ui-font-scale.ts;src/lib/i18n/ui-font-scale.ts;src/lib/styles/tokens.css;src/app.html;src/routes/+layout.svelte;src/routes/ca-nhan/+page.svelte;tests/unit/ui-font-scale.test.ts;tests/e2e/ui-font-scale.spec.ts. Không đổi themeowner vì source hiện đãauto khi chưa có saved choice; thêm E2E xác minh defaultauto/theoOS/manualsaved.
+- Owner đọc key tutam_ui_font_scale,scale0.9/1/1.1/1.2,rootCSS--ui-font-scale; restorebeforepaint trong app.html,root initializer/cleanup; normalizeguards,dedupewrite,cross-tab storageArea/key,blockedstorage fallbackphiên. Giữ read keys/QueryClient/session/API.
+- Ngân sách tănggiảm/reset/reloadUI:0HTTP API/0D1calls/0SQL/0rows tăng; unit bảođảm ownerkhôngfetch. Route/API cósẵn vẫngiữ,không gọi tổngrequesttoànapp bằng0. Sync trước build riêng2GET561680byte,134catalog2302revision,changedArticles0,48talks,0writesServer.
+- Unit mới15pass; npm test đầyđủ exit0,2631pass3skip,check0errors120warnings.13E2E exit0: UIscale4viewport/theme,auto1,quote4,audio4; cópersistreload,bounds,dedup,nodeclinks,nav/reader unchanged. Logs .artifacts/ui-font-scale-core.log và ui-font-scale-e2e.log.
+- Build:mobile exit0/capsync Android826 iOS818assetsSHAverified; nativeAndroidassembleDebug QA suffix.uifontqa exit0,18s/187tasks. Không sửa native source/config bằngtay. xcodebuild không có,không coi static/sync là nativeiOS compile/test.
+- NativeQA lầnđầu lỗiADBdaemon/forward cleanup,nênkhôngcóresult; sửa scriptQA cleanup và chạy lại,không đổi appđểnétest. Lượt saupass: defaultthemeauto matchesOS,UI120%restore,navunchanged,reader21pxunchanged,4tabThiền width/scroll87=87,reset100. JSON .artifacts/ui-font-scale-qa/android-result.json; screenshot android-settings-120.png, browser settings-120-mobile.png.
+- QA qua WebViewCDP+adb screencap doUIAutomator không cócâyHTML. AppQA côlập vàtắt mạng trướclaunch;force-stop vàkhôi phụcwifi/data sauQA,không đụngdataappchính/backend. Đã dùng Android emulatorQA skill,không cósvelte-autofixer nêncheck/core/E2E thaythế. Không cài dependency/skill.
+- User yêu cầu tăngtốc: không mởrộngphạmvi hoặc refactorUIkhác,hoàn tất gatecầnthiết. Cácmục15–18trướcđãxong đượcgiữ,hồiquyquote/audio đãpasslạitrênsourcecuối.
+- Hạnchế: chưa Android/iPhone thật,nativeiOS/Xcode chưa xácminh. Không commit/push/deploy/pháthànhcửahàng;không sửa tutam-main. Không cònviệc code trongphạmviđãduyệt;nhữngvấndềnguồn khôngliênquanđượcgiữnguyên.

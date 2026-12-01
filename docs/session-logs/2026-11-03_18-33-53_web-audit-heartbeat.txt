@@ -1,0 +1,4 @@
+Heartbeat a-ch-m-v-l-i-web-v-o-app, 2026-11-03 18:33:53 Asia/Saigon.
+Readonly wait_threads: web active/inProgress. Phát hiện regression dropdown chung làm desktop reader toolbar cao thêm8px; web đang sửa về owner gốc, giữ glass/bold/mobile44. Chưa có kết luận audit/gate cuối. Đây là điểm cần đối chiếu mobile khi bản web chốt, không port dở.
+Cursor tiếp theo b0f0c264-0957-4d13-83cb-2170d7b7c15e:10.
+Không sửa app/main/backend, không quét main hay chạy build/test/sync. Chỉ ghi nhật ký, giữ automation ACTIVE; DONT_NOTIFY vì audit vẫn tiếp diễn và chưa cần người dùng xử lý.

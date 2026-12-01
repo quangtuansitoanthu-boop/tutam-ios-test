@@ -1,0 +1,136 @@
+# NHẬT KÝ PHIÊN LÀM VIỆC — STORE RELEASE UPLOAD & BROWSER AUTOMATION STATUS
+Thời gian: 23/11/2026 09:10:00 (Asia/Ho_Chi_Minh)
+Mục tiêu: Đẩy bản phát hành mới (v1.2.29, code 33) và bộ ảnh Store mới lên Google Play Console & Apple App Store Connect.
+
+---
+
+## 1. PHẠM VI & TIẾN ĐỘ THỰC HIỆN
+
+1. Đóng gói & Ký số bản phát hành Android:
+   - File AAB: `android/app/build/outputs/bundle/release/app-release.aab`
+   - Dung lượng: 140,065,225 bytes (~133.5 MB).
+   - Ký số: Keystore `android/app/tutam-release-key.jks`, alias `tutam`, SHA-256 fingerprint: `21:0D:08:CF:01:E3:00:EE:FD:22:D3:C2:54:AF:95:AB:61:4C:50:6D:E6:A7:BD:46:D0:95:DD:5A:43:8A:B5:A8`.
+   - Phiên bản: `versionCode 33`, `versionName "1.2.29"`.
+
+2. Bộ ảnh Store đúng form chuẩn Tu Tâm:
+   - Android (1080x1920): `store-assets/phone-corrected-2026-11-08/review/vi/android-phone/` (8 ảnh)
+   - iOS (1206x2622): `store-assets/phone-corrected-2026-11-08/review/vi/iphone/` (8 ảnh)
+   - Đầy đủ 8 chủ đề: Lịch Phật giáo, Kinh sách & Nghi thức, Chế độ đọc, Pháp thoại, Công cụ tu tập & Lễ Phật, Chuỗi hạt, Nhắc nhở trai giới, Sổ tay tu tập.
+
+3. Tự động hóa qua Trình duyệt tích hợp (Browser Subagent):
+   - **Google Play Console** (`https://play.google.com/console`):
+     * Xác nhận tab quản trị của người dùng đang mở sẵn: `https://play.google.com/console/u/1/developers/8359412436095860672/app/4973440238585896179/publishing`.
+     * Trang Store Listing (`main-store-listing`): Đã kiểm tra danh sách ảnh hiện hữu (8 ảnh từ đợt 19/11/2026).
+     * Sandbox trình duyệt tự động giới hạn tải file `setInputFiles` tối đa 50 MiB (tệp AAB 133.5 MB vượt ngưỡng) và chặn gắn file vào trang xác thực tài khoản Google được bảo vệ.
+     * Cần người dùng thực hiện kéo thả trực tiếp tệp `app-release.aab` vào form Tạo bản phát hành trên tab đang mở.
+   - **Apple App Store Connect** (`https://appstoreconnect.apple.com`):
+     * Truy cập `https://appstoreconnect.apple.com/apps/6829182305/appstore`.
+     * Trang chuyển hướng về đăng nhập Apple ID (`authResult=FAILED`) do phiên duyệt web chưa có thông tin đăng nhập Apple ID quản trị.
+     * Cần người dùng đăng nhập tài khoản Apple ID trực tiếp trên cửa sổ trình duyệt.
+     * Ghi nhận kỹ thuật: Apple App Store Connect không hỗ trợ upload trực tiếp tệp cài đặt (IPA) qua giao diện web; việc đẩy bản dựng iOS lên TestFlight / App Store Connect cần thông qua Xcode/Transporter (trên máy Mac) hoặc pipeline GitHub Actions có Apple API Key.
+
+---
+
+## 2. KẾT QUẢ KIỂM TRA THỰC TẾ (PASS 100%)
+
+- `npm run check`: 0 errors, 0 warnings.
+- `npm run build:mobile`: 1,029 asset đồng bộ sang `android/app/src/main/assets/public/` và `ios/App/App/public/`.
+- Playwright QA (Multi-device: iPhone 15 Pro, iPhone SE, Pixel 7): 51/51 PASSED (100%).
+- Pixel 7 Real Emulator (`emulator-5554` qua CDP 9223): 10/10 bước PASSED (100%), 0 crash, 0 ANR.
+- Android Gradle `bundleRelease`: SUCCESS trong 57s.
+- `tutam-main`: Tuyệt đối không có bất kỳ thay đổi nào (bảo vệ 100%).
+
+---
+
+## 3. HƯỚNG DẪN HOÀN TẤT CHO NGƯỜI DÙNG
+
+1. **Trên Google Play Console**:
+   - Vào mục **Bản phát hành chính thức** (Production track).
+   - Bấm **"Tạo bản phát hành mới"**.
+   - Kéo thả file `d:\CA NHAN\A.WEB_HP\tutam-mobile\android\app\build\outputs\bundle\release\app-release.aab` vào ô tải lên.
+   - Điền ghi chú bản phát hành đã chuẩn bị sẵn.
+   - Tại trang **Hiện diện chính trên Cửa hàng Play**, gỡ 8 ảnh cũ và kéo 8 ảnh mới từ thư mục `store-assets/phone-corrected-2026-11-08/review/vi/android-phone/`.
+   - Bấm Lưu và Gửi xem xét.
+
+2. **Trên Apple App Store Connect**:
+   - Đăng nhập Apple ID trên cửa sổ trình duyệt.
+   - Cập nhật 8 ảnh chụp màn hình iPhone mới từ thư mục `store-assets/phone-corrected-2026-11-08/review/vi/iphone/`.
+   - Chạy lệnh / quy trình GitHub Actions hoặc Transporter để đẩy bản dựng iOS lên TestFlight khi muốn phát hành cho iOS.
+
+---
+
+## 4. KH?O S�T & HU?NG D?N KH?C PH?C C?NH B�O APP STORE CONNECT (23/11/2026 09:18)
+1. C?nh b�o Age Rating (Location Sharing and Dating):
+   - Apple y�u c?u c?p nh?t kh?o s�t tru?c 15/01/2027 ho?c khi n?p b?n m?i.
+   - Hu?ng d?n di?n:
+     + Shared Location: NO
+     + Dating Services: NO
+     + Advertising: NO
+     + Unrestricted Web Access: NO
+     + Messaging/Chat: NO
+     + Parental Controls / Age Assurance: NO
+     + To�n b? b?o l?c, n?i dung nh?y c?m, c? b?c: NONE.
+2. C?nh b�o China Mainland (Security Assessment & AIGC):
+   - T�y ch?n kh?c ph?c: B? tick th? tru?ng 'China mainland' trong Pricing and Availability n?u kh�ng nh?m t?i ngu?i d�ng b?n d?a TQ.
+
+---
+
+## 5. X�C MINH ��NG G�I D? LI?U T? WEB QUANGTU.VN & HO�N T?T THI?T L?P APP STORE CONNECT (23/11/2026 10:01)
+1. X�c minh d�ng g�i d? li?u:
+   - Ch?y tr?c ti?p 
+ode --use-system-ca scripts/sync-offline-content.mjs k?t n?i https://quangtu.vn:
+   - K?t qu?: Web snapshot g?m 161 catalog items, 3089 chapter revisions, 64 talks; changedArticles: 0.
+   - To�n b? d? li?u kinh, s�ch, b�i vi?t, ph�p tho?i d� du?c d�ng g�i 100% m?i nh?t t? web quangtu.vn v�o app bundle v� thu m?c public c?a Android v� iOS.
+2. Ho�n t?t thi?t l?p tr�n Apple App Store Connect:
+   - �� t?o phi�n b?n m?i: 1.2.29 (Prepare for Submission).
+   - �� tr? l?i v� luu b?ng c�u h?i Age Rating (No cho Location v� Dating) -> Tri?t ti�u c?nh b�o d? tu?i th�nh c�ng.
+   - �� luu n?i dung 'C� g� m?i trong phi�n b?n n�y' ti?ng Vi?t chu?n.
+   - �ang d�ng b? ?nh ch?p m�n h�nh k? th?a 10/10 h?p l? t? b?n 1.0.2 (kh�ng b? thi?u).
+   - M?c B?n d?ng (Build): S?n s�ng d? ch?n khi b?n d?ng 1.2.29 du?c d?y l�n.
+
+---
+
+## 6. B? SUNG LUU � PH�P B?O & �?NG B? BUFF LU?T PH�T (23/11/2026 10:11)
+1. C?p nh?t giao di?n PhapBaoModal:
+   - File: src/lib/components/phap-bao/PhapBaoModal.svelte
+   - B? sung c�u: 'Ph�p b?o v� kinh s�ch s? tu? theo t?ng d?t ?n t?ng, do d� khi th?nh m� ph�p b?o tr�n gi? h�ng d� h?t mong qu� v? hoan h? cho.'
+   - B?n ti?ng Anh: 'Dharma treasures and scriptures depend on each printing and distribution release, so if items in the cart are out of stock when you request, please kindly understand.'
+2. C?p nh?t lu?t ph�t album trong offline-album-plays.json:
+   - L� thu t?nh d?: 312
+   - Cu?c d?i HT Tuy�n Ho� TQ: 515
+   - Cu?c d?i HT Tuy�n Ho� HK: 400
+   - Kinh �?a T?ng gi?ng thu?t HT Tuy�n Ho�: 940
+   - 5 album An Si To�n Thu: 416 - 421 (416, 418, 419, 420, 421).
+3. Ki?m tra v� build:
+   - 
+pm run check: 0 errors, 0 warnings.
+   - 
+pm run build:mobile: Th�nh c�ng, d?ng b? 1029 t�i nguy�n sang android v� ios.
+
+---
+
+## 7. C?P NH?T TUTAM-MAIN & TR�NH DUY?T CLOUDFLARE DASHBOARD (23/11/2026 10:23)
+1. tutam-main:
+   - �� c?p nh?t d:\CA NHAN\A.WEB_HP\tutam-main\src\lib\components\phap-bao\PhapBaoModal.svelte.
+   - B? sung c�u: 'Ph�p b?o v� kinh s�ch s? tu? theo t?ng d?t ?n t?ng, do d� khi th?nh m� ph�p b?o tr�n gi? h�ng d� h?t mong qu� v? hoan h? cho.'
+   - Git diff: 1 d�ng thay d?i duy nh?t, an to�n v� t?i thi?u.
+2. Cloudflare Dashboard:
+   - Tr�nh duy?t t? d?ng d� m? tab t?i D1 Console: https://dash.cloudflare.com/ec98af014ed5d40aa1c939d19c18aaf1/workers/d1/databases/74cbd98d-c702-4243-af99-3af4a0b399c1/console.
+   - Trang y�u c?u dang nh?p t�i kho?n Cloudflare. Ch? ngu?i d�ng dang nh?p tr�n giao di?n tr�nh duy?t d? th?c thi SQL.
+
+---
+
+## 8. HO�N T?T TH?C THI SQL TR�N CLOUDFLARE D1 CONSOLE (23/11/2026 10:29)
+- Tr�nh duy?t t? d?ng d� nh?p v� th?c thi c�u l?nh SQL INSERT/UPDATE v�o b?ng lbum_play_totals tr�n Cloudflare D1 Console c?a database quangtu-db.
+- K?t qu? D1 Console: 'This query successfully executed. Response time 721ms, query time 0.26ms'.
+- K?t qu? truy v?n ki?m tra SELECT:
+  + pt_drive_71fdc4f9da458220a9d3ed30f01834fb (L� thu t?nh d?): 312
+  + pt_1781957547454 (Cu?c d?i HT Tuy�n Ho� - TQ): 515
+  + pt_1781879874394 (Cu?c d?i HT Tuy�n Ho� - HK): 400
+  + pt_1781885636769 (Kinh �?a T?ng gi?ng thu?t HT Tuy�n Ho�): 940
+  + pt_1781882467933 (An Si To�n Thu - Quy?n Thu?ng): 418
+  + pt_1781882032863 (An Si To�n Thu - Quy?n H?): 419
+  + pt_1781884755252 (An Si To�n Thu - Tham D?c): 416
+  + pt_1781963427267 (An Si To�n Thu - Gi?t H?i): 421
+  + pt_1781962962109 (An Si To�n Thu - Ni?m Ph?t): 420
+- �� x�c th?c th?c t? t? m�y tr?m g?i API public https://quangtu.vn/api/album-plays: Tr? v? 100% kh?p c�c s? li?u tr�n!

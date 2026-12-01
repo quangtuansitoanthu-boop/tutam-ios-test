@@ -1,6 +1,6 @@
 <script lang="ts">
   import { isNativeApp } from '$lib/browser/native-platform';
-  import { Clock3 } from '@lucide/svelte';
+  import { Clock3, Volume1, Volume2, VolumeX } from '@lucide/svelte';
   import { createInterfaceTranslator } from '$lib/i18n/interface';
   import { meditationTabCopy } from '$lib/i18n/ui-copy';
   const localizeUi = createInterfaceTranslator();
@@ -250,7 +250,13 @@
                     onclick={() => musicVolume = musicVolume === 0 ? 0.8 : 0}
                     disabled={musicTrack === null}
                   >
-                    {musicVolume === 0 || musicTrack === null ? '🔇' : musicVolume < 0.5 ? '🔉' : '🔊'}
+                    {#if musicVolume === 0 || musicTrack === null}
+                      <VolumeX size={18} strokeWidth={2.1} aria-hidden="true" />
+                    {:else if musicVolume < 0.5}
+                      <Volume1 size={18} strokeWidth={2.1} aria-hidden="true" />
+                    {:else}
+                      <Volume2 size={18} strokeWidth={2.1} aria-hidden="true" />
+                    {/if}
                   </button>
                   <input
                     type="range"
@@ -328,7 +334,13 @@
                     onclick={() => ambientVolume = ambientVolume === 0 ? 0.6 : 0}
                     disabled={ambientSound === 'none'}
                   >
-                    {ambientVolume === 0 || ambientSound === 'none' ? '🔇' : ambientVolume < 0.5 ? '🔉' : '🔊'}
+                    {#if ambientVolume === 0 || ambientSound === 'none'}
+                      <VolumeX size={18} strokeWidth={2.1} aria-hidden="true" />
+                    {:else if ambientVolume < 0.5}
+                      <Volume1 size={18} strokeWidth={2.1} aria-hidden="true" />
+                    {:else}
+                      <Volume2 size={18} strokeWidth={2.1} aria-hidden="true" />
+                    {/if}
                   </button>
                   <input
                     type="range"

@@ -1,0 +1,19 @@
+2026-11-24 22:09:28 +07 — Sửa lỗi sau khi rà toàn app
+Baseline: HEAD 7aa95e99, có thay đổi sẵn trên worktree. Xem 2026-11-24_21-59-17_whole-app-recheck.txt và nhật ký tutam-main cùng ngày.
+Phạm vi: deep link Android/iOS, kéo nút Tu tập, bàn phím Nhật ký, focus chuông, thứ tự cập nhật Store/quyền thông báo, version và binding D1 khi ghi chương sách. Giữ contract app đã cài, fallback web và luồng dữ liệu cũ.
+Owner: native-app-links, practice-fab-controller, PersonalJournal, NotificationBell, NativeUpdatePrompt/NotificationPromptModal/root layout, facebook-repository. Không cần dependency, migration, APK hay thay đổi tutam-main/production.
+Chi phí dự kiến: app giữ số HTTP/D1 hiện tại; Store tối đa 1 GET mỗi lần mở, 0 D1. Mỗi thao tác ghi chương giữ 1 HTTP và 1 batch D1, thêm 1 SQL cập nhật tối đa số sách thực sự bị ảnh hưởng (cả sách trước/sau khi chuyển chương). Không tăng request đọc từ app.
+Baseline hồi quy: FAB và Journal WebKit có E2E đỏ; deep link, thứ tự startup và focus có probe tái hiện; backend có fixture SQLite về version và giới hạn 100 bind. Bổ sung hồi quy còn thiếu trước khi sửa.
+
+Mốc triển khai
+Trước sửa: 5 unit đỏ đúng hành vi (2 deep link, 1 FAB, 2 startup watcher); 2 API D1 cục bộ đỏ (phiên bản cha không đổi, lô 100 trả 500); 2 Playwright mới đỏ (focus nằm ngoài chuông, hộp thoại xin quyền hiện trước Store). Tái dùng baseline WebKit Nhật ký và FAB ở phiên rà soát.
+Source: tách dấu URL cold/warm theo session; nghe pointer ngoài nút theo pointerId; chừa thanh điều hướng khi web hẹp; focus/Tab/Escape trong bảng chuông; nhường hộp thoại cho Store trong tối đa 4 giây; truyền danh sách ID bằng JSON và cập nhật phiên bản sách trong batch ghi chương. Không đổi contract HTTP, dữ liệu lưu cũ hay lịch sử migration.
+Sau sửa: unit trọng điểm 80/80 và API content/contract 73/73 lượt đầu. Đã bổ sung test thêm cho iOS giữ URL warm và API offline tiếp tục bằng version cũ. npm test đang chạy; sau build web sẽ chạy Playwright local và sync theo từng nền tảng, dùng bundle nội dung hiện có.
+
+Mốc xác minh
+npm test đã qua svelte-check (0 lỗi/cảnh báo), build web, migration 9 qua/2 skip và parity 22/22. Lượt unit đầy đủ phát hiện harness thông báo trích một hàm nên thiếu closePopover mới; đã đưa helper vào harness, giữ nguyên các assertion hành vi. Lượt trọng điểm cuối: 92/92 unit. Sáu assertion CSS toolbar của baseline vẫn chặn core; chạy riêng các suite sau unit.
+API local: trang 2 với version cũ trả 409 sau sửa riêng chương 11; phiên bản mới tải đúng nội dung. Lô 100 có đúng 1 batch/102 SQL nghiệp vụ và metadata rows_written của câu parent = 100. EXPLAIN SQLite dùng index article_id của Facebook, khóa chương và index id của sách. Chưa đo rows production.
+Playwright hẹp có hai lượt đã dừng: helper cần chuyển tab Việc thiện trước khi gõ vào ô thứ hai (đã sửa kịch bản để đi đúng UI); hai browser worker đồng thời làm proxy local mất kết nối. Chạy lại một worker, dữ liệu thử nghiệm và proxy local-only.
+
+Tiếp nối cùng ngày
+Đã chạy và xác minh các sửa đổi trong lượt QA GitHub/mobile ghi tại 2026-11-24_22-26-30_github-native-qa.txt. Web build, kiểm tra D1, unit trọng điểm, Playwright và sync Android/iOS đã thực hiện; chạy iOS Simulator theo yêu cầu mới tại run 45437497022. Các giới hạn baseline và bản Android đã cài cũ ghi trong log tiếp nối.

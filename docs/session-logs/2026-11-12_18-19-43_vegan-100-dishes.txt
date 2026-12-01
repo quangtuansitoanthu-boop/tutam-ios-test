@@ -1,0 +1,1 @@
+2026-11-12_18-19-43 ICT. Người dùng duyệt ảnh Menu món, yêu cầu hướng dẫn nấu chi tiết có nguồn internet và tăng 100 món. Đã tra nguồn, ghi mẫu rang gạo và mở rộng kế hoạch với 50 món dự kiến. Chưa kiểm chứng từng công thức, chưa nạp JSON, chưa triển khai app hoặc build.

@@ -1,0 +1,14 @@
+<vi>
+• Làm mới icon, tranh mở app và màu thẻ Tu tập.
+• Thêm Sổ quán chiếu, theo dõi bài chia sẻ đang chờ duyệt và phân nhóm thông báo.
+• Cập nhật thực đơn chay theo vùng, công thức và tùy chọn Thiền. Thêm nhịp gõ mõ 20 lần/phút.
+• Sửa nút Quay lại, mục lục kinh và lỗi chữ mờ khi gõ tiếng Việt trong Chép kinh.
+• Sửa một số lỗi nhỏ, cải thiện độ ổn định và tinh chỉnh giao diện để thao tác mượt hơn.
+</vi>
+<en-US>
+• Refreshed the app icon, launch artwork, and practice tool colors.
+• Added Daily Reflection with review status for shared entries, and grouped notifications.
+• Updated regional vegan menus, recipes, and meditation options. Added a 20-beats-per-minute wooden bell setting.
+• Fixed Back navigation, sutra contents, and guide text when typing Vietnamese in Sutra Copying.
+• Fixed minor bugs, improved stability, and refined the interface for smoother interactions.
+</en-US>

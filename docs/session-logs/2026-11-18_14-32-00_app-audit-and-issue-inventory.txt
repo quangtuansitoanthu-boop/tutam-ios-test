@@ -1,0 +1,32 @@
+18/11/2026 14:32 ICT. Tổng rà soát ứng dụng TuTam Mobile (Antigravity).
+Đã kiểm tra nhật ký rà soát tutam-main 18/11 theo mục 0c (HEAD 1f531cf2d589ba1741aee420531a64a14e29e8af), không quét lại main, không can thiệp thư mục tutam-main.
+
+1. Báo cáo rà soát biên dịch & tĩnh (Static Checks):
+- `npm run check` (svelte-check, tsconfig strict): 0 error, 0 warning.
+- Svelte 5 Runes ($state, $derived, $effect, $props) tuân thủ đúng chuẩn.
+
+2. Báo cáo rà soát đóng gói & đồng bộ native (Build & Mobile Sync):
+- `npm run build` (SvelteKit Web SSR Cloudflare Worker): PASS (100%).
+- `npm run build:mobile` (SvelteKit Static SPA + Capacitor Sync Android & iOS): PASS (100%).
+  Đã đồng bộ đủ 1005 tài nguyên vào android/app/src/main/assets/public/ và ios/App/App/public/.
+
+3. Báo cáo các bộ kiểm thử tự động (Automated Gates):
+- test:migration: PASS (9 passed, 2 skipped).
+- test:parity: PASS (22 passed).
+- test:auth & test:api: PASS (250 passed).
+- test:server: PASS (157 passed).
+- test:pwa: PASS (26 passed).
+- test:jobs: PASS (14 passed).
+- test:deployment: PASS (133 passed).
+- test:worker: PASS (55 passed).
+
+4. Danh mục 4 lỗi đã xác minh nguyên nhân gốc (Root Cause):
+- Lỗi 1 (P1 - Tương thích thiết bị): `src/lib/components/practice/personal/DailyRoutineEditor.svelte:139` dùng `draft.steps.at(-1)?.id`. `Array.prototype.at` không hỗ trợ trên WebView iOS 15.0–15.3 và Android cũ; ném TypeError khi thêm bước thời khóa. Test `legacy-webview-builtins.test.ts` FAIL.
+- Lỗi 2 (P2 - Contract & Metadata album Địa Tạng): `src/lib/data/offline-talks.json` và `static/offline-data/talks.json` lưu `tieu_de = "VIDEO AI KINH ĐỊA TẠNG BỒ TÁT BỔN NGUYỆN"`, `dien_gia = "Vũ Tiến Dũng (Made AI)"`, và `anh_dai_dien` kèm `#pos=...`. Vi phạm quy tắc viết hoa toàn bộ tên kinh, yêu cầu của user về tác giả "Vũ Tiến Dũng", và khiến test `mobile-video-albums.test.ts` FAIL.
+- Lỗi 3 (P2 - Dung lượng tải offline): `src/lib/data/audio-download-sizes.json` thiếu metadata dung lượng (bytes) của 16 track album Địa Tạng Drive mới. Test `audio-download-sizes.test.ts` FAIL.
+- Lỗi 4 (P2 - Test selector lệch): `tests/component/practice/routine-editor-validation.browser.spec.ts:40` giả định tìm thấy input label "Niệm danh hiệu" trong khi `DailyRoutineEditor` dùng `RosarySelect` (label "Chọn danh hiệu") và accordion thu gọn. 3 tests FAIL.
+
+5. Rà soát UI/UX & Responsive:
+- Viewport 320px/375px/1440px qua Playwright: BottomNav và các trang canonical không tràn ngang, touch target >= 44x44px.
+- Tối ưu nóng máy: Các thanh sóng âm nhạc thiền đã chuyển sang CSS transform thay vì height. Màn hình Focus thiền giữ heap 18-20MB và CPU idle > 93%.
+- Trình phát video 16:9 Pháp thoại hoạt động tốt trên mobile, ẩn mini player khi video inline bật, giữ seek khi chuyển fullscreen.

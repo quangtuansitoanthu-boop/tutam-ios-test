@@ -1,0 +1,26 @@
+Rà soát tutam-main ngày 2026-11-02 (Asia/Ho_Chi_Minh)
+Main: D:\CA NHAN\A.WEB_HP\tutam-main
+HEAD/mốc lập lần đầu: c640304e10a9fa6290d438fbb19b9f59e4b8ee83.
+Chưa có baseline rà soát ngày trước; không coi toàn bộ repo là thay đổi mới.
+Phạm vi chỉ đọc: 5 commit gần đây; stat 3 commit gần nhất; 8 commit theo hai owner rosary; diff 4df4d4f trên rosary controller; source controller hiện tại; git status tracked.
+Chưa commit ở main: AGENTS.md; docs/journals/2026-10-30-2300-system-interface-font-session.txt. Không đọc nội dung secret hay .env. Không sửa main, không fetch/pull/build/test/migration.
+Nguồn đáng chú ý:
+- 4df4d4f, src/lib/browser/rosary-bead-controller.ts: chặn nút chuột phụ và preventDefault trên pointerdown để cử chỉ mặc định không giành thao tác.
+- 2fc11a2: điều khiển tu tập/mobile gọn hơn (chỉ xem lịch sử theo đường dẫn, chưa rà toàn bộ diff).
+- 2308f1e: banner mobile gọn; 2c360f2: đưa ghi nhận thủ công lên trên thống kê. Ngoài nhiệm vụ hiện tại, chưa chọn áp dụng.
+Đối chiếu mobile: src/lib/browser/rosary-bead-controller.ts đã có bắt lỗi capture, release ngoài vùng, phân biệt cancel và owner từ chối; không thay bằng controller main. Mobile chưa preventDefault ở pointerdown.
+Đề xuất liên quan: kiểm tra hồi quy tương tác chạm/click và giữ phần bảo vệ hủy cử chỉ, rate limit và lưu theo principal. Có thể dùng cách chặn tương tác mặc định của main nếu tái hiện chứng minh cần thiết.
+Lợi ích: tránh mất thao tác lần hạt. Rủi ro: đếm hai lần do sự kiện tương thích, cancel bị tính nhầm, ảnh hưởng web/iOS/keyboard. Không đổi API, schema, quyền hoặc thêm request theo từng hạt.
+Trạng thái: đã đề xuất trong nghiên cứu tác vụ Android tràng hạt; chỉ áp dụng phần được chứng minh trong nhiệm vụ. Các cải tiến ngoài phạm vi chưa áp dụng.
+Giới hạn: rà phạm vi có giới hạn, không phải audit toàn main; chưa xác minh trên thiết bị thật. Dùng lại log này cho các nhiệm vụ khác trong ngày, không quét lại main nếu chưa được yêu cầu.
+Thời gian ghi mốc: 2026-11-02 06:36:24 Asia/Ho_Chi_Minh. Đã chọn sửa tương thích ID phiên trên mobile sau baseline TypeError; không áp dụng pointer/main fixes ngoài bằng chứng.
+Kết quả tác vụ rosary: chỉ sửa tương thích ID phiên và phản hồi validation trong mobile; core/E2E/sync đã đạt. Không áp dụng main pointer/layout fixes vì không có baseline cần thiết. Không cần quét lại main cho nhiệm vụ khác cùng ngày.
+Tác vụ nhắc thời khóa: dùng lại log ngày, không quét lại main. Không có thay đổi main phù hợp trong phạm vi đã rà; sửa owner mobile sau baseline. Core/native/sync đạt, iPhone thật chưa kiểm chứng. Log: docs/session-logs/2026-11-02_07-05-28_daily-practice-reminders.txt.
+Rà lại theo yêu cầu rõ ràng của người dùng 2026-11-02 09:00 Asia/Ho_Chi_Minh (ngoại lệ chỉ rà1lượt/ngày).
+Baseline c640304e10a9fa6290d438fbb19b9f59e4b8ee83 -> HEAD 8fd63ae24df06bc446ff904c7b9f974a6db1934f. Đúng checkout ../tutam-main; chỉ đọc Git log/status/diff 3commit mới,3Svelte+2E2E+journaldeploy; đối chiếu owner/caller/source/tests mobile. Không sửa/fetch/pull/build/test main.
+Mới: d77d35c tracker2thao tác đầu khung, lịch sử mobile2hàng/xóa44; ee45bfb manualform header/body-scroll/footer,safearea,16pxinput/44pxcontrol,appfonttitle; BuddhaProfilemobilemeta13/select16. 8fd63ae ghi nhận CI41372617793success/live375x667+375x360; đây là bằng chứng nhật ký main, không phải test app.
+Main WIPtracked:AGENTS.md+9dòng, fontjournal+3dòng, chỉ tài liệu. Untracked: cấu hình/chỉ dẫn/tài liệu/kế hoạch/scriptsAI/cache, FONT,2ảnhle-phat enhanced. Chưa xác minh toàn nội dung untracked/ảnh, chưa coi là tính năng đã duyệt hay được dùng. Không đọc .env/secret.
+Mobile: manualform đang whole-dialogoverflow,14pxinput,titleLora,thiếu fieldswrapper/stickyfooter/safearea mới; nên ưu tiên adaptation giữ nguyên submit/cancel/date/campaign/storage. Trackerđãcónútmanualvàngtrướctabs(theoyêucầuriêng),verifiedlinkcòncuối; đưa linklênchỉlà cải tiến nên cânnhắc, không copyđè nútvàng. Historyđãtokenfont nhưngvẫnflex/xóa32, nên thêmresponsivegrid44. BuddhaProfileđãsafeareafullscreenriêng,select14/meta12chưa cậpnhật; chỉport2fonttokennếuchọn.
+D1ngânsáchđềxuất:UIthuầntăng0HTTP/0D1calls/0SQL/0rows/0payload; giữ luồngsavehiệnhữu(chưađo,khôngđổi). Khôngcóschema/backend/API/native/notificationfixmớitrong3commitnày. Khôngtựápdụngcontrollerrosarymain vìmobileđãcófixriêng.
+Đềxuất: ưu tiênmanualform; tiếptheo history44+typographyBuddhaProfile; trackerlinktopoptionalgiữgoldmanual. Khi đượcchọncầnbảnxemtrướcUIvàregression320/375/landscape/shortviewport,VI/ENlightdark,cancelimmutability/focus/noextraAPI,keyboardthiếtbịAndroid+iOSthật. Chưathựcthistesttronglượtràsource; khôngkếtluậnappđãlỗichebànphímnếuchưatáihiện.
+Trạng thái: đã nghiên cứu/đề xuất; chưa áp dụng, chưa build/sync/push/deploy. Mốc tiếp theo8fd63ae.

@@ -1,0 +1,1 @@
+17/11/2026 ICT. Khôi phục trong ảnh duyệt các nút Bản chép đã có trong route: phông, cỡ, cuộn/chia trang và lùi/tiến trang. Giữ Chữ mờ và Rà soát. Ảnh ImageGen exec-babd85e6-2bb5-410d-a0a8-93980e4ffd07.png minh họa chế độ chia trang. Chờ duyệt, chưa sửa app, test, build hay sync.

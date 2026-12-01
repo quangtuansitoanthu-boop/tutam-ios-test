@@ -1,0 +1,11 @@
+Scope: read-only bounded source/accessibility review for root practice fixes; no browser/visual audit, no application edits/tests/build/sync.
+Sources: PracticeTracker.svelte, PracticeLogModal.svelte, PracticeProgressDashboard.svelte, modal-dialog.ts, affected source CSS.
+Baseline history delete base32px but component-wide min-height44px and mobile override44x44 mean previous finding should not be described as observed32x32 actual mobile target. Desktop width32px remains source issue; tracker owner fixing base44x44.
+Labels: native date/type/count labels use explicit for/id; native modal action keeps Escape/Back and Tab focus boundaries at shared owner.
+Validation guidance sent manual_form_fix: ensure custom date error is announced/associated with date input, focus returns to date, and draft retained.
+Pending: recheck owners final source patches; cannot claim contrast/layout/keyboard behavior or WCAG compliance from source only.
+Budget: no API/D1/SQL/network calls added by review. No tutam-main writes.
+User updated AGENTS: no APK build/Gradle/instrumentation allowed without explicit APK request; root notified separately if needed.
+Final source recheck: tracker base history delete now44x44; week labels accurate7days, aria-pressed and modal semantics preserved.
+Manual form now uses native setCustomValidity/reportValidity rather than inline error; draft retained. Found stale maxDate edge on form open across midnight because native validation can block submit before refresh. Sent owner/root; owner reports refreshed on input/focus. Focus/announcement behavior still requires browser/native test.
+No source/accessibility blocker after input/focus refresh within bounded scope; long-focused input across midnight remains native picker/constraint timing edge to consider with calendar watcher if required. No tests/build/sync run by this review.

@@ -1,0 +1,1 @@
+Mẫu lời nhắc xem công thức dưới Thực đơn gợi ý. 10 giây mỗi lần vào màn, tự ẩn, món vẫn bấm được. Chromium 320/375/1000px, sáng/tối, timer và vào lại đạt. Không thêm API/D1. Chờ duyệt theo AGENTS mục 3b.

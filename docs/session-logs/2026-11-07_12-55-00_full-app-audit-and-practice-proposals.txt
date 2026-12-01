@@ -1,0 +1,29 @@
+2026-11-07 12:55 Asia/Ho_Chi_Minh:
+User request: kiem tra toan bo app xem con loi nao khong, sau do de xuat cai tien them cac tinh nang moi ho tro tu tap.
+Daily main journal Nov 7 read and reused; no tutam-main writes, zero modifications to main project.
+Run full verification gates on tutam-mobile:
+- svelte-check: 0 errors, 0 warnings.
+- unit tests (tests/unit): 290 test files passed, 1 skipped, 2467 tests passed, 0 failures.
+- copying-editor & practice component tests (tests/component/practice): 13 test files passed, 191 tests passed, 0 failures.
+- auth tests (tests/auth & tests/api): 15 test files passed, 167 tests passed, 0 failures.
+- server tests (tests/server): 10 test files passed, 150 tests passed, 0 failures.
+- pwa tests (tests/pwa): 4 test files passed, 21 tests passed, 0 failures.
+- jobs tests (src/jobs): 1 test file passed, 14 tests passed, 0 failures.
+- deployment tests (tests/deployment): 15 test files passed, 109 tests passed, 0 failures.
+- worker tests (tests/worker): 5 test files passed, 52 tests passed, 0 failures.
+- parity tests (tests/parity): 3 test files passed, 17 tests passed, 0 failures.
+- migration tests (tests/migration): 4 test files passed, 9 tests passed, 2 skipped (baseline), 0 failures.
+- build (svelte-kit sync && vite build): PASS in 17.76s with adapter-cloudflare.
+Total verified test cases: > 3,180 tests all passing.
+App health status: Clean, robust, zero compile/typecheck/runtime test errors.
+
+Evaluated practice architecture across tools:
+- Chuỗi hạt Niệm Phật (Rosary)
+- Tọa thiền & Chuông thiền (Meditation)
+- Lễ Phật & Đếm lạy (Le Phat)
+- Chép kinh & Chép danh hiệu (Scripture & Name Copying)
+- Giữ giới Bát Quan Trai (Thanh Tinh)
+- Lịch âm & Nhắc nhở tu tập (Lunar Reminders & Events)
+- Pháp bảo, kinh sách, pháp thoại (Reader & Audio)
+
+Formulated comprehensive, highly actionable feature proposals honoring Buddhism traditions, Tu Tam spirit, D1 zero/minimal query budget, offline-first, mobile ergonomics, and strict anti-AI-slop design.

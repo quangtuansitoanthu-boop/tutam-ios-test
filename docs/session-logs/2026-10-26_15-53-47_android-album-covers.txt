@@ -1,0 +1,1 @@
+Yeu cau: sua cover album phap thoai tren Android. Dang dieu tra owner session-cover/cover-url va catalog. Khong build theo yeu cau truoc; chua sua. API/SQL D1 du kien 0 tang; media request local/fallback toi da 2, cache hit0. Ten hien thi dang tam dung de xu ly cover.

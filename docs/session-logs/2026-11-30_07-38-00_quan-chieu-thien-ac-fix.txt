@@ -1,0 +1,85 @@
+Thời gian: 2026-11-30 07:38:00 +07:00 (Asia/Ho_Chi_Minh)
+Phạm vi: Rà soát phần Quán chiếu thiện ác, kiểm tra luồng thông báo quản trị viên khi gửi bài cộng đồng, và sửa các lỗi nhỏ phát hiện được.
+
+Quyết định đã chốt:
+- Giữ nguyên contract lưu biệt danh cục bộ có ký tự '@' vì đã được kiểm thử có chủ đích ở tests/component/practice/personal-journal-draft.browser.spec.ts (dòng 360-363); validPublicShare vẫn chặn '@' khi chia sẻ.
+- Giữ nguyên trường example.wordCount trong src/lib/i18n/reflection-guide.ts vì được kiểm tra bởi tests/unit/practice/reflection-guide.test.ts.
+- Sửa focus khi đóng hướng dẫn trên mobile trong PersonalJournal.svelte để focus đúng textarea của tab đang mở (repentance hoặc good_deed).
+- Xóa chuỗi dư guideRemember không sử dụng trong src/lib/i18n/personal-practice-copy.ts (vi & en).
+
+File đã sửa:
+- src/lib/components/practice/personal/PersonalJournal.svelte
+- src/lib/i18n/personal-practice-copy.ts
+- tests/component/practice/personal-journal-draft.browser.spec.ts
+
+Kết quả kiểm tra thực tế:
+- npx vitest run --config tests/component/practice/vitest.config.ts tests/component/practice/personal-journal-draft.browser.spec.ts: PASS (36/36 tests, đã xác nhận Red trước khi sửa và Green sau khi sửa).
+- npm run check: PASS (0 errors, 0 warnings).
+- TUTAM_BUNDLE_SYNCED=1 node scripts/build-mobile.mjs --platform ios && android: PASS (đã đồng bộ cả iOS và Android).
+
+Blocker: Không có.
+Bước tiếp theo: Không có yêu cầu mở rộng; sẵn sàng cho nhiệm vụ tiếp theo.
+
+Cập nhật 2026-11-30 07:55:00 +07:00:
+- Đã tối ưu 3 nguyên nhân gây nóng máy khi đọc kinh & trì chú:
+  1. Bỏ backdrop-filter: blur(12px) thừa trên .ttp-header (nền đã đục var(--bg)) tại src/lib/components/practice/reader/PracticeSession.svelte.
+  2. Giới hạn animation ttr-practice-pulse từ infinite sang 2 nhịp tại src/lib/components/practice/reader/PracticeFloatingControls.svelte.
+  3. Tối ưu src/lib/browser/practice-auto-scroll.ts chỉ gọi scrollTo khi đủ 1px và cache scrollHeight theo chu kỳ 1s.
+- Kiểm tra: npm run check PASS (0 errors, 0 warnings); build-mobile ios & android PASS.
+- Đang đẩy nhánh QA codex/qa-reflection-20261130 lên repo công khai tutam-ios-test để chạy Verify iOS native app trên GitHub Actions.
+
+Cập nhật 2026-11-30 11:03:40 +07:00:
+- Đã hoàn tất triển khai thanh công cụ 1 hàng cho Chép kinh (chế độ Chữ thường) sau khi người dùng duyệt bản xem trước HTML:
+  - Bỏ nút Tùy chọn (.editor-tools-trigger) và nút Cuộn liên tục (.editor-scroll-mode-toggle), đưa toàn bộ lên 1 hàng ngang luôn hiển thị: Bo ▾ (2 ký tự đầu tên font), cỡ chữ, B (Chữ đậm tại vị trí con trỏ / vùng chọn), I (Chữ nghiêng tại vị trí con trỏ / vùng chọn), nút bật/tắt Căn lề giống kinh mẫu / Bố trí tự do, và bộ chuyển trang ‹ 1/2 ›.
+  - File đã sửa/thêm:
+    - src/lib/domain/practice/copying-typed-format.ts
+    - src/lib/browser/copying-layout.ts
+    - src/lib/components/RichCopyEditor.svelte
+    - src/routes/tu-tap/chep-kinh/+page.svelte
+    - tests/unit/practice/copying-inline-format.test.ts
+- Kiểm tra thực tế:
+  - npm run check: PASS (0 errors, 0 warnings)
+  - tests/unit/practice/copying-inline-format.test.ts: PASS (2/2)
+  - npm run test:copying-editor: PASS (34/34 files, 593/593 tests)
+  - TUTAM_BUNDLE_SYNCED=1 node scripts/build-mobile.mjs --platform ios && android: PASS (đã đồng bộ cả iOS & Android)
+
+Cập nhật 2026-11-30 11:09:30 +07:00:
+- Sửa lỗi bố cục mobile trên thanh công cụ Chép kinh (Chữ thường):
+  1. Ẩn trực quan label "Bản chép của bạn" trên mobile (giữ sr-only cho accessibility) và bỏ width cố định 86px/64px của nút phông/cỡ chữ để dãy nút Bo ▾, 20 ▾, B, I, Căn lề, ‹ 1/2 › nằm gọn 1 hàng không ép dọc chữ.
+  2. Gỡ .copy-writing.normal-keyboard .editor-tools khỏi display:none để khi mở bàn phím ảo trên điện thoại, thanh nút B/I/Căn lề vẫn hiển thị đầy đủ trên 1 hàng.
+- Kiểm tra: npm run check PASS (0 errors, 0 warnings); build-mobile ios & android PASS; :app:installDebug lên Pixel_7(AVD) PASS.
+
+Cập nhật 2026-11-30 11:40:00 +07:00:
+- Chuyển nút "Rà soát" lên thanh công cụ trên cùng cạnh nút "Căn lề giống kinh mẫu" tại src/routes/tu-tap/chep-kinh/+page.svelte; thanh đáy .review-actions chỉ hiện khi đạt yêu cầu chép đoạn để chuyển đoạn tiếp theo.
+- Kiểm tra thực tế sau chỉnh sửa cuối:
+  - npm run check: PASS (0 errors, 0 warnings)
+  - build-mobile ios & android: PASS
+  - :app:installDebug lên Pixel_7(AVD): PASS
+  - npm run test:copying-editor: PASS (34/34 files, 593/593 tests)
+
+Cập nhật 2026-11-30 11:46:30 +07:00:
+- Bổ sung nút "Kết thúc" (desktop: "Kết thúc chép") ngay cạnh nút "Rà soát" trong #copy-editor-tools tại src/routes/tu-tap/chep-kinh/+page.svelte.
+- Rà soát chế độ Chữ mờ (ghostEnabled): không bị ảnh hưởng, các nút B/I/Căn lề ẩn đúng chỉ thị {!ghostEnabled}.
+- Kiểm tra thực tế sau chỉnh sửa cuối:
+  - npm run check: PASS (0 errors, 0 warnings)
+  - npm run test:copying-editor: PASS (34/34 files, 593/593 tests)
+  - build-mobile ios & android: PASS
+  - :app:installDebug lên Pixel_7(AVD): PASS (Installed on 1 device)
+
+Cập nhật 2026-11-30 11:58:15 +07:00:
+- Ẩn toàn bộ thanh công cụ trên đầu khung chép (.editor-heading / #copy-editor-tools) khi ở chế độ Chữ mờ (ghostEnabled === true) để mở rộng tối đa diện tích giấy chép mờ; giữ nút Rà soát ở thanh đáy .review-actions cho chế độ Chữ mờ.
+- Chế độ Chữ thường giữ nguyên thanh công cụ 1 hàng: Bo ▾, 20 ▾, B, I, Căn lề giống kinh mẫu, Rà soát, Kết thúc.
+- Kiểm tra thực tế sau chỉnh sửa cuối:
+  - npm run check: PASS (0 errors, 0 warnings)
+  - npm run test:copying-editor: PASS (34/34 files, 593/593 tests)
+  - build-mobile ios & android: PASS
+  - :app:installDebug lên Pixel_7(AVD): PASS (Installed on 1 device)
+
+Cập nhật 2026-11-30 12:24:00 +07:00:
+- Đóng gói và ký số Android Release AAB cho Google Play Console:
+  - android/app/build.gradle: nâng versionCode 35 -> 40, versionName "1.2.31" -> "1.2.36" (đối chiếu Play Console App bundle explorer cao nhất hiện tại là 39 / 1.2.35).
+  - node scripts/build-mobile.mjs --platform android: PASS.
+  - .\gradlew.bat :app:bundleRelease (JDK 21): PASS; jarsigner -verify PASS.
+  - File AAB: android/app/build/outputs/bundle/release/app-release.aab (148,446,871 bytes).
+- Google Play Console (/u/1/): đã tạo và lưu nháp bản phát hành Production 1.2.36 (đầy đủ ghi chú vi & en-US), nhưng trình duyệt tự động bị giới hạn upload sandbox 50 MiB nên chưa tự tải file 141.6 MiB lên được — cần người dùng kéo thả file app-release.aab trực tiếp trên tab Play Console đang mở.
+- Tạo sẵn nhánh QA local codex/qa-copying-20261130 (aa51c466) để test riêng Chép kinh trên GitHub iOS Simulator (chờ người dùng push do terminal nền không mở được hộp thoại Git Credential Manager).

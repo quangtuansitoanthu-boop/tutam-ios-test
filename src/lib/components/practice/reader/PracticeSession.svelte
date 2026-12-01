@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { List, SlidersHorizontal } from '@lucide/svelte';
+  import { ArrowDownToLine, List, Pause, SlidersHorizontal, Square, Volume2 } from '@lucide/svelte';
   import { nativeSystemBarsSurface } from '$lib/browser/native-system-bars';
   import { tick } from 'svelte';
   import PracticeFloatingControls from './PracticeFloatingControls.svelte';
@@ -200,12 +200,12 @@
   }
 
   const backgrounds = $derived([
-    { label: toolbarT.bgAuto, value: 'auto', color: 'var(--bg)' },
-    { label: toolbarT.bgWhite, value: 'white', color: 'var(--reading-paper-white)' },
-    { label: toolbarT.bgCream, value: 'cream', color: 'var(--reading-paper-cream)' },
-    { label: toolbarT.bgGray, value: 'gray', color: 'var(--reading-paper-gray)' },
-    { label: toolbarT.bgDark, value: 'dark', color: 'var(--reading-paper-dark)' },
-    { label: toolbarT.bgPurple, value: 'purple', color: 'var(--reading-paper-purple)' }
+    { label: toolbarT.bgAuto, value: 'auto', color: 'var(--bg)', border: 'var(--border)' },
+    { label: toolbarT.bgWhite, value: 'white', color: 'var(--reading-paper-white)', border: 'var(--reading-paper-white-border)' },
+    { label: toolbarT.bgCream, value: 'cream', color: 'var(--reading-paper-cream)', border: 'var(--reading-paper-cream-border)' },
+    { label: toolbarT.bgGray, value: 'gray', color: 'var(--reading-paper-gray)', border: 'var(--reading-paper-gray-border)' },
+    { label: toolbarT.bgDark, value: 'dark', color: 'var(--reading-paper-dark)', border: 'var(--reading-paper-dark-border)' },
+    { label: toolbarT.bgPurple, value: 'purple', color: 'var(--reading-paper-purple)', border: 'var(--reading-paper-purple-border)' }
   ] as const);
 </script>
 
@@ -233,11 +233,36 @@
     {#if hasToc}
       <button bind:this={tocTrigger} class="ttp-rbar-btn ttp-toc-trigger" type="button" aria-haspopup="dialog" aria-expanded={tocOpen} disabled={chapters.length > 0 && !navigationReady} onclick={() => tocOpen = true}><List size={16} strokeWidth={2.1} aria-hidden="true" /><span>{t.tocHeader}</span></button>
     {/if}
-    <button class:active={autoScrollActive} class="ttp-rbar-btn ttp-auto-scroll" type="button" aria-pressed={autoScrollActive} title={t.scrollLabel} onclick={onAutoScrollToggle}>
-      {autoScrollActive ? t.scrollStop : t.scrollPlay}
+    <button
+      class:active={autoScrollActive}
+      class="ttp-rbar-btn ttp-auto-scroll"
+      type="button"
+      aria-label={autoScrollActive ? t.scrollStop : t.scrollPlay}
+      aria-pressed={autoScrollActive}
+      title={t.scrollLabel}
+      onclick={onAutoScrollToggle}
+    >
+      {#if autoScrollActive}
+        <Pause size={15} strokeWidth={2.1} aria-hidden="true" />
+      {:else}
+        <ArrowDownToLine size={15} strokeWidth={2.1} aria-hidden="true" />
+      {/if}
+      <span>{(autoScrollActive ? t.scrollStop : t.scrollPlay).replace(/^[^\p{L}\p{N}]+\s*/u, '')}</span>
     </button>
-    <button class:active={modelChantActive} class="ttp-rbar-btn" type="button" aria-pressed={modelChantActive} onclick={onModelChantToggle}>
-      {modelChantActive ? t.modelChantStop : t.modelChantPlay}
+    <button
+      class:active={modelChantActive}
+      class="ttp-rbar-btn"
+      type="button"
+      aria-label={modelChantActive ? t.modelChantStop : t.modelChantPlay}
+      aria-pressed={modelChantActive}
+      onclick={onModelChantToggle}
+    >
+      {#if modelChantActive}
+        <Square size={14} fill="currentColor" strokeWidth={2} aria-hidden="true" />
+      {:else}
+        <Volume2 size={15} strokeWidth={2.1} aria-hidden="true" />
+      {/if}
+      <span>{(modelChantActive ? t.modelChantStop : t.modelChantPlay).replace(/^[^\p{L}\p{N}]+\s*/u, '')}</span>
     </button>
     <button bind:this={settingsTrigger} class="ttp-rbar-btn ttp-settings-trigger" type="button" aria-haspopup="dialog" aria-expanded={settingsOpen} onclick={() => settingsOpen = true}>
       <SlidersHorizontal size={16} strokeWidth={2.1} aria-hidden="true" /><span>{localeStore.current === 'en' ? 'Display' : 'Tùy chỉnh'}</span>
@@ -261,6 +286,7 @@
           aria-pressed={(themeStore?.mode === 'auto' ? 'auto' : resolvedPracticeBackground) === background.value}
           title={background.label}
           style:--swatch-color={background.color}
+          style:--swatch-border={background.border}
           onclick={() => {
             if (background.value === 'auto') { if (themeStore) { themeStore.apply('auto'); onBackgroundChange(themeStore.paper); } return; }
             if (background.value === 'dark') themeStore?.apply('dark');
@@ -407,6 +433,7 @@
               aria-label={background.label}
               aria-pressed={(themeStore?.mode === 'auto' ? 'auto' : resolvedPracticeBackground) === background.value}
               style:--swatch-color={background.color}
+          style:--swatch-border={background.border}
               onclick={() => {
                 if (background.value === 'auto') { if (themeStore) { themeStore.apply('auto'); onBackgroundChange(themeStore.paper); } return; }
                 if (background.value === 'dark') themeStore?.apply('dark');
@@ -465,8 +492,8 @@
   .ttp-rbar-label{flex-shrink:0;color:var(--muted);font-size:var(--font-size-meta);white-space:nowrap}.ttp-rbar-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex-shrink:0;padding:0 12px;border:1.5px solid var(--border);border-radius:var(--radius-control);background:var(--bg2);color:var(--text2);cursor:pointer;font:600 var(--font-size-label)/1 var(--font-app);white-space:nowrap;transition:border-color .15s,color .15s,background .15s}.ttp-rbar-btn:hover,.ttp-rbar-btn.active{border-color:var(--gold);background:var(--gold-light);color:var(--brown)}
   .ttp-rbar-sep{width:1px;height:18px;flex-shrink:0;background:var(--border2)}.ttp-rbar-fs{min-width:42px;color:var(--text2);font-size:var(--font-size-label);font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
   .ttp-bold-btn{display:inline-flex;width:44px;height:44px;flex-shrink:0;align-items:center;justify-content:center;padding:0;border:1.5px solid var(--border);border-radius:var(--radius-control);background:var(--bg2);color:var(--text2);cursor:pointer;font:800 var(--font-size-card-title)/1 var(--font-app);transition:background .15s,border-color .15s,color .15s}.ttp-bold-btn:hover{border-color:var(--gold);color:var(--gold)}.ttp-bold-btn.active{border-color:var(--gold);background:var(--gold);color:var(--on-gold)}
-  .ttp-bg-swatch{display:grid;place-items:center;width:44px;height:44px;flex-shrink:0;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}.ttp-bg-swatch::before{content:'';box-sizing:border-box;width:24px;height:24px;border:2px solid transparent;border-radius:50%;background:var(--swatch-color);box-shadow:inset 0 0 0 1px rgba(80,65,48,.14);transition:border-color .15s,transform .18s}.ttp-bg-swatch:hover::before{transform:scale(1.08)}.ttp-bg-swatch.active::before{border-color:var(--gold)}
-  .ttp-reader-bar select,.ttp-sheet-select{height:44px;flex-shrink:0;padding:0 10px;border:1.5px solid var(--border);border-radius:var(--radius-control);outline:none;background:var(--card);color:var(--text);cursor:pointer;font:600 var(--font-size-label)/1 var(--font-app)}.ttp-reader-bar select:focus-visible,.ttp-sheet-select:focus-visible{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 24%,transparent)}
+  .ttp-bg-swatch{display:grid;place-items:center;width:44px;height:44px;flex-shrink:0;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}.ttp-bg-swatch::before{content:'';box-sizing:border-box;width:28px;height:28px;border:1.5px solid var(--swatch-border,var(--border));border-radius:50%;background:var(--swatch-color);box-shadow:0 1px 3px rgba(60,40,10,.08);transition:border-color .15s,box-shadow .18s,transform .18s}.ttp-bg-swatch:hover::before{transform:scale(1.08)}.ttp-bg-swatch.active::before{border-color:var(--gold);box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--gold)}
+  .ttp-reader-bar select,.ttp-sheet-select{height:44px;flex-shrink:0;padding:0 14px;border:1.5px solid var(--border);border-radius:999px;outline:none;background:var(--card);color:var(--text);cursor:pointer;font:600 var(--font-size-label)/1 var(--font-app)}.ttp-reader-bar select:focus-visible,.ttp-sheet-select:focus-visible{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 24%,transparent)}
   .ttp-body{position:relative;min-height:100vh;min-height:100dvh;padding-top:118px;background:var(--reading-paper-cream);transition:background-color .25s ease,color .25s ease}.ttp-body::before{position:fixed;z-index:0;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 28px,rgba(139,99,64,.04) 28px,rgba(139,99,64,.04) 29px);pointer-events:none;content:''}.ttp-candle-glow{position:fixed;z-index:0;inset:0;background:radial-gradient(ellipse 60% 40% at 50% 20%,color-mix(in srgb,var(--gold) 8%,transparent) 0%,transparent 70%);pointer-events:none}
   .ttp-scroll-area{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:32px 24px calc(180px + env(safe-area-inset-bottom,0px))}.ttp-art-title{margin:0 0 8px;color:var(--brown);font:700 clamp(17px,3.5vw,22px)/1.35 var(--font-app);letter-spacing:.5px;text-align:center;text-transform:uppercase}.ttp-divider{display:flex;max-width:300px;align-items:center;gap:12px;margin:0 auto 28px}.ttp-divider::before,.ttp-divider::after{height:1px;flex:1;background:linear-gradient(to right,transparent,color-mix(in srgb,var(--gold) 40%,transparent),transparent);content:''}.ttp-divider span{font-size:16px}
   .ttp-content{color:var(--reading-paper-cream-ink);font-family:var(--font-reader);line-height:2.1;letter-spacing:.3px;text-align:center;white-space:pre-line}.ttp-content.ttp-read-bold,.ttp-content.ttp-read-bold :global(*){font-weight:700!important}.ttp-content :global(.tt-content__line){display:block;margin-bottom:.15em;text-align:justify;text-align-last:left}.ttp-content :global(.tt-content__line--center){text-align:center;text-align-last:center}.ttp-content :global(.tt-content__line--right){text-align:right;text-align-last:right}.ttp-content :global(.tt-content__gap){height:.38em!important}.ttp-content :global(p){margin:0 0 .38em!important;white-space:normal}.ttp-content :global(p:empty){display:none!important}.ttp-content :global(h1),.ttp-content :global(h2),.ttp-content :global(h3){margin:1.35em 0 .45em!important;color:var(--brown);font-size:clamp(16px,3vw,20px);text-align:center}.ttp-content :global(h2){padding-top:.8em;border-top:1px solid color-mix(in srgb,var(--gold) 24%,transparent)}.ttp-content :global(h2:first-child){padding-top:0;border-top:0}.ttp-content :global(strong){color:inherit}.ttp-content :global(em){color:inherit}.ttp-content :global(.tt-content__paren){opacity:.78;font-style:italic}.ttp-content :global(img){max-width:100%;height:auto;margin:1em 0;border-radius:8px}.ttp-content :global(blockquote){max-width:500px;margin:1em auto;padding:10px 16px;border-left:3px solid var(--gold);border-radius:0 8px 8px 0;background:var(--gold-light);color:var(--brown);font-style:italic;text-align:left}

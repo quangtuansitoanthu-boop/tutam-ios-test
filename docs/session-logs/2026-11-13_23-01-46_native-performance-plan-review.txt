@@ -1,0 +1,3 @@
+13/11/2026 ICT. Rà soát kế hoạch hiệu năng native theo yêu cầu, dựa trên source tại checkout hiện hành và tài liệu Android/Apple/Chrome. Đọc bản kế hoạch, log mới nhất và log tutam-main ngày 13/11. Không rà lại checkout main.
+Xác nhận timer 100ms và hold 650ms có thể chồng với thời gian chờ readiness của WebView; Back đã có owner; IndexedDB đã dùng cho offline; tiếng chuông bát sinh PCM theo lần phát qua Handler. Đề xuất đo baseline rồi ưu tiên startup Android và tối ưu một điểm nghẽn đã đo. Giữ migration có thể chạy lại và hoàn tác, tách SWR delta khỏi ngân sách 0 backend, hoãn Rust đến khi benchmark có căn cứ.
+Chỉ ghi log này. Chưa benchmark, build, test hay sync; chưa có số đo thiết bị. Không đổi mã, commit, deploy, backend hoặc tutam-main.

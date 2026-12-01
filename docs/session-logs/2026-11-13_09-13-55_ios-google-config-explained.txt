@@ -1,0 +1,1 @@
+Đối chiếu cảnh báo sync local với GitHub Actions: workflow iOS truyền vars.GOOGLE_IOS_CLIENT_ID vào VITE_GOOGLE_IOS_CLIENT_ID; script yêu cầu biến trên CI. Sync local không tạo IPA và không ảnh hưởng bản cửa hàng. Không đổi cấu hình.

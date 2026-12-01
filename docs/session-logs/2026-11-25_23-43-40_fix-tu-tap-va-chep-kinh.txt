@@ -1,0 +1,57 @@
+Thời gian (Asia/Ho_Chi_Minh): 2026-11-25 23:43:40 +07:00
+Chủ đề: Sửa điều hướng mục lục Tu tập (/tu-tap) và 2 lỗi Chép kinh Chữ mờ & Kinh mẫu tự nhảy chữ (/tu-tap/chep-kinh)
+
+1. Phạm vi & quyết định đã chốt:
+- /tu-tap (Kinh Phật, Trì chú, Nghi thức):
+  - Khi bấm mở bài có nhiều phẩm/tập hoặc nghi thức đã có tiến độ lưu, luôn mở vào màn hình Mục lục (preview) thay vì tự động nhảy thẳng vào phẩm/tập đang đọc dở (ví dụ Phẩm 4 Kinh Địa Tạng). Nút "Bắt đầu / Tiếp tục" tôn trọng tập đã chọn và chỉ khôi phục cuộn khi đúng tập tương ứng.
+  - Sửa nút Chuyển tập Trước/Sau trong PracticePreview.svelte đồng bộ theo thứ tự mục lục đã sắp xếp cho danh mục TRÌ CHÚ, sửa hiển thị nhãn tiến độ tập 0 trong PracticeContinueReadingShelf.svelte và giữ filter URL ban đầu trên /kinh-sach không bị áp đè khi query refetch.
+- /tu-tap/chep-kinh:
+  - Chữ mờ (căn chữ và phần còn lại hiển thị):
+    - Thêm alignCanonicalWordEnd trong copying-ghost-format.ts để alignGhostRuns khớp theo ranh giới từ (hỗ trợ cả lúc đang gõ tổ hợp Telex/VNI dài hơn từ chuẩn như "nghieepj" -> "NGHIỆP" hoặc "dduwc" -> "ĐỨC", không cắt ngang vào chữ kế tiếp và không biến chữ sau thành fragments; đồng thời giữ nguyên fallback độ dài ký tự cho các chuỗi không khớp từ đầu như "X" hay "Con gõ chữ đè lên" và bảo toàn cấu trúc nhiều đoạn khi có ghi chú ngoặc đơn).
+    - Mở rộng reconcileGhostInput và canonicalizeGhostPrefix nhận diện tiếp phần ghi chú trong ngoặc (ví dụ "(3 lần)") hoặc phần đuôi kinh mẫu sau khác biệt nhẹ ở đầu mà không ghi đè văn bản người dùng đã gõ trước đó.
+    - Sửa RichCopyEditor.svelte: trong before(event), flush compositionCommitTimer ngay khi nhận sự kiện nhập không phải composition (!event.isComposing && inputType khác insertCompositionText/insertFromComposition) để dấu Space / ký tự kế tiếp ngay sau compositionend được bắt chữ đúng thay vì bị bỏ qua.
+  - Chuyển Chữ mờ -> Chữ thường khiến Kinh mẫu không tự nhảy chữ theo bản gõ:
+    - Sửa followEditorCaret() trong src/routes/tu-tap/chep-kinh/+page.svelte để cập nhật caretPosition ngay khi editor đang focus bất kể đang composing IME tiếng Việt (chỉ hoãn thao tác chia trang needsPage()/followCaret() cho tới khi !composing).
+    - Sửa toggleGhostMode() cập nhật lại caretPosition khi ở cuối đoạn và reset lastFollowTop / tăng sourceLayoutVersion để $effect đồng bộ lại vùng hiển thị kinh mẫu.
+    - Gỡ điều kiện chặn `composing` khỏi $effect cuộn `#copy-source-text` (Kinh mẫu là panel chỉ đọc tách biệt, không ảnh hưởng DOM hay phiên IME của `#copy-text`).
+
+2. File đã sửa:
+- src/routes/tu-tap/+page.svelte
+- src/lib/components/practice/reader/PracticePreview.svelte
+- src/lib/components/practice/catalog/PracticeContinueReadingShelf.svelte
+- src/routes/kinh-sach/+page.svelte
+- src/lib/domain/practice/copying-ghost-format.ts
+- src/lib/components/RichCopyEditor.svelte
+- src/routes/tu-tap/chep-kinh/+page.svelte
+- tests/e2e/practice-chapter-navigation.spec.ts
+- tests/unit/practice/copying-ghost-format.test.ts
+- tests/unit/practice/copying-ghost-trace.test.ts
+- tests/component/practice/copying-editor.browser.spec.ts
+- tests/e2e/copying-layout.spec.ts
+
+3. Kết quả kiểm tra thực tế:
+- svelte-check: 0 errors, 0 warnings (npm run check)
+- Build web Cloudflare: PASS (npm run build)
+- targeted E2E (task-618, port mặc định, TUTAM_E2E_PREBUILT=1): 5/5 PASSED (49.4s):
+  - tests/e2e/copying-layout.spec.ts:481 (chuyển Chữ mờ -> Chữ thường + gõ IME liên tục -> Kinh mẫu nhảy chữ & cuộn theo bản gõ)
+  - 4/4 tests trong tests/e2e/practice-chapter-navigation.spec.ts (bao gồm mở Kinh Địa Tạng / Trì chú / Nghi thức có sẵn bookmark vẫn dừng tại Mục lục)
+- test:core / các suite Vitest sau chỉnh sửa cuối:
+  - test:migration: 4/4 files (9 passed, 2 skipped / 11)
+  - test:parity: 3/3 files (22 passed)
+  - test:unit: 357/359 passed, 1 skipped, 1 failed ngoài phạm vi là tests/unit/refuge-release.test.ts (do chỉnh sửa câu chữ sẵn có từ trước trong src/lib/i18n/refuge-release.ts không thuộc phiên này; đã kiểm tra diff và giữ nguyên)
+  - test:copying-editor: 26/26 files (374 passed)
+  - test:auth: 21/21 files (275 passed)
+  - test:api: 18/18 files (234 passed)
+  - test:server: 12/12 files (164 passed)
+  - test:pwa: 4/4 files (26 passed)
+  - test:jobs: 1/1 file (14 passed)
+  - test:deployment: 19/19 files (152 passed)
+  - test:worker: 5/5 files (55 passed)
+- Đồng bộ Capacitor Android & iOS: PASS (npm run build:mobile — đồng bộ 1045 tài nguyên android và 1045 tài nguyên ios, SHA-256 OK).
+
+4. Ghi chú / chưa chạy:
+- Không tự ý sửa đổi tutam-main, không đóng gói APK release do chưa có yêu cầu build bản cài mới.
+- Toàn bộ suite E2E của copying-layout.spec.ts trước đó có các test cũ (nhấn phím 'x'/'abc' hay select <select> font cũ) chưa chạy lại trọn bộ sau sửa đổi cuối; ngoài 5 test E2E mục tiêu ở trên.
+
+5. Bước tiếp theo:
+- Người dùng có thể kiểm thử trực tiếp phần Chép kinh (Chữ mờ + chuyển Chữ mờ sang Chữ thường) và Mục lục Kinh / Chú / Nghi thức; báo lại nếu muốn build APK cài đặt mới hoặc cập nhật hash trong tests/unit/refuge-release.test.ts cho phần câu chữ đã sửa sẵn ở refuge-release.ts.

@@ -1,0 +1,52 @@
+================================================================================
+NHẬT KÝ PHIÊN LÀM VIỆC: SỬA LỖI ĐIỀU HƯỚNG QUẢN TRỊ, CÂN ĐỐI HỘP THOẠI DUYỆT & ĐẶT MẶC ĐỊNH QUÁN CHIẾU THIỆN ÁC
+================================================================================
+Thời gian: 23/11/2026 07:56:00 (Giờ Việt Nam - Asia/Ho_Chi_Minh)
+Môi trường: tutam-mobile (Web SvelteKit Cloudflare Workers/D1, Android, iOS Capacitor 7)
+Chủ đề: Sửa độ trễ điều hướng Quản trị hệ thống, căn đối giao diện Dialog kiểm duyệt trên App & Web, đưa Quán chiếu thiện ác lên trước Bình luận và giải đáp cơ chế cập nhật nội dung offline.
+
+1. CÁC VẤN ĐỀ ĐÃ XỬ LÝ & NGUYÊN NHÂN GỐC
+--------------------------------------------------------------------------------
+a) Lỗi "Bấm vài lần mới vô được Quản trị hệ thống":
+   - Nguyên nhân gốc: Trong `src/routes/admin/+layout.ts`, trước đây `load()` thực thi `await refreshBrowserSession()`. Việc này gửi một HTTP request đến `/api/session` để xác thực lại phiên từ mạng trước khi cho phép chuyển trang. Vì app không hiển thị hiệu ứng chuyển trang trong lúc chờ mạng, người dùng thấy phản hồi chậm và tưởng chưa ăn nút nên bấm nhiều lần.
+   - Khắc phục:
+     + Chuyển sang dùng `getBrowserSessionSnapshot()`: nếu bộ nhớ in-memory đã có snapshot phiên đăng nhập của admin, trả về ngay lập tức với độ trễ 0ms!
+     + Tác vụ làm mới phiên được đẩy xuống chạy ngầm (background async), không block tiến trình điều hướng của SvelteKit.
+     + Tại `src/routes/ca-nhan/+page.svelte`, bổ sung `data-sveltekit-preload-data="hover"` cho thẻ `<a href="/admin">`.
+
+b) Hộp thoại duyệt nội dung trên app không cân đối (media_1795394479659_dce0ddb5.jpg):
+   - Nguyên nhân gốc: `.admin-moderation-dialog` trong `src/lib/styles/admin-community.css` thiếu định vị căn giữa chuẩn (`position: fixed; inset: 0; margin: auto;`), dẫn đến trên WebView Android hộp thoại bị kéo dính sát mép trên màn hình, tiêu đề và nội dung lệch trái, 2 nút Hủy/Xác nhận không cân xứng.
+   - Khắc phục:
+     + Thiết lập `position: fixed; inset: 0; margin: auto; z-index: 12000;`.
+     + Cân đối kích thước: `width: min(390px, calc(100% - 32px)); border-radius: 20px; padding: 24px 20px 20px; box-shadow: 0 16px 48px rgba(0,0,0,0.45);`.
+     + Căn giữa tiêu đề `h3` và nội dung mô tả `p`.
+     + Chuyển 2 nút Hủy và Xác nhận thành bố cục lưới 2 cột đối xứng (`display: grid; grid-template-columns: 1fr 1fr; gap: 12px; min-height: 46px; border-radius: 12px; font-weight: 700; font-size: 14px;`).
+
+c) Đặt phần Quán chiếu thiện ác trước Bình luận và mặc định mở trước (media_1795394518964_74394466.jpg):
+   - Khắc phục:
+     + Trong `src/lib/components/admin/community/AdminModerationQueue.svelte`: Sửa thứ tự tab thành `const mainQueues = ['mindful', 'comments'] as const;` để "Quán chiếu thiện ác" hiển thị ở vị trí đầu tiên bên trái.
+     + Hàm `queueFromUrl(url)`: Mặc định trả về `'mindful'` (thay vì `'comments'`). Khi admin truy cập, mục Quán chiếu thiện ác luôn được mở sẵn đầu tiên.
+     + Trong `src/lib/components/admin/community/AdminCommunity.svelte`: Cập nhật subtitle thành `<small>Quán chiếu & Bình luận</small>`.
+
+d) Giải thích cơ chế thông báo "Nội dung sẵn sàng cập nhật: 2 album (≈ 0,007 MB)":
+   - Ứng dụng hoạt động theo kiến trúc Offline-First. 0,007 MB (≈ 7 KB) là siêu dữ liệu (metadata) của 2 album pháp thoại mới được thêm vào máy chủ web D1 sau ngày đóng gói bản build mobile.
+   - Người dùng bấm "Tải nội dung" sẽ lưu metadata này vào bộ nhớ thiết bị để có thể duyệt danh sách khi không có mạng.
+
+2. CÁC TẬP TIN THAY ĐỔI
+--------------------------------------------------------------------------------
+- `src/routes/admin/+layout.ts`
+- `src/routes/ca-nhan/+page.svelte`
+- `src/lib/styles/admin-community.css`
+- `src/lib/components/admin/community/AdminModerationDecisionDialog.svelte`
+- `src/lib/components/admin/community/AdminModerationQueue.svelte`
+- `src/lib/components/admin/community/AdminCommunity.svelte`
+- `tmp/codex-antigravity-release-coordination.txt`
+
+3. KẾT QUẢ KIỂM THỬ THỰC TẾ
+--------------------------------------------------------------------------------
+- `npm run check`: 0 errors, 0 warnings.
+- `npm run build`: Web SvelteKit Cloudflare Worker compile thành công 100% (built in 18.99s).
+- `npm run build:mobile`: Static SPA build và đồng bộ Capacitor sang Android & iOS hoàn tất 100% (1,029 tài nguyên, khớp SHA-256).
+- Rà soát wrangler deploy: Auth token Cloudflare trên máy tính hiện đã hết hạn (`Not logged in. Your auth token has expired`), cần chạy `npx wrangler login` để deploy production lên web quangtu.vn.
+- Dự án `tutam-main` được bảo vệ tuyệt đối, không có bất kỳ thay đổi nào.
+================================================================================

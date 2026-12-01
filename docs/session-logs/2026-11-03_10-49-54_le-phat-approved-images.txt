@@ -1,0 +1,15 @@
+TRẠNG THÁI: Đồng bộ riêng 14 ảnh Lễ Phật đã được người dùng duyệt; chưa build/sync, chưa commit/push/deploy.
+Quyền: người dùng hiện đã cho phép triển khai mobile song song trong khi ưu tiên web, đồng bộ bộ14ảnh approved từ tutam-main sang tutam-mobile và nén giữ chất lượng. Root sở hữu main/compression và mọi build/sync; agent này chỉ ghi14asset selected và nhật ký/backup mobile.
+Đã đọc AGENTS mobile, getdesign phần liên quan, daily main03/11 đã có, nhật ký mới nhất typography và Địa Tạng. Mobile có WIP lớn; giữ nguyên catalog/source/config/alias cũ và các file ngoài14selected.
+Backup trước ghi: .artifacts/le-phat-approved-20261103/before. Ảnh01 chờ root xác nhận bảnv4 mới trướccopy;13ảnhcòn lại dùng output/le-phat-ai/compressed/{id}.webp tại main. Không chạy optimize-assets toàn repo vì nó sửa cả covers/resize720.
+Ngân sách ứng dụng: thay asset tĩnh, tăng0HTTP API/0D1calls/0SQL/0rows. Asset GET/caching giữ owner; dung lượng ghi sau khi kiểm tra. Native/PWA đã cài chưa được cập nhật chỉ bởi copy source.
+
+Đã backup14file và copy13file selected, SHA256 source/destination khớp13/13. Ảnh01 chưacopy, chờv4 root. Manifest: .artifacts/le-phat-approved-20261103/copy-verification.json. Chưa chạybuild/sync/test app, chưa đủ14/14.
+
+10:51 — Metadata/decode bằng sharp hiện có:13ảnh mới đều WebP1024x1536,3channels,decodePASS; ảnh01 cũ900x1350 vẫn giữ đến root báo v4. Evidence .artifacts/le-phat-approved-20261103/metadata-verification.json. Chưa đủ14ảnhmới, chưa build/sync và chưa kiểm UI/native. Khôngcài dependency/tool. Root duy trì quyền build/sync duy nhất.
+
+Root xác nhận01v4ready363442bytes. Đã copy nốt thich-ca-mau-ni.webp sourcev4 vào selected thich-ca-mau-ni-portrait.webp; kiểm14/14 SHA256 destination khớp source compressed hiện tại. Backup01cũ khớp baseline trướccopy. Chưa build/sync/commit/push/deploy.
+
+Hoàn tất source14/14: metadata/decodePASS, tất cảWebP1024x1536; tổngselectedtrước3145314bytes,sau7977122bytes. Bằngchứng hash/metadata tại.artifacts/le-phat-approved-20261103. Chỉthay14selected;alias/calendar/catalog/source/configgiữnguyên. +0HTTPAPI/0D1/0SQL/0rows;assetpayloadtăngdoảnhmới,chưađoNetwork/native. Build/syncdoRootcoordinatorchạysau;chưabáoappđãcàicóảnhmới. Rollback:khôiphụcriêng14backupnếukhôngcóthayđổimới,rồibuild/syncquytrìnhhiệnhành. Khôngcommit/push/deploy.
+
+Rootcoordinator: buildAndroid+cap sync exit0 manifest826assets; buildiOSstatic+cap sync exit0 manifest818assets, bothTUTAM_BUNDLE_SYNCED=1 platform-specific khôngpullcatalog. Postverify14imagesmỗiplatformSHA256khớpmain28/28. KhôngAPK/IPA/nativecompile/thiếtbịthật/store/commit/push. 01v4đúngbảnchốt. Evidence .artifacts/le-phat-approved-20261103/native-images-verified.json. Webđangisolatedreleasegate.

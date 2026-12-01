@@ -1,0 +1,3 @@
+Yêu cầu: tên lời chào hiển thị ngược (ảnh Từ Quang),kiểmtra và sửa.
+Đọc logmới nhất,đối chiếu owner tên và caller trước sửa;không ghi dữliệu tài khoản.
+Chưa sửa/test/build/sync;UIformat phải0API/0D1 tăngthêm,giữ auth/session/storage.

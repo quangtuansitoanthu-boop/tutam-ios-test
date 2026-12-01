@@ -1,0 +1,1 @@
+Đã chạy npm run build:mobile tại dự án chính, exit 0, sync Android và iOS. Đối chiếu SHA-256 đủ sáu ảnh ngày vía ở nguồn và cả hai thư mục public. Không tạo gói cài đặt. Build local cảnh báo thiếu VITE_GOOGLE_IOS_CLIENT_ID.

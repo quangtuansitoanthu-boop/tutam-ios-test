@@ -1,0 +1,38 @@
+NHẬT KÝ THIẾT KẾ UI/UX THANH TỊNH TÂM
+Thời điểm bắt đầu: 2026-10-25 15:52:28, Asia/Ho_Chi_Minh.
+
+YÊU CẦU
+- Nghiên cứu giao diện Thanh Tịnh Tâm trong Tu Tập, đồng bộ và đẹp hơn; ảnh Văn Thù cần lớn và thấy trọn hình.
+- Người dùng yêu cầu dựng ảnh UI/UX để duyệt trước khi code. Chỉ làm hình đề xuất; chưa được chọn phương án, không sửa source app hoặc bắt đầu prototype/server.
+
+ĐÃ ĐỌC VÀ QUAN SÁT
+- Đọc log phiên trước, git status phạm vi, docs/design-guidelines.md, token màu và owner ThanhTinhScreen/i18n liên quan tab nghe chú.
+- Screenshot người dùng cho thấy ảnh bị cắt tròn. Ảnh gốc static/images/le-phat/van-thu-su-loi.webp là tranh đứng đủ tôn tượng, bảo kiếm, kinh sách, sư tử và đài sen; đã mở xem cả ảnh gốc lẫn screenshot thật.
+- CSS hiện tại audio-buddha-img: 120 x 120, object-fit:cover, border-radius:50%; đây là nguyên nhân hình bị cắt. Không thay file ảnh gốc.
+- Màn nghe hiện có: Thần Chú Lăng Nghiêm; phát/tạm dừng, seek, âm lượng, lặp, hẹn giờ 15/30/45/không giới hạn. Giữ các chức năng này trong đề xuất, không tự thêm tính năng.
+
+ĐỊNH HƯỚNG
+- Dựng đúng 3 ảnh độc lập theo skill Product Design ideate, khổ app 390 x 844, không viền máy/OS chrome.
+- Giữ tông vàng-kem, nâu, font Be Vietnam Pro, một nút Back; ảnh Văn Thù lớn trong khung dọc, giữ tỉ lệ và đầy đủ nội dung, không cắt tròn/không vẽ lại tôn tượng.
+- Ba hướng bố cục: Tôn tượng trung tâm; Chiêm ngưỡng trọn hình; Trình nghe gọn. Chỉ đánh số theo thứ tự ảnh thực sự hiển thị.
+- Skill đã đọc: product-design:index/get-context/user-context/ideate và imagegen. Dùng built-in image_gen, đính kèm ảnh gốc và screenshot người dùng. Không dùng CLI/khóa API hay thêm dependency.
+- Chỉ tạo preview, tăng 0 request API app/0 D1/0 SQL; không đo runtime hoặc rows thực vì chưa sửa app.
+
+TRẠNG THÁI
+- Đang tạo mockup. Chưa sửa code, chưa build/test/cap sync/deploy/commit.
+- Sau khi có 3 ảnh: trình bày cho người dùng chọn hoặc góp ý. Chỉ bắt đầu triển khai sau khi được duyệt.
+
+KẾT QUẢ VÀ THỨ TỰ DUYỆT
+- Đã tạo và hiển thị đúng 3 ảnh độc lập bằng built-in image_gen. Mỗi lần đều đính kèm ảnh Văn Thù gốc và screenshot người dùng. Thứ tự bên dưới là thứ tự thực tế ảnh xuất hiện trong chat, không sắp xếp lại.
+- Mẫu 1: C:\Users\Admin\.codex\generated_images\01a17130-11a7-7220-97f5-039e69d078bb\exec-89a38d5f-2ce5-4815-ba58-654764405d33.png — bố cục cân đối, tiêu đề trước ảnh trung tâm, nút phát rộng phía dưới.
+- Mẫu 2: C:\Users\Admin\.codex\generated_images\01a17130-11a7-7220-97f5-039e69d078bb\exec-79c3231d-b414-400f-9251-43e1c156b4f6.png — ưu tiên tranh lớn trước, tên bài sau ảnh, cụm điều khiển gọn.
+- Mẫu 3: C:\Users\Admin\.codex\generated_images\01a17130-11a7-7220-97f5-039e69d078bb\exec-ffa5fb08-2456-4189-8b11-a4cb489f7c0d.png — tranh trái, tên bài và thời gian bên phải, cụm phát/nghe và hẹn giờ bên dưới.
+- Đã xem kết quả: cả ba là khung dọc thấy đủ tôn tượng/kiếm/kinh/sư tử/chân/đài sen thay ảnh tròn cắt. Nội dung và controls nằm trong khung app, không viền máy/OS chrome, cùng ngôn ngữ vàng-kem.
+- Đây là mockup ImageGen để duyệt bố cục, không phải app đã chạy. Khi triển khai phải dùng nguyên file ảnh gốc trong repo, không thay bằng phần tôn tượng được ImageGen thể hiện trong mockup.
+- Prompt từng ảnh dùng loại ui-mockup, viewport 390x844, gắn source asset, ràng buộc contain/full portrait, Be Vietnam Pro, màu token và controls audio hiện có. Không thêm feature hoặc nghiên cứu y tế/nội dung ngoài phạm vi.
+- Preflight Product Design đã gọi; không có user-context.md được lưu tại C:\Users\Admin\.codex\state\plugins\product-design. Dùng nguồn repo và screenshot hiện tại; không ghi context plugin mới.
+
+BÀN GIAO
+- Đang chờ người dùng duyệt 1/2/3 theo đúng thứ tự hiển thị hoặc yêu cầu chỉnh ảnh. Chưa được phép coi mockup là đã duyệt.
+- Không sửa app/native, không chạy server, không build/test/cap sync/commit/deploy. Chỉ bổ sung log TXT của phiên và tạo ảnh preview ở thư mục generated_images mặc định; API app/D1/SQL tăng 0.
+- Nếu có yêu cầu chọn số, đối chiếu chính xác đường dẫn ảnh ở trên. Nếu người dùng phối hợp nhiều mẫu, dựng lại ảnh tổng hợp để duyệt trước khi sửa source.

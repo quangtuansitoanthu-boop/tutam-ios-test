@@ -1,0 +1,14 @@
+Yêu cầu: sửa test catalog iOS đang kỳ vọng98 sách nhưng thực tế99.
+Đã đọc nhật ký phiên hiệu ứng thiền và nhật ký main hôm nay; dùng lại phạm vi rà asset hạn chế, không quét lại/ghi main. Không có cải tiến main liên quan từ phạm vi đó.
+Phạm vi dự kiến: chỉ tests/deployment/ios-content-policy.test.ts sửa snapshot count98→99 sau khi xác minh ID mới; giữ assertion4 sách/3album loại trừ,48album tổng, không sửa catalog/filter/app/native. UI N/A, không cần mockup/skill mới.
+Ngân sách: mọi hành động runtime không đổi; bổ sung0 HTTP/0 D1 calls/0 SQL/0 rows/0 payload, không cache invalidation. Test-only không thêm luồng UI→API→D1.
+Baseline: chuẩn bị tái hiện test lỗi trước sửa; chạy targeted/deployment và npm test core sau sửa. Chưa commit/deploy/sync.
+Baseline targeted exit1: expected98, actual99. Xác minh catalog99 ID khác nhau, không trùng; mục cuối kinh-niem-phat-ba-la-mat là nội dung đã hiện trong snapshot từ trước tác vụ. Chỉ đổi đúng1dòng98→99; không nới assertion4 sách/3album hoặc xóa kiểm tra tổng. Không đổi hành vi ứng dụng/dữ liệu.
+Đang chạy test:deployment, tiếp npm test core. Chưa báo kết quả khi chưa hoàn tất.
+
+Deployment suite:14files/98tests pass. Đã đọc thêm nhật ký gần nhất12-40-53 về settings preview; không có thay đổi phụ thuộc catalog. Core đang chạy build sau check.
+Core đến deployment pass14files/98tests. Worker cuối lỗi import .svelte-kit/output/server/index.js tại13:30:25-29. Kiểm tra sau đó file index.js có timestamp13:30:37, dist worker13:30:55, tức generated output bị build lại đúng lúc suite chạy. Chưa xác định tác nhân; không sửa config/source ngoài scope. Đang kiểm tra tiến trình và chuẩn bị rerun worker sau khi output ổn định.
+Kết quả cuối: sửa đúng1dòng books.length98→99 tại tests/deployment/ios-content-policy.test.ts:16. Baseline trước sửa fail1/4 do98vs99; deployment sau sửa14files/98tests pass, và deployment trong core cũng98/98pass. Check0lỗi/121warnings; build webpass; migration/parity/unit/component/auth/api/server/pwa/jobs đều pass trong core.
+Lần npm test exit1 ở worker vì generated .svelte-kit/output/server/index.js bị build lại bởi tiến trình npm test khác cùng checkout (PID48836/56232 bắt đầu13:29:42, sau core của phiên này). Không dừng/ghi đè tiến trình khác. Sau khi tiến trình đó kết thúc và output ổn định, npm run test:worker rerun exit0:5files/52tests pass. Không báo nguyên lần npm test đã pass; lỗi catalog đã được gỡ, mọi suite đã chạy đạt (Worker qua lần rerun).
+Không sửa code app/catalog/chính sách lọc/native/config/dependency, không sửa tutam-main. Không cần UI/mockup, skill bổ sung, E2E hoặc mobile sync vì chỉ đổi kỳ vọngtest. API/D1/SQL/rows/payload tăng0; không đổi dữ liệu hoặc contract các nền tảng.
+Không commit/deploy. Hoàn tác chỉ1dòng99→98 nếu cần, không reset WIP. Không còn tác vụ/tiến trình của phiên này; bước tiếp không bắt buộc. Khi catalog snapshot đổi sau này phải cập nhật tổng tương ứng cùng nội dung đã xác minh.

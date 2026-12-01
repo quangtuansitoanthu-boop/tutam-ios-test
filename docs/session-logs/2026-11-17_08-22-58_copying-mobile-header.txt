@@ -1,0 +1,1 @@
+17/11/2026 ICT. Theo ảnh người dùng đánh dấu, bỏ cả tiêu đề Chép kinh và tên kinh ở đầu màn gõ mobile. Gộp Quay lại, Kinh mẫu, chuyển đoạn, thu gọn và Cài đặt vào một hàng. Dùng ImageGen tạo bản xem trước exec-b55d4b04-6927-4320-8f54-ca01166d443d.png. Chờ duyệt; chưa sửa app, test, build, sync hay deploy.

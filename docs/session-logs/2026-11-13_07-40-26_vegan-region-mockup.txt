@@ -1,0 +1,1 @@
+2026-11-13_07-40-26 ICT. Mockup Menu món vùng miền sáng/tối, tìm tên và nguyên liệu, giữ lọc nhóm. Tra Cục Du lịch quốc gia cho ví dụ Huế, Quảng Nam và hủ tiếu, rà 100 nhãn sau duyệt trước khi triển khai. Tìm/lọc offline dự kiến 0 HTTP/D1/SQL/rows. Chưa sửa mã app, chưa build.

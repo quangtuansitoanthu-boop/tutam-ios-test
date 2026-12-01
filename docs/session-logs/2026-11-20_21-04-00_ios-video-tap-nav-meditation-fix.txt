@@ -1,0 +1,62 @@
+NHẬT KÝ PHIÊN LÀM VIỆC — TỐI ƯU TOÀN MÀN HÌNH VIDEO AI PHÁP THOẠI IOS, BỎ VIỀN VÀNG & ĐỘ TRỄ CHẠM, ĐIỀU HƯỚNG BẢO VỆ TU TẬP, VÀ ĐỒNG BỘ HOA SEN THIỀN TẬP TRUNG
+Thời gian: 2026-11-20 21:05:00 (Asia/Ho_Chi_Minh)
+Người thực hiện: Antigravity AI Assistant
+
+1. PHẠM VI & YÊU CẦU:
+- Yêu cầu 1: Sửa lỗi xem kinh Địa Tạng video AI (pháp thoại) toàn màn hình trên iOS bị lỗi bố cục / che khuất.
+- Yêu cầu 2: Sửa lỗi iOS bị bo viền vàng các nút bấm và cảm giác khựng/delay khi thao tác chạm.
+- Yêu cầu 3: Sửa lỗi đa nền tảng (Web/Android/iOS): khi đang trong chế độ tu tập mà bấm bottom navigation thì bị thoát ngay lập tức thay vì hiển thị hộp thoại xác nhận (như khi bấm nút kết thúc trong FAB).
+- Yêu cầu 4: Chế độ thiền tập trung (focus mode): vòng tròn hoa sen hít vào, thở ra phải làm giống như khi ở chế độ bình thường (khắc phục hiện tượng giật cục / khựng).
+- Phạm vi giới hạn: Áp dụng trên tutam-mobile, tuyệt đối không sửa hay tác động đến tutam-main.
+
+2. NGUYÊN NHÂN GỐC RỄ (ROOT CAUSES):
+- Lỗi 1 (iOS toàn màn hình Kinh Địa Tạng):
+  + Kinh Địa Tạng là album landscape 16:9 duy nhất. Khi videoIsFull kích hoạt, selector `:global([data-native-app='true'] .qts-shell--audio-active) .album-overlay` có độ ưu tiên cao hơn đã ghi đè `.album-overlay.video-full`, áp `bottom: calc(114px + ...)` cắt cụt chân màn hình.
+  + `.album-dialog` có animation CSS chứa transform tạo containing block cho `position: fixed` trên WebKit iOS.
+  + Khi xoay 90 độ ở portrait mode, safe-area tai thỏ/Dynamic Island nằm ở tọa độ left của stage xoay, nhưng topbar lại dùng safe-area-inset-left (= 0) khiến nút Quay lại bị chìm dưới tai thỏ.
+- Lỗi 2 (iOS bo viền vàng & khựng):
+  + `-webkit-tap-highlight-color: transparent` chỉ được khai báo ở `html, body` mà không áp dụng cho toàn bộ phần tử `*`. WebKit iOS mặc định không kế thừa thuộc tính này cho `<button>`, `<a>`, `<input>`, tạo ra viền/hộp tap highlight.
+  + Thiếu `touch-action: manipulation;` khiến WebKit iOS chờ 300ms double-tap delay trên các nút bấm, gây cảm giác khựng.
+  + WebKit giữ trạng thái `:focus` / `:focus-visible` sau khi chạm cảm ứng, làm viền vàng dính chặt trên nút.
+- Lỗi 3 (Thoát đột ngột khi bấm BottomNav trong Tu tập):
+  + Hook `beforeNavigate` trong `src/routes/tu-tap/+page.svelte` chỉ kiểm tra `personalPanel?.preserveDraft()`.
+  + Khi người dùng đang ở `screen === 'practice'` có bài tụng đang mở và bấm các tab BottomNav khác, navigation không bị chặn, dẫn đến trang bị unmount mà không hiện `PracticeConfirmDialog` và không lưu công đức.
+- Lỗi 4 (Vòng tròn hoa sen thiền tập trung bị khựng):
+  + Trong `.meditation-focus__stage .meditation-screen__breath`, animation CSS bị tắt (`animation: none`) và thay bằng `transform: scale(var(--breath-scale, 1)); transition: transform .25s linear;`.
+  + `--breath-scale` được tính theo `session.activeElapsedMs` cập nhật theo nhịp timer (250ms/1s), khiến vòng tròn biến đổi nhảy bậc thang (stair-step) ngắt quãng thay vì chạy mượt 60fps/120fps bằng CSS GPU keyframe như chế độ bình thường (`guided-breath 10s ease-in-out infinite`).
+
+3. CÁC QUYẾT ĐỊNH & FILE ĐÃ SỬA:
+- `src/lib/domain/practice/state.ts`:
+  + Bổ sung hàm pure `shouldInterceptPracticeNavigation(screen, hasCurrentArticle, isNavigationPending)`.
+- `tests/unit/practice/practice-navigation-guard.test.ts`:
+  + Viết unit test theo TDD kiểm tra các trường hợp chặn navigation và cho phép navigation.
+- `src/routes/tu-tap/+page.svelte`:
+  + Import `shouldInterceptPracticeNavigation`.
+  + Bổ sung `pendingExitNavigateUrl` state.
+  + Cập nhật `beforeNavigate` chặn navigation khi đang tu tập và lưu URL đích, gọi `requestExitPractice()`.
+  + Cập nhật `confirmExitPractice`: hoàn tất lưu công đức, dọn dẹp tài nguyên và chuyển hướng mượt mà đến `pendingExitNavigateUrl` qua `goto(destination)`.
+  + Đặt lại `pendingExitNavigateUrl = null` khi hủy bỏ trong `PracticeConfirmDialog` hoặc `popState`.
+- `src/lib/styles/global.css`:
+  + Thêm `-webkit-tap-highlight-color: transparent;` cho `*, *::before, *::after`.
+  + Thêm `touch-action: manipulation; -webkit-touch-callout: none;` cho các phần tử nút bấm/liên kết nhằm triệt tiêu 300ms tap delay trên iOS.
+  + Ẩn outline focus trên thiết bị cảm ứng khi không phải bàn phím vật lý (`@media (hover: none) and (pointer: coarse)`).
+  + Thêm quy tắc ẩn bottom nav và mini player khi `.album-overlay.video-full` kích hoạt (`:root:has(.album-overlay.video-full)`).
+- `src/lib/components/audio/AudioCatalog.svelte`:
+  + Khóa toàn màn hình tuyệt đối cho `.album-overlay.video-full` với `inset: 0 !important; height: 100dvh !important; z-index: 2000 !important;`.
+  + Xóa animation và transform trên `.video-full .album-dialog` để tránh phá vỡ containing block của WebKit.
+- `src/lib/components/audio/TalkVideoViewer.svelte`:
+  + Gán `video?.setAttribute('webkit-playsinline', 'true')` trong `onMount`.
+  + Tăng `.expanded` lên `z-index: 2000`.
+  + Điều chỉnh safe-area chính xác cho chế độ xoay 90 độ ở portrait mode: ánh xạ topbar `left` vào `safe-area-inset-top` (tránh Dynamic Island/notch), `right` vào `safe-area-inset-bottom`, và padding video-caption hợp lý.
+- `src/lib/components/practice/meditation/MeditationScreen.svelte`:
+  + Đồng bộ vòng tròn hoa sen ở chế độ thiền tập trung với chế độ bình thường: kích hoạt `animation: guided-breath 10s ease-in-out infinite` và gán `animation-delay: var(--focus-delay, 0s)` được tính đúng thời gian elapsed của buổi thiền khi bấm "Tập trung", triệt tiêu hoàn toàn độ khựng.
+  + Giữ nguyên cấu trúc `.meditation-focus__cue` để đảm bảo tương thích trọn vẹn với accessibility và E2E test.
+
+4. KẾT QUẢ KIỂM TRA THỰC TẾ (VERIFICATION):
+- `tests/unit/practice/practice-navigation-guard.test.ts`: PASS (3/3 tests).
+- `tests/unit/practice/` & `tests/unit/audio/`: PASS (120 test files, 1131 tests passed).
+- `npm run check` (svelte-check): PASS (0 errors, 0 warnings).
+- `npm run build:mobile`: PASS (build static SPA và đồng bộ thành công sang Android assets/public và iOS public với kiểm tra SHA-256 integrity 1010 tài nguyên).
+
+5. BƯỚC TIẾP THEO:
+- Bàn giao kết quả cho người dùng kiểm tra thực tế trên thiết bị iOS (safari / webview) và Android.

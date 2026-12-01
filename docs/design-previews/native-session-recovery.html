@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bản duyệt kết nối lại tài khoản · Tu Tập</title>
+<link rel="stylesheet" href="../../src/lib/styles/tokens.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg2); color: var(--text); font: var(--font-size-body)/1.5 var(--font-app); }
+  main { max-width: 860px; margin: auto; padding: var(--space-page); }
+  h1 { font-size: var(--font-size-section-title); }
+  h2 { font-size: var(--font-size-card-title); }
+  p { color: var(--text2); }
+  fieldset { margin: 0 0 var(--space-page); padding: calc(var(--space-page) / 2); border: 1px solid var(--border); border-radius: var(--radius-card); }
+  button, select { min-height: 44px; min-width: 44px; padding-inline: calc(var(--space-page) / 2); font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-control); }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; opacity: .65; }
+  button:focus-visible, select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .frame { padding: var(--space-page); background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-card); }
+  .frame[data-width="phone"] { width: min(100%, 375px); }
+  .notice { padding: calc(var(--space-page) / 2); background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); }
+  dialog { max-width: min(100% - 2 * var(--space-page), 360px); color: var(--text); background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-card); }
+  dialog::backdrop { background: rgb(0 0 0 / .5); }
+  dialog button { display: block; margin-top: calc(var(--space-page) / 2); }
+</style>
+<main>
+  <h1>Bản duyệt kết nối lại tài khoản</h1>
+  <p>Mô phỏng màn Cá nhân trên app đã lưu hồ sơ.</p>
+  <fieldset>
+    <legend>Tùy chọn xem trước</legend>
+    <label>Trạng thái <select id="state">
+      <option value="recovery">Cần kết nối lại</option>
+      <option value="offline">Ngoại tuyến</option>
+      <option value="online">Đã kết nối</option>
+    </select></label>
+    <button id="theme" aria-pressed="false">Chế độ tối</button>
+    <button id="width" aria-pressed="true">375 px</button>
+  </fieldset>
+  <section class="frame" id="frame" data-width="phone">
+    <h2>Cá nhân</h2>
+    <p>Người dùng minh họa</p>
+    <p>Nội dung đã lưu và tiến độ tu tập</p>
+    <div class="notice" id="notice">
+      <p id="status" role="status">Bạn vẫn có thể tu tập ngoại tuyến. Hãy đăng nhập lại để tiếp tục đồng bộ tiến độ.</p>
+      <button id="reconnect">Đăng nhập lại</button>
+    </div>
+  </section>
+  <dialog id="login" aria-labelledby="dialog-title">
+    <h2 id="dialog-title">Đăng nhập lại</h2>
+    <p>Chọn tài khoản bạn đã dùng để đồng bộ tiến độ trên máy này.</p>
+    <button data-provider="Google" autofocus>Tiếp tục với Google</button>
+    <button data-provider="Apple">Tiếp tục với Apple</button>
+    <p role="status" id="dialog-status"></p>
+    <form method="dialog"><button>Đóng</button></form>
+  </dialog>
+</main>
+<script>
+  const byId = id => document.getElementById(id);
+  const dialog = byId('login');
+  byId('state').onchange = event => {
+    const offline = event.target.value === 'offline';
+    byId('notice').hidden = event.target.value === 'online';
+    byId('reconnect').disabled = offline;
+    byId('status').textContent = offline
+      ? 'Bạn vẫn có thể tu tập ngoại tuyến. Có mạng để đăng nhập lại và tiếp tục đồng bộ.'
+      : 'Bạn vẫn có thể tu tập ngoại tuyến. Hãy đăng nhập lại để tiếp tục đồng bộ tiến độ.';
+  };
+  byId('reconnect').onclick = () => {
+    byId('dialog-status').textContent = '';
+    dialog.showModal();
+  };
+  for (const button of dialog.querySelectorAll('[data-provider]')) {
+    button.onclick = () => {
+      byId('dialog-status').textContent = 'Bản triển khai sẽ mở luồng đăng nhập ' + button.dataset.provider + ' hiện có.';
+    };
+  }
+  byId('theme').onclick = event => {
+    const dark = document.documentElement.dataset.theme !== 'dark';
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    event.target.setAttribute('aria-pressed', String(dark));
+  };
+  byId('width').onclick = event => {
+    const phone = byId('frame').dataset.width !== 'phone';
+    byId('frame').dataset.width = phone ? 'phone' : 'wide';
+    event.target.textContent = phone ? '375 px' : 'Màn rộng';
+    event.target.setAttribute('aria-pressed', String(phone));
+  };
+</script>
+</html>

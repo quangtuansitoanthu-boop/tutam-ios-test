@@ -1,0 +1,1 @@
+Ảnh duyệt ImageGen cho nút A−/A+ giữa thời gian và khẩu phần ở chi tiết món, sáng/tối, màn rộng và cỡ lớn. Chỉ chỉnh chữ Bookerly phần Nguyên liệu/Cách nấu, giữ căn đều, lưu cục bộ, 0 request/D1. Nội dung món và cột desktop trong ảnh là minh họa. Chờ duyệt theo AGENTS.md 3b; chưa sửa app.

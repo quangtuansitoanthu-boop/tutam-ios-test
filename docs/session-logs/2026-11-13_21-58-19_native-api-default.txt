@@ -1,0 +1,1 @@
+Xác minh workers.dev đã là API mặc định Android/iOS. Giữ host phiên đã lưu và tương thích cookie. Không sửa mã hay sync.

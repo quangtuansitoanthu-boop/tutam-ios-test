@@ -1,0 +1,54 @@
+# NHẬT KÝ PHIÊN LÀM VIỆC — AUDIT TOÀN DIỆN CÁC CHỨC NĂNG TUTAM MOBILE
+Thời gian: 2026-11-11 20:45:00 (Asia/Ho_Chi_Minh)
+Môi trường: Svelte 5 (Runes) + SvelteKit 2 + Capacitor 7 + Cloudflare D1/R2/Workers
+Công cụ điều phối: Swarm (4 workers chuyên trách + 1 stall monitor)
+
+I. PHẠM VI & MỤC TIÊU
+- Rà soát toàn bộ các phân hệ chức năng cốt lõi của TuTam Mobile để phát hiện lỗi, rủi ro hồi quy và các vi phạm quy chuẩn thiết kế / mobile.
+- Phân chia 4 khu vực:
+  1. Phân hệ Tu Tập, Chép Kinh, Niệm Phật, Tọa Thiền, Sám Hối & Tiến Độ Tu Tập.
+  2. Phân hệ Kinh Sách, Trình đọc sách (Reader), Bookmark, Chế độ sáng/tối, Offline cache & Chuẩn kinh kệ.
+  3. Phân hệ Pháp Thoại, Trình phát audio đa nền tảng (Media3/AVPlayer/Web), Streaming fallback, Phát nền & Tải ngoại tuyến.
+  4. Phân hệ Xác thực (OAuth), Tài khoản cá nhân, Điều hướng Shell, Capacitor Native & Safe Area.
+
+II. KẾT QUẢ KIỂM THỬ THỰC TẾ
+1. npm run check: 0 errors, 0 warnings.
+2. npm run test:copying-editor: 24/24 files PASS (305/305 tests).
+3. tests/unit/practice: 98/98 files PASS (818/818 tests).
+4. Kinh Sách unit & component tests: 352/352 tests PASS.
+5. Audio unit tests: 30/30 files PASS (300/300 tests).
+6. npm run test:auth: 20/20 files PASS (245/245 tests).
+7. npm run test:pwa: 4/4 files PASS (23/23 tests).
+8. npm run test:parity: 3/3 files PASS (22/22 tests).
+Tổng số test tự động thực thi thành công: > 2.000 test cases PASS.
+
+III. DANH MỤC LỖI & RỦI RO PHÁT HIỆN
+1. LỖI NGHIÊM TRỌNG (CRITICAL):
+- BUG-KS-01: Xung đột Cache API giữa `offline-books-sync.ts` (tutam-api-v1) và `native-api-cache.ts` (tutam-api-v2-public) khiến toàn bộ sách tải ngoại tuyến bị xóa sạch khi mở cache.
+- BUG-KS-02: `ReaderBoundary.svelte` (dòng 732-736 & 1545): Điều kiện `if (urlChap)` làm mất khả năng tự động mở chương dở khi bấm tiếp tục đọc sách nhiều chương; nút tiếp tục đọc ở TOC banner không truyền `restoreScrollTop` làm mất vị trí cuộn trang.
+- BUG-KS-03: `ReaderBoundary.svelte` (dòng 754-758): Phục hồi bookmark ở chương cụ thể bị chặn bởi điều kiện `if (urlChap)`.
+
+2. LỖI TRUNG BÌNH (MEDIUM):
+- BUG-TT-01: `src/routes/tien-do-tu-tap/+page.svelte:29` dùng UTC Date `toISOString().slice(0, 10)` cho fallback offline khiến người dùng lúc 00:00-06:59 sáng tại Việt Nam bị tính lùi về ngày hôm trước.
+- BUG-UI-01: Vi phạm kích thước touch target < 44x44px trên nhiều nút tương tác:
+  + `.cn-back-btn` (36x36px), `.notification-bell-btn` (36x36px), `.tt-back-btn` (38x38px), `.cn-btn-logout` (40px), `.cn-step-btn` (38x38px).
+  + `trich-dan-cua-toi` nút login (42px), `PracticePreview` (42px), `MeditationChooser` (26-28px/38px), `LePhatScreen` (36px).
+- BUG-KS-04: Vi phạm quy chuẩn định dạng kinh kệ (AGENTS.md):
+  + Ký hiệu chuông (C) chưa được lọc bỏ.
+  + Chữ trong ngoặc đơn chưa được tự động in nghiêng cả dấu ngoặc.
+  + Thơ kệ trong sách chuyển đổi bị căn trái thay vì căn giữa.
+  + Tiêu đề bài kinh trong màn đọc chưa tự động viết hoa toàn bộ.
+- BUG-UI-02: Hardcode mã hex màu sắc trong `ca-nhan/+page.svelte` (#dc3545, #fff0f0...) thay vì dùng tokens.css.
+- BUG-PT-01: Migrate cache IndexedDB sang native cache của Pháp thoại: Trì hoãn đến khi phát bài có rủi ro WebView bị suspend khi phát nền bài 1 khiến các bài sau chưa kịp chép.
+
+3. VẤN ĐỀ NHẸ & KIẾN TRÚC (LOW):
+- Kích thước component vượt chuẩn: `tu-tap/+page.svelte` (4.553 dòng), `ThanhTinhScreen.svelte` (3.954 dòng), `ca-nhan/+page.svelte` (3.121 dòng), `ReaderBoundary.svelte` (2.350 dòng), `PdfCanvasReader.svelte` (2.197 dòng).
+- Safe area ngang khi xoay landscape thiếu padding `env(safe-area-inset-left/right)` trên bottom nav.
+- Logout navigation dùng `window.location.replace('/')` thay vì SvelteKit goto.
+
+IV. BƯỚC TIẾP THEO
+- Trình bày kết quả audit và xin ý kiến phê duyệt sửa chữa theo thứ tự ưu tiên:
+  1. Khắc phục ngay 3 lỗi Critical của Kinh Sách (BUG-KS-01, BUG-KS-02, BUG-KS-03).
+  2. Sửa lỗi múi giờ Việt Nam trong Tiến độ tu tập (BUG-TT-01).
+  3. Cập nhật quy chuẩn kinh kệ và touch target 44px (BUG-KS-04, BUG-UI-01).
+- Sau khi được người dùng duyệt, tiến hành sửa code theo TDD và chạy kiểm tra đồng bộ native.

@@ -1,0 +1,33 @@
+Thời gian: 2026-12-01 15:16:00 +07:00 (Asia/Ho_Chi_Minh)
+Phạm vi: Triển khai trọn bộ Nhóm A + Nhóm B + Nhóm C (trừ mục #14 STARTUP_MIN_READING_MS = 3000 & windowDisablePreview=true theo chủ đích người dùng).
+
+Các thay đổi đã thực hiện:
+1. Dọn Git & Nhật ký tutam-main:
+   - Ghi nhật ký ngày `docs/journals/tutam-main/2026-12-01.txt` (chỉ đọc, 0 tác động sang tutam-main).
+   - Gỡ staging và xóa thư mục tạm `.divination-mobile-build-20261127-090704` (387.25 MB, 2.128 files); thêm `/.divination-mobile-build*/` vào `.gitignore`.
+2. Android Native:
+   - `MainActivity.java`: giữ nguyên `STARTUP_MIN_READING_MS = 3000`; thêm `.wav` (`audio/wav`), `.ogg` (`audio/ogg`), `.webm` vào `getMimeType()`; thêm `/fonts/`, `/vegan/`, `/practice-badges/` và chặn `..` trong `shouldInterceptRequest()`.
+   - `ExternalLinksPlugin.java`: validate Play Store URL theo host/path/query `id=vn.quangtu.tutam` thay vì so khớp chuỗi cứng.
+   - `DharmaPlaybackService.java`: thêm `updateWakeMode()` dùng `WAKE_MODE_LOCAL` cho nguồn cục bộ/đã cache `file://`, chỉ dùng `WAKE_MODE_NETWORK` khi stream online.
+   - `android/app/build.gradle`: bật `checkReleaseBuilds true`.
+   - `android/build.gradle`: nâng `play-services-auth` từ `18.1.0` lên `20.7.0`.
+3. iOS Native:
+   - `TuTapBridgeViewController.swift`: import `CryptoKit`, thêm fallback SHA-256 cho `DivinationHistoryPlugin` khi key vượt quá 255 UTF-8 bytes (giữ tương thích ngược legacy); validate `ExternalLinksPlugin.openStore` bằng `URLComponents`.
+4. Tối ưu chống nóng máy & tiết kiệm pin (TDD):
+   - `practice-auto-scroll.ts`: giới hạn nhịp rAF xuống <= 60fps (`< 15ms` bỏ qua frame, giữ nguyên tích lũy thời gian).
+   - `rosary-water.ts`: cache `bounds` qua `ResizeObserver`, cache `--bg` & `linear-gradient`, đọc `getComputedStyle(bead)` 1 lần/hạt, tái sử dụng `Float32Array(32)`, dùng `gl.texSubImage2D` khi giữ kích thước, tắt vẽ khi `data-performance="efficient"`.
+   - `interaction-performance.css`: tắt animation `.tt-music-bars .bar` trên native/efficient.
+   - `PracticeSession.svelte` & `ReaderBoundary.svelte`: thêm `content-visibility: auto` an toàn cho đoạn văn bản kinh dài.
+5. Tách Chunk JS & Nén Ảnh bộ cài:
+   - Tạo `scripts/build-bundled-book-ids.mjs` sinh `src/lib/data/bundled-book-ids.json` (93 IDs) và gắn vào `prebuild` trong `package.json`; `offline-books-sync.ts` không còn static import `offline-bundled-articles.json` (1.68 MB).
+   - Cập nhật `scripts/optimize-assets.mjs` và chạy nén ảnh bằng `sharp`, tiết kiệm 18.45 MB ảnh nguồn.
+
+Kết quả kiểm tra thực tế:
+- `npm run check`: PASS (0 errors, 0 warnings).
+- Unit tests (6 files, 62 tests gồm `practice-auto-scroll`, `rosary-water`, `offline-books-sync`, `external-links`, `content-rendering`, `bundled-book-images`): PASS (62/62).
+- `npm run test:deployment` (sau khi cập nhật baseline bản Release `TuTapBridgeViewController.swift` thành 21951 bytes): PASS (23 files, 219/219 tests).
+- Android Gradle (`:app:compileDebugJavaWithJavac :app:testDebugUnitTest` với JDK 21): BUILD SUCCESSFUL in 22s.
+- `npm run build:mobile`: PASS, đã đồng bộ cả Android và iOS (SHA-256 1111 tài nguyên, bootstrap `1i9hwer`).
+
+Bước tiếp theo:
+- Mở Xcode trên macOS để archive/test bản iOS khi phát hành; trên Android có thể chạy `bundleRelease` khi cần tạo file AAB phát hành.

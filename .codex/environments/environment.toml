@@ -1,0 +1,28 @@
+version = 1
+name = "tutam"
+
+[setup]
+script = '''
+cd "$CODEX_WORKTREE_PATH"
+npm run worktree:setup
+'''
+
+[cleanup]
+script = '''
+cd "$CODEX_WORKTREE_PATH"
+npm run worktree:cleanup
+'''
+
+[[actions]]
+name = "Start local"
+icon = "run"
+command = "npm run environment:start"
+
+[[actions]]
+name = "Start production remote"
+icon = "run"
+command = "npm run environment:start:remote"
+
+[[actions]]
+name = "Stop dev server"
+command = "npm run environment:stop"

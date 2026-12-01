@@ -1,0 +1,8 @@
+Thời gian: 01/11/2026 21:21:59, Asia/Ho_Chi_Minh.
+Yêu cầu: bổ sung quy tắc rà thay đổi tutam-main để đề xuất bản sửa lỗi/cải tiến cho nhiệm vụ mới; rà một lần/ngày và dùng lại log.
+Phạm vi: chỉ AGENTS.md của tutam-mobile và log phiên này; không sửa hoặc chạy lệnh trong tutam-main.
+Baseline: AGENTS.md đang untracked, giữ toàn bộ nội dung có sẵn; đã đọc log bàn giao mới nhất và các quy tắc bảo vệ main/nhật ký.
+Trạng thái: đang bổ sung quy tắc, chưa chạy test/build/sync vì chỉ sửa tài liệu.
+Hoàn tất: thêm mục 0c trong AGENTS.md. Rà main chỉ đọc một lần/ngày khi bắt đầu triển khai yêu cầu mới; log ngày tại docs/journals/tutam-main/YYYY-MM-DD.txt, các phiên cùng ngày dùng lại log; đề xuất dựa trên commit/path và đối chiếu mobile; không tự port ngoài phạm vi, không mở rộng quyền sửa main/production. Có hướng xử lý thiếu baseline/không truy cập được.
+Kiểm tra: PASS nội dung, tham chiếu, mục 0c không trùng, khoảng trắng phần thêm mới và quy tắc bảo vệ main còn nguyên; git diff --check không báo lỗi (AGENTS.md đang untracked nên kiểm tra nội dung bổ sung bằng PowerShell).
+Test/build/sync: không chạy, không áp dụng cho thay đổi chỉ tài liệu. Không sửa code app, không đọc thay đổi hay ghi vào tutam-main; chưa tạo log rà main ngày vì yêu cầu hiện tại chỉ cập nhật quy tắc. Không commit/deploy/sync. Việc tiếp theo: áp dụng quy tắc ở nhiệm vụ triển khai kế tiếp, tạo log ngày nếu chưa có.

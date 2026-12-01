@@ -1,0 +1,4 @@
+2026-11-06 Asia/Ho_Chi_Minh — Apple recording upload.
+User authorized selecting the >5 minute recording in open Zalo and uploading to Apple. Selected 05:57 recording, downloaded through Zalo UI to C:/Users/Admin/Downloads/tutap-iphone-demo-05m57s.mp4. Size 70605306 bytes; SHA256 2a0259e93e0b1b2c8f6fe72ad3016a8b6192c45bc0d14b597596af91d7394dc2. Spot-checked visible iPhone app reading/practice/audio screens; did not independently verify recorded OS version or all account/report/block completion.
+Uploaded unchanged MP4 through Reply to App Review. Processing completed; sent neutral attachment message. Verified Messages (2), new message and downloadable named attachment. Existing rights PDF retained in App Review Information. Notes updated with attachment location and saved/reloaded: 3854 characters. Screenshot: 2026-11-06_apple-video-attached.png.
+No resubmit/release, no source/backend/main changes. Tests/build/sync N/A (metadata/media upload only).

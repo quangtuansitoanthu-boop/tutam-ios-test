@@ -1,0 +1,53 @@
+=== NHẬT KÝ PHIÊN LÀM VIỆC — TuTam Mobile ===
+Thời gian (Asia/Ho_Chi_Minh): 2026-11-27 10:08:30 (+07:00)
+Chủ đề: Đồng bộ phong cách 3D Pha lê cho trình đọc sách, banner lưu ý 10s (thêm nút đóng), Tu Tập xem/tụng kinh và thẻ sách nổi bật #1
+
+1. PHẠM VI & YÊU CẦU ĐÃ THỰC HIỆN
+- Trình đọc sách (`ReaderBoundary.svelte`) + Banner lưu ý 10s (`ContentExperienceNotice.svelte`):
+  * Giữ nguyên cấu trúc giao diện hiện tại, tinh chỉnh khối thanh công cụ trên, nút điều khiển, pill thể loại/lượt xem (gồm biến thể dark mode `.reader-modal.bg-dark .reader-view-count`), banner đọc tiếp, hộp mục lục, ô tìm kiếm mục lục và điều hướng chương theo phong cách 3D pha lê.
+  * Bổ sung nút đóng thủ công (`✕`, class `.cen-close`, vùng chạm mở rộng bằng `::after { inset: -8px }`, nhãn `aria-label` song ngữ `"Đóng thông báo"` / `"Close notice"`) cạnh nhãn đếm ngược 10 giây; reset trạng thái `dismissed` khi đổi/mở lại `contentId`.
+- Không gian xem & công phu Tu Tập (`PracticePreview.svelte`, `PracticeSession.svelte`):
+  * Đồng bộ phong cách 3D pha lê cho thẻ bắt đầu công phu, mục lục kinh/nghi thức, pill danh mục, thanh công cụ reader/tụng kinh, bảng điều hướng chương và hộp mục lục công phu; giữ nguyên mặt giấy đọc thanh tịnh ở các chế độ giấy (`Trắng`, `Kem`, `Xám`, `Tối`, `Tím`).
+- Thẻ sách nổi bật #1 trên Kinh Sách (`library.css`, `ui-refresh.css`, `ArticleCardSkeleton.svelte`):
+  * Thu gọn thẻ nổi bật `.art-card.featured` / `.is-most-viewed` thành bố cục ngang gọn gàng với ảnh bìa dọc sắc nét (`136×204px` desktop, `92×138px` mobile, `object-fit: cover`), loại bỏ khung giãn rộng `aspect-ratio: 16/9` và `object-fit: fill`, đồng bộ khung skeleton tải tương ứng và viền 3D pha lê cho thẻ nổi bật & badge `Xem nhiều nhất`.
+- Kiểm thử & đồng bộ E2E:
+  * Bổ sung unit/component test cho nút đóng `.cen-close` trên `ContentExperienceNotice.svelte`, palette 3D pha lê của reader/practice, và hình học thẻ nổi bật/bìa 4 góc.
+  * Bổ sung `deferStartupNotification(page)` vào `beforeEach` trong `tests/e2e/library.spec.ts` và `tests/e2e/tu-tap.spec.ts` để tránh `<dialog aria-label="Thông báo tu tập">` (bộ hẹn giờ 1.8s ở root layout) chặn thao tác click E2E khi chạy tuần tự.
+
+2. NGÂN SÁCH TÀI NGUYÊN & TUÂN THỦ
+- 0 HTTP API mới, 0 truy vấn SQL / lượt đọc-ghi D1 phát sinh.
+- Không thêm dependency mới, không chạm tới `tutam-main`.
+- Đã kiểm tra log rà soát ngày tại `docs/journals/tutam-main/2026-11-27.txt`.
+
+3. CÁC TỆP ĐÃ SỬA
+- `src/lib/components/shared/ContentExperienceNotice.svelte`
+- `src/lib/components/library/ReaderBoundary.svelte`
+- `src/lib/components/practice/reader/PracticePreview.svelte`
+- `src/lib/components/practice/reader/PracticeSession.svelte`
+- `src/lib/styles/library.css`
+- `src/lib/styles/ui-refresh.css`
+- `src/lib/components/library/ArticleCardSkeleton.svelte`
+- `tests/unit/content-experience-notice.test.ts`
+- `tests/unit/styles/practice-card-palette.test.ts`
+- `tests/component/library/library-components.test.ts`
+- `tests/component/reader/pdf-book-format.browser.spec.ts`
+- `tests/e2e/library.spec.ts`
+- `tests/e2e/tu-tap.spec.ts`
+
+4. KẾT QUẢ KIỂM TRA THỰC TẾ (VERIFIED)
+- Component tests (`npx vitest run --config tests/component/practice/vitest.config.ts tests/component/reader/pdf-book-format.browser.spec.ts tests/component/practice/practice-toc.browser.spec.ts tests/component/practice/practice-preview-header-race.browser.spec.ts`):
+  * PASS — 3 files, 25/25 tests passed (gồm test mới đóng thủ công `.cen-close` trên `ReaderBoundary`).
+- Unit tests (`npx vitest run --config tests/unit/vitest.config.ts tests/unit/content-experience-notice.test.ts tests/unit/styles/practice-card-palette.test.ts tests/component/library/library-components.test.ts`):
+  * PASS — 3 files, 44/44 tests passed.
+- Type/Svelte check (`npm run check`):
+  * PASS — 0 errors, 0 warnings.
+- Playwright E2E (`npx playwright test --config tests/e2e/playwright.config.ts tests/e2e/library.spec.ts` và `tests/e2e/tu-tap.spec.ts`):
+  * `library.spec.ts`: PASS — 10/10 tests passed.
+  * `tu-tap.spec.ts`: PASS — 19/19 tests passed.
+- Đồng bộ Capacitor mobile:
+  * Android (`npm run build:mobile` phần Android): PASS — synced to `android/app/src/main/assets/public` (SHA-256: 1061 tài nguyên android, bootstrap `x3443i`).
+  * iOS (`node scripts/build-mobile.mjs --platform ios`): PASS — synced to `ios/App/App/public` (SHA-256: 1061 tài nguyên ios, bootstrap `1s74sl7`).
+  *(Ghi chú Windows: khi chạy liên tiếp 2 nền tảng trong 1 lệnh, thư mục `build/` đôi lúc bị khóa tạm gây `ENOTEMPTY` lúc chuyển sang iOS; tách xóa `build` và chạy `--platform ios` riêng đã hoàn tất sạch với exit code 0.)*
+
+5. BƯỚC TIẾP THEO
+- Người dùng mở kiểm tra trực quan trên web/Android/iOS và phản hồi nếu muốn tinh chỉnh thêm chi tiết nào.

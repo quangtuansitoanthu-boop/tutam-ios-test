@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Bell } from '@lucide/svelte';
   import { browser } from '$app/environment';
   import { onMount } from 'svelte';
   import { modalDialog } from '$lib/browser/modal-dialog';
@@ -258,7 +259,7 @@
   >
     {#if status === 'prompt'}
       <div class="card-header">
-        <div class="icon-bubble" aria-hidden="true">🔔</div>
+        <div class="icon-bubble" aria-hidden="true"><Bell size={20} strokeWidth={2.1} aria-hidden="true" /></div>
         <div class="header-text">
           <strong class="title">{t.promptTitle}</strong>
           <span class="subtitle">{t.promptSubtitle}</span>

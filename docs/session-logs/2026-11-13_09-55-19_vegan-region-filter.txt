@@ -1,0 +1,1 @@
+Rà lỗi Menu món: vùng cụ thể bao gồm món phổ biến nhiều vùng, không sửa nhãn. 35 tổ hợp nhóm/vùng kể cả Tất cả dùng R2 v4 qua Chromium offline đều có dữ liệu, Luộc & hấp/Trung 13 món; tìm có dấu/không dấu pass. 12 unit vegan, npm test, build:mobile pass. Android/iOS sync và verify SHA-256, chưa kiểm app đã cài. 0 request mới và 0 D1.

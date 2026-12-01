@@ -1,0 +1,10 @@
+Thời gian: 2026-11-29 18:55:00 (+07:00)
+Phạm vi: Nghiên cứu nguyên nhân mất ô gõ bản chép ở chế độ Chép kinh chữ thường khi mở bàn phím on-screen khổ lớn trên điện thoại, và tạo bản xem trước giao diện cải tiến (chưa sửa code ứng dụng).
+Nhật ký rà soát tutam-main: Đã có docs/journals/tutam-main/2026-11-29.txt.
+Phát hiện nguyên nhân gốc (src/routes/tu-tap/chep-kinh/+page.svelte, src/lib/components/RichCopyEditor.svelte):
+- Khi bàn phím lớn bật lên, visualViewport.height giảm xuống ~280-360px.
+- Trong chế độ chữ thường (.keyboard-open), tổng chiều cao chrome + kinh mẫu vẫn chiếm ~350-384px (gồm .writing-bar ~52px, .copy-session-actions ~57px không bị ẩn, .copy-chapter-location ~21px, .chapter-progress ~7px, .source-panel ~115px, .editor-heading ~50px, .review-actions ~50px; chưa tính safe-area top), đẩy ô gõ #copy-text xuống 0px hoặc dưới 1 dòng chữ.
+Bản xem trước đã tạo:
+- C:\Users\Admin\.gemini\antigravity\brain\944b0047-d943-4830-961c-3677d8c42057\chep-kinh-keyboard-preview.html
+Kiểm tra: Chưa sửa code src/, chưa chạy build/test.
+Bước tiếp theo: Chờ người dùng xem trước và duyệt phương án giao diện trước khi triển khai vào src/routes/tu-tap/chep-kinh/+page.svelte và src/lib/components/RichCopyEditor.svelte.

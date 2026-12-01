@@ -1,0 +1,33 @@
+Thời gian: 2026-11-24 17:37:40 ICT (Asia/Ho_Chi_Minh)
+Phạm vi:
+1. Sửa lỗi giao diện thông báo app bị tràn/khuất (NotificationBell & NotificationPromptModal).
+2. Căn đều hai bên nội dung hiển thị trên cộng đồng cho phần Quán chiếu việc thiện ác trong ngày (MindfulCommunity & MindfulReactions).
+
+Nguyên nhân gốc & thay đổi đã thực hiện:
+- src/lib/components/notifications/NotificationBell.svelte:
+  - Nguyên nhân gốc: `.notification-scrim` và `.notification-popover` được render bên trong `<header class="tt-topbar">` / `<nav class="nav qts-nav">` vốn có `backdrop-filter: blur(...)` và `z-index: 200`, tạo stacking context và containing block mới khiến `position: fixed` bị kẹt trong header, bị `.mobile-bottom-nav` (`z-index: 950`) đè khuất ở đáy, đồng thời trên mobile landscape (`width > 640px`, `height = 375px`) `max-height: 480px` tràn khỏi viewport.
+  - Bản sửa: Thêm action `portalToBody` đưa `.notification-portal` (scrim + popover) ra `document.body` (`z-index: 10000`), định vị `position: fixed` thống nhất theo `bellButtonEl.getBoundingClientRect()` (cập nhật khi `resize`/`scroll`), kẹp trong safe-area và `100dvh`, cố định `flex-shrink: 0` cho header/filter và `min-height: 0; overflow-y: auto; overscroll-behavior: contain` cho `.notification-list`.
+- src/lib/components/notifications/NotificationPromptModal.svelte:
+  - Bỏ `white-space: nowrap` trên `.btn-primary`, bổ sung `flex-wrap: wrap`, `white-space: normal`, `overflow-wrap: anywhere` và padding dọc cho `.btn-primary`/`.btn-secondary` để tránh tràn nút trên màn hẹp hoặc cỡ chữ lớn.
+- src/lib/components/practice/community/MindfulCommunity.svelte:
+  - Đổi `.content` từ `text-align: left` sang `text-align: justify; text-align-last: left;`.
+- src/lib/components/practice/community/MindfulReactions.svelte:
+  - Bổ sung `text-align: justify; text-align-last: left;` cho `.target-post p`.
+- tests/e2e/mindful-notification-bell.spec.ts:
+  - Thêm bài test hồi quy layout kiểm tra bounding-box, tràn ngang và `elementFromPoint` không bị bottom-nav che khuất trên mobile portrait (375×667, 10+ thông báo) và mobile landscape (667×375).
+- docs/journals/tutam-main/2026-11-24.txt:
+  - Ghi nhận rà soát chỉ đọc `tutam-main` (HEAD `f3351a0`, không có commit mới).
+
+Ngân sách D1 & Request:
+- 0 HTTP API, 0 lượt D1, 0 SQL, 0 rows đọc/ghi (thuần UI/layout client).
+
+Kết quả kiểm tra thực tế:
+- `npm run check`: PASS (0 errors, 0 warnings).
+- `npx playwright test tests/e2e/mindful-notification-bell.spec.ts --config tests/e2e/playwright.config.ts -g "stays within viewport"`: PASS (1/1 passed; đã kiểm tra trực quan 2 ảnh chụp `notification-fit-mobile-portrait.png` và `notification-fit-mobile-landscape.png`).
+- `npx vitest run --config tests/component/practice/vitest.config.ts tests/component/notifications/notification-bell.browser.spec.ts`: 8/9 passed (1 fail có sẵn trước đó ở case bấm "Đọc hết" khi tab mặc định là `unread`).
+- `npm run build:mobile`: PASS (đã build static SPA và sync sang `ios/App/App/public`, SHA-256 1030 tài nguyên OK).
+- `npx cap sync android`: PASS (đã sync sang `android/app/src/main/assets/public`).
+
+Blocker / Lưu ý:
+- Không có blocker. Chưa chạy Gradle/Xcode đóng gói APK/AAB/IPA (chỉ sync theo quy tắc).
+- Đã giữ nguyên phạm vi `tutam-mobile`, không tác động `tutam-main`.

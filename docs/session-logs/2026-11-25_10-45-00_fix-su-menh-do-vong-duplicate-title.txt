@@ -1,0 +1,21 @@
+Thời gian: 2026-11-25 10:45 ICT
+Chủ đề: Sửa lỗi lặp tiêu đề trong từng tập sách SỨ MỆNH ĐỘ VONG
+
+Phạm vi & Nguyên nhân gốc:
+1. `src/lib/browser/reader-heading.ts` (`startsWithReaderHeading`):
+   - Hàm chỉ nhận `H1..H6` và `P`, chưa nhận `<span class="tt-content__line ...">` do `renderPracticeContent`/`replaceCustomTags` sinh ra cho `{align:center|**...**}`, nên `hasSourceChapterHeading` luôn trả về `false` và `.reader-chapter-banner` bị render đè lên tiêu đề trong nội dung.
+   - Chưa bỏ tiền tố `Câu chuyện N: ` / `Story N: ` khi đối chiếu `activeTitle` với tiêu đề nguồn ở đầu tập (tập 1..50 có `tieu_de` dạng `"Câu chuyện N: ..."` nhưng dòng đầu `noi_dung` là `{align:center|**...**}`).
+2. `src/lib/components/reader/content-renderer.ts` & `static/offline-data/chapters/tt_1781081372340_1_xqcxo.json`:
+   - Tập 0 (`MỞ ĐẦU`) có thêm một dòng `MỞ ĐẦU` viết thường lặp ngay sau `{align:center|**MỞ ĐẦU**}` trong `noi_dung`. Đã xóa dòng lặp ở bản offline JSON và thêm `stripLeadingDuplicatePlainHeading` khi render để xử lý cả dữ liệu trả về từ D1.
+
+File đã sửa:
+- `src/lib/browser/reader-heading.ts`
+- `src/lib/components/reader/content-renderer.ts`
+- `static/offline-data/chapters/tt_1781081372340_1_xqcxo.json`
+- `tests/unit/reader/reader-heading.test.ts`
+
+Kiểm tra thực tế:
+- `npx vitest run --config tests/unit/vitest.config.ts tests/unit/reader/reader-heading.test.ts`: PASS (8/8 tests).
+- `npm run check`: PASS (0 errors, 8 pre-existing warnings).
+- `npm run test:unit`: 354/357 files passed (3351 tests passed); 2 file fail sẵn có ngoài phạm vi (`tests/component/shell/master-shell.test.ts`, `tests/unit/styles/practice-card-palette.test.ts`).
+- `npm run build:mobile`: đang chạy để sync sang Android & iOS.

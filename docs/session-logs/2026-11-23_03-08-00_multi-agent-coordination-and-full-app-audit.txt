@@ -1,0 +1,39 @@
+NHẬT KÝ PHIÊN: 2026-11-23 03:08:00 ICT
+Chủ đề: Phối hợp Antigravity & Codex - Rà soát toàn bộ chức năng và giao diện 2 app Android / iOS
+
+1. Mục tiêu phiên:
+- Phối hợp chặt chẽ giữa 2 phiên làm việc (Antigravity & Codex) qua file điều phối `tmp/codex-antigravity-release-coordination.txt` để tránh xung đột tài nguyên, file ghi đè và runner gates.
+- Rà soát toàn bộ từng chức năng và màn hình của 2 ứng dụng Android và iOS (Trang chủ, Kinh sách, Tu tập, Pháp thoại, Cá nhân).
+- Kiểm tra giao diện người dùng, ngăn ngừa tràn ngang (overflow), kiểm tra thanh cuộn (scrollbar) thô trên iOS, và xác nhận shortcut "Quản trị hệ thống" trỏ về `/admin` cho Quản trị viên/CTV tại tab Cá nhân.
+- Đồng bộ toàn bộ mã nguồn web tĩnh đã biên dịch sang native assets của Android và iOS.
+
+2. Các công việc đã thực hiện:
+- Kiểm tra mã nguồn: `npm run check` -> 0 errors, 0 warnings.
+- Build và sync native: Chạy `npm run build:mobile`, biên dịch static SPA và cập nhật 1,029 tài nguyên sang:
+  * `android/app/src/main/assets/public/`
+  * `ios/App/App/public/`
+  Cả hai bundle native đã được kiểm tra khớp mã biên dịch mới nhất, chứa "Quản trị hệ thống" cho Admin và `scrollbar-width: none !important` cho iOS.
+- Chạy bộ kiểm thử tự động đa thiết bị (`scripts/test-mobile-comprehensive-qa.mjs`):
+  * Kiểm thử trên 3 profile: iPhone 15 Pro (393x852), iPhone SE (375x667) và Pixel 7 (412x915).
+  * 51/51 test cases PASSED 100% (0 fail, 0 warn).
+  * 0px tràn ngang trên toàn bộ các màn hình và modal.
+- Chạy bộ kiểm thử toàn diện trên thiết bị Android thật (`Pixel 7` qua ADB CDP):
+  * 10/10 bước PASSED 100%:
+    - 01-trang-chu: PASS
+    - 02-kinh-sach-search-and-reader: PASS
+    - 03-reader-android-back-button: PASS
+    - 04-phap-thoai-catalog: PASS
+    - 05-tu-tap-chuoi-hat: PASS
+    - 06-tu-tap-chep-kinh: PASS
+    - 07-ca-nhan-dark-mode-toggle: PASS
+    - 08-cold-process-reboot-dark-preserved: PASS
+    - 09-huong-dan-widget-page: PASS
+    - 10-crash-dumps-and-anr-logs: PASS (0 crash, 0 ANR đối với vn.quangtu.tutam)
+
+3. Rà soát an toàn & bảo vệ tutam-main:
+- Không chỉnh sửa, xóa hay can thiệp bất kỳ file nào trong `tutam-main`.
+- Đã giải phóng toàn bộ tiến trình chạy ngầm và runner gates, để Codex có thể tiếp tục công việc một cách thông suốt mà không gặp tranh chấp tiến trình.
+
+4. Bàn giao & Bước tiếp theo:
+- File điều phối chung `tmp/codex-antigravity-release-coordination.txt` đã được cập nhật đầy đủ trạng thái lúc 03:08 ICT.
+- Toàn bộ codebase xanh 100%, sẵn sàng cho các công đoạn đóng gói tiếp theo.

@@ -1,0 +1,23 @@
+Phiên làm việc: 2026-11-23 00:15:00 (Asia/Ho_Chi_Minh)
+Chủ đề: Tối ưu thanh cuộn (Scrollbar) trên iOS & Mobile Native, phối hợp liên phiên
+
+1. Yêu cầu & Mục tiêu:
+- Khắc phục triệt để hiện tượng thanh trượt thô/quê hiển thị trên iOS khi lướt cuộn các cảnh/màn hình.
+- Phối hợp và đồng bộ trạng thái biên nhận với phiên Codex/Antigravity song song.
+
+2. Phân tích nguyên nhân gốc:
+- Trên iOS WKWebView, khi phần tử có `overflow-y: auto` hoặc `overflow: scroll`, WebKit tự động hiển thị thanh cuộn mặc định màu xám nếu không được ẩn hoặc định kiểu.
+- Trước đó, `src/lib/styles/global.css` chỉ khai báo danh sách whitelist class cụ thể, bỏ sót nhiều màn hình/modal khác.
+
+3. Bản sửa tối giản:
+- Cập nhật `src/lib/styles/global.css`:
+  * Áp dụng `scrollbar-width: none !important` và `::-webkit-scrollbar { display: none !important; }` trên toàn bộ `:root[data-native-app='true'] *` và `@media (hover: none) and (pointer: coarse) *`.
+  * Desktop web với chuột (`pointer: fine`, `hover: hover`) hoàn toàn giữ nguyên thanh cuộn bình thường.
+
+4. Kết quả kiểm tra:
+- `npm run check`: svelte-check 0 errors, 0 warnings.
+- `npx vitest run --config tests/unit/vitest.config.ts tests/component/admin-dashboard.test.ts`: 13/13 tests PASSED 100%.
+- `npm run build:mobile`: Đang chạy và đồng bộ 1029 tài nguyên sang `android/` và `ios/`.
+
+5. Cập nhật phối hợp liên phiên:
+- Đã ghi nhận toàn bộ biên lai vào `tmp/codex-antigravity-release-coordination.txt`.

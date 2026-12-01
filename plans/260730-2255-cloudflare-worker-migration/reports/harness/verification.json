@@ -1,0 +1,53 @@
+{
+  "commands": [
+    {
+      "command": "npm run build",
+      "status": "pass",
+      "exitCode": 0,
+      "timestamp": "2026-07-30T23:52:52+07:00",
+      "summary": "Built the explicit Worker Static Assets allowlist into dist."
+    },
+    {
+      "command": "npm run check",
+      "status": "pass",
+      "exitCode": 0,
+      "timestamp": "2026-07-30T23:52:52+07:00",
+      "summary": "Syntax, inline-script, Wrangler local dry-run, and retired-provider runtime checks passed."
+    },
+    {
+      "command": "npm test",
+      "status": "pass",
+      "exitCode": 0,
+      "timestamp": "2026-07-30T23:52:55+07:00",
+      "summary": "47 tests passed: 13 migration, 8 build/PWA cutover, and 26 Worker tests."
+    },
+    {
+      "command": "Browser local critical-flow smoke suite",
+      "status": "pass",
+      "exitCode": 0,
+      "timestamp": "2026-07-30T23:55:05+07:00",
+      "summary": "Home, article, search, theme, practice, talk playback, guide, mobile navigation and guest login passed; final post-fix Browser smoke also opened the talk album and track/download controls. No remote mutation."
+    },
+    {
+      "command": "Local snapshot migration rehearsal and verifier",
+      "status": "pass",
+      "exitCode": 0,
+      "timestamp": "2026-07-30T23:20:00+07:00",
+      "summary": "Verified 569 application rows, 86 users, 86 identities, 84 sync rows, 2 legacy accounts, and 103 R2 objects totaling 226096964 bytes; ledger sealed with exact identity mapping and no plaintext passwords."
+    },
+    {
+      "command": "Wrangler staging and production deploy dry-runs",
+      "status": "pass",
+      "exitCode": 0,
+      "timestamp": "2026-07-30T23:48:20+07:00",
+      "summary": "Both named environment bundles and bindings validated without any remote mutation."
+    },
+    {
+      "command": "Independent final focused code re-review",
+      "status": "pass",
+      "exitCode": 0,
+      "timestamp": "2026-07-30T23:53:40+07:00",
+      "summary": "Local Phases 1-5 passed at 96/100 with zero critical, high, medium, or low findings."
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+[
+  {
+    "store": "google",
+    "lang": "vi",
+    "screen": "home",
+    "profile": "foldSquare",
+    "filename": "01-unfolded-square-vi-20261126.jpg",
+    "width": 1440,
+    "height": 1440,
+    "bytes": 513989,
+    "sha256": "0199b603b1a40f00cd8bf45ffff2d1d61a8e1097f3823437f37f1605ad44a7b9"
+  },
+  {
+    "store": "google",
+    "lang": "en",
+    "screen": "home",
+    "profile": "foldSquare",
+    "filename": "01-unfolded-square-en-20261126.jpg",
+    "width": 1440,
+    "height": 1440,
+    "bytes": 516173,
+    "sha256": "106f4aafdeb1f1896d8b9a03edc89836901a3857511fd7c68a90084ff0497820"
+  },
+  {
+    "store": "google",
+    "lang": "vi",
+    "screen": "tools",
+    "profile": "foldWide",
+    "filename": "02-unfolded-wide-vi-20261126.jpg",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 438616,
+    "sha256": "01d3c15466df21f088d2cddd85f90f998c2ddcfa55f3238f139b12362f7c105d"
+  },
+  {
+    "store": "google",
+    "lang": "en",
+    "screen": "tools",
+    "profile": "foldWide",
+    "filename": "02-unfolded-wide-en-20261126.jpg",
+    "width": 1600,
+    "height": 1200,
+    "bytes": 425748,
+    "sha256": "71361f118e52ba2d54d696b1f31e901de20ecc215e986bc8894c1184765e5ced"
+  },
+  {
+    "store": "google",
+    "lang": "vi",
+    "screen": "vegan",
+    "profile": "foldOuter",
+    "filename": "03-outer-portrait-vi-20261126.jpg",
+    "width": 1200,
+    "height": 1920,
+    "bytes": 472762,
+    "sha256": "97756bc08e030c3d33beade99e8019fa27dc3b1d20c10c3b8392273d36bc1515"
+  },
+  {
+    "store": "google",
+    "lang": "en",
+    "screen": "vegan",
+    "profile": "foldOuter",
+    "filename": "03-outer-portrait-en-20261126.jpg",
+    "width": 1200,
+    "height": 1920,
+    "bytes": 474125,
+    "sha256": "8557c5811c1efd6beb942cdc786dd4a7257b387d3921936422a938429dd01be4"
+  },
+  {
+    "store": "apple",
+    "lang": "vi",
+    "screen": "home",
+    "profile": "duoInnerWide",
+    "filename": "01-duo-inner-wide-vi-20261126.jpg",
+    "width": 2853,
+    "height": 2007,
+    "bytes": 1061040,
+    "sha256": "c2de9d95f2b08299a4f9b6eb17e42957abe07b0343ee40ddf8af2ce0aec53017"
+  },
+  {
+    "store": "apple",
+    "lang": "en",
+    "screen": "home",
+    "profile": "duoInnerWide",
+    "filename": "01-duo-inner-wide-en-20261126.jpg",
+    "width": 2853,
+    "height": 2007,
+    "bytes": 1056698,
+    "sha256": "be34f8ade8f269409b2d2b078fc3f725dcad93c1b48b7a8dcd111d5c1b1ab029"
+  },
+  {
+    "store": "apple",
+    "lang": "vi",
+    "screen": "library",
+    "profile": "duoInnerTall",
+    "filename": "02-duo-inner-portrait-vi-20261126.jpg",
+    "width": 2007,
+    "height": 2853,
+    "bytes": 1259949,
+    "sha256": "925819f720c921b90d59e6a3d011f71d20cef83b04eff97c19429acab8530795"
+  },
+  {
+    "store": "apple",
+    "lang": "en",
+    "screen": "library",
+    "profile": "duoInnerTall",
+    "filename": "02-duo-inner-portrait-en-20261126.jpg",
+    "width": 2007,
+    "height": 2853,
+    "bytes": 1272382,
+    "sha256": "307c059b4d73865d4806ad413adac55ee9297582026e45d6e3386bb02ad1ea85"
+  },
+  {
+    "store": "apple",
+    "lang": "vi",
+    "screen": "tools",
+    "profile": "duoOuter",
+    "filename": "03-duo-outer-portrait-vi-20261126.jpg",
+    "width": 1398,
+    "height": 2034,
+    "bytes": 596080,
+    "sha256": "44368be26f749333f667e5d2a1bba27a313083d2f3fbafb05f86e3ccbf877247"
+  },
+  {
+    "store": "apple",
+    "lang": "en",
+    "screen": "tools",
+    "profile": "duoOuter",
+    "filename": "03-duo-outer-portrait-en-20261126.jpg",
+    "width": 1398,
+    "height": 2034,
+    "bytes": 590637,
+    "sha256": "fa66e2cd2fc1db18a5b9cd0d942bb03e38816206dc52eef11ddd1d70f71d9dd9"
+  }
+]

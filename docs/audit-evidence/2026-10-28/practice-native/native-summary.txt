@@ -1,0 +1,9 @@
+2026-10-28 native QA Lễ Phật + rosary; scope tutam-mobile only.
+QA assembleDebug suffix .practiceqa PASS 1m04s; 760 APK assets bytes/SHA256 verified. Own existing cached AVD5556 boot ~45s RAM1536, no SDK/engine downloads. Offline airplane1/wifi off before install/launch; actual navigator.online=false/Capacitor android.
+Baseline guest log: one Trì chú count5 from previous QA. No user5554 device present in initial inventory; never operated/started5554.
+Counter tap + image tap ->2. Return-to-setup button -> header2. Header2 opens confirmation input2. Editing draft7 updates record button7; Cancel retains actual2; reenter fullscreen shows2.
+Native KEYCODE_BACK1 -> setup preserves2, no log; KEYCODE_BACK2 -> confirmation input2 (existing native-back-button.ts contract). Confirm record -> exactly one new Lễ Phật log count2, old Trì chú5 unchanged. Reopen -> header0. Exit-without-save0 creates no extra log.
+Rosary three short option labels: Diệt Định Nghiệp Chân Ngôn, Tâm Chú Lăng Nghiêm, Ngũ Đại Tâm Chú Lăng Nghiêm. Each actual selected option retains full canonical value and body text equals full value (3/3). Canonical storage not asserted: phraseStorage lookup empty.
+Stable screenshots inspected count2.png and rosary-full.png; no observed overlap/horizontal overflow at actual WebView411x838. saved2.png captured. No TTS/audio tested; AVD-no-audio. No observed app AndroidRuntime fatal in captured log window. UI actions via actual WebView CDP; hardware Back via adb KEYCODE_BACK.
+Own QA app force-stopped, own CDP forward removed, own AVD5556 kill sent. No recursive cleanup attempted; prior sandbox retained. No source edits, web rebuild/sync, backend calls/production writes, main changes, global config writes or dependency installs.
+Final adb inventory: only emulator5554 remains; own5556 stopped. adb forward list empty. QA APK is debug suffix vn.quangtu.tutam.practiceqa, not a Play release artifact.

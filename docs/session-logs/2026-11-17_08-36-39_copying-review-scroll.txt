@@ -1,0 +1,1 @@
+17/11/2026 ICT. Tạo ảnh duyệt tình huống 10 vị trí, đầu/cuối danh sách cuộn nội bộ, tiêu đề và hai nút Đóng/Về chỗ cần sửa cố định. ImageGen exec-cca0d96f-f13b-47da-a740-8e465e266dcb.png. Nền và từ trong ảnh minh họa. Chưa sửa app, test, build hay sync.

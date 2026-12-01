@@ -1,0 +1,24 @@
+NHẬT KÝ CHỈNH MOCKUP THANH TỊNH TÂM
+Thời gian bắt đầu: 2026-10-25 16:02:27, Asia/Ho_Chi_Minh.
+
+YÊU CẦU ĐÃ CHỐT
+- Người dùng chọn mẫu 3 trong bộ mockup trước, kèm yêu cầu chỉnh chữ/vị trí trước khi code; sau đó yêu cầu tiếp tục.
+- Mẫu 3 được xác định theo ảnh hiển thị: C:\Users\Admin\.codex\generated_images\01a17130-11a7-7220-97f5-039e69d078bb\exec-ffa5fb08-2456-4189-8b11-a4cb489f7c0d.png.
+- Đặt đầy đủ danh hiệu dưới ảnh, có thể chia hai dòng: Nam mô Đại trí Văn Thù Sư Lợi Bồ Tát.
+- Dưới tiêu đề Thần Chú Lăng Nghiêm ghi: Bạn nên đeo tai nghe vào nhiếp tâm theo lời tụng chú nghe ít nhất 15 phút.
+- Giữ layout, màu/token, ảnh toàn thân và các điều khiển của mẫu 3; bỏ dòng danh hiệu ngắn bên phải và câu hướng dẫn cũ bên dưới để không lặp.
+
+THỰC HIỆN
+- Đã đọc log mockup trước, kiểm tra git status phạm vi, mở xem đúng ảnh mẫu 3. Source ThanhTinhScreen/i18n vẫn có thay đổi sẵn; không chỉnh trong bước này.
+- Dùng lại Product Design ideate và built-in Imagegen đã đọc để tạo một bản chỉnh sửa theo feedback, đính kèm mockup đích và ảnh gốc Văn Thù.
+- Đây là bước duyệt ảnh, chưa triển khai code. Không build/test/cap sync/deploy/commit; API app/D1/SQL tăng 0.
+
+TRẠNG THÁI
+- Đang dựng ảnh chỉnh sửa. Sau khi có kết quả, kiểm tra hai đoạn chữ và vị trí, trình người dùng duyệt bản mới trước khi triển khai.
+
+KẾT QUẢ
+- Đã tạo và hiển thị một mockup chỉnh sửa bằng built-in Imagegen, dùng đúng mẫu 3 làm edit target và tranh gốc làm reference.
+- Ảnh kết quả: C:\Users\Admin\.codex\generated_images\01a17130-11a7-7220-97f5-039e69d078bb\exec-cb2f1873-9788-40ee-8dfa-6e299481eb10.png.
+- Đã kiểm tra trực quan: dưới ảnh có hai dòng Nam mô Đại trí Văn Thù / Sư Lợi Bồ Tát; dưới tiêu đề bên phải có đủ Bạn nên đeo tai nghe vào nhiếp tâm theo lời tụng chú nghe ít nhất 15 phút. Không còn danh hiệu ngắn ở bên phải hoặc dòng hướng dẫn cũ.
+- Giữ toàn hình, layout và các điều khiển của mẫu 3, không che hoặc cắt chữ/controls.
+- Chờ người dùng duyệt bản chỉnh này; chưa sửa code. Không có test/build/cap sync vì chỉ chỉnh ảnh preview và ghi log. Kiểm tra nội dung/đường dẫn log, không có thay đổi API/D1.

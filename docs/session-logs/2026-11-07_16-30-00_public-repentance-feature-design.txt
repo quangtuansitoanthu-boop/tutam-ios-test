@@ -1,0 +1,14 @@
+2026-11-07 16:30 Asia/Ho_Chi_Minh:
+User request: trong so quan chieu sam hoi se co nut Gui len cong dong de sam hoi cong khai kem theo loi dan nho "Khi gui cong dong moi nguoi deu thay duoc loi lam cua ban va an danh ten tai khoan viec dua len cong dong sam hoi se giup loi lam cua ban duoc tieu tru nghiep chuong nhanh hon".
+Buddhism analysis:
+- "Phát lồ sám hối" (Exposing and confessing transgressions to the assembly without hiding) is an ancient and powerful Buddhist practice to cleanse unwholesome karma and cultivate humility.
+- Anonymity preserves psychological safety while allowing genuine confession.
+- Community empathy: Other practitioners can tap "Cầu nguyện hồi hướng" (Pray / Dedicate merit for purification) without toxic comments or gossip.
+
+Technical architecture:
+- Privacy-first: Default action is "Lưu Riêng Tư" (local on device).
+- Public confession is an explicit secondary choice with confirmation dialog showing the requested disclaimer text.
+- Anonymous identity: Server mutation omits personal user details (displayName = "Một người con Phật", authorId hashed/unlinked, avatar = default lotus silhouette).
+- Auto-moderation / clean-language check to prevent abuse.
+- Read feed: Dedicated sub-tab or feed section in Community / Tu Tap "Bảng Tin Phát Lồ Sám Hối" with cursor pagination (limit 20).
+- Budget: Minimal D1 payload, 1 POST only on explicit submit, rate-limited to 1-2 per day per client.

@@ -1,0 +1,86 @@
+YÊU CẦU ĐÃ CHỐT NGÀY 07/11/2026 — LẦN GỬI BẢN CẬP NHẬT iOS 1.0.1
+Ghi chú này ưu tiên hơn các trạng thái chuẩn bị cũ bên dưới đối với nội dung gửi duyệt 1.0.1.
+- Khi chuẩn bị gửi iOS 1.0.1, gửi chung trong một hồ sơ App Review: build đúng phiên bản 1.0.1, mô tả Việt/Anh, phụ đề Việt/Anh, từ khóa Việt/Anh và bộ ảnh iPhone/iPad cho cả Vietnamese và English (U.S.). Không chỉ gửi build rồi để các trường cửa hàng còn ở bản cũ. Kiểm tra lưu thành công và đúng ngôn ngữ trước khi gửi.
+- Bản mô tả, phụ đề và từ khóa đã chuẩn bị tại store-assets/english-2026-11-07/app-store-metadata-vi.txt và app-store-metadata-en-US.txt. Bộ ảnh English có khung máy: iphone/ (8 ảnh, 1206x2622) và ipad/ (8 ảnh, 2064x2752) trong cùng thư mục. Giữ bộ ảnh Vietnamese riêng đang có trên App Store Connect; không ghi đè bằng ảnh English.
+- 16 ảnh English đã gửi riêng trước đó tại hồ sơ 85c1ce68-a0fa-4be3-9ee2-a106d844837e; trạng thái xác minh lúc gửi là Waiting for Review, chưa có xác nhận Approved. Trước lần gửi 1.0.1 phải kiểm tra trạng thái mới nhất và dùng lại tài nguyên đã tải/được duyệt; không tải trùng hoặc tạo hồ sơ ảnh riêng lần nữa khi không cần.
+- Người dùng yêu cầu English (U.S.) làm ngôn ngữ chính/dự phòng của trang App Store cho thị trường quốc tế; vẫn giữ đầy đủ Vietnamese cho người dùng tiếng Việt. Trước gửi 1.0.1, thử thiết lập Primary Language = English (U.S.) khi đã đủ điều kiện và xác minh lại sau lưu. Không hứa chọn ngôn ngữ chỉ dựa trên quốc gia: App Store còn xét ngôn ngữ của người dùng và storefront.
+- Apple đã từ chối lần đổi Primary Language ngày 07/11 vì chưa đủ điều kiện ảnh/localization đã được duyệt. Hiện primary vẫn là Vietnamese. Nếu Apple tiếp tục chặn, ghi rõ điều kiện còn thiếu và trạng thái chờ; không báo đã đổi. Nếu phải chờ 1.0.1 được duyệt rồi đổi trong lần cập nhật sau theo quy định Apple, giữ đầu việc này trong nhật ký cho đến khi xác minh hoàn tất.
+- Phân biệt ngôn ngữ dự phòng của trang App Store với ngôn ngữ mặc định trong ứng dụng: yêu cầu ở mạch công việc này là cấu hình App Store; chưa thay logic chọn ngôn ngữ trong app.
+- Đây là ghi nhớ cho lần cập nhật được giao tiếp theo, không tự tạo lịch, build, gửi thêm hồ sơ hay phát hành ngay. Lần đóng gói/gửi tiếp theo vẫn phải tuân thủ kiểm tra nội dung offline, build, tương thích, quyền và điều kiện phát hành trong AGENTS.md.
+
+CHUẨN BỊ APP STORE — TU TẬP - PHẬT PHÁP
+Ngày rà soát: 31/10/2026. Bản nháp, chưa gửi duyệt/phát hành chính thức.
+
+1. ĐÃ CÓ
+- App Store Connect Apple ID 6829182305; Bundle ID vn.quangtu.tutam; SMOB / VTU998VP63.
+- Chứng chỉ, profile và workflow GitHub ký/upload chạy thủ công đã hoạt động.
+- TestFlight 1.0 (1) đã upload và xử lý xong; lần kiểm tra gần nhất beta Waiting for Review.
+- Đã lưu Promotional Text, Description, Keywords và Marketing URL cho Vietnamese và English (U.S.) trong hồ sơ phiên bản1.0.
+- Tên app tiếng Việt giữ Tu tập - Phật pháp. Chưa tự đổi tên hiển thị tiếng Anh/nhà phát triển.
+
+2. PHẦN CẦN HOÀN TẤT TRƯỚC GỬI APP REVIEW
+A. Đăng nhập thật và tương thích backend
+- Google Audience vẫn Testing, chưa phục vụ toàn bộ người dùng; cần hoàn tất cấu hình production/verification nếu Google yêu cầu.
+- Facebook app chưa published; thông tin privacy/deletion/category còn thiếu. Verifier Limited Login iOS mới chỉ nằm trong tutam-mobile local, chưa triển khai backend dùng chung.
+- Sign in with Apple và xóa tài khoản trong ứng dụng phải kiểm thử trên iPhone thật; source có luồng xóa tài khoản, chưa là bằng chứng production hoạt động.
+- Không tự deploy/migrate shared production hoặc sửa tutam-main. Trước deploy cần chốt diff backend nhỏ, kiểm thử và xin quyền đúng phạm vi.
+B. Nội dung và quyền sử dụng
+- Giữ loại iOS-only Muôn kiếp nhân sinh1–3 và Trở về từ xứ tuyết cả sách/âm thanh; web/Android không thay đổi.
+- Xác nhận quyền đối với các bản dịch, sách hiện đại, bản ghi âm, giọng tụng, bìa và hình còn lại. Tác phẩm cổ không tự bảo đảm bản dịch/bản thu mới được sử dụng tự do.
+- Xóa metadata không tạo quyền sử dụng bản ghi. Cần xác nhận quyền bản thu Chú Lăng Nghiêm còn trong app.
+- Chưa khai Content Rights có đủ quyền khi chưa có bằng chứng. Copyright chủ thể sở hữu cần người dùng xác nhận; không mặc định nhà phát hành SMOB sở hữu toàn bộ nội dung hoặc Quang Từ sở hữu bản quyền bên thứ ba.
+C. Quyền riêng tư
+- App Privacy trên Apple chưa khai dữ liệu. Không chọn Data Not Collected vì có đăng nhập/tài khoản/đồng bộ và dữ liệu backend.
+- Cần đối chiếu dữ liệu app + SDK + backend: tên, email, ID người dùng, ảnh đại diện; dữ liệu tiến trình đồng bộ, nội dung cộng đồng/ghi chú nếu thực sự gửi server; chẩn đoán/usage nếu thực sự thu thập. Mục này là danh sách cần kiểm chứng, chưa là khai báo cuối.
+- Kiểm tra purpose, linked-to-user, tracking và retention theo source/runtime. FB autoevents/advertiserID off không chứng minh toàn hệ thống không tracking.
+- URL hiện tại https://quangtu.vn/chinh-sach-bao-mat chuyển https://quangtu.vn/privacy-policy . Live policy còn tên Tu Tâm, mô tả Google-only và quyền Android; thiếu cập nhật Apple/Facebook/iOS. Không deploy thay đổi website dùng chung trong bước chuẩn bị này.
+- Chuẩn bị nội dung policy bổ sung dựa trên dữ liệu thật: tên app mới; Google/Facebook/Apple; dữ liệu xác thực và đồng bộ; Cloudflare; cách xóa tài khoản trong app/email; thời hạn xử lý chỉ ghi khi chủ vận hành xác nhận; vi/en.
+D. Ảnh chụp và kiểm thử
+- Chưa có ảnh chụp iOS native thật để upload App Store. Không dùng ảnh Android hoặc giả ảnh native bằng browser.
+- Shot list Việt/Anh: (1) Trang chủ/thư viện (2) Màn đọc kinh/sách (3) Danh sách pháp âm và player (4) Thực hành/tiến trình (5) Offline và tùy chọn ngôn ngữ.
+- Chuẩn bị ảnh iPhone theo required display Apple đang hiển thị; iPad13-inch vì project hỗ trợ iPad. JPG/PNG không alpha; ảnh hiển thị hành vi thật và không lộ thông tin cá nhân.
+- Đối chiếu kích thước hiện hành: https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications
+- Test iPhone/iPad: cold launch, guest, Google/Facebook/Apple login, logout/đổi tài khoản, xóa tài khoản, đọc, offline, tai nghe/cuộc gọi/lockscreen/audio nền, TTS nhiều đoạn, safe area, sáng/tối và Việt/Anh.
+E. Hồ sơ/khai báo/kinh doanh
+- Support URL còn trống: cần trang hỗ trợ công khai có tên app/email và hướng dẫn; email trực tiếp không thay được URL.
+- Category chưa chọn: đề xuất Reference (Tham khảo) hoặc Books theo mục đích cuối; chưa tự khai Health/Medical.
+- Age Rating chưa trả lời: cần rà nội dung, UGC/cộng đồng, nhắn tin, link/web và các chủ đề trong thư viện để trả lời thật; không tự chọn4+.
+- Giá và quốc gia phát hành chưa chốt: đề xuất miễn phí nếu giữ mô hình Android hiện có; EU/trader declarations và thông tin liên hệ cần chủ tài khoản xác nhận nếu áp dụng.
+- Không tự chấp nhận thỏa thuận, khai thuế/ngân hàng, nâng phí hoặc đổi pháp nhân.
+- App Review contact dùng Quang Từ, +84337017495, tutap.phatphap26@gmail.com như thông tin người dùng cung cấp cho Apple. Chưa lưu vào form bản chính thức trong lượt này.
+- Đề xuất phát hành thủ công sau khi được duyệt để chủ app kiểm tra lần cuối. Hiện form Apple mặc định tự động; chưa đổi.
+
+3. BẢN NHÁP BỔ SUNG
+Subtitle VI: Đọc kinh, nghe pháp, tu tập
+Subtitle EN: Buddhist reading and practice
+Support page draft:
+  Tu tập - Phật pháp — Hỗ trợ / Support
+  Email: tutap.phatphap26@gmail.com
+  Khi báo lỗi, vui lòng nêu phiên bản app/iOS, thao tác và ảnh lỗi; không gửi mật khẩu hoặc mã xác minh.
+  Để yêu cầu xóa tài khoản khi không truy cập app, liên hệ email trên; cần xác minh chủ tài khoản trước xử lý.
+Review notes draft (chỉ hoàn thiện khi auth/backend đã test):
+  Core reading, audio and practice features are available without signing in. Account sign-in is optional for synchronization and account features. App settings support Vietnamese and English. Third-party content rights evidence and review access instructions will be supplied as applicable.
+- Tên hiển thị nhà phát triển/bên bán theo pháp nhân/tên nhà phát triển Apple được chấp thuận; Copyright hoặc lời giới thiệu Quang Từ không tự đổi Seller trên cửa hàng.
+
+4. TIẾT KIỆM BUILD
+- Mô tả, ảnh, privacy, category, age rating, giá và nội dung review thường làm trong App Store Connect, không cần build app chỉ để đổi metadata.
+- Không cần build mới chỉ vì chuyển từ TestFlight sang App Store nếu chính build đó đã đáp ứng đầy đủ điều kiện.
+- Gom các lỗi app/native cần sửa, kiểm tra local đầy đủ, rồi mới chạy một build release cần thiết. Không gửi bản chính thức khi Google/Facebook/Apple chưa kiểm thử xong.
+- Lượt chuẩn bị này không sửa code/runtime/dependency/D1 hoặc tạo thêm build; API app/SQL tăng0.
+
+5. GIỚI HẠN VÀ XÁC MINH
+- Đã đọc trực tiếp hồ sơ Distribution/App Information/App Privacy; xác minh nội dung VI và thêm EN trên Apple; đã kiểm tra live policy.
+- Không chạy lại npm test/build vì chỉ chuẩn bị metadata/tài liệu, app source không đổi.
+- Không hứa Apple sẽ duyệt, không coi beta approval là App Store approval.
+
+6. PHỐI HỢP NGƯỜI THỬ NGHIỆM
+Người dùng đã có người hỗ trợ test. Không yêu cầu chủ app phải mua iPhone/Mac. Người test ghi model iPhone/iPad, iOS, phiên bản app và thao tác tái hiện; gửi phản hồi/crash qua TestFlight. Khi beta được duyệt và cài được, chụp ảnh thật các màn trong shot list, không có thông tin cá nhân, cho cả giao diện Việt/Anh nếu có thể. Kết quả người test và ảnh chưa nhận/chưa xác minh; không coi việc có người hỗ trợ là test đã pass.
+
+Cập nhật 31/10: Google OAuth đã In production; policy công khai đã cập nhật; backend FacebookLimited iOS đã triển khai phiên bản c8964627. Meta còn xác minh doanh nghiệp, chưa mở đăng nhập cho công chúng. Chưa test đăng nhập iPhone thật và chưa build iOS mới. Bản vá shared lưu commit8afbdf9 trong .artifacts/ios-handoff/web-auth-release/source; chưa đồng bộ repo web, cần tích hợp trước deploy web tiếp theo.
+
+Đã đồng bộ GitHub: web/backend commit8afbdf9 tại nhánh codex/ios-shared-auth-privacy của tutam (chưa merge main để tránh build/deploy); iOS commit e2ab7b3 tại codex/ios-testflight. API GitHub xác nhận0workflow cho cả hai commit mới. Không build thêm. Ghi chú trước về chưa đồng bộ GitHub đã được thay thế.
+
+Rà soát dữ liệu01/11:164focusedtests PASS, không build. Build1 dùng localStorage/IndexedDB + nativefilesystem cho nháp chép kinh; cloud chỉ bao phủ dữ liệu từng owner hỗ trợ. Nháp chưa bấm lưu, số đếm/tùy chọn/công cụ cục bộ và file tải về không phải đều đã sao lưu. Giữ bundle vn.quangtu.tutam/teamVTU998VP63/origin capacitor://localhost/keys/DB/sourceVersion. Cần test thật cài App Store đè TestFlight (không gỡ app) bằng bản phát hành đã lên kế hoạch, cùng tài khoản, cả có mạng/mất mạng. Chi tiết nguồn và giới hạn tại sessionlog mục DATA RETENTION AUDIT01/11. Chưa sửa code, chưa xác minh chuyển kênh trên iPhone.
+
+- Checklist cho bản iOS phát hành tiếp theo: trong App Store Connect, chọn English (U.S.) ở trang phiên bản iOS, rà soát và bổ sung từ khóa tìm kiếm bằng tiếng Anh vào trường Keywords. Dùng danh sách tiếng Anh của bản trước làm điểm xuất phát và điều chỉnh theo tính năng của bản mới. Lưu và kiểm tra lại trường Keywords ở đúng bản địa hóa trước khi gửi App Review.
+- Trong App Information của bản phát hành tiếp theo, chọn English (U.S.) và đổi trường Name thành `Tu Tap - Buddhist Practice`. Sau khi lưu, đối chiếu lại tên English (U.S.) và tên Vietnamese `Tu tập - Phật pháp` trước khi gửi App Review. Khi bản mới lên App Store, xác minh tên hiển thị trên cả hai bản địa hóa.

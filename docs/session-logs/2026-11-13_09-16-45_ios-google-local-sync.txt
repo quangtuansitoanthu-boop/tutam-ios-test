@@ -1,0 +1,1 @@
+Đã lấy Client ID từ capacitor.config.json của IPA phát hành TuTap 1.0.1 (1010), bundle vn.quangtu.tutam. Lưu biến VITE_GOOGLE_IOS_CLIENT_ID ở phạm vi User Windows. Build mobile --platform ios đạt. Capacitor config và URL callback trong Info.plist khớp IPA. Chưa thử đăng nhập trên thiết bị.

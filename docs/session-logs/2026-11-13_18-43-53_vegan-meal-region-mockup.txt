@@ -1,0 +1,1 @@
+Ảnh duyệt bộ chọn Tất cả/Bắc/Trung/Nam ở trên Thực đơn gợi ý, áp dụng Hôm nay và Lịch tuần & Đi chợ, sáng/tối và màn rộng. Chỉ duyệt bộ chọn; nền minh họa và bố cục các thẻ khác theo app hiện hành. Ưu tiên vùng, giữ 3/3/3 và 21 ngày không lặp, checklist theo lịch, 0 request/D1. Chờ duyệt, chưa sửa mã cho bộ chọn.

@@ -1,0 +1,27 @@
+Thời gian: 2026-11-28 23:24:30 +07:00
+Phạm vi: Rà soát lỗi và cải tiến giao diện trang Chép kinh (/tu-tap/chep-kinh) trong tutam-mobile (không động tới tutam-main, 0 request HTTP/D1/SQL mới).
+
+Quyết định đã chốt:
+- Trình bản xem trước tương tác (chep-kinh-ui-preview.html) theo hệ thống token Tu Tập (tokens.css, getdesign.md) và được người dùng duyệt trước khi sửa code.
+- Giữ nguyên contract E2E/DOM (expectEditorFillsWorkspace full-width ở chế độ chữ mờ, vùng chạm >= 44x44px, hành vi WKWebView iOS line 1351 không đổi để tránh double-offset trên thiết bị thật).
+
+File đã sửa:
+- src/routes/tu-tap/chep-kinh/+page.svelte:
+  + Bố cục Bước 1 (Chọn kinh): lưới 4 bộ kinh 2x2 cân đối trên desktop, 1 cột gọn trên mobile với badge số thứ tự, đồng nhất chữ HOA; gộp thẻ chọn phẩm + thanh tiến độ bộ kinh + trạng thái bản nháp vào .chapter-choice-card; thu gọn khung thông báo lưu trữ (.notice).
+  + Bố cục Bước 3 (Không gian chép kinh): gộp đầu trang gọn với đường viền mảnh và thanh tiến độ 3px sát mép dưới; tách rõ màu nền thanh công cụ (--bg2) với mặt giấy chép (--copy-paper) và độ nổi nhẹ (--shadow-sm).
+  + Sửa lỗi Kinh mẫu bị kẹt ở phẩm/quyển cũ: tự động reset referenceChoice khi đổi bộ kinh/phẩm/đoạn/bước và bổ sung thanh "Quay về đoạn đang chép" khi đang xem tham khảo phẩm khác.
+  + Sửa lỗi Mục lục kinh mẫu chỉ đánh dấu ✓ cho đúng phẩm đang mở: kiểm tra thêm tiến độ các phẩm khác từ bookSnapshot.drafts.
+  + Bọc localizeUi(...) cho các chuỗi toàn màn hình và cuộn liên tục còn hardcode tiếng Việt.
+- src/lib/i18n/copying-interface-en.json:
+  + Bổ sung đủ bản dịch tiếng Anh cho toàn bộ khóa mới và 4 khóa thiếu trước đó (0 khóa thiếu).
+
+Kết quả kiểm tra thực tế:
+- npm run check (svelte-check): PASS (0 errors, 0 warnings).
+- npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/copying- tests/unit/practice/scripture-copying: PASS (26/26 files, 272/272 tests).
+- npx vitest run --config tests/api/vitest.config.js tests/api/scripture-copying.test.js: PASS (1/1 file, 3/3 tests).
+- Kiểm tra khóa i18n tiếng Anh trong chep-kinh/+page.svelte: PASS (0 khóa thiếu).
+- npm run build:mobile: PASS (exit code 0, đã build và đồng bộ cả Android và iOS).
+
+Lưu ý / Bước tiếp theo:
+- Không chạy đóng gói APK/AAB/IPA vì chưa có yêu cầu build phát hành.
+- Test cũ tests/component/practice/copying-editor.browser.spec.ts:54 vẫn có 1 case fail do xung đột mô phỏng iOS visualViewport.offsetTop với hành vi WKWebView thật (copying-layout.spec.ts:109-115); chưa đụng vào dòng 1351 để không gây lỗi double-offset trên iPhone thật.

@@ -1,0 +1,21 @@
+Thời gian bắt đầu: 2026-11-24 21:36:03 +07:00
+Yêu cầu: kiểm tra thêm backend tutam-mobile để tìm lỗi. Phạm vi: API, xác thực, dịch vụ D1/R2, Worker chạy lịch và cấu hình đi kèm. Chỉ rà soát và chạy kiểm tra cục bộ.
+Baseline: master 7aa95e99, không có diff backend trong worktree ở thời điểm bắt đầu. Dùng lại nhật ký tutam-main ngày 2026-11-24 và log audit toàn app.
+Skill: workers-best-practices. Dùng baseline và test Cloudflare local của dự án.
+
+Mốc 21:39:46 ICT
+Người dùng xác nhận backend dùng chung với tutam-main và quangtu.vn. Đã đọc đúng các file liên quan của tutam-main tại HEAD f3351a0, không chạy script/test ở đó. Đối chiếu JSONC xác nhận cùng tên production Worker, route, đích DB (so sánh ID) và bucket MEDIA trong cả web/jobs. Có khác biệt trong source backend ngoài các file trùng hash.
+Quán chiếu: tutam-main chỉ nhận comments/profiles/reports; migration 0047-mindful-review chỉ có trong mobile, main dùng trạng thái published mặc định theo 0041 và writer hiện tại không ghi dữ liệu duyệt khi tạo bài. Lỗi invalid_queue production trước đây lấy từ log 21:16; trạng thái deploy hiện tại chưa kiểm.
+Chương offline: dùng repository và service hiện tại với SQLite in-memory, seed sách 11 chương, tải trang 1, sửa chương 11 qua repository đang dùng, tải danh mục và trang 2. Version không đổi, bản sửa vẫn được trả dưới version cũ. Repository và service trùng hash với tutam-main; client mobile bỏ qua cập nhật theo version hoặc timestamp sách cha.
+Ghi chương theo lô: cùng repository dùng 1 tham số timestamp cộng số sách khác nhau và số chương cũ khác nhau. Adapter kiểm trần 100 tham số theo Cloudflare: 99 sách mới hoặc 49 sách/49 chương cũ qua; 100 sách mới hoặc 50 sách/50 chương cũ yêu cầu 101 và bị chặn. Đây là đo tham số, không phải đo rows/latency production.
+Hai config không khai báo observability/logs/traces. Chưa kiểm cấu hình Dashboard. Parser readJson mobile đọc toàn bộ body trước khi đếm, main hiện có parser giới hạn theo stream; không ghi nhận đây là lỗi trên backend shared đang live.
+Lượt Auth/API và Worker đầu thiếu output Worker web có thể dùng được; server 164/164, jobs 14/14, deployment 152/152, migration 9 pass 2 skip. Đang build lại web cục bộ với manifest hiện có rồi chạy lại Auth/API và Worker bằng một worker.
+
+Mốc 21:42:37 ICT
+Build web Cloudflare của tutam-mobile với manifest đang có: lượt đầu ENOTEMPTY ở output dist-sveltekit; lặp lại thành công, adapter exit 0. Auth/API 273/273 và Worker 55/55 chạy lại thành công với --maxWorkers=1 sau build.
+Đã xác nhận ở tutam-main đường ghi chương cho phép 100 dòng. Mã ghi hiện tại tạo tối đa nhiều hơn 100 tham số trong một câu khi đồng thời có nhiều ID sách hoặc chương trong cùng lô. Giới hạn D1 là 100 tham số mỗi câu, kể cả trong batch, theo https://developers.cloudflare.com/d1/platform/limits/.
+
+Bàn giao 21:42:52 ICT
+Phát hiện chính: lệch contract kiểm duyệt Quán chiếu giữa mobile và main; thay đổi chương không đổi version gói offline; ghi lô chương có thể vượt trần tham số D1. Hai vấn đề sau đã tái hiện bằng mã hiện tại và SQLite in-memory kèm đếm tham số, nguồn tương ứng ở hai repo cùng SHA-256. Probe Miniflare riêng chưa xuất kết quả và đã dừng; không dùng làm bằng chứng. Các bộ test repo chạy trên Cloudflare local đã hoàn tất.
+Bước tiếp theo nếu có yêu cầu sửa: thống nhất nguồn phát hành backend dùng chung cho web/app, kiểm thử tương thích app đã cài trước khi thay migration/API; bổ sung kiểm tra version khi sửa riêng chương và lô hợp lệ sát ngưỡng D1. Theo dõi Workers Logs/Traces trên Dashboard nếu cần xác minh vận hành.
+Chỉ ghi nhật ký. Không sửa mã backend, schema, test, tutam-main, hoặc dữ liệu production. Không deploy, gọi API production, sync hay tạo gói native. Chi phí tăng HTTP/D1/SQL/rows production bằng 0 trong phiên rà soát. Chưa xác minh version thực tế đang chạy tại quangtu.vn.

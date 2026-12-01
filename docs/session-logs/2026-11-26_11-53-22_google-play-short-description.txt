@@ -1,0 +1,5 @@
+2026-11-26 11:53:22 +07:00 — Tu Tập, Google Play Console, trang thông tin mặc định vi.
+Yêu cầu đã chốt: giữ tên Tu Tập - Phật Pháp, đưa cụm trì chú Om Mani vào mô tả ngắn và gửi xét duyệt.
+Mô tả mới: Lịch Phật giáo, kinh sách, pháp âm, trì chú Om Mani và thiền định.
+Đã lưu chính thức và kiểm trước khi gửi: đúng 1 thay đổi mô tả ngắn vi. Gửi xong, Play Console hiện Các thay đổi đang được xem xét và quy trình kiểm tra nhanh cho đúng dòng mô tả.
+Chỉ thay metadata trên Play Console. Không build hoặc sửa mã nguồn. Chưa xác minh hiển thị công khai, Google đang xử lý xét duyệt.

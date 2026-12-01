@@ -1,0 +1,4815 @@
+{
+  "checkedAt": "2026-11-27T16:54:07.051Z",
+  "scope": "Biên soạn lại120bài theo phản hồi nói rõ điềm dân gian từng tình huống; giữ UI/Bookerly/A±/IDs/aliases và Kinh Địa Tạng riêng",
+  "dataFile": "src/lib/data/dream-symbols.json",
+  "dataSha256": "9c8a29a36ee16dd19dfe392bf4eca0b8b1f4651fff77a24571a0506d227fca23",
+  "beforeSha256": "374ded2a54a653f0d38c0aa1746ea46d94ac3725bcfc4e0d2a627cc4933fffc6",
+  "result": {
+    "entries": 120,
+    "cases": 322,
+    "caseParagraphs": 644,
+    "topics": 10,
+    "sourceUrls": 130,
+    "primarySiteUrls": 126,
+    "allCombinedUrlBudgetsAtMost200": true,
+    "applicationRequestsAdded": 0,
+    "D1": 0,
+    "SQL": 0,
+    "rows": 0
+  },
+  "validation": {
+    "focusedPassed": 22,
+    "log": ".cache/native-audit-dream-moc-content-green.log",
+    "oldIdsTitlesCategoriesKeywordsAndCaseAliasesPreserved": true,
+    "caseParagraphsGloballyUnique": true,
+    "minimumWordsPerCaseParagraph": 15
+  },
+  "independentReview": {
+    "primaryPagesSpotChecked": 10,
+    "scopeErrorCorrected": "Điềm tài chính của vết rắn cắn chảy máu chỉ gắn đúng tình huống cắn tay",
+    "editorialCorrections": [
+      "Hai overview về người mất nêu trực tiếp ý nghĩa",
+      "Tái hợp với người cũ nêu ý nghĩa tình cảm",
+      "Hai trường hợp rụng răng thêm nguồn và lĩnh vực cụ thể",
+      "Ghi đúng giới hạn bài về chồng có con riêng"
+    ]
+  },
+  "rootAmendments": [
+    "Thay cách gọi nhân viên y tế bằng bác sĩ cho tự nhiên; không thay thông tin y tế"
+  ],
+  "caveats": [
+    "Quan niệm dân gian là nội dung tham khảo, không phải bảo đảm dự đoán.",
+    "Nguồn không đưa điềm thì ghi giới hạn, không tự thêm bệnh, chết, ngoại tình hoặc tài lộc.",
+    "Không chép thân bài; dẫn tên đề mục bằng vị trí/hash trong hồ sơ để tránh trích dài.",
+    "Phẩm6/7 HT.TríTịnh vẫn là diễn ý có nhãn riêng, không suy cảnh giới người mất từ giấc mơ.",
+    "Core/native sau đợt nội dung này được ghi riêng; không lấy baseline5242/APK88f làm kết quả của bản mới."
+  ],
+  "budgets": [
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-nguoi-than-da-mat-con-song.html",
+      "parts": [
+        {
+          "author": "avatar",
+          "words": 175
+        }
+      ],
+      "total": 175
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-nguoi-da-mat.html",
+      "parts": [
+        {
+          "author": "avatar",
+          "words": 54
+        }
+      ],
+      "total": 54
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-bo-da-mat-ve.html",
+      "parts": [
+        {
+          "author": "avatar",
+          "words": 116
+        }
+      ],
+      "total": 116
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-me-da-mat.html",
+      "parts": [
+        {
+          "author": "avatar",
+          "words": 148
+        }
+      ],
+      "total": 148
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-ong-noi-da-mat.html",
+      "parts": [
+        {
+          "author": "avatar",
+          "words": 116
+        }
+      ],
+      "total": 116
+    },
+    {
+      "url": "https://giaimagiacmo.vn/nam-mo-thay-ban-chet.html",
+      "parts": [
+        {
+          "author": "avatar",
+          "words": 135
+        }
+      ],
+      "total": 135
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-nguoi-la-chet.html",
+      "parts": [
+        {
+          "author": "avatar",
+          "words": 133
+        }
+      ],
+      "total": 133
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-nhieu-nguoi-chet.html",
+      "parts": [
+        {
+          "author": "avatar",
+          "words": 134
+        }
+      ],
+      "total": 134
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-xac-chet.html",
+      "parts": [
+        {
+          "author": "avatar",
+          "words": 132
+        }
+      ],
+      "total": 132
+    },
+    {
+      "url": "https://giaimagiacmo.vn/nam-mo-thay-xac-chet-troi-song.html",
+      "parts": [
+        {
+          "author": "avatar",
+          "words": 119
+        }
+      ],
+      "total": 119
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-dam-tang-nguoi-than-con-song.html",
+      "parts": [
+        {
+          "author": "avatar",
+          "words": 129
+        }
+      ],
+      "total": 129
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-nguoi-mac-ao-tang.html",
+      "parts": [
+        {
+          "author": "avatar",
+          "words": 119
+        }
+      ],
+      "total": 119
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-xay-mo.html",
+      "parts": [
+        {
+          "author": "avatar",
+          "words": 124
+        }
+      ],
+      "total": 124
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-phat.html",
+      "parts": [
+        {
+          "author": "avatar",
+          "words": 118
+        }
+      ],
+      "total": 118
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-gap-ma.html",
+      "parts": [
+        {
+          "author": "avatar",
+          "words": 111
+        }
+      ],
+      "total": 111
+    },
+    {
+      "url": "https://giaimagiacmo.vn/nam-mo-thay-ban-tho-bi-pha.html",
+      "parts": [
+        {
+          "author": "avatar",
+          "words": 112
+        }
+      ],
+      "total": 112
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-tuong-than.html",
+      "parts": [
+        {
+          "author": "avatar",
+          "words": 113
+        }
+      ],
+      "total": 113
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-thay-cung.html",
+      "parts": [
+        {
+          "author": "avatar",
+          "words": 127
+        }
+      ],
+      "total": 127
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-quai-vat.html",
+      "parts": [
+        {
+          "author": "avatar",
+          "words": 126
+        }
+      ],
+      "total": 126
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-ban-tho.html",
+      "parts": [
+        {
+          "author": "avatar",
+          "words": 114
+        }
+      ],
+      "total": 114
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-ban-tho-ong-dia.html",
+      "parts": [
+        {
+          "author": "avatar",
+          "words": 111
+        }
+      ],
+      "total": 111
+    },
+    {
+      "url": "https://giaimagiacmo.vn/nam-mo-thay-me-quan-am.html",
+      "parts": [
+        {
+          "author": "avatar",
+          "words": 113
+        }
+      ],
+      "total": 113
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-thay-boi.html",
+      "parts": [
+        {
+          "author": "avatar",
+          "words": 118
+        }
+      ],
+      "total": 118
+    },
+    {
+      "url": "https://giaimagiacmo.vn/nam-mo-thay-di-lac-vao-chua.html",
+      "parts": [
+        {
+          "author": "avatar",
+          "words": 120
+        }
+      ],
+      "total": 120
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-bat-huong-chay.html",
+      "parts": [
+        {
+          "author": "avatar",
+          "words": 183
+        }
+      ],
+      "total": 183
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-bi-ran-can.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 155
+        }
+      ],
+      "total": 155
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-ran-den.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 21
+        }
+      ],
+      "total": 21
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-ran-trang.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 21
+        }
+      ],
+      "total": 21
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-ran-xanh.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 20
+        }
+      ],
+      "total": 20
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-ran.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 113
+        }
+      ],
+      "total": 113
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-bi-cho-can.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 119
+        }
+      ],
+      "total": 119
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-cho.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 50
+        }
+      ],
+      "total": 50
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-meo-danh-con-gi.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 107
+        }
+      ],
+      "total": 107
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-chuot.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 113
+        }
+      ],
+      "total": 113
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-chim.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 114
+        }
+      ],
+      "total": 114
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-rong.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 110
+        }
+      ],
+      "total": 110
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-trau.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 113
+        }
+      ],
+      "total": 113
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-con-bo.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 110
+        }
+      ],
+      "total": 110
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-con-doi.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 115
+        }
+      ],
+      "total": 115
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-khi.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 119
+        }
+      ],
+      "total": 119
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-nhen.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 118
+        }
+      ],
+      "total": 118
+    },
+    {
+      "url": "https://giaimagiacmo.vn/nam-mo-thay-nuoc-danh-so-gi.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 94
+        }
+      ],
+      "total": 94
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-lua-chay-danh-con-gi.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 48
+        }
+      ],
+      "total": 48
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-lu-lut-danh-con-gi.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 122
+        }
+      ],
+      "total": 122
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-mua-danh-con-gi.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 118
+        }
+      ],
+      "total": 118
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-hoa-lan.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 133
+        }
+      ],
+      "total": 133
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-cay-co-thu.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 126
+        }
+      ],
+      "total": 126
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-trong-cay.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 121
+        }
+      ],
+      "total": 121
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-treo-cay.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 125
+        }
+      ],
+      "total": 125
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-qua-sung.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 127
+        }
+      ],
+      "total": 127
+    },
+    {
+      "url": "https://giaimagiacmo.vn/nam-mo-thay-hai-qua-man.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 113
+        }
+      ],
+      "total": 113
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-uong-nuoc-dua.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 122
+        }
+      ],
+      "total": 122
+    },
+    {
+      "url": "https://giaimagiacmo.vn/nam-mo-thay-cay-co-nhieu-trai.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 127
+        }
+      ],
+      "total": 127
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-cay-cau.html",
+      "parts": [
+        {
+          "author": "transport",
+          "words": 127
+        }
+      ],
+      "total": 127
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-rung-rang-danh-con-gi.html",
+      "parts": [
+        {
+          "author": "ios-audio",
+          "words": 163
+        }
+      ],
+      "total": 163
+    },
+    {
+      "url": "https://giaimagiacmo.vn/nam-mo-thay-rang-gia.html",
+      "parts": [
+        {
+          "author": "ios-audio",
+          "words": 102
+        }
+      ],
+      "total": 102
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-rang-vo-vun.html",
+      "parts": [
+        {
+          "author": "ios-audio",
+          "words": 101
+        }
+      ],
+      "total": 101
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-mau-kinh.html",
+      "parts": [
+        {
+          "author": "ios-audio",
+          "words": 103
+        }
+      ],
+      "total": 103
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-bi-hoi-dau.html",
+      "parts": [
+        {
+          "author": "ios-audio",
+          "words": 100
+        }
+      ],
+      "total": 100
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-cao-rau.html",
+      "parts": [
+        {
+          "author": "ios-audio",
+          "words": 102
+        }
+      ],
+      "total": 102
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-rung-toc-danh-con-gi.html",
+      "parts": [
+        {
+          "author": "ios-audio",
+          "words": 106
+        }
+      ],
+      "total": 106
+    },
+    {
+      "url": "https://giaimagiacmo.vn/nam-mo-thay-chinh-minh-mang-thai.html",
+      "parts": [
+        {
+          "author": "ios-audio",
+          "words": 109
+        }
+      ],
+      "total": 109
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-de-con.html",
+      "parts": [
+        {
+          "author": "ios-audio",
+          "words": 106
+        }
+      ],
+      "total": 106
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-minh-bi-benh.html",
+      "parts": [
+        {
+          "author": "ios-audio",
+          "words": 102
+        }
+      ],
+      "total": 102
+    },
+    {
+      "url": "https://giaimagiacmo.vn/ngu-mo-khong-day-duoc.html",
+      "parts": [
+        {
+          "author": "ios-audio",
+          "words": 111
+        }
+      ],
+      "total": 111
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-co-nguoi-duoi-theo-minh.html",
+      "parts": [
+        {
+          "author": "ios-audio",
+          "words": 193
+        }
+      ],
+      "total": 193
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-di-hoc-muon.html",
+      "parts": [
+        {
+          "author": "ios-audio",
+          "words": 109
+        }
+      ],
+      "total": 109
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-cat-toc.html",
+      "parts": [
+        {
+          "author": "ios-audio",
+          "words": 101
+        }
+      ],
+      "total": 101
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-xe-cap-cuu.html",
+      "parts": [
+        {
+          "author": "ios-audio",
+          "words": 107
+        }
+      ],
+      "total": 107
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-te-xe.html",
+      "parts": [
+        {
+          "author": "ios-audio",
+          "words": 103
+        }
+      ],
+      "total": 103
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-quan-bi-rach.html",
+      "parts": [
+        {
+          "author": "ios-audio",
+          "words": 105
+        }
+      ],
+      "total": 105
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-danh-co-tuong.html",
+      "parts": [
+        {
+          "author": "ios-audio",
+          "words": 101
+        }
+      ],
+      "total": 101
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-sach-vo.html",
+      "parts": [
+        {
+          "author": "ios-audio",
+          "words": 110
+        }
+      ],
+      "total": 110
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-uong-ruou.html",
+      "parts": [
+        {
+          "author": "ios-audio",
+          "words": 102
+        }
+      ],
+      "total": 102
+    },
+    {
+      "url": "https://giaimagiacmo.vn/nam-mo-thay-di-lac.html",
+      "parts": [
+        {
+          "author": "ios-audio",
+          "words": 109
+        }
+      ],
+      "total": 109
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-di-thi.html",
+      "parts": [
+        {
+          "author": "ios-audio",
+          "words": 105
+        }
+      ],
+      "total": 105
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-minh-bay.html",
+      "parts": [
+        {
+          "author": "ios-audio",
+          "words": 113
+        }
+      ],
+      "total": 113
+    },
+    {
+      "url": "https://nhs.uk/conditions/sleep-paralysis/",
+      "parts": [
+        {
+          "author": "ios-audio",
+          "words": 65
+        },
+        {
+          "author": "reader",
+          "words": 107
+        }
+      ],
+      "total": 172
+    },
+    {
+      "url": "https://giaimagiacmo.vn/nam-mo-thay-rung-rang-khong-chay-mau.html",
+      "parts": [
+        {
+          "author": "ios-audio",
+          "words": 22
+        }
+      ],
+      "total": 22
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-dam-cuoi-diem-gi.html",
+      "parts": [
+        {
+          "author": "gestures",
+          "words": 140
+        }
+      ],
+      "total": 140
+    },
+    {
+      "url": "https://giaimagiacmo.vn/nam-mo-thay-dam-hoi.html",
+      "parts": [
+        {
+          "author": "gestures",
+          "words": 149
+        }
+      ],
+      "total": 149
+    },
+    {
+      "url": "https://giaimagiacmo.vn/nam-mo-thay-chong-bi-nguoi-ta-danh.html",
+      "parts": [
+        {
+          "author": "gestures",
+          "words": 143
+        }
+      ],
+      "total": 143
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-nhan-doi.html",
+      "parts": [
+        {
+          "author": "gestures",
+          "words": 144
+        }
+      ],
+      "total": 144
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-ghen-chong.html",
+      "parts": [
+        {
+          "author": "gestures",
+          "words": 143
+        }
+      ],
+      "total": 143
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-chong-co-con-rieng.html",
+      "parts": [
+        {
+          "author": "gestures",
+          "words": 190
+        }
+      ],
+      "total": 190
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-chong-bo-di.html",
+      "parts": [
+        {
+          "author": "gestures",
+          "words": 147
+        }
+      ],
+      "total": 147
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-quay-lai-voi-nguoi-yeu-cu.html",
+      "parts": [
+        {
+          "author": "gestures",
+          "words": 159
+        }
+      ],
+      "total": 159
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-chong-di-xa-tro-ve.html",
+      "parts": [
+        {
+          "author": "gestures",
+          "words": 149
+        }
+      ],
+      "total": 149
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-nyc-danh-con-gi.html",
+      "parts": [
+        {
+          "author": "gestures",
+          "words": 151
+        }
+      ],
+      "total": 151
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-cai-nhau-voi-nguoi-yeu.html",
+      "parts": [
+        {
+          "author": "gestures",
+          "words": 141
+        }
+      ],
+      "total": 141
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-nguoi-minh-thich.html",
+      "parts": [
+        {
+          "author": "gestures",
+          "words": 145
+        }
+      ],
+      "total": 145
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-tien-danh-con-gi.html",
+      "parts": [
+        {
+          "author": "gestures",
+          "words": 197
+        }
+      ],
+      "total": 197
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mat-nhan-vang-danh-con-gi.html",
+      "parts": [
+        {
+          "author": "gestures",
+          "words": 140
+        }
+      ],
+      "total": 140
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-tien-rach.html",
+      "parts": [
+        {
+          "author": "gestures",
+          "words": 143
+        }
+      ],
+      "total": 143
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-tien-le.html",
+      "parts": [
+        {
+          "author": "gestures",
+          "words": 140
+        }
+      ],
+      "total": 140
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-tien-gia.html",
+      "parts": [
+        {
+          "author": "gestures",
+          "words": 141
+        }
+      ],
+      "total": 141
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-nhat-duoc-nhieu-tien.html",
+      "parts": [
+        {
+          "author": "gestures",
+          "words": 145
+        }
+      ],
+      "total": 145
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-me-cho-tien.html",
+      "parts": [
+        {
+          "author": "gestures",
+          "words": 147
+        }
+      ],
+      "total": 147
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-nhat-duoc-vi-tien.html",
+      "parts": [
+        {
+          "author": "gestures",
+          "words": 174
+        }
+      ],
+      "total": 174
+    },
+    {
+      "url": "https://giaimagiacmo.vn/nam-mo-thay-dua-vang-cho-nguoi-khac.html",
+      "parts": [
+        {
+          "author": "gestures",
+          "words": 147
+        }
+      ],
+      "total": 147
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-cong-trinh-dang-xay.html",
+      "parts": [
+        {
+          "author": "gestures",
+          "words": 171
+        }
+      ],
+      "total": 171
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-co-nguoi-cho-quan-ao.html",
+      "parts": [
+        {
+          "author": "gestures",
+          "words": 180
+        }
+      ],
+      "total": 180
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-bi-lua-tien.html",
+      "parts": [
+        {
+          "author": "gestures",
+          "words": 149
+        }
+      ],
+      "total": 149
+    },
+    {
+      "url": "https://giaimagiacmo.vn/vo-guong-danh-con-gi.html",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 197
+        }
+      ],
+      "total": 197
+    },
+    {
+      "url": "https://giaimagiacmo.vn/buom-bay-vao-nha-la-diem-gi.html",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 142
+        }
+      ],
+      "total": 142
+    },
+    {
+      "url": "https://giaimagiacmo.vn/ran-vo-nha.html",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 151
+        }
+      ],
+      "total": 151
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-ret.html",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 142
+        }
+      ],
+      "total": 142
+    },
+    {
+      "url": "https://giaimagiacmo.vn/nhay-mui-theo-gio.html",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 161
+        }
+      ],
+      "total": 161
+    },
+    {
+      "url": "https://nhs.uk/conditions/allergic-rhinitis/",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 32
+        }
+      ],
+      "total": 32
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mat-phai-giat.html",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 155
+        }
+      ],
+      "total": 155
+    },
+    {
+      "url": "https://nhs.uk/symptoms/twitching-eyes-and-muscles/",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 32
+        }
+      ],
+      "total": 32
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mung-1-dau-thang-danh-con-gi.html",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 150
+        }
+      ],
+      "total": 150
+    },
+    {
+      "url": "https://giaimagiacmo.vn/meo-de-4-con.html",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 151
+        }
+      ],
+      "total": 151
+    },
+    {
+      "url": "https://giaimagiacmo.vn/bi-bong-de-nhin-thay-nguoi.html",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 135
+        }
+      ],
+      "total": 135
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-ac-mong.html",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 186
+        }
+      ],
+      "total": 186
+    },
+    {
+      "url": "https://nhs.uk/conditions/night-terrors/",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 148
+        }
+      ],
+      "total": 148
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-mot-nguoi-nhieu-lan.html",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 160
+        }
+      ],
+      "total": 160
+    },
+    {
+      "url": "https://giaimagiacmo.vn/diem-bao-may-man.html",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 161
+        }
+      ],
+      "total": 161
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-nguoi-la-ao-trang.html",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 143
+        }
+      ],
+      "total": 143
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-con-minh-bi-nga.html",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 140
+        }
+      ],
+      "total": 140
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-bo-vo.html",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 143
+        }
+      ],
+      "total": 143
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-me-khoc.html",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 136
+        }
+      ],
+      "total": 136
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-vua.html",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 146
+        }
+      ],
+      "total": 146
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-thay-giao.html",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 156
+        }
+      ],
+      "total": 156
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-gia-dinh.html",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 154
+        }
+      ],
+      "total": 154
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-nguoi-phu-nu-la.html",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 153
+        }
+      ],
+      "total": 153
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-nguoi-minh-ghet.html",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 146
+        }
+      ],
+      "total": 146
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-nguoi-khac-khoc.html",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 146
+        }
+      ],
+      "total": 146
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-nguoi-la-vao-nha.html",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 152
+        }
+      ],
+      "total": 152
+    },
+    {
+      "url": "https://giaimagiacmo.vn/mo-thay-ca-si.html",
+      "parts": [
+        {
+          "author": "reader",
+          "words": 159
+        }
+      ],
+      "total": 159
+    }
+  ],
+  "entries": [
+    {
+      "id": "nguoi-mat",
+      "title": "Mơ thấy người thân đã mất",
+      "category": "nguoi-da-khuat",
+      "caseCount": 7,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-nguoi-than-da-mat-con-song.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:38.233Z",
+          "headingReferences": [
+            {
+              "position": 1
+            },
+            {
+              "position": 18
+            },
+            {
+              "position": 19
+            },
+            {
+              "position": 20
+            },
+            {
+              "position": 21
+            }
+          ]
+        },
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-nguoi-da-mat.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:38.072Z",
+          "headingReferences": [
+            {
+              "position": 21
+            },
+            {
+              "position": 26
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "Cảnh người mới mất trong thời gian tưởng niệm: nguồn không nêu một điềm tài lộc riêng theo số ngày; không tự thêm dự báo.",
+        "Không giữ lời suy rằng lời từ biệt hoặc nét mặt trong mơ chứng minh cảnh giới người đã khuất."
+      ]
+    },
+    {
+      "id": "bo-da-mat",
+      "title": "Mơ thấy cha đã mất",
+      "category": "nguoi-da-khuat",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-bo-da-mat-ve.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:20:24.014Z",
+          "headingReferences": [
+            {
+              "position": 12
+            },
+            {
+              "position": 19
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "me-da-mat",
+      "title": "Mơ thấy mẹ đã mất",
+      "category": "nguoi-da-khuat",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-me-da-mat.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:20:23.626Z",
+          "headingReferences": [
+            {
+              "position": 8
+            },
+            {
+              "position": 9
+            },
+            {
+              "position": 10
+            },
+            {
+              "position": 15
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "ong-ba-da-mat",
+      "title": "Mơ thấy ông bà đã mất",
+      "category": "nguoi-da-khuat",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-ong-noi-da-mat.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:38.712Z",
+          "headingReferences": [
+            {
+              "position": 18
+            },
+            {
+              "position": 22
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "ban-da-mat",
+      "title": "Mơ thấy người bạn đã mất",
+      "category": "nguoi-da-khuat",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/nam-mo-thay-ban-chet.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:38.378Z",
+          "headingReferences": [
+            {
+              "position": 31
+            },
+            {
+              "position": 33
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "Bài cụ thể về người bạn đã mất không nêu một dự báo công việc/tài lộc riêng cho nụ cười và trò chuyện; chỉ giữ cách giải an lành, thăm hỏi của nguồn."
+      ]
+    },
+    {
+      "id": "nguoi-la-mat",
+      "title": "Mơ thấy người lạ chết",
+      "category": "nguoi-da-khuat",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-nguoi-la-chet.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:38.127Z",
+          "headingReferences": [
+            {
+              "position": 4
+            },
+            {
+              "position": 8
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "nhieu-nguoi-mat",
+      "title": "Mơ thấy nhiều người chết",
+      "category": "nguoi-da-khuat",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-nhieu-nguoi-chet.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:38.272Z",
+          "headingReferences": [
+            {
+              "position": 9
+            },
+            {
+              "position": 12
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "xac-chet",
+      "title": "Mơ thấy thi thể hoặc quan tài",
+      "category": "nguoi-da-khuat",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-xac-chet.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:38.498Z",
+          "headingReferences": [
+            {
+              "position": 9
+            },
+            {
+              "position": 16
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "xac-troi-song",
+      "title": "Mơ thấy thi thể trôi sông",
+      "category": "nguoi-da-khuat",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/nam-mo-thay-xac-chet-troi-song.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:38.412Z",
+          "headingReferences": [
+            {
+              "position": 3
+            },
+            {
+              "position": 7
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "Bài nguồn chủ yếu phân biệt hình ảnh dòng nước và quan hệ với người xuất hiện, không nêu điềm tài lộc cụ thể; không tự bù dự báo."
+      ]
+    },
+    {
+      "id": "dam-tang-nguoi-con-song",
+      "title": "Mơ thấy đám tang của người còn sống",
+      "category": "nguoi-da-khuat",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-dam-tang-nguoi-than-con-song.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:38.579Z",
+          "headingReferences": [
+            {
+              "position": 12
+            },
+            {
+              "position": 13
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "ao-tang",
+      "title": "Mơ thấy áo tang hoặc khăn tang",
+      "category": "nguoi-da-khuat",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-nguoi-mac-ao-tang.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:38.742Z",
+          "headingReferences": [
+            {
+              "position": 5
+            },
+            {
+              "position": 8
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "Nguồn ghi nhiều cách đọc cho tự mặc tang, không đủ căn cứ chọn một cách làm kết luận chắc chắn."
+      ]
+    },
+    {
+      "id": "xay-mo",
+      "title": "Mơ thấy xây mộ hoặc đào huyệt",
+      "category": "nguoi-da-khuat",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-xay-mo.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:38.648Z",
+          "headingReferences": [
+            {
+              "position": 8
+            },
+            {
+              "position": 19
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "phat-bo-tat",
+      "title": "Mơ thấy Phật hoặc Bồ Tát",
+      "category": "tam-linh",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-phat.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:20:24.466Z",
+          "headingReferences": [
+            {
+              "position": 6
+            },
+            {
+              "position": 32
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "Nguồn có cảnh nghe Phật nói nhưng không có nghĩa dự báo riêng cho việc tỉnh dậy quên câu nói; đã ghi rõ giới hạn."
+      ]
+    },
+    {
+      "id": "gap-ma",
+      "title": "Mơ gặp ma hoặc hình bóng lạ",
+      "category": "tam-linh",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-gap-ma.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:38.779Z",
+          "headingReferences": [
+            {
+              "position": 5
+            },
+            {
+              "position": 12
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "ban-tho-bi-do",
+      "title": "Mơ thấy bàn thờ đổ hoặc bị phá",
+      "category": "tam-linh",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/nam-mo-thay-ban-tho-bi-pha.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:38.839Z",
+          "headingReferences": [
+            {
+              "position": 12
+            },
+            {
+              "position": 15
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "tuong-than",
+      "title": "Mơ thấy tượng thần",
+      "category": "tam-linh",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-tuong-than.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:39.289Z",
+          "headingReferences": [
+            {
+              "position": 17
+            },
+            {
+              "position": 19
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "thay-cung",
+      "title": "Mơ thấy thầy cúng hoặc làm lễ",
+      "category": "tam-linh",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-thay-cung.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:39.024Z",
+          "headingReferences": [
+            {
+              "position": 11
+            },
+            {
+              "position": 20
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "quai-vat",
+      "title": "Mơ thấy quái vật",
+      "category": "tam-linh",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-quai-vat.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:38.960Z",
+          "headingReferences": [
+            {
+              "position": 8
+            },
+            {
+              "position": 12
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "ban-tho",
+      "title": "Mơ thấy bàn thờ hoặc di ảnh",
+      "category": "tam-linh",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-ban-tho.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:38.992Z",
+          "headingReferences": [
+            {
+              "position": 15
+            },
+            {
+              "position": 19
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "Nguồn không gán vận may riêng cho di ảnh mờ; giữ nghĩa về ký ức, không suy ra điềm chết người."
+      ]
+    },
+    {
+      "id": "ban-tho-ong-dia",
+      "title": "Mơ thấy bàn thờ Ông Địa hoặc Thần Tài",
+      "category": "tam-linh",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-ban-tho-ong-dia.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:39.147Z",
+          "headingReferences": [
+            {
+              "position": 8
+            },
+            {
+              "position": 17
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "quan-am",
+      "title": "Mơ thấy Bồ Tát Quán Thế Âm",
+      "category": "tam-linh",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/nam-mo-thay-me-quan-am.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:38.703Z",
+          "headingReferences": [
+            {
+              "position": 6
+            },
+            {
+              "position": 15
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "thay-boi",
+      "title": "Mơ thấy thầy bói hoặc lời phán",
+      "category": "tam-linh",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-thay-boi.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:39.186Z",
+          "headingReferences": [
+            {
+              "position": 22
+            },
+            {
+              "position": 23
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "di-lac-vao-chua",
+      "title": "Mơ đi lạc vào chùa",
+      "category": "tam-linh",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/nam-mo-thay-di-lac-vao-chua.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:39.232Z",
+          "headingReferences": [
+            {
+              "position": 5
+            },
+            {
+              "position": 16
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bat-huong-chay",
+      "title": "Mơ thấy bát hương cháy",
+      "category": "tam-linh",
+      "caseCount": 4,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-bat-huong-chay.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:39.322Z",
+          "headingReferences": [
+            {
+              "position": 5
+            },
+            {
+              "position": 6
+            },
+            {
+              "position": 7
+            },
+            {
+              "position": 12
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "ran-bi-can",
+      "title": "Mơ bị rắn cắn",
+      "category": "con-vat",
+      "caseCount": 10,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-bi-ran-can.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:22:16.612Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "fa20ee2533a9cc6f88f75dd3a0fcd68315d906a49d61498f9e9b5a0816d79d61"
+            },
+            {
+              "sequence": 2,
+              "sha256": "6c20a652b9ec7e553d8be36f3c2bb442cdd4fe0caa9d7f335229d37ed72342c0"
+            },
+            {
+              "sequence": 3,
+              "sha256": "7182ca5a4701116e317f152cbd2553fb041b8be4bd77898d31840a8bafb5e556"
+            },
+            {
+              "sequence": 4,
+              "sha256": "3626488b9a08fba04663ba01020f5740117ab604c69af4024890b3eee3339b6b"
+            },
+            {
+              "sequence": 5,
+              "sha256": "0888e7d44649480bd3df8ad5ec1284b03b80cb4f356329516957661ea1ab0ac9"
+            },
+            {
+              "sequence": 6,
+              "sha256": "07512cb19a9f9e36b19e88304c4c2155dfe6304b477f3a35f85e72722db41856"
+            },
+            {
+              "sequence": 7,
+              "sha256": "2c17715810635b34318d9c777b6189f7bc8a0adfe06e74bd29377e9be2e5391c"
+            }
+          ]
+        },
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-ran-den.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:22:57.160Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "76aa6019914754bf3e818435267cd4a24b0f3d5020ae177e83e1d68683a150e5"
+            }
+          ]
+        },
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-ran-trang.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:22:57.214Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "0b72209e8e99b9e85758a30e7aca7299455c11d2fbd4fd50d6aa7a413d529a8c"
+            }
+          ]
+        },
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-ran-xanh.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:22:57.294Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "bbff1157df3600caf22973818b4506eca5a4a68146cf055c3037934beb3aa9a1"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "ran",
+      "title": "Mơ thấy rắn",
+      "category": "con-vat",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-ran.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:05.085Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "1f8983b9198ddd400173d7cd96bf458939479922e4011b15359f59c2c66d9247"
+            },
+            {
+              "sequence": 2,
+              "sha256": "c010e9287b593477f60a45ede277bf70a4863d48fda3a6747ab054a01b82438a"
+            },
+            {
+              "sequence": 3,
+              "sha256": "e3f7283665d7d587675eb9af08fc7db9d241cdca0f2f02a47fab7f4fa85e3f04"
+            },
+            {
+              "sequence": 4,
+              "sha256": "da08ed1844631de5a5ac4753cd852fcedd1136fc6e3d03de78a7bb99b4ac178e"
+            },
+            {
+              "sequence": 5,
+              "sha256": "de7aadb0b68d257f310bb9f0246755e6faf1055a048550b2cd84ca23f8ad85e0"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cho",
+      "title": "Mơ thấy chó",
+      "category": "con-vat",
+      "caseCount": 5,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-bi-cho-can.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:04.930Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "c8943e08307f3d956a8c8cd74a8ed8643e1a7a9f2b317581ba3a84fb0e9c3940"
+            },
+            {
+              "sequence": 2,
+              "sha256": "70287395f965799b6ba4e638648d009b307de6efba57bb16fac1dc8fb7261805"
+            },
+            {
+              "sequence": 3,
+              "sha256": "8bebf1ce6971fe1f684693de59bce113d013ce064077106bd4a3827cdc617517"
+            },
+            {
+              "sequence": 4,
+              "sha256": "fdd0d9a16265d755b6917ade4e1c03854c0b07f94d8f862c9d3b3e537126df78"
+            }
+          ]
+        },
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-cho.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:22:16.821Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "0c84d33fc96bd5f24acea4222a20b4011f64da1712c0fdca4f4c79d8d9aaea89"
+            },
+            {
+              "sequence": 2,
+              "sha256": "bb5bd692f0eab6468c693a305e4ea64b2f92b60032f57a774e91b93611feeb08"
+            },
+            {
+              "sequence": 3,
+              "sha256": "b72d1ad719bea730fe963921fdc44196c492544825dbb4ba93132ce40cc2d92c"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "meo",
+      "title": "Mơ thấy mèo",
+      "category": "con-vat",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-meo-danh-con-gi.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:04.984Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "0c84d33fc96bd5f24acea4222a20b4011f64da1712c0fdca4f4c79d8d9aaea89"
+            },
+            {
+              "sequence": 2,
+              "sha256": "7c6cb1e97a9e07583cae44aa600a10dd39f85bf1cd7230605dd139a41129c8e1"
+            },
+            {
+              "sequence": 3,
+              "sha256": "aee1fd96d832fb32015aee100eb31cba86781eac9312fb9235e802ff7770e19c"
+            },
+            {
+              "sequence": 4,
+              "sha256": "8a8e4c588e5a7d89248c9b899fadf16489211403593f74551abb56a9479dd355"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "chuot",
+      "title": "Mơ thấy chuột",
+      "category": "con-vat",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-chuot.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:20:57.108Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "5828b1642571b44799d2e8e4f772fa754ceba0ac265857a82d20d8c97d03aab0"
+            },
+            {
+              "sequence": 2,
+              "sha256": "d98a7740bd6389c2096acca7290276a41028c0228dde9f37a14320d8e2eedaa8"
+            },
+            {
+              "sequence": 3,
+              "sha256": "10cfb42d47057b37ff8099a8d5209347c035e1441ea885793b3017680424332f"
+            },
+            {
+              "sequence": 4,
+              "sha256": "dffd4d49dbab76de6ab17647dfbba32afc2faae1ffaee70d95ee75cf162878cd"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "chim",
+      "title": "Mơ thấy chim",
+      "category": "con-vat",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-chim.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:20:57.183Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "3b7973e5d39e0508522fef58144e1baeaab312bc3591b35897b845b52378f7fd"
+            },
+            {
+              "sequence": 2,
+              "sha256": "80e98aa5b38f533ae66fb5b98b59625b6aaa02cd2b5d4ddff01acfe9b72cdd43"
+            },
+            {
+              "sequence": 3,
+              "sha256": "6a3e28d30183467bf030730e6ff2710e6e51fce1893aad8fffddf9bd5c11115a"
+            },
+            {
+              "sequence": 4,
+              "sha256": "73f92b3961dd0b16e90986aa98652579ce15111137281f85d481e802484c069c"
+            },
+            {
+              "sequence": 5,
+              "sha256": "85414b00ea989aa4a698183401cad994028636fb2091845a41c71d1a986970bc"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rong",
+      "title": "Mơ thấy rồng",
+      "category": "con-vat",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-rong.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:20:57.065Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "60dca34695644a83bc9abbbeb0bf1e7d03e0d4671f2bec81712e336bb17f3a86"
+            },
+            {
+              "sequence": 2,
+              "sha256": "e89ee1233527cfb461c5235fa4f10ecb5dc31bbadbcd848f13a990f9607dd888"
+            },
+            {
+              "sequence": 3,
+              "sha256": "9555628793346f021c3bd646f8a41668709f17703241206134378bdcaecbb29b"
+            },
+            {
+              "sequence": 4,
+              "sha256": "6bbbf04ba5e402376b962c058e6e283ff6a83914cb05742ae4204e498d6b902a"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "trau",
+      "title": "Mơ thấy trâu",
+      "category": "con-vat",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-trau.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:20:57.003Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "9c8d60da1c6ec6085a66219f1bc0a806904ffba7384e13bf28549a388239f52e"
+            },
+            {
+              "sequence": 2,
+              "sha256": "1940f9884be449f05617b1950931fd2df29dbdbc422210be1692f65fa222e885"
+            },
+            {
+              "sequence": 3,
+              "sha256": "2d4bc386caf26a1d0617647212393a402e3701e74b2446f19171cc5689caf0c5"
+            },
+            {
+              "sequence": 4,
+              "sha256": "521dfdc1e4dad5d0a309b52938f89413972239ef0456d702ff8271e9acde6671"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bo",
+      "title": "Mơ thấy bò",
+      "category": "con-vat",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-con-bo.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:20:58.781Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "d4cc0e524f9dbe7a7d3d1f4dd7047d8567b2733eafc5e42fd0825f767b852c3b"
+            },
+            {
+              "sequence": 2,
+              "sha256": "424ec7256ced18e8a639d117c567c07e078bb8076baed050b7e5cd152858b68f"
+            },
+            {
+              "sequence": 3,
+              "sha256": "b50d593dc031d4b8e898d3a60c48032c86be4c80649d67c82b28537d7656f590"
+            },
+            {
+              "sequence": 4,
+              "sha256": "5ca126e709d82498a1eb24d96f21de547a0c9008cc56cd6cfac93973f1fedd8e"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "doi",
+      "title": "Mơ thấy dơi",
+      "category": "con-vat",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-con-doi.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:20:58.500Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "4ea53d5534ae9831533596856c2bea796bfd5c9d339fdef2279c62bf6ec7ce4d"
+            },
+            {
+              "sequence": 2,
+              "sha256": "db15a246f5af421a14355175e6dfa8a8c141a9d732e65f3410da90374319c708"
+            },
+            {
+              "sequence": 3,
+              "sha256": "0bae2ee36ed1c2932badf19fd055e0fe527833c49dfd9d343eddd7e0bd8c0eeb"
+            },
+            {
+              "sequence": 4,
+              "sha256": "9bb13c27ea59c755e601cd2c2b9ec26b7f276085c866f7923f492ed77fb38aae"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "khi",
+      "title": "Mơ thấy khỉ",
+      "category": "con-vat",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-khi.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:20:58.607Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "3ab4c0e5bb39bae314cf07f1dd41e5900191f140f85f22f1cf73b94919c97b2e"
+            },
+            {
+              "sequence": 2,
+              "sha256": "9cab435d3e3227f82e0abbf7f8391208317894d316901df503a98986350cfed2"
+            },
+            {
+              "sequence": 3,
+              "sha256": "4a4e0bbb26996db807db998854034bf3b232221ff1be390e0f414b0ab1fed30b"
+            },
+            {
+              "sequence": 4,
+              "sha256": "aa2188fe285a8a9713e549e74c23db63429a0b070a5d4c962a7f59d1e1fe843f"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "nhen",
+      "title": "Mơ thấy nhện",
+      "category": "con-vat",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-nhen.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:20:58.567Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "bdb92b4b7f8a1e712bbb388a7772f36225a91e56d6c94268d53cb573ae6ad568"
+            },
+            {
+              "sequence": 2,
+              "sha256": "b5dc8cfcaf5aae0dab65a4038d6d28b21740af758898704d6fe4d64f08e64f92"
+            },
+            {
+              "sequence": 3,
+              "sha256": "483762178220edb9ca790aaf1fd4e0f4d5608e55267c7fa66fb451d9245a8576"
+            },
+            {
+              "sequence": 4,
+              "sha256": "27e364a40480a95c05f13f52b8312fe38cbe262f5d0bba59a39bdce97184e131"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "nuoc-lua",
+      "title": "Mơ thấy nước và lửa",
+      "category": "thien-nhien",
+      "caseCount": 4,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/nam-mo-thay-nuoc-danh-so-gi.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:00.276Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "0c84d33fc96bd5f24acea4222a20b4011f64da1712c0fdca4f4c79d8d9aaea89"
+            },
+            {
+              "sequence": 2,
+              "sha256": "6c83c211f2283112d783d9d2fbe49ec6266095bbf9e1ed1050e26ad654b6a50e"
+            },
+            {
+              "sequence": 3,
+              "sha256": "7ecc226a418385c18098a0848ff12036ba2ac909f92842c624d68343e35438a4"
+            }
+          ]
+        },
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-lua-chay-danh-con-gi.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:00.223Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "0c84d33fc96bd5f24acea4222a20b4011f64da1712c0fdca4f4c79d8d9aaea89"
+            },
+            {
+              "sequence": 2,
+              "sha256": "76302bb3d10f4a217655293b322c4b86291a21d9ebb67b9c610e678935f325b1"
+            },
+            {
+              "sequence": 3,
+              "sha256": "255e41b1219334c7bc0c605418fffd561145becd41c7253b3913e2e907b54305"
+            },
+            {
+              "sequence": 4,
+              "sha256": "4b8cc7f417ba3359906aa583d1dad5515775d28ffdb09441a827a03ca71d3e08"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "lu-lut",
+      "title": "Mơ thấy lũ lụt",
+      "category": "thien-nhien",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-lu-lut-danh-con-gi.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:00.137Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "0c84d33fc96bd5f24acea4222a20b4011f64da1712c0fdca4f4c79d8d9aaea89"
+            },
+            {
+              "sequence": 2,
+              "sha256": "f6388821c3c5f80ea0516457e48147a9afb875f043ea6f45660bcc1c6c8696e4"
+            },
+            {
+              "sequence": 3,
+              "sha256": "aed2c4f211bf62d479d96399a7aae4725b5139e7984f6135a3de123ef09511c5"
+            },
+            {
+              "sequence": 4,
+              "sha256": "7eac153d6dede6866e9c9c561188d94b451068b8255446b54d008d6459a8d9b4"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mua",
+      "title": "Mơ thấy mưa",
+      "category": "thien-nhien",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-mua-danh-con-gi.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:00.609Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "0c84d33fc96bd5f24acea4222a20b4011f64da1712c0fdca4f4c79d8d9aaea89"
+            },
+            {
+              "sequence": 2,
+              "sha256": "57c97124d982a9a0da0b218abd27b35112d27d6a67a71920cd70cb9e8b03236c"
+            },
+            {
+              "sequence": 3,
+              "sha256": "f23322860dfccd32a45520fb2f4b3224b07102c5a4711c9b54b0cbd39cd6a439"
+            },
+            {
+              "sequence": 4,
+              "sha256": "c86ba5ba6c9168e794230799087214408b17764d0da712312a377f9ebe010ddc"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "hoa-lan",
+      "title": "Mơ thấy hoa lan",
+      "category": "thien-nhien",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-hoa-lan.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:01.847Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "0c84d33fc96bd5f24acea4222a20b4011f64da1712c0fdca4f4c79d8d9aaea89"
+            },
+            {
+              "sequence": 2,
+              "sha256": "52c8863c911ab6c02ec70925cc47894b6cb651a658c1cdb88898871dd684afb4"
+            },
+            {
+              "sequence": 3,
+              "sha256": "728bf4366faf6499fd5d07963a7e60d5cbee6f14759ab5006333476006fa0eb4"
+            },
+            {
+              "sequence": 4,
+              "sha256": "98bf887e5c1482501d4364773788f61dff6a9db4f952f305eb633ec0bd9215c4"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cay-co-thu",
+      "title": "Mơ thấy cây cổ thụ",
+      "category": "thien-nhien",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-cay-co-thu.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:01.974Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "0c84d33fc96bd5f24acea4222a20b4011f64da1712c0fdca4f4c79d8d9aaea89"
+            },
+            {
+              "sequence": 2,
+              "sha256": "bfb5ae65b7614a9587a8d2904dd020707f5898eb3b5e19662ff13469f92c6f78"
+            },
+            {
+              "sequence": 3,
+              "sha256": "4eff279107ecb61baae45aef2d35c0da5b86f4813c462eff77e29a4b67307854"
+            },
+            {
+              "sequence": 4,
+              "sha256": "d343202c1aed4a40e120ea7e31532f9eecfbf2a31ff36b164ae15230c81f59ee"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "trong-cay",
+      "title": "Mơ thấy trồng cây",
+      "category": "thien-nhien",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-trong-cay.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:01.905Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "0c84d33fc96bd5f24acea4222a20b4011f64da1712c0fdca4f4c79d8d9aaea89"
+            },
+            {
+              "sequence": 2,
+              "sha256": "446dacd0b74ae604d0ecff86f64da643ed37a09703e88104c00387e71ffab684"
+            },
+            {
+              "sequence": 3,
+              "sha256": "e8967452986af886b117309586ef5bb073c4615fe9e644dd4b916e0b2ed3332a"
+            },
+            {
+              "sequence": 4,
+              "sha256": "db659d29fce8648ffad38cbc0fae0ea45d2affaf2f626d2f5b7ea7996101e6c8"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "treo-cay",
+      "title": "Mơ thấy trèo cây",
+      "category": "thien-nhien",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-treo-cay.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:02.258Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "0c84d33fc96bd5f24acea4222a20b4011f64da1712c0fdca4f4c79d8d9aaea89"
+            },
+            {
+              "sequence": 2,
+              "sha256": "c1f8aff91ede3fa52b439839fd4a73e0c7cb9a78adaa8fb957b7fb0813abc7b8"
+            },
+            {
+              "sequence": 3,
+              "sha256": "d23033f68cf8a32d304e6d89b9e86527094fde95627e258661c076ddb7041822"
+            },
+            {
+              "sequence": 4,
+              "sha256": "8008c590ee5790d17ce11a844829d2beff407fb5106b7798d35cfde25784b6d4"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "qua-sung",
+      "title": "Mơ thấy quả sung",
+      "category": "thien-nhien",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-qua-sung.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:03.567Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "0c84d33fc96bd5f24acea4222a20b4011f64da1712c0fdca4f4c79d8d9aaea89"
+            },
+            {
+              "sequence": 2,
+              "sha256": "b7ad0fe5e12b4812a77e67071bf4e38c933ace545cce1ee52cf456df2e99f721"
+            },
+            {
+              "sequence": 3,
+              "sha256": "ce3abe75af4f5fd1c37cc3b4240ea1ea8a3dd36b8eaebfef2711e3cdebcc717d"
+            },
+            {
+              "sequence": 4,
+              "sha256": "11f6f812e9a326b4a979672eb1eb3a0d51ab8d011ff18c2ec8c0b7b3fccebfc8"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "qua-man",
+      "title": "Mơ thấy quả mận",
+      "category": "thien-nhien",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/nam-mo-thay-hai-qua-man.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:03.631Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "0c84d33fc96bd5f24acea4222a20b4011f64da1712c0fdca4f4c79d8d9aaea89"
+            },
+            {
+              "sequence": 2,
+              "sha256": "e0a2328de67ed6a945513d0f60ad1faad28f3f8b1b42848e372b582e17dd806f"
+            },
+            {
+              "sequence": 3,
+              "sha256": "9c3b2f3b4f96fa00061b60a319934b9f368d4c68f42e8991dc69813483ba071c"
+            },
+            {
+              "sequence": 4,
+              "sha256": "c3ee2c5e28d04bcf8c97c84b5677eaf9d64d9b4f5467584099262862e23f04b9"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "uong-nuoc-dua",
+      "title": "Mơ thấy uống nước dừa",
+      "category": "thien-nhien",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-uong-nuoc-dua.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:03.667Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "0c84d33fc96bd5f24acea4222a20b4011f64da1712c0fdca4f4c79d8d9aaea89"
+            },
+            {
+              "sequence": 2,
+              "sha256": "f2b3fe41a4f8a223d4ccb3e38f4074c08c879c6d3d1765c07da11afa9a02d406"
+            },
+            {
+              "sequence": 3,
+              "sha256": "40f564581db4b9fc196f79f3414396aea767b480ba2b1b0d20d89797dd289e3c"
+            },
+            {
+              "sequence": 4,
+              "sha256": "e4f23185e40948a2a07fcce2a93b6f1b2f83301aa73876308d0436b3632befd3"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cay-sai-qua",
+      "title": "Mơ thấy cây sai quả",
+      "category": "thien-nhien",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/nam-mo-thay-cay-co-nhieu-trai.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:03.704Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "0c84d33fc96bd5f24acea4222a20b4011f64da1712c0fdca4f4c79d8d9aaea89"
+            },
+            {
+              "sequence": 2,
+              "sha256": "9c2230f5feb4138a79d6225ab299db8065e0c583262815365cc594b113447188"
+            },
+            {
+              "sequence": 3,
+              "sha256": "8757b5b902af24f33a9199d4c1dba2f34586d75fc81ea3917e745d33ebabc868"
+            },
+            {
+              "sequence": 4,
+              "sha256": "10625866569a466c87fb7950d721db5055e6e5946a6a019a8edfb6169e49e861"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "qua-cau",
+      "title": "Mơ thấy quả cau và trầu cau",
+      "category": "thien-nhien",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-cay-cau.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:05.020Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "0c84d33fc96bd5f24acea4222a20b4011f64da1712c0fdca4f4c79d8d9aaea89"
+            },
+            {
+              "sequence": 2,
+              "sha256": "3757a9842247e5e2bf7e64cb7ccd950f3bb6b3d1ae981007afc360a7ffe3f1f2"
+            },
+            {
+              "sequence": 3,
+              "sha256": "8d234051164ff2239fa24c569f52296c555fce0667d9e9dc52b11c7fb2bdf863"
+            },
+            {
+              "sequence": 4,
+              "sha256": "df065caf7a72668282a8e1ffa760870bcdc72ce039d63f8dc303bca4a29649cc"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rung-rang",
+      "title": "Mơ thấy rụng răng",
+      "category": "co-the",
+      "caseCount": 6,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-rung-rang-danh-con-gi.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:27:35.834Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "49143a55f0dbf12c5c40666a500e2d93e9c942930b6b448e64ff5b6fc09deace"
+            },
+            {
+              "sequence": 2,
+              "sha256": "5bf9924eb313341d3573d1e9de44ce0e4120b9ebdf41b72631f78d6690acc33d"
+            },
+            {
+              "sequence": 3,
+              "sha256": "40b3d1ed62ddd20f6c099ea915ff569c1f5954038915f53408f862121c4cb07a"
+            },
+            {
+              "sequence": 4,
+              "sha256": "7f3178be1a4336df3e01440b6c5216cf94457659f1b3980bde3e704d3692c8a6"
+            },
+            {
+              "sequence": 5,
+              "sha256": "9922adaea2c07f51206074ddc4e905c922dabdfbf17e4e6682f7b77f949627b3"
+            },
+            {
+              "sequence": 6,
+              "sha256": "cc8fc32724e035c282d3204cc8204e26b23f207853c50898b34c9103f4ff2c1a"
+            }
+          ]
+        },
+        {
+          "url": "https://giaimagiacmo.vn/nam-mo-thay-rung-rang-khong-chay-mau.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:39:29.941Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "9a1b3f9a3d253d88e53dd0afeafb2699f55ccc9b57e4a3194013fd695f237f4d"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rang-gia",
+      "title": "Mơ thấy răng giả",
+      "category": "co-the",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/nam-mo-thay-rang-gia.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:27:35.834Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "6d89c30ec8b50e8207b3897be2c9ae3361f7f4fb4e02e0c3edb373c8e7e292da"
+            },
+            {
+              "sequence": 2,
+              "sha256": "a93b75980e0b3995734fb871e4125cc978fda31e22a64814f42e9215fd58e90f"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "rang-vo-vun",
+      "title": "Mơ thấy răng vỡ vụn",
+      "category": "co-the",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-rang-vo-vun.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:27:35.834Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "10c7b628aa715352b7659639285e838c63e0aa7774ae54177c0cc44428ce5e69"
+            },
+            {
+              "sequence": 2,
+              "sha256": "e5d441cb3fc5bb256552c4fdc9b9c60be94665d3863f4bed97511f5d94bffd9e"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "kinh-nguyet",
+      "title": "Mơ thấy kinh nguyệt",
+      "category": "co-the",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-mau-kinh.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:27:35.834Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "05dbe70525c79e0d52bf91ad8301490588ff1ac00b2c7e6f8716204f18e88044"
+            },
+            {
+              "sequence": 2,
+              "sha256": "03bf7c270d836f449dba97fdf8f71b683836bba91ebf1215a3838b4e130d8730"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cao-dau",
+      "title": "Mơ thấy cạo đầu",
+      "category": "co-the",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-bi-hoi-dau.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:27:35.834Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "65c099c979d66ab20ca1d7b1b71a5a67b65e3340233ae5a03f7509fc8a51fd84"
+            },
+            {
+              "sequence": 2,
+              "sha256": "7e5b845977080fbd9bb90ae18c970e25ddff5f0caf3551b7dd05add2832ba321"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cao-rau",
+      "title": "Mơ thấy cạo râu",
+      "category": "co-the",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-cao-rau.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:27:35.834Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "089fc0890b4495fe3ae8e408946e1acc6dfdd437742834f76fa89c6e5b8f09f4"
+            },
+            {
+              "sequence": 2,
+              "sha256": "2382a1fd99369041ee750fd9b24d1a5dbd0a25b581696930d1762d47ebb55829"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "toc-rung",
+      "title": "Mơ thấy rụng tóc",
+      "category": "co-the",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-rung-toc-danh-con-gi.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:27:35.834Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "763637c4bd6e81e5d15e0e565612b93515de21d09b8675391be2f7fabcdf7b21"
+            },
+            {
+              "sequence": 2,
+              "sha256": "c67c36a1687d15599f11b576972c9dd73b86d884adead15d3aa3fac20c5a3e52"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mang-thai",
+      "title": "Mơ thấy mang thai",
+      "category": "co-the",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/nam-mo-thay-chinh-minh-mang-thai.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:27:35.834Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "37456b81a12b540125c702548540fb45887e476bcecab8b8c42db35764de0f87"
+            },
+            {
+              "sequence": 2,
+              "sha256": "4cb66407ef9db9a2aa18917b9f02bcd720da577e069d9095a2f15d31518e8d49"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sinh-con",
+      "title": "Mơ thấy sinh con",
+      "category": "co-the",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-de-con.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:27:35.834Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "5a26a8e0813a31f4aefd177bc494fed98c3c3d89c518b3c4d0b43eadd3080574"
+            },
+            {
+              "sequence": 2,
+              "sha256": "704fb3b9e065614553f896530f6559443052f868e9d24e2f1ce637b0577bb1c1"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "benh",
+      "title": "Mơ thấy mình bị bệnh",
+      "category": "co-the",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-minh-bi-benh.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:27:35.834Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "7d15939d66d88041590a108aefdb18a372c6973cd142561ef8464b24bad78540"
+            },
+            {
+              "sequence": 2,
+              "sha256": "11cf90d688e59f3b7373199f920164e9e73e18b439d2ccce3c42ca1cf6c4f897"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "khong-noi-duoc",
+      "title": "Mơ thấy muốn nói mà không thành tiếng",
+      "category": "co-the",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/ngu-mo-khong-day-duoc.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:27:35.834Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "9d7d43ea90bc96a1279aa25e67347d8f18e2a78b26eb2612e9a8191e8ea293d9"
+            },
+            {
+              "sequence": 2,
+              "sha256": "461c341989391b3aa124a3b997c96de155f3d57fa95662a0276935a85c9f33ae"
+            }
+          ]
+        },
+        {
+          "url": "https://www.nhs.uk/conditions/sleep-paralysis/",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:27:35.834Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "4ba41d9c72750b6d05d0b55226784c2c680adeabe1d1800d38c39bf935cdfb89"
+            },
+            {
+              "sequence": 2,
+              "sha256": "37ee63e8ba6cb9837525826591d3a0638db9e88c9534bcfffc90bde6f1cfca2a"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "Không tìm thấy bài riêng chứng minh một điềm cho cảnh chỉ đứng trước đám đông mà im lặng. Giữ tên cũ trong keywords và thay các tình huống bằng trải nghiệm chuyển giấc mà bài đã đọc thực sự giải thích; không tự bịa dự báo."
+      ]
+    },
+    {
+      "id": "khong-chay-duoc",
+      "title": "Mơ thấy chân nặng, muốn chạy mà không chạy được",
+      "category": "co-the",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-co-nguoi-duoi-theo-minh.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:27:35.834Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "7e3bf8cd68e7111bc9c12bc142838b409637c10794b40ff50e2bba772cd02e33"
+            },
+            {
+              "sequence": 2,
+              "sha256": "06031ef87f353f045a5d9120cc55000cd9771ae832d186eb8f73ed501bc01b5b"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "di-hoc-muon",
+      "title": "Mơ thấy đi học muộn",
+      "category": "su-viec",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-di-hoc-muon.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:27:35.834Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "298e2c068c6a9cc90893afca7251820cc313ad9f2863da44eeef747f7c08b4cb"
+            },
+            {
+              "sequence": 2,
+              "sha256": "967b887fe3bfbcf51ae7ad57672673ed0a757b7f93889210fa0ef91a4488fc6b"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cat-toc",
+      "title": "Mơ thấy cắt tóc",
+      "category": "su-viec",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-cat-toc.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:27:35.834Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "d608c68cd9d016a295e963ae8c2980d86cef4714ab5427923d4317a269fc95fd"
+            },
+            {
+              "sequence": 2,
+              "sha256": "580b8e29e581cd444cfd1ab5af7d1fac3648afcd3f00cc84ce5d7b140e56c241"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "xe-cap-cuu",
+      "title": "Mơ thấy xe cấp cứu",
+      "category": "su-viec",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-xe-cap-cuu.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:27:35.834Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "1e40bd5d15a40be8c1919d776f898d59ea6116914aaef6e317e393106b2d65cd"
+            },
+            {
+              "sequence": 2,
+              "sha256": "c7462906dcd38960eebc3766ef3d981cd7574fde788a56d7984cf86a8d51a859"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "te-xe",
+      "title": "Mơ thấy té xe",
+      "category": "su-viec",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-te-xe.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:27:35.834Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "b2f409edbc93956b7c1eb0c7ba3b886f0ba5f8bd1d5fbc939350660873ece5dd"
+            },
+            {
+              "sequence": 2,
+              "sha256": "d986a54eaed599ba7d44b47f50121895d22353e5e74efc6655d0459fb7ed8d8e"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "quan-ao-rach",
+      "title": "Mơ thấy quần áo bị rách",
+      "category": "su-viec",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-quan-bi-rach.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:27:35.834Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "20b0ba7c744c7d26372864bb11bced039564c231377bb155428f763663270c13"
+            },
+            {
+              "sequence": 2,
+              "sha256": "e7af4e3bebecd5394eba2260efb6109b78998fbba76de0a93b9c5732aa61b61f"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "choi-co",
+      "title": "Mơ thấy chơi cờ",
+      "category": "su-viec",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-danh-co-tuong.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:27:35.834Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "329d71edfeec9fd43ee7bbc2f335d7070e7bb05bbb7f4059c5c91aaf503af317"
+            },
+            {
+              "sequence": 2,
+              "sha256": "6e172c54dce2cc601a17ccbf92e25f60000a658f6999d88e921aadac8ae2c05d"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "sach-vo",
+      "title": "Mơ thấy sách vở",
+      "category": "su-viec",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-sach-vo.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:27:35.834Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "27da4282f9b61b88bee36422c7e6d5cc67917920875ce6891a26d4a81613381d"
+            },
+            {
+              "sequence": 2,
+              "sha256": "3e580bdab548470491e6e4d0ccb1f14d9e709566810cbcbf4c29526492fd4fff"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "uong-ruou",
+      "title": "Mơ thấy uống rượu",
+      "category": "su-viec",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-uong-ruou.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:27:35.834Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "cd2f556299f973ee8a065e280e5e3d050b9ccf18fc6eb9ac2d2a5bf80ed25e00"
+            },
+            {
+              "sequence": 2,
+              "sha256": "2e74177d3e64cdce5452d9ac6f2ae1fca02d0b7b1ba01f3da8e37e95c55f4ed6"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "di-lac",
+      "title": "Mơ thấy đi lạc",
+      "category": "su-viec",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/nam-mo-thay-di-lac.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:27:35.834Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "0419ff6a40034e76c4cd1fe5dadd331e3f9d4da0273ee42a3ee3e97a64ea7d0a"
+            },
+            {
+              "sequence": 2,
+              "sha256": "73b88acb468615e514d75a7afe5ed165fc2eedba70f35fa0f6b8e5fb20632a17"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bi-duoi",
+      "title": "Mơ thấy bị truy đuổi",
+      "category": "su-viec",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-co-nguoi-duoi-theo-minh.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:27:35.834Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "69741db2a536c2b0d14c84e644b1357496c6d3a71950a12349bd20ff1672b252"
+            },
+            {
+              "sequence": 2,
+              "sha256": "c801151460b54d28703f83f658b62f2786aada61cca12aed45c31cbc132ecfc1"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "thi-cu",
+      "title": "Mơ thấy đi thi",
+      "category": "su-viec",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-di-thi.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:27:35.834Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "e92b9dd623d0049a71b6cd7aec96070bf4687ee089116194dbbeedb438d78f31"
+            },
+            {
+              "sequence": 2,
+              "sha256": "8d9d2ff8ac123b9c94cc467a5fcbc2ca6a1dd9905b4505c06679a7b6221566dc"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bay",
+      "title": "Mơ thấy mình bay",
+      "category": "su-viec",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-minh-bay.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:27:35.834Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "4d83f29669568e24088b3abf763f20e4565ccfa1e58a26cd254103c242b61223"
+            },
+            {
+              "sequence": 2,
+              "sha256": "a6c72c3a2ff1f7cb245847faac10c314494f201273b684e2f72f1e9285ac06f8"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "dam-cuoi",
+      "title": "Mơ thấy đám cưới",
+      "category": "tinh-yeu",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-dam-cuoi-diem-gi.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:49.462Z",
+          "headingReferences": [
+            {
+              "position": 3,
+              "sha256": "70cc7466301034cc03a87f2688f377a953980a8b7bd2baf9d04cd54ca784d2eb"
+            },
+            {
+              "position": 4,
+              "sha256": "10362dc5ad54082078acb4ee8605286b6c5226718ba05629f3a8b1043730c22b"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "dam-hoi",
+      "title": "Mơ thấy đám hỏi hoặc lễ dạm ngõ",
+      "category": "tinh-yeu",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/nam-mo-thay-dam-hoi.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:49.514Z",
+          "headingReferences": [
+            {
+              "position": 3,
+              "sha256": "93e909a62b85065c8ebd740fa0a22ea1a826205f88e1fb04489e8d049324be22"
+            },
+            {
+              "position": 11,
+              "sha256": "c8723906c0214ebc38341257c8d019613b56d0d1726750c29ae10f9e0fa5a7fa"
+            },
+            {
+              "position": 15,
+              "sha256": "f45035af082aef898aa1617f71c8b2fd749e3e0753e2c30758f65fe3bb12e9ef"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "chong-bi-danh",
+      "title": "Mơ thấy chồng bị người khác đánh",
+      "category": "tinh-yeu",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/nam-mo-thay-chong-bi-nguoi-ta-danh.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:49.587Z",
+          "headingReferences": [
+            {
+              "position": 4,
+              "sha256": "d82409986f20a5523d7307fe8dbbcf2645f0ae5c3337bd382ddcbb9bc996225b"
+            },
+            {
+              "position": 5,
+              "sha256": "48d734f27497f121e645ea81c83f5dc631084b57c42022ea953b12b3cf1e6b8e"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "nhan-doi",
+      "title": "Mơ thấy nhẫn đôi hoặc nhẫn cưới",
+      "category": "tinh-yeu",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-nhan-doi.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:49.675Z",
+          "headingReferences": [
+            {
+              "position": 5,
+              "sha256": "cd39efb8d538b83514506c1649b916a7ab63003b1c28bccd7f045dd9fb79aa92"
+            },
+            {
+              "position": 4,
+              "sha256": "20005fd5c6fe15c46b578a57fb95c10a0efdea203b4cdefc40a7c1b18c2f5d12"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "ghen-chong",
+      "title": "Mơ thấy mình ghen với chồng",
+      "category": "tinh-yeu",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-ghen-chong.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:50.134Z",
+          "headingReferences": [
+            {
+              "position": 4,
+              "sha256": "ac57c2ff079775f9eb20c5fe64315fd232f253f64b4f500178d790aa088fc898"
+            },
+            {
+              "position": 12,
+              "sha256": "313c810da7d9e543adcfbf99937214b12566a3384fcda4298ebf162b4e935413"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "chong-co-con-rieng",
+      "title": "Mơ thấy chồng có con riêng",
+      "category": "tinh-yeu",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-chong-co-con-rieng.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:49.839Z",
+          "headingReferences": [
+            {
+              "position": 9,
+              "sha256": "6579db40cf9b5b40f98c4b0d15c7a233c08ac9cf5bd5fe7c359b3a6a52a8467a"
+            },
+            {
+              "position": 17,
+              "sha256": "3c43edd51c8cb772372a01e6d69eb3e1d5a4862b8c5432922c1e2dab139dc488"
+            },
+            {
+              "position": 1,
+              "sha256": "ca15c9f7121c564527fd595f17bafc1bde513c8ee9fec7781a6824252ed00324"
+            },
+            {
+              "position": 21,
+              "sha256": "c547325e768d8674834c52e53201035ddb51a4ad3994dae29ce144e082f3a3d5"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "Nguồn không nêu điềm tương lai cho hai cảnh đồng nghiệp và bế bé ngoan; chỉ giải sự bất an cùng khả năng nhận trách nhiệm. Không suy thành ngoại tình hoặc con riêng thật."
+      ]
+    },
+    {
+      "id": "chong-bo-di",
+      "title": "Mơ thấy chồng bỏ đi",
+      "category": "tinh-yeu",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-chong-bo-di.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:49.941Z",
+          "headingReferences": [
+            {
+              "position": 3,
+              "sha256": "ccf455344cf532cd953317b4fc7ba5ae5ce7edf35acb89171bc39d4703d155ef"
+            },
+            {
+              "position": 8,
+              "sha256": "9b8480e2b10bbc439785d597b2968f3c3cf8d82f1cddf7b30b543e061babdda9"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "quay-lai-nguoi-yeu-cu",
+      "title": "Mơ quay lại với người yêu cũ",
+      "category": "tinh-yeu",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-quay-lai-voi-nguoi-yeu-cu.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:50.063Z",
+          "headingReferences": [
+            {
+              "position": 4,
+              "sha256": "e0ae8f5cc612b2bbbcb57e72331c069065d9f425428108564e6ef9aa232c1540"
+            },
+            {
+              "position": 8,
+              "sha256": "cd047f877500804bc5e3c107c2fe22b3bb8057af7bced7545cb8aa2d5b2d44b1"
+            },
+            {
+              "position": 1,
+              "sha256": "dcbc21c47b33531d51bd587e7bd750d26ce938f6346d0130aa6181f8e1b4060e"
+            },
+            {
+              "position": 3,
+              "sha256": "ffcd99f58c511e6d4f4226c9e4f2d9c3c02ac1a9ac5bebc12aba753e97a379d5"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "chong-di-xa-tro-ve",
+      "title": "Mơ thấy chồng đi xa trở về",
+      "category": "tinh-yeu",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-chong-di-xa-tro-ve.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:50.437Z",
+          "headingReferences": [
+            {
+              "position": 12,
+              "sha256": "7c3f258256e044a094f2ed05e7fbb263e1242ddbcae1296f04b7adee573e10ec"
+            },
+            {
+              "position": 13,
+              "sha256": "1c2d1ae25426b3eaed76589707183adc972e9d89fe74bfb9611f7109d1735cba"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "gap-nguoi-yeu-cu",
+      "title": "Mơ gặp người yêu cũ",
+      "category": "tinh-yeu",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-nyc-danh-con-gi.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:50.382Z",
+          "headingReferences": [
+            {
+              "position": 6,
+              "sha256": "d06dcf1b30ee49249e26e0bc07e51a2f7ad3519ce221a93ce719e166cc58035c"
+            },
+            {
+              "position": 4,
+              "sha256": "fcbc3080656d9b1bfd6ad11a73311ca507aba36003a1e88fbcc9ac3e60b5d2b8"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cai-nhau-nguoi-yeu",
+      "title": "Mơ cãi nhau với người yêu",
+      "category": "tinh-yeu",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-cai-nhau-voi-nguoi-yeu.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:00.018Z",
+          "headingReferences": [
+            {
+              "position": 9,
+              "sha256": "0d84583b4f35005e49c3667b32bd05f4a5c380fe06be48a82511a71d5b504fb1"
+            },
+            {
+              "position": 10,
+              "sha256": "9427895557223173f9f6b61570f5aed3c2927a2eb61ab317ebd7106f39639ceb"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "tinh-yeu-don-phuong",
+      "title": "Mơ thấy người mình thầm thích",
+      "category": "tinh-yeu",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-nguoi-minh-thich.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:00.407Z",
+          "headingReferences": [
+            {
+              "position": 9,
+              "sha256": "bf8eccc53da0bc9a03c0f91ea9d57e0d077c441bb4b59d10b6776ca4244584a3"
+            },
+            {
+              "position": 19,
+              "sha256": "b1faca25fa5faf34cceec53906a3254668b574f506c52cc969d9cf32d94d927f"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mo-thay-tien",
+      "title": "Mơ thấy tiền",
+      "category": "tien-bac",
+      "caseCount": 8,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-tien-danh-con-gi.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:50.710Z",
+          "headingReferences": [
+            {
+              "position": 49,
+              "sha256": "7dfbb8ecaf88edec26860d33c4a6a3262f3090ee28f83a0a06d1d7edcc773ab3"
+            },
+            {
+              "position": 30,
+              "sha256": "0863ef73880b068df8e31cc709236ee4a48cc279e43bb21e32b28802dc678c6b"
+            },
+            {
+              "position": 12,
+              "sha256": "8b1eb3434e4bd57ff65b11e8f6d7b154b4710f967497a9e8600d07a2c6a09268"
+            },
+            {
+              "position": 14,
+              "sha256": "6165e29f485150397de9a9857beed40f12fcc1f4a207e528594184ff992d548e"
+            },
+            {
+              "position": 23,
+              "sha256": "bcf9e4ffe2338e296e39445520f3091b44c3046f7a36a04ac4f0c5ec7b1e782c"
+            },
+            {
+              "position": 22,
+              "sha256": "384bab439e8f0783b304f99e9d248f3793ae10af25669c11116c30e812e93120"
+            },
+            {
+              "position": 26,
+              "sha256": "a0e677ac3f120397fa247559d8f4bf76c4761ef5ad47e724e2f0d8c58c8d3eb3"
+            },
+            {
+              "position": 6,
+              "sha256": "4b9eceaf14726b0905057d37db1c7e61d2483592486ced442992ecdd96a93348"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mat-nhan-vang",
+      "title": "Mơ thấy mất nhẫn vàng",
+      "category": "tien-bac",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mat-nhan-vang-danh-con-gi.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:50.640Z",
+          "headingReferences": [
+            {
+              "position": 5,
+              "sha256": "e9d5d8319d2d354de9aa4d431db8f7a2d17d5feef696d4fb4bc16f85d1d93aba"
+            },
+            {
+              "position": 7,
+              "sha256": "6f660a35c024d26ef4d475e825b68470323742c1baf8ec0b6b9562ebb67d470b"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "tien-rach",
+      "title": "Mơ thấy tiền rách",
+      "category": "tien-bac",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-tien-rach.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:50.608Z",
+          "headingReferences": [
+            {
+              "position": 11,
+              "sha256": "4e660050d31047f1ff979fbd3de090b98697ed6f2c643da572bd9b0a9c1d86d5"
+            },
+            {
+              "position": 15,
+              "sha256": "85b3fe06ece79626ade27b1030ad0f8c346f5c39b654220f6c26c7480d7cbaa3"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "tien-le",
+      "title": "Mơ thấy tiền lẻ hoặc tiền xu",
+      "category": "tien-bac",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-tien-le.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:50.677Z",
+          "headingReferences": [
+            {
+              "position": 3,
+              "sha256": "19f29ca4ddf78d19add7368345bd20e25b83c610f5881c1f1f2536b12817390a"
+            },
+            {
+              "position": 7,
+              "sha256": "4bff1bae6e902a63a1ede2e47b60a4783adbda6a08eecce8f01a6828371fbbc3"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "tien-gia",
+      "title": "Mơ thấy tiền giả",
+      "category": "tien-bac",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-tien-gia.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:50.927Z",
+          "headingReferences": [
+            {
+              "position": 5,
+              "sha256": "da1640b25e194d6165c8881ed9ef42a5df093d8f81ec6c12a8ae1e9f9a74bedd"
+            },
+            {
+              "position": 6,
+              "sha256": "c34f8e9f696d8e8f8a57c6cbf3f8775b80a84a10b6d255cd3f1fc0a3da313def"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "nhat-duoc-nhieu-tien",
+      "title": "Mơ nhặt được nhiều tiền",
+      "category": "tien-bac",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-nhat-duoc-nhieu-tien.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:50.894Z",
+          "headingReferences": [
+            {
+              "position": 6,
+              "sha256": "d8a1f1b460b0a93b6ce550dee9d295e09f5c9961e129044d20d10a96bb9fac73"
+            },
+            {
+              "position": 18,
+              "sha256": "32213d859f802a8d8f08d5a2ff96db6929aef3d23f1f1acc5446e74e2133ad62"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "me-cho-tien",
+      "title": "Mơ thấy mẹ cho tiền",
+      "category": "tien-bac",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-me-cho-tien.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:50.958Z",
+          "headingReferences": [
+            {
+              "position": 9,
+              "sha256": "a8790b814dee155f90cfcf461f3cc02082f9bce87c35ea887e47cfa0c7190ec1"
+            },
+            {
+              "position": 7,
+              "sha256": "90dc13b585410d30721bb525d7a720263196fd185073c772c0be018206941cf6"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "nhat-duoc-vi-tien",
+      "title": "Mơ nhặt được ví tiền",
+      "category": "tien-bac",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-nhat-duoc-vi-tien.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:50.994Z",
+          "headingReferences": [
+            {
+              "position": 8,
+              "sha256": "77118fceffcd91fe02838e050a6a20bdaa74fa8045f087fd560e8921f6076be8"
+            },
+            {
+              "position": 9,
+              "sha256": "aa4052c253c013d7447669f4fa8ef08af0d242e7efca3669fbebc83d256d65c8"
+            },
+            {
+              "position": 12,
+              "sha256": "192972d5cf98a3bdc043b56392152c32675f05b987104e2537f216a313ef39e7"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "dua-vang-cho-nguoi-khac",
+      "title": "Mơ đưa vàng cho người khác",
+      "category": "tien-bac",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/nam-mo-thay-dua-vang-cho-nguoi-khac.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:51.276Z",
+          "headingReferences": [
+            {
+              "position": 6,
+              "sha256": "b71a779c3473f7c0731cfc58872157eff10a8a8d2fec8270f29511b89566ed09"
+            },
+            {
+              "position": 14,
+              "sha256": "7da830c31cbf3553e9daa7b70f9bf2289e4d0903fd85e5d72a97f9463430a9cb"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "cong-trinh-dang-xay",
+      "title": "Mơ thấy công trình đang xây",
+      "category": "tien-bac",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-cong-trinh-dang-xay.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:51.173Z",
+          "headingReferences": [
+            {
+              "position": 7,
+              "sha256": "e4f71da5884ed242aaa2a39c009ccbce0077baa766bf8aa7d5054259f68ad003"
+            },
+            {
+              "position": 6,
+              "sha256": "939208800c8f82d20b27d4fac3efd20682199afe0be3e9de31d8ac7b1f162391"
+            },
+            {
+              "position": 5,
+              "sha256": "511d29a5f3da81b0e97d543656e516d3f8f7f52ddbe5e8e24c615c94e42e2349"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "duoc-cho-quan-ao",
+      "title": "Mơ được người khác cho quần áo",
+      "category": "tien-bac",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-co-nguoi-cho-quan-ao.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:51.310Z",
+          "headingReferences": [
+            {
+              "position": 3,
+              "sha256": "908c4412ab25d809ff72410c47d9fda80c0f4c1e58df0fda3ce0c046b403d481"
+            },
+            {
+              "position": 6,
+              "sha256": "140ab228fefebe48c93e8725ee31af16379e08dca921eb39f33d6b88553ee16b"
+            },
+            {
+              "position": 8,
+              "sha256": "31ffbcce7c37caeba2c8b6b0b8e68c7454b3d82372e73faf4d2b6ec9cbf4838e"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bi-lua-tien",
+      "title": "Mơ thấy bị lừa tiền",
+      "category": "tien-bac",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-bi-lua-tien.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:19:51.345Z",
+          "headingReferences": [
+            {
+              "position": 4,
+              "sha256": "22bbad2488934f34c57593147736c6872d7422dcfa445b95505ed0963ccb9a06"
+            },
+            {
+              "position": 26,
+              "sha256": "67fc3b6d6535e2de7edb5bdeedb53d79da512dbe25043229c0ce5d5e175f8b68"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "vo-guong",
+      "title": "Làm vỡ gương hoặc mơ thấy gương vỡ",
+      "category": "diem-bao",
+      "caseCount": 6,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/vo-guong-danh-con-gi.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:09.997Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "3de487127eeab0c1c2c9f002e4e920f4623df456782b84e695c8cbd676238209"
+            },
+            {
+              "sequence": 2,
+              "sha256": "6b1a12c3378aed6799c26322043dcff0292654b1dbf452891014db3c0d128a87"
+            },
+            {
+              "sequence": 3,
+              "sha256": "68d2d97972a528940aad2171e26662818c288ece0dbfdf541b72e771f753a10f"
+            },
+            {
+              "sequence": 4,
+              "sha256": "be06308fc029458b888752ca1456cc34d5a2f212d4b79df1b55c8b4698fbde43"
+            },
+            {
+              "sequence": 5,
+              "sha256": "af3768dc38b2ca9f3082dbce0afbf6cc8b978989830c3f1430971aab323c9b22"
+            },
+            {
+              "sequence": 6,
+              "sha256": "1f8896ece5c47a3ea91b2121369750d5ac7935a2ebd04ff73cc0ec1471cc111c"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "buom-vao-nha",
+      "title": "Bướm bay vào nhà hoặc xuất hiện trong mơ",
+      "category": "diem-bao",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/buom-bay-vao-nha-la-diem-gi.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:10.113Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "dbee78d55451cadbc2948153f55b28e1e60eacdff02fe442441dcdd155d0185e"
+            },
+            {
+              "sequence": 2,
+              "sha256": "e00a906c702847f26c4fbcf516ce6a7aeb8faf1e6bc7a2318accd6e6ba815e32"
+            },
+            {
+              "sequence": 3,
+              "sha256": "e3d2e9919ac15fd87d4be5305d794f260394442815a7fa0d56d6e8ede338fb2a"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "ran-vao-nha",
+      "title": "Rắn vào nhà hoặc mơ thấy rắn trong nhà",
+      "category": "diem-bao",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/ran-vo-nha.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:10.064Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "1938d4c9c5c7decdfd9190e2e8230296ed9f518d6795fbef888f7067e98c4e1b"
+            },
+            {
+              "sequence": 2,
+              "sha256": "2c2670aa9331ecc6f46fc1912ea218ed78b10753540e4697aacc18197d4d4853"
+            },
+            {
+              "sequence": 3,
+              "sha256": "f458f9613aef1c5dad0d207247daff2e514f6f9fe663e5c43ad75af332c1dd1b"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "ret-can",
+      "title": "Mơ thấy rết cắn",
+      "category": "diem-bao",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-ret.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:54.448Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "c99c583b81812013dfc1eb8315f272ae5263dc6463685ba386d3fc11bd58d914"
+            },
+            {
+              "sequence": 2,
+              "sha256": "062f0709009ccf1eb14960467cd2d405455479882fcf74f4ec27b7c6c790ed37"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "Mapping cũ bi-ret-can.html nói vết cắn thật; không dùng bài đó làm chứng cứ cho điềm trong mơ."
+      ]
+    },
+    {
+      "id": "nhay-mui",
+      "title": "Hắt hơi và những cách giải dân gian",
+      "category": "diem-bao",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/nhay-mui-theo-gio.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:10.356Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "6c3b95061145b3704eb99e561eba08e45c28948ce02b6e2fa4f51d65889eb356"
+            },
+            {
+              "sequence": 2,
+              "sha256": "a0b9bb009f9805111315dfd4d3822ea1d53c6495d868826af5a323a6b6eebce6"
+            },
+            {
+              "sequence": 3,
+              "sha256": "b97888178dd96f08fad1e065f9e096c1dba413ee61e8b6864c81088b8338eb8c"
+            }
+          ]
+        },
+        {
+          "url": "https://www.nhs.uk/conditions/allergic-rhinitis/",
+          "httpStatus": "opened successfully with web tool",
+          "readAt": "2026-11-27T16:32:00.328Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "7480d98e84305a11e50ff6181d04451e78f822cf4e7bb2c2045fa246043442f5"
+            },
+            {
+              "sequence": 2,
+              "sha256": "b2e0cafe537d683d68111cd60d3ae2467735fc2c11322b2d5f86bf80a4c6f25c"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mat-giat",
+      "title": "Mắt giật và nỗi lo điềm báo",
+      "category": "diem-bao",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mat-phai-giat.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:10.452Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "62a22b2505232f83e6c2c0af00a4f287025d643968622f38994b390a10b82c41"
+            },
+            {
+              "sequence": 2,
+              "sha256": "fe7f741045e120ad1934797be3d547c17c8e46aa3e0b55a4d5a50840f55bab7d"
+            },
+            {
+              "sequence": 3,
+              "sha256": "01a5b1123294c763f7e5f230c481d04f95e589d55f782eb70936b44fa0b3411c"
+            }
+          ]
+        },
+        {
+          "url": "https://www.nhs.uk/symptoms/twitching-eyes-and-muscles/",
+          "httpStatus": "opened successfully with web tool",
+          "readAt": "2026-11-27T16:32:00.328Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "7dcc3cfeacc8c0770692ef55670366dd6077658a6f48109637a145d6745bba6b"
+            },
+            {
+              "sequence": 2,
+              "sha256": "b2e0cafe537d683d68111cd60d3ae2467735fc2c11322b2d5f86bf80a4c6f25c"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "mung-mot",
+      "title": "Mơ về ngày mùng Một hoặc việc đầu tháng",
+      "category": "diem-bao",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mung-1-dau-thang-danh-con-gi.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:11.050Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "62c029eca3d2aaf43393f4ffe65f547f688677fc6f1b63da60f01d111fcf3135"
+            },
+            {
+              "sequence": 2,
+              "sha256": "9eda1e61046f21f8b3e9c2ac489f98bef7cad19171f7635f0c9848dce17dc0bd"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "meo-de",
+      "title": "Mèo sinh con hoặc mơ thấy mèo đẻ",
+      "category": "diem-bao",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/meo-de-4-con.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:10.732Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "c90fc687c65e376539f772eef235102587e63043d726ed162cb325c836257974"
+            },
+            {
+              "sequence": 2,
+              "sha256": "0d237807d4d36fb065108f0658038245f73d1841189603a8448edbe3e6df3336"
+            },
+            {
+              "sequence": 3,
+              "sha256": "4c85a4cde403f3c988cd543b80b9946a34b11b6a02cb55c1da7675afccdcc18f"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "bong-de",
+      "title": "Bóng đè và cảm giác thấy người khi tỉnh giấc",
+      "category": "diem-bao",
+      "caseCount": 2,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/bi-bong-de-nhin-thay-nguoi.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:10.655Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "d8d152e6fe8554328cdfce0bf571bd06310a24bed80525e4d0a468398a769120"
+            },
+            {
+              "sequence": 2,
+              "sha256": "abb67ae741f40f2737a42b1b01f8eb33a9ff8c5157038d4969840d960e808c34"
+            },
+            {
+              "sequence": 3,
+              "sha256": "5132870713545a0554884a7c35ce0ac8cfae426e71384e40a89f7c792652e4e6"
+            }
+          ]
+        },
+        {
+          "url": "https://www.nhs.uk/conditions/sleep-paralysis/",
+          "httpStatus": "opened successfully with web tool",
+          "readAt": "2026-11-27T16:32:00.328Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "6d53d3aa6fffcaaf99d7793da066b46e546f200ee5c8917b11dbf999700fd17d"
+            },
+            {
+              "sequence": 2,
+              "sha256": "f81caf70bae411d6fbccaa94efeb071cb39c7e62ed001a12a01c3c002d0dc516"
+            },
+            {
+              "sequence": 3,
+              "sha256": "891674320a40ea54b6f50996f0541f296d7a02cf2c4177aadfd0385dc59734f4"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "Không có điềm tài lộc/công việc đáng tin nào cho bóng đè trong bài; không tự bịa để đáp ứng khuôn điềm lành/xấu."
+      ]
+    },
+    {
+      "id": "ac-mong",
+      "title": "Ác mộng và cảm giác bất an sau khi tỉnh",
+      "category": "diem-bao",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-ac-mong.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:54.734Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "5ff21db298e3fabe35ff2deb2784c6f93fd98dbc0a1db34a31c0b30aebf21957"
+            },
+            {
+              "sequence": 2,
+              "sha256": "e905cca6a3dc4a90c75ade2c368591420a38cb4b604c3d6b25fbabcfee204666"
+            },
+            {
+              "sequence": 3,
+              "sha256": "1b2d3e830bd7d45c5fc9b8bfb490ca5ae8641e403819279db2f019048f360a2f"
+            }
+          ]
+        },
+        {
+          "url": "https://www.nhs.uk/conditions/night-terrors/",
+          "httpStatus": "opened successfully with web tool",
+          "readAt": "2026-11-27T16:32:00.328Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "b2e0cafe537d683d68111cd60d3ae2467735fc2c11322b2d5f86bf80a4c6f25c"
+            },
+            {
+              "sequence": 2,
+              "sha256": "465973d190df0483671f9bf54b591dc5d9fd58e95ed3a05eea0d851d0949b663"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "Mapping cũ ngu-hay-gap-ac-mong.html không được dùng làm chứng cứ chính cho lời giải từng cảnh."
+      ]
+    },
+    {
+      "id": "giac-mo-lap-lai",
+      "title": "Giấc mơ lặp lại nhiều lần",
+      "category": "diem-bao",
+      "caseCount": 4,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-mot-nguoi-nhieu-lan.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:22:24.374Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "212e6f0827023a15399f183327c3a78a7b2992c39fd57b9337fcd70d54c3bc57"
+            },
+            {
+              "sequence": 2,
+              "sha256": "31172461cfe6610d00a00f31c260a42ac885c6c739da90cb22a863ad98cd8d8c"
+            }
+          ]
+        },
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-ac-mong.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:54.734Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "5ff21db298e3fabe35ff2deb2784c6f93fd98dbc0a1db34a31c0b30aebf21957"
+            },
+            {
+              "sequence": 2,
+              "sha256": "1b2d3e830bd7d45c5fc9b8bfb490ca5ae8641e403819279db2f019048f360a2f"
+            }
+          ]
+        },
+        {
+          "url": "https://www.nhs.uk/conditions/night-terrors/",
+          "httpStatus": "opened successfully with web tool",
+          "readAt": "2026-11-27T16:32:00.328Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "b2e0cafe537d683d68111cd60d3ae2467735fc2c11322b2d5f86bf80a4c6f25c"
+            },
+            {
+              "sequence": 2,
+              "sha256": "465973d190df0483671f9bf54b591dc5d9fd58e95ed3a05eea0d851d0949b663"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "Chưa có bài riêng bao quát mọi kiểu giấc mơ lặp; chỉ ghi những cảnh được hai bài cụ thể hỗ trợ, không suy rộng thành một điềm chung. Các alias tổng quát cũ được giữ."
+      ]
+    },
+    {
+      "id": "mac-ao-trai",
+      "title": "Mặc áo trái và những lời giải may rủi",
+      "category": "diem-bao",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/diem-bao-may-man.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:11.633Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "4eb34c40fc96f25b06d6aa3e7a59b1654b47dfb2c8c4f4350cf61028673aa9eb"
+            },
+            {
+              "sequence": 2,
+              "sha256": "27e363a2c2afb4ad99cea680857549510aa59a311ff6bc0a8511b9e541ca9feb"
+            },
+            {
+              "sequence": 3,
+              "sha256": "a619de6240daa59d4a7935537df44c1ba00fe6c35451d67bfa7be676e76249c8"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "nguoi-la-ao-trang",
+      "title": "Mơ thấy người lạ mặc áo trắng",
+      "category": "nguoi",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-nguoi-la-ao-trang.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:11.836Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "84d1798d8e77a71e304509c267a29d847ae33fdf1a52246a2c1dbd89dda6bff5"
+            },
+            {
+              "sequence": 2,
+              "sha256": "caee2e694eed4761f96cd607c20afda42b9b8084a2bfe46787651a462c1d3691"
+            },
+            {
+              "sequence": 3,
+              "sha256": "179c35178e26b813a69cb81ef32e34727e330473eef5094a38f5201a7253abe7"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "con-minh-bi-nga",
+      "title": "Mơ thấy con mình bị ngã",
+      "category": "nguoi",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-con-minh-bi-nga.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:11.805Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "5ced7254afb6cb0b8215d155b0d9881501db15fd7fb849ed3e3db768494e2fd4"
+            },
+            {
+              "sequence": 2,
+              "sha256": "ac8548966251f246537bcda867d1ed8a30e3876e47655c9c215d442a27b0e6df"
+            },
+            {
+              "sequence": 3,
+              "sha256": "545e905cfa5cee73d15c3ddc64fdf9414cd5abaaf0ace14d553f1504fa8bfe59"
+            }
+          ]
+        }
+      ],
+      "gaps": [
+        "Nguồn chủ động không gán một điềm tương lai cụ thể cho cảnh đỡ được con; giữ nhận định này thay vì tự thêm điềm lành."
+      ]
+    },
+    {
+      "id": "bo-vo",
+      "title": "Mơ thấy bố vợ",
+      "category": "nguoi",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-bo-vo.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:11.767Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "c147f326db4ce30df26080a8a6460364cab20bbee0d0652b9b5d8453c69fe39c"
+            },
+            {
+              "sequence": 2,
+              "sha256": "87a39b2d7c8118fb8f8bc1fea19e7423dd10c1640fc5b63d9cdd067c3307d661"
+            },
+            {
+              "sequence": 3,
+              "sha256": "c9747ac61e00144551357e2384d6d3c0388fceaf9a82e7f2a02c23d8f19f8031"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "me-khoc",
+      "title": "Mơ thấy mẹ khóc",
+      "category": "nguoi",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-me-khoc.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:11.984Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "60c790140145e5c96d9852436248a80bd135e1f7236b6b1d2fd76dbf59be38be"
+            },
+            {
+              "sequence": 2,
+              "sha256": "4e4bf554a6816d3fe8e75da809ea63f7cd85ba52a6cfd8478178d66eed445ef6"
+            },
+            {
+              "sequence": 3,
+              "sha256": "8bf9488a3d1af773b9301f1517da0522a46aa80af670fcbedd073dff3b233994"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "vua",
+      "title": "Mơ thấy vua hoặc mình làm vua",
+      "category": "nguoi",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-vua.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:12.130Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "14ef49eedc06a553cea729f06558bbb2f6a18ba72c4f91f03d0469b8e21c929e"
+            },
+            {
+              "sequence": 2,
+              "sha256": "4d6d19f0dda39595bb9f58eb0b8a0973bee0ac0a8a14cd92cc6a6b2d854e1b5a"
+            },
+            {
+              "sequence": 3,
+              "sha256": "06ebd0bb73527ae035bd6f3a708284b518c12bbdc6f4a6f4592611e060b087f6"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "thay-giao",
+      "title": "Mơ thấy thầy giáo hoặc giáo viên cũ",
+      "category": "nguoi",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-thay-giao.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:12.180Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "33cbeff54a5d8496cef304f8fe9d9148c5996f1e7a0d417f93c38bdbe96b45e1"
+            },
+            {
+              "sequence": 2,
+              "sha256": "6a8771db392329952cf97ba181d164760b30018c9c2189fd151a326d77ce714d"
+            },
+            {
+              "sequence": 3,
+              "sha256": "76a9263f5f514110b54f01e56db1f971a1287d7d4fba00aaddf8beb0aee90ae4"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "gia-dinh",
+      "title": "Mơ thấy gia đình sum họp hoặc bất hòa",
+      "category": "nguoi",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-gia-dinh.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:12.379Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "0fe52f64029503d6cab552ee50f0d0bde08ff25e63e8a65eab5f2d828d755ee8"
+            },
+            {
+              "sequence": 2,
+              "sha256": "fffd9f7bc37a87679bc85f0d0f6218d0880fad2857e3b36475c1b48e14ead680"
+            },
+            {
+              "sequence": 3,
+              "sha256": "88726948c920803843c52e8d0b003bf525d9567f47c9abf63aca77b303ba6af8"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "nguoi-phu-nu-la",
+      "title": "Mơ thấy người phụ nữ lạ",
+      "category": "nguoi",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-nguoi-phu-nu-la.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:12.472Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "2c6047c6d983afe176cb6033f62ddf811b802beb2637a5a1150957d81344dd1a"
+            },
+            {
+              "sequence": 2,
+              "sha256": "43d7523185ad6b022283a35fe104e87ad0321246c122223b22f96b3293c8625f"
+            },
+            {
+              "sequence": 3,
+              "sha256": "9d85c8bffb8bffeaf7b64254093528e2825a727e79a5eab154caf8075d95af2e"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "nguoi-minh-ghet",
+      "title": "Mơ thấy người mình không ưa",
+      "category": "nguoi",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-nguoi-minh-ghet.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:12.507Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "770af9e90a4a19c7be1efa837e9ebc9bab7c3a121c506d4d5e2edd432d1ea277"
+            },
+            {
+              "sequence": 2,
+              "sha256": "7dfaf4de2760709949578d3adf59d92b9665201ec28f83e2e94cd89c97b79f61"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "nguoi-khac-khoc",
+      "title": "Mơ thấy người khác khóc",
+      "category": "nguoi",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-nguoi-khac-khoc.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:12.856Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "6eeebcddfa30358983b433953d0e347c2fe78a25df9fdbcbb4bb8c0e0705bb69"
+            },
+            {
+              "sequence": 2,
+              "sha256": "da113d883598cfcea721ee8a55c5723d5b4b899f2091b55178eecb299b1214a7"
+            },
+            {
+              "sequence": 3,
+              "sha256": "668569aed68938a8b2dd3aa8b251f6b8bd6e1307551713afcb18e40bef8672c9"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "nguoi-la-vao-nha",
+      "title": "Mơ thấy người lạ vào nhà",
+      "category": "nguoi",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-nguoi-la-vao-nha.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:12.787Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "565292e77f42ca766e748f4e231bb72545dd3b5c01657b0807d9624426b879ca"
+            },
+            {
+              "sequence": 2,
+              "sha256": "21c5c1e32c4df05ae6e7c99dc9d877c89931a4e714ff2233766e95e7de6ce082"
+            },
+            {
+              "sequence": 3,
+              "sha256": "e3399934003c8d77f9e1b0d801ff064b23a8cd701d3de402be9ea48260ca2771"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "id": "ca-si-noi-tieng",
+      "title": "Mơ thấy ca sĩ, diễn viên hoặc người nổi tiếng",
+      "category": "nguoi",
+      "caseCount": 3,
+      "sources": [
+        {
+          "url": "https://giaimagiacmo.vn/mo-thay-ca-si.html",
+          "httpStatus": 200,
+          "readAt": "2026-11-27T16:21:13.029Z",
+          "headingReferences": [
+            {
+              "sequence": 1,
+              "sha256": "a5b4c95463cacea3f11bd94cca8321ac71dd7c347a713425da9407754d833c3b"
+            },
+            {
+              "sequence": 2,
+              "sha256": "91d49db9e8f0b11d81cf314311b6913d4afc2d4b95fba7c2e931c8620059a8fa"
+            },
+            {
+              "sequence": 3,
+              "sha256": "5b50f28b7bdeb879930183d30dfc060cd047b9fef90a972963afb7ca4117b593"
+            }
+          ]
+        }
+      ],
+      "gaps": []
+    }
+  ]
+}

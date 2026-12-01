@@ -1,0 +1,2 @@
+Rà chỉ đọc sau deploy Workers R2. Health/session 200; OAuth web 302 về quangtu.vn; English manifest trực tiếp Workers 404. Kiểm tra source phụ thuộc Apple redirect, link chia sẻ, host phiên cũ; không sửa app/D1/R2.
+Dùng evidence cache trống Chromium/WebKit của production rollout: thực đơn render, poster decode và Range 206 ảnh/audio/video; chưa xác minh native auth/sync/phát.

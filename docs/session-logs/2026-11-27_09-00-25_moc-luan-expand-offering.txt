@@ -1,0 +1,24 @@
+Thời gian (Asia/Ho_Chi_Minh): 2026-11-27 09:00:25 +07:00
+Chủ đề: Bỏ tiêu đề thu gọn và giữ phần văn quán tưởng cúng dường mười phương luôn mở rộng trong Mộc Luân Chiêm Sát.
+
+Phạm vi & Quyết định đã chốt:
+- Xóa thẻ <details class="ml-contemplation-details" open> và <summary>Mở đọc đầy đủ văn quán tưởng cúng dường mười phương</summary> trong src/lib/components/practice/divination/MocLuanDivinationScreen.svelte.
+- Giữ <div class="ml-contemplation-body"> hiển thị trực tiếp, luôn mở rộng (không thể thu gọn), dọn bỏ CSS .ml-contemplation-details summary ở cả chế độ Sáng và Tối.
+- Cập nhật E2E test tests/e2e/practice-divination.spec.ts để kiểm tra phần văn quán tưởng luôn hiển thị và không còn nút/tiêu đề thu gọn.
+- Bổ sung unit test TDD tại tests/unit/practice/practice-divination.test.ts.
+
+File đã sửa:
+- src/lib/components/practice/divination/MocLuanDivinationScreen.svelte
+- tests/unit/practice/practice-divination.test.ts
+- tests/e2e/practice-divination.spec.ts
+- docs/session-logs/2026-11-27_09-00-25_moc-luan-expand-offering.txt (mới)
+
+Kết quả kiểm tra thực tế (sau chỉnh sửa cuối):
+- TDD Red: npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/practice-divination.test.ts -> FAIL đúng kỳ vọng trước khi sửa MocLuanDivinationScreen.svelte.
+- Unit tests: npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/practice-divination.test.ts tests/unit/practice/divination-storage.test.ts -> PASS (2/2 files, 12/12 tests).
+- Type/Svelte check: npm run check -> PASS (0 errors, 0 warnings).
+- Playwright E2E: npx playwright test --config tests/e2e/playwright.config.ts tests/e2e/practice-divination.spec.ts -> PASS (7/7 passed).
+- Mobile build & native sync: npm run build:mobile -> PASS (build tĩnh + sync sang android/app/src/main/assets/public và ios/App/App/public; SHA-256 pass cho 1061 tài nguyên Android & iOS).
+
+Blocker: Không có.
+Bước tiếp theo: Tiếp tục tạo bản xem trước cải tiến giao diện 3D pha lê cho trang Kinh sách theo yêu cầu người dùng.

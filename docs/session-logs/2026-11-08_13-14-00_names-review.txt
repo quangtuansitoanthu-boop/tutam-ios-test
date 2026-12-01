@@ -1,0 +1,9 @@
+2026-11-08 Asia/Ho_Chi_Minh - read-only independent progress names review.
+Scope: root owns progress-display.ts, PracticeProgressDashboard.svelte, related tests. Reviewed current source; no application edits, tests/build/sync/browser run. Reused daily main review2026-11-08; no main reads/writes beyond mobile journal.
+Findings sent root:
+P2 Dashboard315-316: dharma_talk sets talkTitle=row.title||albumLookup, then sourceId null for pt_*. Opaque truthy row.title blocks pre-lookup, resolver rejects title but cannot look up known album because source removed. Minimal pass row.title and rawId directly to new resolver. Regression: row.title=pt_drive_abc:0, source=pt_drive_abc:0, album map pt_drive_abc -> actual name must retain actual name.
+P2 progress-display25-27: legacy Lễ Phật notes not sourceId Lễ Phật remain rosary/biến. Importer repo610+ stores evidence.legacyType but source=note when note includes phật, e.g Lễ Phật — A Di Đà. DTO omits legacyType so current classifier lacks reliable type. Suggest additive display practice type from evidence with stable persisted activity_type; preserve owner and grouped totals.
+Related unit coverage: completed-tool:Chép kinh scripture -> biến, Chép danh hiệu rosary -> biến remain in dashboard; source suffix safely supports lượt/câu classification if included in root scope.
+Source limitation: exact screenshot tt_1781742129070 intentionally excluded catalog at state.ts309. No fabricated mapping: if original DB/evidence title absent, fallback Tụng kinh is honest; do not promise exact title recovered from ID alone.
+Strengths: helper recognizes screenshot tt_* and completed-tool prefixes; no raw-ID final fallback; counts/IDs unchanged; map reuse adds0 HTTP/API/D1/SQL/rows. Target tests currently verify helper direct map resolution but not Dashboard callsite bypass or legacy evidence subtype.
+Validation: static inspection only; root owns final gates and native sync. No commits/deploy/migrations.

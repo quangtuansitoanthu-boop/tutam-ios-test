@@ -1,0 +1,57 @@
+================================================================================
+NHẬT KÝ PHIÊN: TRIỂN KHAI TỐI ƯU HÓA NATIVE ANDROID/IOS & HAPTICS & PRIVACY MANIFEST
+Thời gian: 2026-11-20 21:55:00 (Asia/Ho_Chi_Minh)
+Người thực hiện: Antigravity / Gemini
+Trạng thái: HOÀN TẤT (PASS 100% GATES & VERIFICATION)
+================================================================================
+
+1. MỤC TIÊU & PHẠM VI
+- Triển khai các tối ưu hóa native và tuân thủ nền tảng cho Android và iOS:
+  + Kê khai App Store Privacy Manifest trên iOS (App target và Widget target).
+  + Kết nối bridge rung phản hồi xúc giác native (PracticeHaptics) vào src/lib/utils/haptics.ts để kích hoạt Apple Taptic Engine trên iOS và system ticks trên Android.
+  + Chuẩn hóa nhận diện nền tảng (isNativeApp, nativePlatform) trong PhapBaoModal.svelte và ca-nhan/+page.svelte, tuân thủ Rule 4.1.
+  + Chế độ thiền tập trung (focus mode): giữ nguyên nền ảnh nghệ thuật / gợn sóng nước đang hiển thị ở giao diện thay vì ẩn thành nền tối đơn sắc.
+  + Đồng bộ toàn bộ tài nguyên web tĩnh sang hai thư mục native android/app/src/main/assets/public/ và ios/App/App/public/.
+
+2. CÁC TẬP TIN ĐÃ CHỈNH SỬA & TẠO MỚI
+- src/lib/components/practice/meditation/MeditationScreen.svelte:
+  Loại bỏ quy tắc CSS ẩn nền (.is-focused .meditation-screen__photo, .meditation-screen__water, ::before), cho phép gợn sóng nước và ảnh nền đang chọn ở giao diện hiển thị xuyên suốt trong chế độ tập trung; thêm text-shadow cho chữ chỉ dẫn hít/thở để đảm bảo độ tương phản cao trên mọi ảnh nền.
+- ios/App/App/PrivacyInfo.xcprivacy:
+  Bổ sung NSPrivacyTracking (<false/>), NSPrivacyTrackingDomains (<array/>), NSPrivacyCollectedDataTypes (<array/>).
+- ios/App/CalendarWidget/PrivacyInfo.xcprivacy:
+  Bổ sung NSPrivacyTracking, NSPrivacyTrackingDomains, NSPrivacyCollectedDataTypes.
+- src/lib/utils/haptics.ts:
+  Khi isNativeApp() = true, gọi triggerRosaryHaptic(style === 'success' || style === 'warning') qua bridge PracticeHaptics.
+  Trên iOS: Taptic Engine kích hoạt UISelectionFeedbackGenerator (selection/light/medium) và UINotificationFeedbackGenerator (success/warning).
+  Trên Android: webView.performHapticFeedback(HapticFeedbackConstants.SEGMENT_TICK / CONFIRM).
+  Trên Web: tiếp tục sử dụng navigator.vibrate.
+- tests/unit/haptics.test.ts:
+  Viết unit test kiểm chứng cả hai môi trường native và web (Red-Green-Refactor).
+- src/lib/components/phap-bao/PhapBaoModal.svelte:
+  Sử dụng isNativeApp() và nativePlatform() cho luồng mở app Shopee (Android Intent vs iOS Universal Link).
+- src/routes/ca-nhan/+page.svelte:
+  Sử dụng isNativeApp() và nativePlatform() cho luồng mở ứng dụng Gmail (openFeedbackEmail) và Messenger/Facebook (handleOpenAuthorLink).
+
+3. KẾT QUẢ KIỂM THỬ THỰC TẾ (VERIFICATION EVIDENCE)
+- TypeScript & Svelte check:
+  Lệnh: npm run check
+  Kết quả: 0 errors, 0 warnings.
+- Unit Tests Haptics:
+  Lệnh: npx vitest run tests/unit/haptics.test.ts tests/unit/native-haptics.test.ts --config tests/unit/vitest.config.ts
+  Kết quả: 2 test files, 4 tests passed (100%).
+- Parity Tests:
+  Lệnh: npm run test:parity
+  Kết quả: 3 test files, 22 tests passed (100%).
+- PhapBao Component Tests:
+  Lệnh: npx vitest run tests/component/phap-bao/phap-bao-components.test.ts --config tests/unit/vitest.config.ts
+  Kết quả: 18/18 tests passed (100%).
+- Deployment Verification Tests:
+  Lệnh: npm run test:deployment
+  Kết quả: 18 test files, 135 tests passed (100%).
+- Mobile Assets Sync & Integrity:
+  Lệnh: node scripts/build-mobile.mjs
+  Kết quả: SHA-256 verification passed cho cả android (1011 resources) và ios (1011 resources).
+
+4. BẢO VỆ DỰ ÁN TUTAM-MAIN
+- Toàn bộ thao tác chỉ thực hiện bên trong thư mục tutam-mobile, không tác động trực tiếp hay gián tiếp đến tutam-main.
+================================================================================

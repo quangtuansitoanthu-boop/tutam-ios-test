@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { Bell } from '@lucide/svelte';
   import { onMount } from 'svelte';
   import { appDialogState } from '$lib/browser/app-dialog';
   import { modalDialog } from '$lib/browser/modal-dialog';
@@ -56,7 +57,7 @@
     onkeydown={(event) => event.stopPropagation()}
   >
     <div class="prompt-header">
-      <span class="prompt-bell-icon" aria-hidden="true">🔔</span>
+      <span class="prompt-bell-icon" aria-hidden="true"><Bell size={20} strokeWidth={2.1} aria-hidden="true" /></span>
       <h2 id="native-notification-title">{text.title}</h2>
     </div>
     <p id="native-notification-message" class="prompt-message">{text.message}</p>

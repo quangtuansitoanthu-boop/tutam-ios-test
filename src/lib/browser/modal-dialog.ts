@@ -1,5 +1,6 @@
 import { tick } from 'svelte';
 import { acquireScrollLock } from './scroll-lock';
+import { acquireNativeDialogDim } from './native-system-bars';
 
 
 const modalStack: HTMLDialogElement[] = [];
@@ -17,11 +18,47 @@ export function dismissTopModal(): boolean {
   return true;
 }
 
+function solidHexBackground(element: Element | null): string | undefined {
+  if (!element || typeof getComputedStyle !== 'function') return undefined;
+  const match = getComputedStyle(element).backgroundColor?.match(
+    /^rgba?\(\s*(\d+)[, ]+\s*(\d+)[, ]+\s*(\d+)(?:\s*[,/]\s*([\d.]+))?\s*\)$/
+  );
+  if (!match || (match[4] !== undefined && Number(match[4]) < 0.99)) return undefined;
+  return '#' + match.slice(1, 4).map((value) => Number(value).toString(16).padStart(2, '0')).join('');
+}
+
+function detectDialogDimOptions(dialog: HTMLDialogElement): { skip?: boolean; bottomBackgroundColor?: string } {
+  if (typeof window === 'undefined' || typeof dialog.getBoundingClientRect !== 'function') return {};
+  const rect = dialog.getBoundingClientRect();
+  const vh = window.innerHeight || 0;
+  if (!vh || !rect.height) return {};
+  const dialogBg = solidHexBackground(dialog);
+  // Full-screen solid dialogs (e.g. MeditationScreen, PreceptPracticeScreen) cover top & bottom themselves.
+  if (rect.top <= 2 && rect.bottom >= vh - 2 && dialogBg) {
+    return { skip: true };
+  }
+  // Bottom sheets sit flush against the bottom edge while leaving the top backdrop exposed.
+  if (rect.bottom >= vh - 2 && rect.top > 24 && dialogBg) {
+    return { bottomBackgroundColor: dialogBg };
+  }
+  // Wrapper dialogs like .rosary-select__dialog span 100dvh transparently and anchor a panel at the bottom.
+  const panel = dialog.querySelector?.('.rosary-select__panel, .bottom-sheet-panel');
+  if (panel && typeof panel.getBoundingClientRect === 'function') {
+    const panelRect = panel.getBoundingClientRect();
+    const panelBg = solidHexBackground(panel);
+    if (panelBg && panelRect.bottom >= vh - 2 && panelRect.top > 24) {
+      return { bottomBackgroundColor: panelBg };
+    }
+  }
+  return {};
+}
+
 /** Native top-layer modality, with keyboard boundaries and teardown-safe focus. */
 export function modalDialog(dialog: HTMLDialogElement) {
   let disposed = false;
   let opened = false;
   let releaseScroll: (() => void) | undefined;
+  let releaseDialogDim: (() => void) | undefined;
   let returnFocus: HTMLElement | null = null;
   let fallback = false;
   let releaseFallback: (() => void) | undefined;
@@ -103,6 +140,12 @@ export function modalDialog(dialog: HTMLDialogElement) {
     modalStack.push(dialog);
     opened = true;
     releaseScroll = acquireScrollLock();
+    const dimOptions = detectDialogDimOptions(dialog);
+    if (!dimOptions.skip) {
+      releaseDialogDim = acquireNativeDialogDim(
+        dimOptions.bottomBackgroundColor ? { bottomBackgroundColor: dimOptions.bottomBackgroundColor } : undefined
+      );
+    }
     dialog.addEventListener('keydown', keydown);
     (dialog.querySelector<HTMLElement>('[data-modal-focus]') ?? dialog).focus({ preventScroll: true });
   });
@@ -116,6 +159,7 @@ export function modalDialog(dialog: HTMLDialogElement) {
       dialog.removeEventListener('keydown', keydown);
       closeModal(dialog);
       releaseFallback?.();
+      releaseDialogDim?.();
       releaseScroll?.();
       // Do not steal focus from a successor opened during the same update.
       const activeDialog = topModal();

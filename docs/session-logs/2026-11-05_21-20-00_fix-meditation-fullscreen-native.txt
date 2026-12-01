@@ -1,0 +1,53 @@
+NHẬT KÝ BÀN GIAO PHIÊN LÀM VIỆC (SESSION LOG)
+Thời gian: 2026-11-05 21:20:00 (Giờ Việt Nam - Asia/Ho_Chi_Minh)
+Chủ đề: Sửa lỗi bấm nút Toàn màn hình trong Chế độ Thiền định không hoạt động trên Android / iOS / Web
+
+1. YÊU CẦU & BỐI CẢNH
+- Người dùng phản hồi: "chỗ app này khi vào chế độ thiền bấm toàn màn hình không được".
+- Phạm vi tác động:
+  + Màn hình Thiền định: `src/lib/components/practice/meditation/MeditationScreen.svelte`.
+  + Module abstraction native mới: `src/lib/browser/native-fullscreen.ts`.
+  + Gói ứng dụng native Android (`app-release.aab`, `app-release.apk`) và iOS (`ios/App/App/public`).
+
+2. ĐIỀU TRA NGUYÊN NHÂN GỐC (ROOT CAUSE ANALYSIS)
+- Nguyên nhân 1: Trong `MeditationScreen.svelte`, hàm `toggleFullscreen()` gọi trực tiếp API trình duyệt `screen?.requestFullscreen()`.
+  + Trên iOS (iPhone / Safari / WKWebView): API `requestFullscreen()` không được hỗ trợ trên các phần tử DOM tùy ý (`screen?.requestFullscreen` là `undefined`).
+  + Trên Android WebView (Capacitor Android): `requestFullscreen()` bị từ chối nếu WebView không hỗ trợ CustomView hoặc chính sách phân quyền không cho phép.
+  + Đoạn mã cũ xử lý lỗi: `catch { fullscreen = false; }` khiến biến `fullscreen` luôn bị đặt về `false` mỗi khi bấm nút.
+- Nguyên nhân 2: Logic kiểm tra `if (document.fullscreenElement)` để thoát toàn màn hình bị sai lệch trong môi trường app di động, vì trên mobile `document.fullscreenElement` luôn trả về `null`. Khi người dùng muốn thoát toàn màn hình, nhánh này không kích hoạt mà lại nhảy sang `else if (screen?.requestFullscreen)`.
+- Nguyên nhân 3: Ứng dụng native mobile (Capacitor 7) đã cài sẵn plugin `@capacitor/status-bar`. Khi vào chế độ toàn màn hình trên điện thoại, trải nghiệm chuẩn là ẩn thanh trạng thái OS (Status Bar) để không gian thiền hoàn toàn tĩnh tại và không bị phân tâm bởi đồng hồ/pin/wifi.
+
+3. GIẢI PHÁP & TRIỂN KHAI (TDD)
+- Viết test thất bại trước (Red):
+  + Tạo `tests/unit/practice/meditation-fullscreen.test.ts`.
+  + Kiểm tra `MeditationScreen.svelte` phải sử dụng abstraction native-fullscreen có cơ chế fallback UI.
+  + Kiểm tra `setImmersiveFullscreen` xử lý êm thuận khi `requestFullscreen` ném ngoại lệ hoặc không được hỗ trợ.
+  + Test FAIL chính xác (Red).
+- Triển khai giải pháp (Green):
+  + Tạo module trừu tượng `src/lib/browser/native-fullscreen.ts`:
+    * Trên Native App (`isNativeApp()`): Gọi `StatusBar.hide()` khi bật toàn màn hình, và `StatusBar.show()` khi thoát hoặc khi đóng màn thiền (`onDestroy`).
+    * Trên Web/Desktop: Gọi `requestFullscreen()` kèm fallback UI tự động nếu trình duyệt từ chối hoặc không hỗ trợ.
+  + Cập nhật `MeditationScreen.svelte`:
+    * Chuyển `toggleFullscreen` sang sử dụng `fullscreen = !fullscreen` và gọi `setImmersiveFullscreen(fullscreen, screen)`.
+    * Đảm bảo khôi phục Status Bar trong `onDestroy` nếu người dùng đóng màn thiền khi đang ở chế độ toàn màn hình.
+    * Tinh chỉnh CSS `.is-fullscreen` tôn trọng `safe-area-inset-top` và `safe-area-inset-bottom`.
+  + Chạy lại test PASS 100% (2/2 tests).
+
+4. BẰNG CHỨNG XÁC MINH THỰC TẾ (VERIFICATION MATRIX)
+- Unit Tests:
+  + `tests/unit/practice/meditation-fullscreen.test.ts`: PASS (2/2 tests).
+  + `tests/unit/mobile-architecture-integrity.test.ts`: PASS (3/3 tests).
+- Type checking:
+  + `npm run check`: PASS (0 errors).
+- Build Web SSR:
+  + `npm run build`: PASS (20.02s).
+- Build Static Mobile & Sync:
+  + `npm run build:mobile`: PASS (đồng bộ 836 tài nguyên Android và 828 tài nguyên iOS).
+- Native Android Release Build:
+  + `.\gradlew.bat bundleRelease`: BUILD SUCCESSFUL (22s) -> Tạo `app-release.aab` (176.3MB, 21:19).
+  + `.\gradlew.bat assembleRelease`: BUILD SUCCESSFUL (21s) -> Tạo `app-release.apk` (183.3MB, 21:19).
+
+5. FILE THAY ĐỔI
+- `src/lib/browser/native-fullscreen.ts` (mới)
+- `src/lib/components/practice/meditation/MeditationScreen.svelte`
+- `tests/unit/practice/meditation-fullscreen.test.ts` (mới)

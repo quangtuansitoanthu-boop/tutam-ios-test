@@ -1,0 +1,4 @@
+Lỗi: xác nhận Kết thúc phiên (Lần tràng hạt) gọi endRoutine trước khi chốt sổ, làm mất bước kế tiếp.
+Sửa trong src/routes/tu-tap/+page.svelte: xác nhận chốt sổ bằng luồng hiện có rồi advanceRoutine nếu là bước lần hạt. Xóa tham số công cụ khi chuyển để tránh mở lại lần hạt qua history. Luồng độc lập giữ hộp thoại tổng kết. Không thêm API/D1/SQL/rows, giữ push đồng bộ cũ, chỉ sửa tutam-mobile; dùng log rà main ngày 17/11.
+E2E routine-activities và rosary-session-summary 15/15, gồm hủy xác nhận, ghi đúng một biến và tự mở chế độ tu tập ở bước Tụng kinh. Svelte check đạt. Đã build và cap sync Android/iOS từ nội dung đóng gói hiện có, SHA-256 1003 tài nguyên mỗi nền tảng. Chưa chạy máy ảo. Bản thử localhost:8897 dùng build mới.
+Core gate npm test đã hoàn tất với exit code 0.

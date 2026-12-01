@@ -1,0 +1,91 @@
+BÁO CÁO RÀ SOÁT TÍNH NĂNG TOÀN APP — 06/11/2026
+Dự án: D:/CA NHAN/A.WEB_HP/tutam-mobile
+Yêu cầu: đánh giá cần nâng cấp/cải tiến tính năng nào; chưa yêu cầu triển khai. Giữ bố cục cũ và Bookerly.
+
+PHẠM VI VÀ CÁCH KIỂM TRA
+- 4 luồng theo AGENTS mục10: coordinator kiểm tra UI/tổng hợp; 3 agent chỉ đọc các nhóm đọc/nghe/offline, tu tập/nhắc nhở, tài khoản/đồng bộ/native. Không agent nào sửa mã app hoặc chạy build/test ngoài coordinator.
+- Đã đọc log liên quan và dùng lại daily main journal 2026-11-06; không quét lại hoặc ghi tutam-main. Git status có 1864 mục trước/sau, giữ nguyên WIP.
+- Skill product-design:audit cho UX và bằng chứng; capacitor-testing cho chọn tầng kiểm tra. Product Design preflight chạy bằng py -3: chưa có saved context. Không cài dependency/skill. Browser skill directory không có SKILL.md; dùng hướng dẫn CUA/IAB có sẵn. AX bị aborted; sau khi đọc troubleshooting đã tiếp tục bằng DOM snapshot trên cùng tab.
+- Coordinator chạy fresh web build qua tests/e2e/start-local-runtime.mjs, migrate/seed D1 local riêng, không phải production. Thao tác khách trên localhost, mobile375x812/dark và desktop1440x900. Tên sách/album E2E là fixture, không dùng số lượng/nội dung đó để đánh giá catalog thật.
+- Chỉ tạo một sự kiện guest tên trống trong localhost để tái hiện lỗi Cài đặt; không ghi tài khoản/production. Không đăng nhập OAuth, gửi góp ý, tải album thật, tạo công phu giả, sửa dữ liệu người dùng hoặc xóa record.
+- 15 ảnh mới ở .cache/whole-app-feature-audit/ đã được mở kiểm tra. Tab mới đã đóng, viewport đã reset; tab cũ không đụng. Runtime dừng bằng CtrlC; không còn listener8787. Exit1 do interrupt không phải kết quả build thất bại.
+
+CÁC LUỒNG ĐÃ ĐI QUA VÀ ẢNH
+1. Trang chủ/điều hướng/lịch: 01-home.png. Ngày hệ thống06/11/2026, âm28/9. Giao diện khách và thông điệp tài khoản rõ; calendar giữ giấy sáng. Không đề xuất đổi header/banner đã bị từ chối.
+2. Modal ngày lễ: 02-lunar-selection.png chọn1/1âm, preview17/02/2026; 03-solar-switch.png chuyển Dương lại6/11; 04-lunar-return-changed.png quay lại Âm thành28/9. Đã tái hiện mất lựa chọn, không lưu bản này.
+3. Cài đặt/ngày lễ: 05-settings-saved-empty.png bấm Thêm khi chưa nhập tên đã báo Đã thêm/count1/ngày15/7. 06-settings-blank-after-done.png sau Xong vẫn giữ; rời màn/quay lại còn record ở15-settings-empty-event-visible.png. Lần sửa trước còn sót entry Cài đặt; modal Trang chủ được sửa chưa đủ bao phủ toàn luồng.
+4. Kho sách/trình đọc: 07-library.png và08-reader-tools.png. Mở bài fixture, công cụ Bookerly/cỡ chữ/nền/dãn dòng/bookmark/TTS/cuộn tự động, quay lại được. Không cần thêm tính năng trùng. PDF downloaded/auth và quote offline chưa tái hiện bằng browser guest.
+5. Pháp thoại: 09-audio-album.png. Có yêu thích/chia sẻ/tải offline/phát tất cả; guest thấy khóa tải. Không thử OAuth, tải tệp, audio nền hoặc lockscreen.
+6. Tu tập: 10-practice-tools.png có thiền, lần hạt, lễ Phật/sám hối, chép kinh/danh hiệu, giữ giới/bát quan trai/tiết dục, kinh/chú/nghi thức, thời khóa và cộng đồng. 11-practice-log.png có nhật ký, các khoảng thời gian, ghi nhận và lối vào tiến độ xác minh. Không chạy hết phiên thực hành dài.
+7. Tiến độ: 12-progress-guest.png. Dữ liệu riêng yêu cầu đăng nhập, cộng đồng tự nguyện và lời giải thích quyền riêng tư rõ. Không kết luận tính đúng thành tích server từ guest.
+8. Tài khoản: 13-account-guest.png và14-account-desktop.png. Kiểm tra lối vào Google/Facebook, tiến độ/trích dẫn ở mobile/desktop; không đăng nhập/xóa tài khoản/đổi principal thực. Các nhánh đó chỉ rà source/test hiện có.
+
+PHÁT HIỆN ƯU TIÊN
+F01 — P1, đã xác nhận UI và source: Cài đặt vẫn tạo/lưu sự kiện tên trống, mặc định âm15/7 trước khi nhập.
+Nguồn: PracticeReminderCard.svelte:188-206,213,681,809; personal-lunar-events.ts:104-129; personal-events-sync.ts:149-156. Nút Xong chỉ collapse, nhập tên lưu theo từng thay đổi. Cần draft và cùng quy tắc kiểm tra như modal Trang chủ, gọi owner cũ khi hợp lệ; giữ schema, principal, recurrence. Validation/default/dialog tăng0API/D1/SQL; chặn được ghi không hợp lệ hiện có. Số SQL/rows của lưu hợp lệ chưa đo. Sync có debounce650ms, không hứa giảm N query cụ thể.
+
+F02 — P1, đã tái hiện UI: Đổi tab Âm->Dương->Âm làm mất ngày vừa chọn.
+Nguồn: PersonalEventsModal.svelte:151-158 dùng convertedLunar từ ngày dương đang giữ sẵn để ghi đè ngày âm, không đổi từ lựa chọn âm hiện tại. Cần chuyển hai chiều đúng hoặc giữ từng lựa chọn với ý nghĩa rõ; thêm regression qua lại hai tab. Tăng0HTTP/API/D1/SQL.
+
+F03 — P2, điều kiện source rõ, chưa thao tác riêng: Chọn ngày trước khi nhập tên rồi đóng/mở có thể mất ngày.
+Nguồn: PersonalEventsModal.svelte:60-65 chỉ dựa vào title/note rỗng để reset hôm nay. Cần phân biệt form chưa chạm với draft đã sửa ngày; không thêm storage owner. Tăng0API/SQL.
+
+F04 — P2, xác nhận bằng hàm lịch thật chạy trong bộ nhớ, không sửa file: Preview quanh đầu năm có thể sai năm âm.
+Node import lunar-calendar.ts: system01/01/2026 -> âm13/11/2025; gọi preview hiện tại lunarToSolar(13,11,currentYear=2026) ->21/12/2026. Với06/11/2026 -> âm28/9/2026 ->06/11/2026 thì đúng. Owner PersonalEventsModal currentYear/convertedSolarDate. Cần quy ước năm đúng trước Tết, kiểm tra tháng nhuận/recurrence, không thêm field/schema máy móc. Tăng0HTTP/API/D1/SQL.
+
+F05 — P1/P2, thiếu khả năng quan sát thấy ở source; lỗi backend kéo dài chưa tái hiện: Hàng đợi bằng chứng tu tập có thể bị một operation đầu chặn mà người dùng không biết.
+Nguồn: practice-session-outbox.ts:144-156 lấy operation đầu và dừng mọi non2xx; practice-evidence-controller.ts:43 và tu-tap/+page.svelte:3275,3515 bỏ lỗi flush. Banner completed-log ở root là queue khác. Chưa chứng minh mất thành tích. Nên hiện Đã lưu trên máy/Còn N chờ/Thử lại dựa pending() cũ, phân biệt offline/401/validation. Không tự xóa/bỏ qua operation vì dependency start->complete và idempotency. Nhãn trạng thái tăng0API/SQL; retry dùng POST cũ, tối đa1/op/lượt; SQL/rows chưa đo.
+
+F06 — P2, race source cần deferred test A/B: Badge PDF đã tải có thể bị kết quả tài khoản cũ ghi đè.
+Nguồn: kinh-sach/+page.svelte:73-84 await listOfflinePdfs(effectivePrincipal) rồi gán downloadedPdfIds không guard principal/generation. Resolver PDF vẫn scope owner, không có bằng chứng rò nội dung PDF. Bỏ kết quả cũ tăng0API/D1/SQL.
+
+F07 — P2, cần benchmark: Mở danh sách PDF có thể đọc blob và SHA256 mọi tệp cùng lúc.
+Nguồn: offline-pdf-database.ts:205-228 getAll/Promise.all verify;:139 arrayBuffer/digest; thống kê dung lượng cũng gọi list này. Đo1/10/30PDF trên máy yếu, cân nhắc metadata listing nhẹ; vẫn kiểm tra toàn vẹn khi phục vụ/mở PDF, không bỏ checksum. Tăng0HTTP/D1/SQL; chi phí IndexedDB/RAM/CPU chưa đo, không bịa mức cải thiện.
+
+F08 — P2, phòng lỗi tải lớn; chưa đo OOM: Audio mới hiển thị quota, chưa chặn trước khi tải thiếu chỗ và vẫn gom toàn track vào blob.
+Nguồn: AudioCatalog.svelte:563-570; audio-downloads.ts:275. Dùng dung lượng còn thiếu đã lấy trong confirm để kiểm tra quota trước tải; giữ track đã hoàn tất/resume khi hủy/thiếu bộ nhớ. Mục tiêu0GET metadata bổ sung và0D1/SQL; media HTTP cũ không được gọi bằng0. Cần thử track lớn/quota nhỏ/không biết dung lượng trên native thật.
+
+F09 — P2, source cần tái hiện với tài khoản có dữ liệu offline: Trích dẫn mất mạng bị hiển thị như nguồn đã biến mất.
+Nguồn: trich-dan-cua-toi/+page.svelte:107-121 tải quote và catalog online cùng Promise.all, catch chỉ giữ cached quotes;:50 trả Nội dung không còn khả dụng, footer:265 bỏ link. Cần phân biệt chưa kiểm tra được nguồn với nguồn bị xóa, dùng metadata offline đúng principal; tránh lookup từng quote. Dự kiến tăng0API/D1 nếu dùng cache/bundle có sẵn.
+
+F10 — P2, nâng cấp mới đáng cân nhắc: Mở trích dẫn về đúng đoạn/trang.
+Link hiện tại chỉ /?article=contentId, không chuyển annotation locator; test new-feature-reading-convergence.spec.ts:295 giữ contract đó. Đây là cải tiến, không phải lỗi hiện tại. Dùng owner/locator cũ, fallback orphaned, giữ URL cũ. Cần duyệt hành vi/UI. Có thể0GET nếu đã cache, hoặc+1GET annotation nếu thiếu; SQL/rows phải rà trước code.
+
+F11 — P2, rủi ro cần browser PWA: Chọn ở lại khi PWA yêu cầu reload có thể kẹt Đang cập nhật.
+Nguồn: +layout.svelte:88-90/340 đặt applying và disable; pwa-registration.ts:128-132 bỏ cờ chờ rồi reload; beforeUnload tu-tap:3344-3353 có thể chặn rời khi đang kinh/thiền. Chưa thấy đường reset nếu reload bị hủy. Cần test pending update+đang thực hành+Stay; checkpoint và retry theo owner cũ, không ép reload. Tăng0API/D1 nếu chỉ điều phối local. Chưa kết luận mất draft, không cài SW giả hay đổi version production trong audit.
+
+F12 — P2, thiếu phân biệt trạng thái ở source: Offline/cache session vẫn hiện Đang hoạt động.
+Nguồn: session.svelte.ts:173-208 giữ cache khi offline/lỗi là cần cho đọc offline; ca-nhan/+page.svelte:802 vẫn statusActive. Nên hiện đang dùng dữ liệu thiết bị/chưa xác minh phiên từ trạng thái đã có, không fetch session mỗi route/polling hoặc thay quyền server. Tăng0API/D1/SQL.
+
+F13 — P2 trước phát hành WEB, config đã xác nhận: +layout.ts:6 ssr=false vô điều kiện, load luôn guest.
+Trái hướng giữ SSR web tại AGENTS; đây là WIP có sẵn, audit không tự hoàn tác. Cần tách đúng target và đo HTML/hydration/network/auth trước chọn patch, giữ SPA static native. Tác động hiệu năng/SEO và API/SQL/rows chưa đo, không hứa0 hoặc tự bật SSR gây fetch trùng.
+
+F14 — P2, cần native QA: Nhắc nhở iOS chưa cho biết đã lên lịch đến ngày nào hoặc thiếu vì capacity.
+Nguồn: practice-reminder-service.ts:574 tạo batch45ngày,579-585 cắt theo app budget64 trừ lịch khác,593 trả success cho phần đã đặt. UI chưa nói phạm vi thực đặt, lỗi capacity dễ bị hiểu là quyền. Dùng kết quả scheduler hiện có để báo số lịch/ngày cuối/lý do; tăng0HTTP/API/D1/SQL. Không coi con số trong code là chính sách mới đã xác minh của Apple, không hứa refresh nền đúng hạn. Thử nhiều lịch/không mở app lâu trên thiết bị thật.
+
+F15 — P3, locale Widget chưa đồng bộ Anh/Việt ở source.
+Nguồn: i18n/practice-widget.ts:2 và ios/App/CalendarWidget/PracticeWidget.swift:47 chỉ VI. Có thể thêm locale snapshot theo cách additive/fallbackVI, giữ bố cục, owner và null khi chưa có progress. Tăng0HTTP/D1/SQL, cần native QA từng cỡ/thiếu dữ liệu; không thiết kế widget mới.
+
+ĐIỂM NÊN GIỮ, KHÔNG LÀM TRÙNG
+- Đã có công cụ đọc, Bookerly, TTS/bookmark/autoscroll; nhiều công cụ tu tập và nhật ký/tiến độ/cộng đồng tự nguyện.
+- Edit ngày lễ đã có ở Cài đặt, vấn đề là tính nhất quán và validation, không phải thiếu Edit.
+- Personal events đã có conflict/recovery/principal scope; outbox có idempotency; deep link có cold/warm dedupe/generation và widget có principal cleanup.
+- Audio đã có tải tiếp từng track, coalescing, xác nhận dung lượng, timer/tốc độ/repeat. PDF đã có quota80MiB/checksum/giữ bản cũ khi cập nhật lỗi.
+- Trích dẫn đã có ghi chú/tạo ảnh/orphan detection; listAnnotations tự lặp nextCursor, không kết luận chỉ giữ200 mục.
+- iOS minimum15 đã cấu hình, UItests17 giữ riêng; không đề xuất nâng lại.
+
+ĐỀ XUẤT THỨ TỰ
+1. F01-F04: sửa trọn các lối vào ngày lễ và giữ lựa chọn/ngày/năm/draft. Có hai lỗi UI và một biên năm đã xác nhận bằng hàm thực.
+2. F05-F09: làm rõ đồng bộ, test delayed principal, đo quota/PDF và phục hồi offline; dùng owner cũ.
+3. F11-F15: PWA/account/SSR/native sau kiểm chứng target. F10 về đúng đoạn là cải tiến mới hữu ích sau nhóm ổn định; cần duyệt UI/hành vi trước triển khai.
+Không cần đổi bố cục hoặc thêm công cụ mới để thực hiện các sửa lỗi chính.
+
+KIỂM TRA VÀ GIỚI HẠN BÀN GIAO
+- Fresh web build thành công, local runtime Ready8787 trước UI audit.
+- Chạy 4 file unit hiện có: practice-session-outbox, personal-event-calendar, pwa-registration, offline-pdf-library. Kết quả48/48PASS,4file,1.18s. Chúng bảo vệ contract đã có, không bác bỏ lỗi chưa có test ở trên.
+- Không chạy lại npm test/E2E/release gate/cap sync vì không sửa app. Không gọi các pass lịch sử là xác minh mới toàn app.
+- Không có adb device; chưa thử iOS/Xcode, widget launcher, background audio, IME, notification thật hoặc mọi nhánh admin/OAuth/tài khoản. Không suy full WCAG/hiệu năng/native từ screenshots.
+- Browser dark được giữ theo trạng thái ban đầu; không đổi theme/permission tài khoản. Chỉ viewport tạm thời rồi reset.
+- Không thay mã app/dependency/API/schema/main/backend production, không build APK/IPA, commit, push hoặc deploy. Artefact web/test và log/ảnh audit là phần ghi local của coordinator.
+- Chi phí đề xuất là tăng thêm, không phải tổng hệ thống. Các số chưa đo được ghi rõ; triển khai sau này phải lập ngân sách cụ thể theo owner/endpoint.
+- Toàn bộ phát hiện mới là kết quả audit, không tự cấp quyền triển khai. Next: ưu tiên nhóm ngày lễ, thêm regression cả Trang chủ và Cài đặt rồi mới sửa; cải tiến UI mới cần bản duyệt theo AGENTS3b.

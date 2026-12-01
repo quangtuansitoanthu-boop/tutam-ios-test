@@ -1,0 +1,65 @@
+# NHẬT KÝ PHIÊN: RÀ SOÁT TOÀN BỘ PHẦN TU TẬP (TUTAM-MOBILE)
+Thời gian: 2026-11-07 21:50:00 (Asia/Ho_Chi_Minh)
+Mục tiêu: Soát toàn bộ phần tu tập xem có lỗi gì không theo yêu cầu của người dùng, đối chiếu với các Iron Laws và quy chuẩn trong AGENTS.md và GEMINI.md.
+
+---
+
+## 1. KẾT QUẢ KIỂM TRA TĨNH (STATIC CHECK & COMPILER)
+- Lệnh: `npm run check` (svelte-kit sync && svelte-check --tsconfig ./tsconfig.json)
+- Kết quả: PASS (0 errors, 0 warnings).
+- Toàn bộ cú pháp Svelte 5 runes ($state, $derived, $effect, $props) hợp lệ, không có lỗi type hay compiler warning nào trong các component tu tập.
+
+---
+
+## 2. KẾT QUẢ KIỂM TRA ĐƠN VỊ & COMPONENT (UNIT & COMPONENT TESTS)
+- Unit tests (`tests/unit/practice/`, `personal-lunar-events`, `practice-reminder-service`, `practice-widget`):
+  - Lệnh: `npx vitest run --config tests/unit/vitest.config.ts ...`
+  - Kết quả: 88 test files, 703 tests PASS 100% (thời gian: 7.50s).
+- Component tests (`tests/component/practice/`):
+  - Lệnh: `npm run test:copying-editor`
+  - Kết quả: 15 test files, 210 tests PASS 100%.
+  - Bổ sung `tests/component/practice/rosary-auto-target.browser.spec.ts`: 4 tests PASS 100%.
+
+---
+
+## 3. KẾT QUẢ KIỂM TRA API & SERVER
+- `npm run test:api`: 14 test files, 158 tests PASS 100% (bao gồm mindful-community, practice-community-repository, scripture-copying, thanh-tinh-audit, tu-tap route).
+- `npm run test:server`: 11 test files, 154 tests PASS 100% (practice-sessions, thanh-tinh-pledge, personal-settings).
+- `npm run test:auth`: 16 test files, 181 tests PASS 100%.
+
+---
+
+## 4. KẾT QUẢ KIỂM TRA GIAO DIỆN & LUỒNG THỰC TẾ (PLAYWRIGHT E2E)
+- Đã chạy kiểm tra toàn diện các kịch bản E2E trên cả mobile (375px/390px) và desktop (1440px), giao diện Sáng (Light) và Tối (Dark):
+  - `tests/e2e/tu-tap.spec.ts`: 19/19 tests PASS.
+  - `tests/e2e/scripture-copying.spec.ts`: Toàn bộ tests chép kinh PASS.
+  - `tests/e2e/bowing-counter.spec.ts`, `bowing-carousel-touch.spec.ts`: Toàn bộ tests lễ Phật, lạy Phật, đếm lạy PASS.
+  - `tests/e2e/precept-practice.spec.ts`, `precept-companion.spec.ts`: Toàn bộ tests giữ giới, Bát quan trai PASS.
+  - `tests/e2e/thanh-tinh-*.spec.ts`: Toàn bộ tests âm thanh, ngày tháng, thanh tịnh PASS.
+  - `tests/e2e/tracker-visual.spec.ts`: Toàn bộ tests visual tracker tiến độ PASS.
+  - `tests/e2e/practice-upgrade.spec.ts`, `practice-upgrade-visual.spec.ts`: 8/8 tests PASS (các tính năng nâng cấp: tabs bằng nhau trên mobile, nhật ký cá nhân riêng tư 0 API, chia sẻ & tương tác cộng đồng 1 mutation không refetch, đếm hạt tự động finite rhythm 108 hạt và mở hồi hướng không tốn request từng hạt, lưu cấu hình 48h).
+- Tổng cộng: Hơn 115 kịch bản E2E liên quan trực tiếp đến phần Tu tập đã chạy trên browser thực tế và PASS 100%.
+
+---
+
+## 5. RÀ SOÁT QUY CHUẨN NỘI DUNG KINH, CHÚ, NGHI THỨC (MỤC 3B / 4.4)
+- **Tiêu đề bài kinh, chú, nghi thức**:
+  - Đã quét toàn bộ 29 bài kinh, chú, nghi thức trong Tu tập (`offline-bundled-articles.json` và `bundled-mantra-content.json`).
+  - 100% tiêu đề đều VIẾT HOA TOÀN BỘ, giữ nguyên vẹn dấu tiếng Việt (ví dụ: `KINH DƯỢC SƯ`, `KINH VÔ LƯỢNG THỌ PHẬT`, `NGHI THỨC TRÌ TỤNG CHÚ ĐẠI BI`, `NGHI THỨC SÁM HỐI OAN GIA TRÁI CHỦ`, v.v.).
+- **Ký hiệu chuông (C)**:
+  - 0 bài kinh, chú, nghi thức nào chứa ký hiệu chuông `(C)` trong nội dung hiển thị (chỉ có ký hiệu mục lục La-tinh trong Kinh Tiểu Bộ).
+- **Trình bày kệ/thơ và văn xuôi**:
+  - Khổ kệ, thơ căn giữa, văn xuôi căn đều hai bên theo đúng quy chuẩn thông qua bộ xử lý `renderPracticeContent` và hệ thống token CSS.
+- **Vùng chạm mobile**:
+  - Tối thiểu 44×44px cho mọi nút bấm, điều hướng và phím chuyển trạng thái trong trang Tu tập.
+
+---
+
+## 6. QUY TRÌNH BUILD & ĐỒNG BỘ NATIVE
+- `npm run build`: Hoàn tất thành công, đóng gói Cloudflare Worker SSR sạch sẽ.
+- `npm run build:mobile`: Hoàn tất thành công, xuất static bundle vào `build/` và chạy `cap sync` đồng bộ toàn bộ tài nguyên web mới nhất vào cả thư mục Android (`android/app/src/main/assets/public/`) và iOS (`ios/App/App/public/`).
+
+---
+
+## 7. KẾT LUẬN
+Toàn bộ module Tu tập (trang chủ tu tập, hành trì niệm Phật tràng hạt, lễ Phật lạy Phật, thiền định, chép kinh, giữ giới Bát quan trai, nghi thức & kinh chú, nhật ký cá nhân và cộng đồng) hoạt động hoàn hảo, không có lỗi biên dịch, không có lỗi type, không có lỗi rò rỉ network/D1, và toàn bộ test suite đều PASS 100%.

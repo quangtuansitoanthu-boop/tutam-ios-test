@@ -1,0 +1,4 @@
+Heartbeat a-ch-m-v-l-i-web-v-o-app, 2026-11-03 18:53:54 Asia/Saigon.
+Readonly wait_threads: chat web active/inProgress. Sáu ca kiểm tra lại PASS, ghost text khớp trên WebKit và reader toolbar trở về kích thước cũ theo commentary. Web chuẩn bị chạy lại nguyên bộ release; chưa có kết quả/gate cuối nên chưa port.
+Cursor tiếp theo b0f0c264-0957-4d13-83cb-2170d7b7c15e:12.
+Không sửa app/main/backend, không quét main hoặc chạy build/test/sync. Chỉ ghi nhật ký, giữ automation ACTIVE; DONT_NOTIFY vì đang chờ fullgate, chưa cần user xử lý.

@@ -2,7 +2,7 @@ import { registerPlugin, type PluginListenerHandle } from '@capacitor/core';
 import { isNativeApp, nativePlatform } from './native-platform';
 
 const systemBars = registerPlugin<{
-  setStyle(options: { dark: boolean; backgroundColor: string }): Promise<void>;
+  setStyle(options: { dark: boolean; backgroundColor: string; navigationBackgroundColor?: string; navigationDark?: boolean }): Promise<void>;
   setFullscreen(options: { enabled: boolean }): Promise<void>;
   getAppearance(): Promise<{ dark: boolean }>;
   addListener(event: 'appearanceChanged', callback: (appearance: { dark: boolean }) => void): Promise<PluginListenerHandle>;
@@ -37,10 +37,45 @@ export function watchNativeSystemAppearance(callback: (dark: boolean) => void): 
 }
 
 let fullscreenWork: Promise<void> = Promise.resolve();
-type Appearance = { dark: boolean; backgroundColor: string };
+type Appearance = { dark: boolean; backgroundColor: string; navigationBackgroundColor?: string; navigationDark?: boolean };
+type DialogDimEntry = { bottomBackgroundColor?: string };
 let themeAppearance: Appearance | undefined;
 const appearanceOverrides: Appearance[] = [];
+const dialogDimStack: DialogDimEntry[] = [];
 let appearanceWork: Promise<void> = Promise.resolve();
+
+function normalizeHexColor(color: string): string {
+  return color.replace(/^#([0-9a-f])([0-9a-f])([0-9a-f])$/i,
+    (_, red: string, green: string, blue: string) => '#' + red + red + green + green + blue + blue);
+}
+
+function parseHexChannels(hex: string): [number, number, number] | null {
+  const normalized = normalizeHexColor(hex.trim());
+  const match = normalized.match(/^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i);
+  if (!match) return null;
+  return [parseInt(match[1], 16), parseInt(match[2], 16), parseInt(match[3], 16)];
+}
+
+function isDarkChannels([r, g, b]: [number, number, number]): boolean {
+  const [lr, lg, lb] = [r, g, b].map(value => {
+    const c = value / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return lr * 0.2126 + lg * 0.7152 + lb * 0.0722 < 0.179;
+}
+
+function dimHexColor(hex: string, backdropAlpha = 0.45): { backgroundColor: string; dark: boolean } | null {
+  const channels = parseHexChannels(hex);
+  if (!channels) return null;
+  const factor = 1 - backdropAlpha;
+  const dimmed: [number, number, number] = [
+    Math.round(channels[0] * factor),
+    Math.round(channels[1] * factor),
+    Math.round(channels[2] * factor),
+  ];
+  const backgroundColor = '#' + dimmed.map(v => v.toString(16).padStart(2, '0')).join('');
+  return { backgroundColor, dark: isDarkChannels(dimmed) };
+}
 
 export function setNativeSystemBarsFullscreen(enabled: boolean): Promise<void> {
   if (!isNativeApp()) return Promise.resolve();
@@ -60,14 +95,17 @@ export function setNativeSystemBarsFullscreen(enabled: boolean): Promise<void> {
   return fullscreenWork;
 }
 
-async function applyAppearance({ dark, backgroundColor }: Appearance): Promise<void> {
+async function applyAppearance({ dark, backgroundColor, navigationBackgroundColor, navigationDark }: Appearance): Promise<void> {
   if (!isNativeApp()) return;
   // Both native bridges require full hex colors; CSS tokens may use #RGB.
-  backgroundColor = backgroundColor.replace(/^#([0-9a-f])([0-9a-f])([0-9a-f])$/i,
-    (_, red: string, green: string, blue: string) => '#' + red + red + green + green + blue + blue);
+  backgroundColor = normalizeHexColor(backgroundColor);
   try {
     if (nativePlatform() === 'android') {
-      await systemBars.setStyle({ dark, backgroundColor });
+      if (navigationBackgroundColor) {
+        await systemBars.setStyle({ dark, backgroundColor, navigationBackgroundColor: normalizeHexColor(navigationBackgroundColor), navigationDark });
+      } else {
+        await systemBars.setStyle({ dark, backgroundColor });
+      }
     } else if (nativePlatform() === 'ios') {
       const { StatusBar, Style } = await import('@capacitor/status-bar');
       await StatusBar.setStyle({ style: dark ? Style.Dark : Style.Light });
@@ -82,12 +120,39 @@ async function applyAppearance({ dark, backgroundColor }: Appearance): Promise<v
 }
 
 function queueAppearance(): Promise<void> {
-  const appearance = appearanceOverrides[appearanceOverrides.length - 1] ?? themeAppearance;
-  if (!appearance) return Promise.resolve();
+  const base = appearanceOverrides[appearanceOverrides.length - 1] ?? themeAppearance;
+  if (!base) return Promise.resolve();
+  let snapshot: Appearance = { ...base };
+  if (nativePlatform() === 'android' && dialogDimStack.length > 0) {
+    const dimmed = dimHexColor(base.backgroundColor);
+    const activeDim = dialogDimStack[dialogDimStack.length - 1];
+    const bottomHex = activeDim?.bottomBackgroundColor ? normalizeHexColor(activeDim.bottomBackgroundColor) : undefined;
+    const bottomChannels = bottomHex ? parseHexChannels(bottomHex) : null;
+    if (dimmed) {
+      snapshot = {
+        dark: dimmed.dark,
+        backgroundColor: dimmed.backgroundColor,
+        ...(bottomHex && bottomChannels ? { navigationBackgroundColor: bottomHex, navigationDark: isDarkChannels(bottomChannels) } : {}),
+      };
+    }
+  }
   // Giữ thứ tự khi mở/đóng modal trước lúc bridge hoàn tất đổi theme.
-  const snapshot = { ...appearance };
   appearanceWork = appearanceWork.then(() => applyAppearance(snapshot));
   return appearanceWork;
+}
+
+/** Dim Android system bars to match `<dialog>::backdrop` while keeping bottom sheet navigation bars aligned. */
+export function acquireNativeDialogDim(options?: { bottomBackgroundColor?: string }): () => void {
+  if (!isNativeApp() || nativePlatform() !== 'android') return () => {};
+  const entry: DialogDimEntry = { bottomBackgroundColor: options?.bottomBackgroundColor };
+  dialogDimStack.push(entry);
+  void queueAppearance();
+  return () => {
+    const index = dialogDimStack.indexOf(entry);
+    if (index < 0) return;
+    dialogDimStack.splice(index, 1);
+    void queueAppearance();
+  };
 }
 
 export function syncNativeSystemBars(dark: boolean, backgroundColor: string): Promise<void> {

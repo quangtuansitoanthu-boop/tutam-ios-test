@@ -1,0 +1,37 @@
+18/11/2026 14:45 ICT. Triển khai khắc phục toàn bộ 4 lỗi phát hiện từ đợt tổng rà soát ứng dụng TuTam Mobile (Antigravity).
+Đã đọc AGENTS.md, GEMINI.md, nhật ký tutam-main ngày 18/11 (HEAD 1f531cf2d589ba1741aee420531a64a14e29e8af), không quét lại main, tuyệt đối không can thiệp thư mục tutam-main.
+
+1. Khắc phục Lỗi 1 (P1 - Tương thích thiết bị WebView cũ):
+- Tệp: `src/lib/components/practice/personal/DailyRoutineEditor.svelte:139`
+- Thay thế `draft.steps.at(-1)?.id === next.id` bằng `draft.steps[draft.steps.length - 1]?.id === next.id`.
+- Loại bỏ hoàn toàn phương thức ES2022 `.at()` không tương thích trên iOS 15.0–15.3 và Android WebView cũ.
+- Bằng chứng kiểm thử: `npx vitest run tests/unit/legacy-webview-builtins.test.ts --config tests/unit/vitest.config.ts` -> 7/7 PASSED.
+
+2. Khắc phục Lỗi 2 (P2 - Chuẩn hóa Metadata album Video Địa Tạng):
+- Tệp: `src/lib/data/offline-talks.json` và `static/offline-data/talks.json`
+- Chuẩn hóa album `pt_drive_0cbcd85f1caa5411a50fb3edf38156d3`:
+  + `tieu_de`: 'KINH ĐỊA TẠNG BỒ TÁT BỔN NGUYỆN' (bỏ tiền tố 'VIDEO AI', viết hoa toàn bộ theo chuẩn kinh điển).
+  + `dien_gia`: 'Vũ Tiến Dũng' (bỏ hậu tố '(Made AI)', tuân thủ yêu cầu người dùng).
+  + `anh_dai_dien`: 'covers/kinh-dia-tang-vu-tien-dung.webp' (loại bỏ fragment hash `#pos=...` khỏi đường dẫn tệp tĩnh trên đĩa).
+- Bằng chứng kiểm thử: `npx vitest run tests/unit/audio/mobile-video-albums.test.ts --config tests/unit/vitest.config.ts` -> 9/9 PASSED.
+
+3. Khắc phục Lỗi 3 (P2 - Bổ sung dung lượng 16 track tải offline vào audio-download-sizes.json):
+- Tệp: `src/lib/data/audio-download-sizes.json`
+- Trích xuất chính xác dung lượng từng byte của 16 track MP4 từ `.artifacts/youtube-album/drive-verified.json` và đưa vào key `pt_drive_0cbcd85f1caa5411a50fb3edf38156d3`.
+- Bằng chứng kiểm thử: `npx vitest run tests/unit/audio/audio-download-sizes.test.ts --config tests/unit/vitest.config.ts` -> 4/4 PASSED.
+
+4. Khắc phục Lỗi 4 (P2 - Cập nhật selector kiểm thử Component DailyRoutineEditor):
+- Tệp: `tests/component/practice/routine-editor-validation.browser.spec.ts`
+- Cập nhật hàm `setup()`: tương tác chuẩn với `RosarySelect` -> bấm 'Tùy chọn' -> mở lại accordion của bước 'Lần tràng hạt' -> tìm ô input `input[maxlength="500"]` của nhãn 'Danh hiệu tùy chỉnh'.
+- Bằng chứng kiểm thử: `npx vitest run tests/component/practice/routine-editor-validation.browser.spec.ts --config tests/component/practice/vitest.config.ts` -> 3/3 PASSED.
+- Toàn bộ suite component: `npm run test:copying-editor` -> 24/24 files passed, 318/318 tests PASSED (0 failed).
+
+5. Toàn bộ Unit Tests & Kiểm tra tĩnh:
+- `npm run test:unit`: 334/334 files passed, 2956/2956 tests PASSED (1 skipped).
+- `npm run check`: 0 error, 0 warning (Svelte-check & TypeScript strict).
+
+6. Build & Native Sync (theo mục 0.12 và 5.6):
+- `npm run build:mobile`: Exit 0.
+  + Android: Sync thành công, xác minh 1.005 tài nguyên, bootstrap adsjll.
+  + iOS: Sync thành công, xác minh 1.005 tài nguyên, bootstrap 1a62ogi.
+- Không tự ý sinh file APK/AAB hoặc IPA native release. Không tác động tutam-main. 0 HTTP/D1/R2 phát sinh.

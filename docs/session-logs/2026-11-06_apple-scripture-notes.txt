@@ -1,0 +1,3 @@
+App Store Connect metadata update — 2026-11-06 (Asia/Ho_Chi_Minh).
+User authorized adding the agreed ancient Buddhist scripture/public-domain original and AI translation statement. Added to App Review Notes; retained separate treatment for third-party translations, recordings and artwork. Saved and verified after reload: 3997 characters. Existing permission PDF retained. No resubmission; physical-device recording remains pending. Screenshot: 2026-11-06_apple-scripture-notes.png.
+No app source/backend changes. Tests/build/native sync: N/A (metadata only).

@@ -1,0 +1,33 @@
+25/11/2026 15:46 ICT — Fix nút Quay lại khi xem kinh Tu tập, sửa tiêu đề Kinh Địa Tạng & đề xuất UI tab Thiền + cỡ chữ Hướng dẫn
+
+1. Đối chiếu tutam-main trong ngày:
+- Đã đọc lại docs/journals/tutam-main/2026-11-25.txt (không quét lại main). Không có điểm liên quan tới các chỉnh sửa này.
+
+2. Đã triển khai & kiểm chứng (0 HTTP request, 0 D1, 0 SQL, 0 rows tăng thêm):
+- [BUGFIX] Mất nút Quay lại khi vào xem kinh trong Tu tập (`SiteHeader` biến mất `.nav-back-circle-btn`):
+  - Nguyên nhân gốc: Khi chuyển từ danh mục mục con (`/tu-tap`, ví dụ `KINH PHẬT`, `$effect` ở `src/routes/tu-tap/+page.svelte:1285` đã phát `qts:practice-header` với `published = true`) sang màn xem trước kinh (`PracticePreview.svelte`), `PracticePreview.onMount` phát `qts:practice-header { active: true }` trước khi cleanup của `$effect` danh mục chạy và phát `{ active: false }`, ghi đè `practiceHeader` trong `SiteHeader.svelte` về `{ active: false }`.
+  - Đã sửa:
+    - `src/lib/components/layout/SiteHeader.svelte`: thêm trường `owner?: string` vào `PracticeHeaderDetail`; bỏ qua sự kiện `{ active: false }` có `owner` khác với `practiceHeader.owner` đang giữ quyền.
+    - `src/routes/tu-tap/+page.svelte`: gắn `owner: 'practice-catalog'` cho cả lượt bật/tắt `qts:practice-header` của danh mục.
+    - `src/lib/components/practice/reader/PracticePreview.svelte`: gắn `owner: 'practice-preview'` cho `updateRouteHeader(true/false)`.
+  - Kiểm thử TDD:
+    - Tạo `tests/component/practice/practice-preview-header-race-harness.svelte` + `tests/component/practice/practice-preview-header-race.browser.spec.ts` (đăng ký trong `tests/component/practice/vitest.config.ts`).
+    - Xác nhận FAIL (Red) trước khi sửa (`previewBack` là `null`), PASS (Green) sau khi sửa (1/1 passed).
+
+- [TYPO FIX] Tiêu đề `KINH ĐỊA TẠNG BỒ TẤT BỔN NGUYỆN` -> `KINH ĐỊA TẠNG BỒ TÁT BỔN NGUYỆN`:
+  - `src/lib/data/offline-books-vi.json`: sửa `title` của `tt_1780910773084` và `book_tt_1780910773084` thành `KINH ĐỊA TẠNG BỒ TÁT BỔN NGUYỆN`.
+  - `src/lib/domain/library/localized-article.ts`: bổ sung `resolveVietnameseArticleTitle` (ưu tiên tiêu đề Việt đã hiệu đính cho `tt_1780910773084` ngay cả khi D1 hoặc cache cũ còn `originalTitle` là `BỒ TẤT`).
+  - `src/routes/tu-tap/+page.svelte`, `src/lib/components/library/ReaderBoundary.svelte`: dùng `resolveVietnameseArticleTitle` đồng bộ cả danh mục, màn xem trước, màn tu tập và trình đọc Kinh sách.
+  - Cập nhật test & thêm case kiểm tra tiêu đề cũ từ D1/cache tại `tests/unit/localized-article.test.ts`, `tests/unit/practice/content-rendering.test.ts`, `tests/unit/practice/logs-and-state.test.ts`.
+  - Lưu ý: `scripts/sync-offline-content.mjs` vẫn đồng bộ snapshot từ `quangtu.vn` cho `offline-bundled-articles.json` nếu D1 chưa cập nhật, nhưng UI hiển thị luôn lấy `KINH ĐỊA TẠNG BỒ TÁT BỔN NGUYỆN` qua `resolveVietnameseArticleTitle`.
+
+3. Kết quả kiểm tra thực tế sau lần sửa cuối:
+- `npx vitest run --config tests/unit/vitest.config.ts tests/unit/localized-article.test.ts tests/unit/practice/content-rendering.test.ts tests/unit/practice/logs-and-state.test.ts tests/component/shell/master-shell.test.ts`: PASS (4 files, 62 tests).
+- `npx vitest run --config tests/component/practice/vitest.config.ts tests/component/practice/practice-preview-header-race.browser.spec.ts`: PASS (1 file, 1 test).
+- `npm run check`: PASS (0 errors, 0 warnings).
+- `npm run build:mobile`: PASS (sync Android 1030 assets / bootstrap cee0ba, iOS 1030 assets / bootstrap cee0ba). Chưa test thiết bị thật, chưa chạy Playwright E2E, chưa build APK/IPA.
+
+4. Đề xuất UI/UX chờ người dùng duyệt (chưa sửa code app):
+- Artifact xem trước: `C:\Users\Admin\.gemini\antigravity\brain\ce65835a-10c7-436b-86b1-1c6812f3a85f\ui-ux-de-xuat-meditation-tabs-va-co-chu-huong-dan.md`
+  - Hạng mục A: Thanh tab `Thời gian | Nhạc thiền | Âm thanh | Ảnh nền` trong `MeditationChooser.svelte` (tăng cỡ chữ lên 12.15px, đóng khung nền `--bg2`, tab chọn có nền `--gold-light` / `--gold` tương phản rõ).
+  - Hạng mục B: Bổ sung thanh chỉnh cỡ chữ `A− / 100% / A+` (`tutam_guide_font_scale_v1`, 85%–135%) cho trang `/huong-dan` (`?phan=tu-hoc`, `?phan=ung-dung`, và trang tổng hợp).

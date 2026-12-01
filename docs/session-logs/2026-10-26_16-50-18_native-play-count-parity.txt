@@ -1,0 +1,8 @@
+Yeu cau: luot phat album app chua khop quangtu.vn; can do trenAndroid thuc te.
+Baseline: emulator5554airplane_mode_on1. Chua sua source hay settings. Giucacdirtyfiles. Skillandroid-emulator-qa da doc; co the dungPlaywrightAndroidWebView.
+Du kien 1GETtong/morefresh, server1SQLgiucontract,rowschuado; no POSTanalytics de test. Khongclearstorage/data/offline. Can xacminh installed APK va network/cache.
+Baseline actualWebViewnavigator.onlinefalse, selectedWorkersorigin, cached[] cho2album; appinstalled16:38. HostGET2origincung674/663. Da batnetwork lai: cmdconnectivityairplane-mode disable+svc wifi enable, khongclearstorage. Se thao tacnutLamMoi duocyeucau, khongPOSTplayanalytics.
+KET QUA: sauairplaneoff+wifi/dataenable, nativeonline true. LamMoi qua UI thuc te da capnhat2album674/663, visibleDOM674/663, cache2IDdung; khongPOSTluotphat. LocatortextbuttonLammoi dung (aria-labelkhac exacttext).
+Da luu proof .artifacts/android-edge-to-edge/online-play-totals.png. Khong sua source, khongclearcache/doiorigin/session/storageformat, khongbuild/sync/commit/deploy/caiAPK. Settingsnetworkdangbat deuserdungonline.
+Readnetworkbudget: APIbackendgiucontract, manualrefresh dungownerexisting; soSQL/rowsserverkhonginstrument, khongclaim0trafficthucte. Testdocs/diagnostic khongcanfullbuildgate.
+Xacminhcuoi: soJSONGETquangtu.vn46rowso cacheAndroid46rows theoalbumId/playCount, mismatches[]. Hai soDOM674/663. Hoanthanhxu ly trenemulator5554; chua ketluan thaychodienthoaikhac. Da dontempscripts/serverJSON.

@@ -1,0 +1,1 @@
+2026-11-12_18-04-14 ICT. Cập nhật mockup và hai kế hoạch theo góp ý: kế thừa theme app, nguyên liệu trước thẻ bữa và trước cách nấu, lượng trong từng bước và danh sách cùng theo số người. Mockup theo theme hệ thống. Playwright Chromium tắt mạng pass 375px sáng/1140px tối, xác minh thứ tự, lượng và checklist. Chưa sửa mã app, build, sync hoặc deploy. Chờ duyệt.

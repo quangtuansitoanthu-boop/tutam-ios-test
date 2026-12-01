@@ -1,0 +1,26 @@
+NHẬT KÝ TRIỂN KHAI UI THANH TỊNH TÂM
+Bắt đầu: 2026-10-25 16:13:30 Asia/Ho_Chi_Minh.
+
+YÊU CẦU ĐƯỢC DUYỆT
+- Người dùng đã yêu cầu triển khai sau ảnh chỉnh mẫu 3: exec-cb2f1873-9788-40ee-8dfa-6e299481eb10.png trong generated_images/01a17130-11a7-7220-97f5-039e69d078bb.
+- Ảnh gốc Văn Thù lớn, trọn hình bên trái; danh hiệu đầy đủ ở dưới, hai dòng. Tiêu đề bên phải, dưới đó có đúng lời nhắc nghe ít nhất 15 phút; các điều khiển và hẹn giờ theo ảnh, vàng-kem đồng bộ app.
+- Danh hiệu: Nam mô Đại trí Văn Thù Sư Lợi Bồ Tát.
+- Lời nhắc: Bạn nên đeo tai nghe vào nhiếp tâm theo lời tụng chú nghe ít nhất 15 phút.
+
+PHẠM VI VÀ HÀNH VI GIỮ
+- Đã đọc log thiết kế, xem đúng ảnh đã duyệt, đọc source/caller/thiết kế/tokens và các test audio. ThanhTinhScreen/i18n là file untracked có sẵn, không ghi đè toàn file hoặc đổi nghiệp vụ ngoài phạm vi.
+- Dự kiến sửa markup/CSS tab audio tại ThanhTinhScreen.svelte, i18n thanh-tinh-translations.ts và test UI liên quan. Giữ source MP3, seek/Blob fallback, timer, loop, volume, lịch sử và luồng các tab khác.
+- UI mới thêm 0 API/0 D1/0 SQL/0 rows theo source/thiết kế; không đo metadata D1. Luồng phát/tua giữ owner cũ, không thêm fetch/session refresh/polling. Không thêm dependency, asset, quyền hoặc migration.
+- Dùng Product Design image-to-code với target đã chọn; giữ repo Svelte/Capacitor hiện có, không scaffold prototype/template mới. Dùng lại ảnh gốc và icon đã cài.
+
+KIỂM TRA / TIẾN ĐỘ
+- Đang lập baseline unit và tiêu chí UI. Chưa sửa code hoặc chạy build.
+- Cần test responsive/light-dark, full image, caption/instruction, play/pause/seek/loop/timer; npm test, build mobile và kiểm tra ảnh thật.
+- Chưa commit/deploy. Cần thiết bị Android/iOS thật để xác minh native cuối.
+
+MỐC TRIỂN KHAI
+- Baseline 18 unit test Thanh Tịnh pass; E2E phát bản ghi web pass trên artifact cũ. E2E layout mới fail đúng tại caption chưa tồn tại trước sửa.
+- Đã sửa markup tab audio: figure giữ ảnh gốc object-fit contain, danh hiệu hai dòng; cột tiêu đề/hướng dẫn/timer; nhóm player và hẹn giờ toàn chiều rộng. Dùng icon Lucide đã cài.
+- Thêm tên/dòng hướng dẫn/label timer/seek/loop Việt-Anh ở i18n; giữ các field cũ. Giữ tất cả handler cũ, MP3/Blob, event input và điều kiện timer; chỉ thay DOM/CSS/aria cho UI.
+- Tab audio dùng token vàng-kem/đậm theo theme app, các tab khác giữ nguyên style. Loại halo animation ở ảnh audio. Spacing dùng token gần nhất hiện có, không tạo token mới.
+- npm test đang chạy. Chưa xác minh ảnh thực tế hoặc build mobile sau sửa. Không deploy/commit.

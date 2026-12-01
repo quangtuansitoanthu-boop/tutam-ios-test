@@ -1,0 +1,4 @@
+Read-only policy follow-up: no-permission saving generated images.
+Consulted official Android MediaStore/shared-media and SAF documentation, Google Play sensitive photo/video permission policy, Apple NSPhotoLibraryAddUsageDescription and App Review Guidelines.
+Conclusion scoped to checked implementation: Android own generated media Q+ and system document-picker path do not require broad storage permission; requesting unnecessary READ_MEDIA_IMAGES/VIDEO can create policy burden. Current iOS export has no native Photo Library access; native direct Photos saving would require add-only purpose description/authorization. Actual iOS download completion not device-tested; store approval not guaranteed.
+No code/test/build/sync/deploy/main access this turn.

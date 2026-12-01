@@ -1,0 +1,25 @@
+2026-11-28 08:13:41 +07:00 — Chuẩn bị metadata Apple và Google Play.
+Yêu cầu: điền thông tin sẵn trong trình duyệt tích hợp, chờ phiên kiểm thử hiện tại và bản build mới để gửi xét duyệt. Chỉ lưu bản nháp; không đóng gói/upload/gửi duyệt/phát hành trong phiên này.
+Đã đọc log liên quan và nhật ký main 28/11 có sẵn; không quét lại hoặc ghi tutam-main. Working tree nhiều WIP thuộc các phiên khác; chỉ ghi log phiên mình, không code/build/test/sync.
+Phiên đang active: Lập kế hoạch triển khai hai tính năng (01a21b24-8839-7ef1-9483-09f8962b9ecb). Snapshot: đang chạy core gate, xóa tài khoản đã có kiểm thử riêng; chưa xác nhận toàn bộ hoàn tất.
+Trình duyệt tích hợp đã vào đúng app: Apple 6829182305 iOS1.0.4 Prepare for Submission, Save disabled, chưa gắn build; VI What's New đã có120bài, Notes còn VERSION1.0.3 REVIEW. Google app4973440238585896179 production release5 draft, VI/en-US2/2 đã có120bài, tên27/11/2026, chưa gói mới.
+Công cụ: Computer Use/cua_repl. Ngân sách runtime app tăng0HTTP/0D1/0SQL/0rows; chỉ thao tác metadata Console. UI/UX app N/A.
+Tiếp: hoàn thiện ghi chú cập nhật hai ngôn ngữ, hướng dẫn App Review đúng bản1.0.4, tên draft theo ngày; lưu và tải lại kiểm chứng. Không sửa liên hệ/quyền/chính sách khi không cần.
+2026-11-28 08:17:01 +07:00 — HOÀN TẤT PHẦN METADATA NHÁP.
+Người dùng bổ sung: mô tả phải ghi rõ4tính năng mới Quán Âm Linh Xăm, Mộc Luân Chiêm Sát, Nhịp sinh học, Giải mộng. Đã thực hiện trong mô tả ĐẦY ĐỦ và ghi chú cập nhật VI/en-US của cả hai Store, không chỉ ghi chú phát hành.
+Apple iOS1.0.4: Description VI3255/4000, EN3645/4000 ký tự; chèn mục4 TÍNH NĂNG MỚI/FOUR NEW FEATURES ngay sau giới thiệu, mô tả ngắn từng công cụ. What's New VI623/4000, EN642/4000. Notes App Review3988/4000, thay VERSION1.0.3 REVIEW bằng1.0.4 và đường xem4công cụ; bỏ một câu nội bộ yêu cầu recording để đủ hạn mức. Không sửa liên hệ, quyền, chính sách, giá hoặc chế độ tự phát hành. Sau Save và reload: mô tả VI/EN, What's New và Notes tồn tại, Save disabled, Prepare for Submission, chưa Add Build/Add for Review.
+Google Play production release5: tên28/11/2026 - Bổ sung4tính năng mới và sửa lỗi (UI47/50). Notes VI379, en-US448/500; đủ2/2ngôn ngữ, Console Đã lưu thay đổi, Save disabled. Không bao gồm AAB cũ35(1.2.31), chưa chọn/tải AAB mới, chưa Tiếp theo/xác nhận/phát hành.
+Google default store listing: chèn mục4tính năng ngay sau giới thiệu trong mô tả đầy đủVI2735/4000, en-US2962/4000; giữ nội dung còn lại/short description/assets. Lưu dưới dạng bản nháp, Console báo Các thay đổi của bạn đã được lưu. Reload vềen-US rồi chuyểnvi: kiểm chứng cả hai có đủ4tên và đúng heading, Save disabled. Chưa đi bước2/Bài đánh giá hoặc gửi xét duyệt.
+Bốn dòng mô tảVI đã lưu:
+• Quán Âm Linh Xăm: xin xăm và đọc phần giải nghĩa tham khảo.
+• Mộc Luân Chiêm Sát: thực hành gieo mộc luân và tra cứu ý nghĩa quẻ.
+• Nhịp sinh học: xem biểu đồ chu kỳ theo ngày sinh để tham khảo.
+• Giải mộng: tra cứu120bài theo chủ đề và tình huống, kèm lời khuyên đời sống và tu tập.
+Nguồn trạng thái: UI thực qua Computer Use/cua_repl trong trình duyệt tích hợp; đã đánh dấu giữ2tab kết quả. Không sử dụng API/private endpoint/CLI để thay metadata.
+Apple: https://appstoreconnect.apple.com/apps/6829182305/distribution/ios/version/inflight
+Google notes: https://play.google.com/console/u/0/developers/8359412436095860672/app/4973440238585896179/tracks/4697452932790170469/releases/5/prepare
+Google mô tả: https://play.google.com/console/u/0/developers/8359412436095860672/app/4973440238585896179/store-listings/default/edit
+Lưu ý bàn giao: docs/store-update-notes-2026-11-27.txt là nội dung cũ hơn lần chỉnh này; không chép lại đè metadata mới. Không sửa file đó vì đang thuộc phiên audit khác. Phần đã lưu ởConsole và log phiên này là mốc hiện tại.
+Không sửa code, không chạy test/build/sync, không tạo APK/AAB/IPA, không upload/gửi duyệt/phát hành. Runtime app tăng0HTTP/0D1/0SQL/0rows. Chưa có quyền đóng gói/gửi duyệt mới trong yêu cầu này; việc tiếp theo là chờ QA và bản phát hành cuối được người dùng giao. Không coi metadata sẵn là QA đã hoàn tất.
+Bổ sung hỏi đáp28/11: người dùng làm rõ hỏi video hiển thị trên trang App Store (App Preview), không phải video riêng cho App Review. Đã đối chiếu docsApple hiện tại: Capturing screenshots and videos from devices, mục Record videos on simulated devices cho phép ghi từSimulator để chuẩn bị trang App Store; App preview specifications15–30giây, tốiđa30fps,500MB,độphângiảitheonhómthiếtbị. Chưa quay/chưa upload video, chưa sửa metadata thêm.
+Nguồn: https://developer.apple.com/documentation/xcode/capturing-screenshots-and-videos-from-devices ; https://developer.apple.com/help/app-store-connect/reference/app-information/app-preview-specifications/

@@ -1,0 +1,25 @@
+# Ripgrep and search ignore for Codex / IDE
+node_modules/
+.git/
+.svelte-kit/
+build/
+dist/
+.wrangler/
+coverage/
+playwright-report/
+test-results/
+*.log
+*.sqlite*
+*.lock
+*.apk
+*.aab
+*.ipa
+android/app/build/
+android/.gradle/
+android/app/src/main/assets/public/
+ios/App/App/public/
+ios/App/Pods/
+ios/App/build/
+*.xcassets/
+*.zip
+*.tar.gz

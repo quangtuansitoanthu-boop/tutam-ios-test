@@ -1,0 +1,1 @@
+Cập nhật mẫu Thực đơn gợi ý: thay mũi tên bằng nhãn Xem trong vùng bấm cả hàng, bỏ nút đổi sáng/tối của mẫu. Kiểm tra 320/375/1000px, nút Xem mở minh họa công thức, nhắc 10s tự ẩn. Chờ duyệt mẫu; chưa sửa app.

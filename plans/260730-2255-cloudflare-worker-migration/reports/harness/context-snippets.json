@@ -1,0 +1,34 @@
+{
+  "skill": "ck:cook",
+  "mode": "auto",
+  "task": "Execute the approved Cloudflare Worker, D1 and R2 migration plan from the immutable local snapshot.",
+  "scoutSummary": "Static multi-page PWA currently uses browser-side provider calls. Local source contains 569 app rows, 86 users and identities, 84 sync rows, 2 legacy accounts and 103 media objects excluding .DS_Store.",
+  "acceptanceCriteria": [
+    "Preserve deterministic source row and media digests.",
+    "Remove all runtime dependencies on the retired providers.",
+    "Preserve UI, auth roles, CRUD, sync, media and PWA behavior.",
+    "Require verified sealed D1 import before any binding.",
+    "Pass local tests and Browser E2E before production cutover."
+  ],
+  "touchpoints": [
+    "src/worker",
+    "migrations",
+    "scripts/migration",
+    "src/scripts",
+    "service-worker.js",
+    "wrangler.jsonc"
+  ],
+  "publicContracts": [
+    "Same-origin /api/* JSON API",
+    "__Host-quangtu_session cookie",
+    "Stable media object keys",
+    "Existing page URLs and DOM interaction flows"
+  ],
+  "blastRadius": [
+    "Authentication and authorization",
+    "All application data",
+    "Public media storage",
+    "PWA cache and update lifecycle",
+    "Production DNS and deployment"
+  ]
+}

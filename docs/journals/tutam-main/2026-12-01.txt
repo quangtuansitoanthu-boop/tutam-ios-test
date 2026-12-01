@@ -1,0 +1,6 @@
+2026-12-01 Asia/Ho_Chi_Minh — Rà soát chỉ đọc trước khi triển khai sửa lỗi & tối ưu Android/iOS + chống nóng máy.
+- Đường dẫn main: D:/CA NHAN/A.WEB_HP/tutam-main
+- HEAD: f3351a0905ad1f2272911a020366483023a10103 (trùng baseline 2026-11-29.txt)
+- Trạng thái: 279 mục thay đổi local trong main; phạm vi đã đọc: git rev-parse HEAD, git log -n 3, git status --porcelain count.
+- Kết luận: Không có bản sửa mới liên quan phạm vi tối ưu Android/iOS hôm nay; 0 tác động sang tutam-main; 0 HTTP API / 0 D1 / 0 SQL / 0 rows mới.
+- Trạng thái: Đã rà phạm vi giới hạn, không áp thêm tính năng từ main.

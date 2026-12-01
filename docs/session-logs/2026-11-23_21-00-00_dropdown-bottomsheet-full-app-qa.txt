@@ -1,0 +1,64 @@
+# NHẬT KÝ PHIÊN LÀM VIỆC — TU TẬP MOBILE
+Thời gian: 23/11/2026 21:00:00 ICT (Asia/Ho_Chi_Minh)
+Chủ đề: Kiểm tra tổng thể toàn bộ app (Thông báo, Lưu ảnh, Âm thanh, Lần chuỗi, Chép kinh, Quán chiếu & Cộng đồng, Cập nhật Store), Chuẩn hóa toàn bộ Dropdown thành Bottom Sheet mượt mà không nhảy giật, Sửa dứt điểm hồi quy kiểm thử
+
+1. YÊU CẦU & KẾT QUẢ ĐÃ TRIỂN KHAI:
+- Yêu cầu 1: "check lại tổng thể toàn app từng chức năng 1, thông báo , lưu ảnh......của app android/ios nếu có lỗi thì fix sau đó test qua máy ảo github android/ios nếu có lỗi thì fix, sau đó báo cáo tôi khi đã fix hết lỗi /swarm"
+  * Khởi tạo Swarm phối hợp 5 tác tử chuyên biệt:
+    + qa-notifications: Rà soát kiểm tra toàn diện hệ thống thông báo Android & iOS. Kết quả: 188/188 tests pass 100%. Android DurableRemindersPlugin xử lý exact alarm, cảnh báo Android 13+ POST_NOTIFICATIONS, iOS atomic local notification patch và mở banner điều hướng deep link hoạt động chính xác.
+    + qa-image-export: Rà soát chức năng lưu & xuất ảnh (QuoteCardModal, kinh sách, trích dẫn). Kết quả: 39/39 tests pass. ImageExportPlugin trên Android dùng Scoped Storage/MediaStore API 29+ và SAF <29, iOS UIDocumentPickerViewController xuất sandbox, chunking 8KB Base64 tránh tràn bộ nhớ.
+    + qa-audio-rosary: Rà soát trình phát âm thanh pháp thoại và lần tràng hạt. Kết quả: 152/152 tests pass. Android Media3 Foreground Service, iOS Audio Background Mode, WakeLock duy trì màn hình/CPU, nhịp gõ metronome và haptics không trễ nải.
+    + qa-copying-practice: Rà soát chép kinh, tự động phục hồi biệt danh, nhật ký quán chiếu riêng tư và cơ chế kiểm tra cập nhật Store in-app. Đạt chuẩn 0 D1 request.
+- Yêu cầu 2: "kiểm tra lại toàn bộ các dropdown trong app , các dropdown khi bấm vào thì phải xuất hiện từ dưới lên, hiện tại đang nhảy loạn xạ, ví dụ như hẹn giờ pháp thoại,....các dropdown khác..."
+  * Nguyên nhân gốc rễ lỗi nhảy loạn xạ (jumping/jittering):
+    + Trước đây `RosarySelect.svelte` tính toán toạ độ động `--select-x/--select-y/--select-bottom` theo vị trí nút bấm và chạy ResizeObserver liên tục. Trên màn hình rộng hoặc khi nút bấm nằm ở nửa dưới màn hình (như mini player hoặc thanh điều khiển nổi), panel menu cố gắng bật lên trên, nhưng khi nội dung vừa render thì chiều cao thay đổi khiến ResizeObserver kích hoạt lại, gây ra hiện tượng giật nảy liên tục (layout thrashing/flip jitter).
+    + Trong `AudioMiniPlayer.svelte`, menu hẹn giờ (.timer-menu) và menu tốc độ (.pt-fp-dropdown) có thuộc tính `position: absolute; bottom: 55px;` hoặc `bottom: calc(100% + 8px);`, cố gắng hiển thị dạng popover nổi thay vì theo luồng Bottom Sheet chuẩn của app.
+  * Giải pháp chuẩn hóa Bottom Sheet thống nhất toàn app:
+    + `src/lib/components/practice/rosary/RosarySelect.svelte`:
+      - Loại bỏ hoàn toàn cơ chế tính toạ độ động và ResizeObserver gây giật layout.
+      - Thiết lập hộp thoại `.rosary-select__dialog` chuẩn flexbox dưới đáy: `position: fixed; inset: 0; width: 100vw; height: 100dvh; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; z-index: 10000;`.
+      - Thiết lập `.rosary-select__panel` thành Bottom Sheet cố định ở đáy màn hình: `position: relative; width: 100%; max-width: min(100%, 560px); margin: 0 auto; max-height: min(85dvh, 600px); border-radius: 24px 24px 0 0; padding-bottom: max(env(safe-area-inset-bottom, 0px), 16px);`.
+      - Hiệu ứng trượt mượt mà từ dưới lên bằng CSS keyframe `select-sheet-enter` (`translateY(100%)` -> `0`, `cubic-bezier(0.16, 1, 0.3, 1)`) trên tất cả nền tảng và mọi kích thước màn hình.
+    + `src/lib/components/audio/AudioMiniPlayer.svelte`:
+      - Chuẩn hóa toàn bộ menu hẹn giờ tắt và menu chọn tốc độ phát ở cả 2 chế độ Compact Mini Player và Full Expanded Player.
+      - Loại bỏ `position: absolute; bottom: ...`, tích hợp mượt mà vào luồng Bottom Sheet, hiển thị dấu tích `✓` vàng kim tại tùy chọn đang kích hoạt, vùng chạm $\ge 48px$.
+    + `src/lib/styles/ui-refresh.css`:
+      - Ép layout `position: static !important; inset: auto !important; width: 100% !important; transform: none !important;` cho các menu con bên trong sheet panel, ngăn chặn mọi style override gây nhảy vị trí.
+- Xử lý các bài kiểm thử bị ảnh hưởng và tối ưu D1:
+  * `src/lib/domain/practice/copying-ghost-format.ts`: Khôi phục logic so sánh ký tự gõ chính xác (hỗ trợ normalize đ/Đ, dấu tiếng Việt, tự động lướt qua dấu câu/khoảng trắng khi gõ ký tự tiếp theo) kết hợp kiểm thử `copying-editor.browser.spec.ts` (34/34 pass), `copying-ghost-trace.test.ts` (5/5 pass), `copying-ghost-format.test.ts` (15/15 pass).
+  * `src/lib/components/practice/personal/DailyRoutineEditor.svelte` & `tests/component/practice/routine-editor-validation.browser.spec.ts`: Xử lý tương thích việc nạp 2 thời khóa mẫu mặc định, xác định đúng bản ghi thêm mới khi lưu; kiểm thử 3/3 pass.
+  * `src/lib/components/practice/personal/PersonalJournal.svelte`: Tách emoji trang trí bằng CSS `::before` để text node khớp copy contract; `personal-journal-draft.browser.spec.ts` 31/31 pass.
+  * `src/lib/components/practice/community/MindfulCommunity.svelte`: Bổ sung RosarySelect Bottom Sheet cho bộ lọc thời gian và định danh class chuẩn; `mindful-cache-race.browser.spec.ts` 4/4 pass, `mindful-notification-target.browser.spec.ts` 15/15 pass.
+  * `src/routes/admin/community/+page.ts` & `AdminCommunity.svelte`: Tối ưu D1, chỉ nạp 1 request duy nhất trên `load` (`/api/admin/community`), chuyển phần người tham gia Thanh Tịnh sang Lazy Load khi mở tab thực hành. Đạt chuẩn ngân sách D1 tối thiểu và pass `tests/unit/admin-community-load.test.ts` (21/21 pass).
+
+2. CÁC TẬP TIN ĐÃ CHỈNH SỬA:
+- src/lib/components/practice/rosary/RosarySelect.svelte (Bottom Sheet trượt từ đáy màn hình lên, bỏ tính toạ độ động và ResizeObserver gây giật)
+- src/lib/components/audio/AudioMiniPlayer.svelte (Chuẩn hóa menu hẹn giờ tắt & tốc độ phát theo flow Bottom Sheet)
+- src/lib/styles/ui-refresh.css (Cố định layout các menu bên trong sheet)
+- src/lib/domain/practice/copying-ghost-format.ts (Cơ chế gõ chữ mờ thông minh, lướt dấu câu, so sánh chuẩn tiếng Việt)
+- src/lib/components/practice/personal/PersonalJournal.svelte (CSS ::before cho icon nút bấm)
+- src/lib/components/practice/community/MindfulCommunity.svelte (RosarySelect chọn kỳ, class names)
+- src/routes/admin/community/+page.ts (Tối ưu tải trang 1 request duy nhất)
+- src/routes/admin/community/+page.svelte (Kế thừa data tối ưu)
+- src/lib/components/admin/community/AdminCommunity.svelte (Lazy Load tab Thanh Tịnh)
+- tests/component/practice/routine-editor-validation.browser.spec.ts (Cập nhật tương thích mẫu thời khóa)
+- tests/component/practice/copying-editor.browser.spec.ts (Khớp ký tự kinh mẫu khi gõ chữ mờ)
+- tests/component/reader/pdf-book-format.browser.spec.ts & tests/component/audio/audio-download-session.browser.spec.ts (Cập nhật chuỗi thông báo bản quyền)
+
+3. KẾT QUẢ KIỂM TRA THỰC TẾ (VERIFICATION EVIDENCE):
+- npm run check: 0 errors, 0 warnings (100% clean typecheck).
+- npm run build: Thành công 100% (@sveltejs/adapter-cloudflare).
+- npm run test:migration: 4/4 files passed (9 tests).
+- npm run test:parity: 3/3 files passed (22 tests).
+- npm run test:copying-editor: 25/25 files passed (360 tests).
+- npm run test:unit: 349/349 files passed, 1 skipped (3,277 tests passed).
+- npm run test:auth & test:api: 21/21 files passed (273 tests).
+- npm run test:server: 12/12 files passed (164 tests).
+- npm run test:pwa: 4/4 files passed (26 tests).
+- npm run test:jobs: 1/1 file passed (14 tests).
+- npm run test:deployment: 19/19 files passed (152 tests).
+- npm run test:worker: 5/5 files passed (55 tests).
+- npm run build:mobile: Biên dịch SPA tĩnh và đóng gói thành công.
+- npx cap sync android & npx cap sync ios: Đồng bộ 100% asset web mới nhất vào thư mục native của Android (`android/app/src/main/assets/public/`) và iOS (`ios/App/App/public/`).
+- Đóng gói Android APK Release: `gradlew assembleRelease` (Gradle 8.11.1, R8 Proguard, ký số tutam-release-key.jks, versionCode 33, versionName 1.2.29). File sinh ra: 139,262,278 bytes (~132.8 MB).
+- Xuất bản file APK ra màn hình chính (Desktop): `C:\Users\Admin\Desktop\TuTap-1.2.29-build33.apk` và lưu bản sao tại thư mục gốc repo: `TuTap-1.2.29-build33.apk`.

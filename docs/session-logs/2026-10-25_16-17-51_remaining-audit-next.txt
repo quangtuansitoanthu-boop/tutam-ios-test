@@ -1,0 +1,17 @@
+Yêu cầu: tiếp tục rà soát phần chưa kiểm, không build/sync.
+Đã đọc log ZIP, log ThanhTinh UI mới nhất (đang có công việc khác trên màn ThanhTinh, tránh đụng).
+Đang đối chiếu coverage/caller trước chọn owner mới; giữ thay đổi sẵn. Chưa sửa source/chưa test.
+Không chạy npm test/core/release vì có build. Tiếp: baseline phần chưa phủ rồi sửa tối thiểu.
+MỐC METADATA CHIA SẺ
+- Chọn owner src/lib/domain/social-preview.ts chưa có bằng chứng audit trong báo cáo cũ; callers src/routes/+page.svelte,kinh-sach/+page.svelte,phap-thoai/+page.svelte. Chỉ đọc caller,không sửa UI đang dirty.
+- Baseline2test fail: numeric entity emoji decimal/hex bị fromCharCode làm sai; cắt mô tả giữa surrogate pair tạo ký tự hỏng. Sửa fromCodePoint có kiểm codepoint hợp lệ; invalid entity giữ nguyên tránh ném lỗi. Truncation bỏ surrogate đầu bị cắt lẻ. Giữ maxLength,HTML strip,fallback và URL routing cũ.
+- Baseline thêm1test fail: ảnh cover.png#preview bị nhận JPEG. Sửa bỏ cả query và fragment trước nhận diện suffix. Không đổi URL ảnh hay tải ảnh mới.
+- Sau2fix đầu10/10pass; chuẩn bị kiểm cả3fix,check và unit/component đầy đủ. Không build.
+- Ngân sách Hành động | HTTP trước->sau | D1calls/SQL trước->sau | rows đọc/ghi | cache/invalidation | bằng chứng: tạo metadata trên3route | +0->+0 | +0/+0->+0/+0 |0/0 tăng thêm| dùng DTO đã có,không fetch/invalidate| source+unit. SSR/load/session/backend không sửa; payload API không đổi,bytes meta chỉ đổi ký tự đúng/chọn MIME đúng.
+- read offline-books-sync/NewBooksBanner không thấy caller đang mount từ source route; không sửa code không được sử dụng. image-export/lifecycle đã có test trước nên bỏ qua.
+KẾT THÚC
+- npm run check PASS exit0:0errors,105warnings/10files. npm run test:unit PASS exit0:179file pass/1skipped,1152test pass/1skipped cấu hình có sẵn; riêng social-preview11test (4case mới). Không thêm skip,hạ assertion hoặc sửa warning ngoài phạm vi. git diff --check PASS,chỉ thông báo LF/CRLF.
+- Đã sửa3lỗi metadata: emoji numeric entity,Unicode bị cắt đôi,ảnh có fragment sai MIME. File sửa src/lib/domain/social-preview.ts và tests/unit/social-preview.test.ts;31 dòng thêm/4 dòng đổi theo diff. Root session/QueryClient,ID,bản nháp/API và native giữ nguyên. Không skill mới vì helper thuần và test đã có.
+- Không build,không npm test/core/release,không sync/Gradle/deploy/push/commit; checkout đang có thay đổi khác không gom commit. Không tạo file tạm. Log TXT này giữ làm bàn giao.
+- Giới hạn: chưa browser/E2E/crawler chia sẻ thực hoặc thiết bị Android/iOS thật. Mock/unit chứng minh hàm và invariant cũ,không bảo đảm preview cache của Zalo/Facebook cập nhật ngay; không gọi hay gửi liên kết cho người khác. Không khẳng định toàn app hết lỗi.
+- Hoàn tác chỉ hunk helper và4test mới,không reset toàn file. Không có migration/dữ liệu cần rollback. Tiếp: nếu có phản hồi cụ thể,kiểm metadata đầu ra khi mở sách/pháp thoại có entity emoji/coverfragment; chỉ build khi user yêu cầu. Các phần reader/auth/offline/ZIP/counter đã có audit trước nên không rà lại; unit tổng là chống hồi quy.

@@ -1,0 +1,38 @@
+# Nhật ký phiên: Viết lại toàn bộ 190 món Ăn Chay Thanh Tịnh & Xóa bỏ văn phong số đo trơ trọi
+Thời gian: 2026-11-14 09:50:00 (Asia/Ho_Chi_Minh)
+Người thực hiện: Antigravity Assistant
+
+## 1. Vấn đề & Ảnh chụp thực tế từ người dùng
+Người dùng phản ánh mục "Cách nấu" trong Ăn Chay Thanh Tịnh (`/tu-tap/an-chay`) viết rời rạc, khó hiểu và gửi ảnh chụp màn hình món "Cà chua nhồi đậu hũ":
+- Bước 1: "Giữ một quả trong 307,5 g để băm, bổ đôi các quả còn lại... Ép 100 g cho ráo. Ngâm mềm 4,5 g, 3,6 g, 10 g, vắt ráo và thái nhỏ cùng 20 g."
+- Bước 2: "Đun một nửa 15 ml ở lửa vừa... nửa phần 1,25 ml, 0,63 ml và nửa phần 5 ml..."
+- Bước 4: "Cho 120 ml, 2,5 ml, 5 ml và phần muối còn lại vào xốt..."
+
+## 2. Điều tra nguyên nhân gốc (Root Cause Investigation)
+1. Các món ăn cũ trong template và gói dữ liệu R2 sử dụng placeholder dạng `{index}` (e.g. `{0}`, `{1}`, `{2}`). Khi hàm `recipeStep` thay thế `{index}` bằng định lượng nguyên liệu (`quantityText`), nó chỉ trả về số và đơn vị (ví dụ: `307,5 g`, `100 g`, `4,5 g, 3,6 g, 10 g`, `120 ml, 2,5 ml, 5 ml`) mà không có tên nguyên liệu, khiến câu văn trở nên cụt lủn và hoàn toàn vô nghĩa.
+2. Ứng dụng client lưu trữ tuần ăn chay vào `localStorage` với key `tutam:vegan-week:v1:YYYY-MM-DD`. Do phiên bản tuần ăn chay cả cũ và mới đều là version 5 (`ROTATING_VEGAN_VERSION`), hàm `needsVeganWeekUpdate` trước đó chỉ kiểm tra `saved.version !== ROTATING_VEGAN_VERSION`, dẫn đến việc điện thoại của người dùng giữ nguyên cache cũ và không bao giờ tải lại.
+
+## 3. Các thay đổi đã thực hiện
+1. **Viết lại toàn bộ cách nấu cho 190 món chay** trên 4 tệp nguồn:
+   - `docs/plans/vegan-sources/recipes-metric.json` (150 món)
+   - `docs/plans/vegan-sources/recipes-rotation.json` (40 món luân chuyển vùng miền)
+   - `docs/plans/vegan-sources/recipes-reviewed.json` (100 món cơ bản)
+   - `docs/plans/vegan-sources/recipes-extra.json` (50 món mở rộng)
+   - Tất cả các bước nấu được diễn đạt theo văn phong ẩm thực thuần Việt, chỉ dẫn tuần tự: Sơ chế sạch sẽ -> Chế biến/Xào nhân -> Tạo hình/Áp chảo -> Nấu xốt/Rim/Hầm hoàn thiện. Mọi nguyên liệu đều được gọi tên chuẩn mực, bỏ hoàn toàn các placeholder gây lỗi số đo cụt.
+2. **Cơ chế tự động dọn sạch cache cũ (`src/lib/browser/vegan-week.ts`)**:
+   - Cập nhật `needsVeganWeekUpdate` phát hiện các công thức còn chứa placeholder `{index}` (`/\{\d+\}/u.test(s)`). Nếu phát hiện cache cũ, hàm trả về `true` để kích hoạt tải bản cập nhật mới ngay lập tức.
+   - Bổ sung nạp nội bộ từ gói tĩnh `/vegan/weeks/v5/${week}.json` khi chạy trên trình duyệt / Capacitor trước khi fallback ra remote media host.
+3. **Đóng gói dữ liệu tĩnh nội bộ (`static/vegan/weeks/v5/`)**:
+   - Tạo sẵn các gói dữ liệu tuần v5 chuẩn:
+     - `static/vegan/weeks/v5/2026-11-09.json`
+     - `static/vegan/weeks/v5/2026-11-16.json`
+     - `static/vegan/weeks/v5/2026-11-23.json`
+   - Đảm bảo app mobile truy cập tức thì ngay cả khi offline mà không bị phụ thuộc vào cache trình duyệt cũ.
+4. **Cập nhật giao diện (`src/routes/tu-tap/an-chay/+page.svelte`)**:
+   - Khi dữ liệu tuần được tải mới, nếu người dùng đang mở modal xem công thức, modal sẽ tự động cập nhật nội dung mới từ `current.recipes`.
+
+## 4. Kiểm tra & Xác minh thực tế (Verification)
+- `tests/unit/vegan`: 3 test suites, 12 tests PASS.
+- `src/jobs/index.test.ts`: 14 tests PASS.
+- `npm run check`: 0 errors, 0 warnings.
+- `npm run build:mobile`: Đã build thành công và sync tài nguyên vào `android/app/src/main/assets/public/` và `ios/App/App/public/`.

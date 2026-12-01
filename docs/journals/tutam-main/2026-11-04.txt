@@ -1,0 +1,18 @@
+2026-11-04 Asia/Ho_Chi_Minh. Daily scoped read before mobile image anatomy fix.
+Main path: D:/CA NHAN/A.WEB_HP/tutam-main. HEAD3691596ee122d987ea9639ce10225215bf96933b; prior journal baseline5fa0856.
+Scope: git --no-optional-locks HEAD, status for buddhas.json and two target WebPs, log2 for catalog, current3profile image paths. No scripts/build/test/fetch/pull/deploy/backend writes or chat monitoring.
+buddhas.json is WIP; relevant catalog history0eb4001(start Shakyamuni then Amitabha),68b009c(web/practice workflows). Do not copy unrelated changes.
+User scope: correct feet/toes DuocVuong/HuKhongTang in mobile using existing DuocSu visual reference. Publication explicitly paused. Local versioned raster fixes only, preserve IDs/old assets/native/offline/contracts.
+Paths:
+duoc-su => /images/le-phat/duoc-su-clean-edge.webp
+duoc-vuong => /images/le-phat/duoc-vuong.webp
+hu-khong-tang => /images/le-phat/hu-khong-tang.webp
+Budget: +0 API/+0 D1/+0 SQL/+0 rows. New image URL cache miss still one static image load per selected profile, compressed payload measured after conversion. No new font/animation or data owner.
+General main delta and unrelated WIP not audited today; scope intentionally limited to this asset fix. Missing broad audit does not block isolated mobile raster correction; no additional feature proposed.
+Selected: user requested feet exposure like DuocSu, then toe inspection; v3 candidates visually reviewed, no missing/extra toe apparent. Apply only mobile asset references after local checks; main remains untouched.
+
+2026-11-04 21:03 Asia/Ho_Chi_Minh — user explicitly requested fresh targeted main Buddha profile comparison/update and Google/Apple republication.
+Readonly source: ../tutam-main HEAD 0c35b6c88e26b4d93ef5edb60bc2fea6e82a008e, content commit 00b55319660053d2b2e14602475fa20b41249ec6. Relevant files clean; no broad rescan, main scripts/build/test/network or writes.
+Selected: copy src/lib/data/buddha-profiles.json SHA256 9ba820efa851ce6342c0de657fd89598d1386c055157ffc3f45fd33e6013ed38; append sixth VI/EN section label in mobile i18n; update existing profile regression. 14 IDs/names/order retained; 14 new su-tich-cam-ung sections (29 paragraphs); canonical vow blocks unchanged. buddhas.json identical; no image/component replacement. Profile module ships in static app bundle; +0 HTTP API/D1 calls/SQL/rows. References and richer text from explicitly requested main; no independent rights audit. Applied locally; gates and packaging pending.
+21:17 Asia/Ho_Chi_Minh — Explicit user-requested targeted dropdown recheck (not a repeated general daily scan).
+Read-only main HEAD0c35b6c88e26b4d93ef5edb60bc2fea6e82a008e; dropdown source commitd363ff1. Read RosarySelect.svelte and styles/ui-material.css58–128 plus native picker/related consumers. Mobile already identical native-select behavior; ported existing glass/bold visuals only to mobile RosarySelect.svelte and ui-refresh.css. Kept mobile44px/data-dialog-glass fallback/reduced-transparency/customchildren flex, existing mobile dialog improvements. No dependency/token/main/backend write. All eligible single-select controls and shared audio/music/admin-date menus covered; multi-select/listbox/hidden/disabled/editor/opt-outs intentionally preserve contract. Data/API/D1/SQL/rows delta0. Parent sessionlog2026-11-04_20-56-38_album-action-order.txt tracks runtime/build verification. Other main deltas not audited/applied.

@@ -1,0 +1,327 @@
+# .cursorrules — Bộ quy tắc lập trình toàn diện cho TuTam Mobile
+# Áp dụng cho: Tất cả AI Coding Assistants (Cursor, Windsurf, Claude Code, Gemini, Copilot...) & Developer
+
+---
+
+## 1. BẢN SẮC & BỐI CẢNH DỰ ÁN
+
+- **Tên dự án:** TuTam Mobile (`com.tutam.app` / `vn.quangtu.tutam`)
+- **Mục tiêu:** Ứng dụng đọc sách, tu tập, bài tập rèn luyện và học tiếng Việt dành cho trẻ em và gia đình.
+- **Nền tảng mục tiêu:** Chạy đồng thời trên **Web (Cloudflare Workers)**, **Android** và **iOS** từ một codebase duy nhất.
+- **Triết lý giao diện:** Ấm áp, trang nhã, thân thiện, mang tính giáo dục sâu sắc; tuân thủ nghiêm ngặt tokens màu/font/spacing của dự án, chống giao diện rập khuôn vô hồn (Anti-AI Slop).
+
+---
+
+## 2. NGUYÊN TẮC VÀNG (CORE DISCIPLINES)
+
+### 2.1 The Iron Laws
+1. **Đọc trước, sửa sau:** Luôn đọc và hiểu các file liên quan, caller/consumer và contract trước khi chỉnh sửa. Không suy diễn hoặc đoán mò cấu trúc.
+2. **Gỡ lỗi có hệ thống (`systematic-debugging`):**
+   - *NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST.* Tuyệt đối không fix ngọn (symptom fix), không đoán mò.
+   - Luôn thu thập log, tái hiện lỗi, cô lập phạm vi, chứng minh nguyên nhân gốc trước khi sửa.
+3. **Phát triển theo hướng kiểm thử (`test-driven-development`):**
+   - *NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST.*
+   - Với mọi bugfix hay tính năng mới: Viết test thất bại (Red) -> Code tối thiểu để pass (Green) -> Dọn dẹp tối ưu (Refactor).
+4. **Xác minh thực tế trước khi báo hoàn tất (`verification-before-completion`):**
+   - *EVIDENCE BEFORE ASSERTIONS ALWAYS.*
+   - Chạy lệnh kiểm tra thực tế trong terminal và kiểm tra kết quả output thành công trước khi khẳng định xong việc.
+5. **Thay đổi nhỏ nhất (Minimal Diff):** Chỉ sửa đúng phạm vi yêu cầu. Không format lại file ngoài phạm vi, không refactor tùy tiện.
+6. **Không tự thêm dependency:** Cần thư viện mới phải giải trình lý do, cân nhắc kích thước bundle và chờ được duyệt.
+7. **Bảo tồn tính tương thích ngược (Anti-Regression):** Mọi thay đổi phải bảo đảm bản app đã cài trên điện thoại người dùng vẫn hoạt động trơn tru.
+
+---
+
+## 3. TECH STACK CHUẨN (KHÔNG TỰ ĐỔI)
+
+- **Frontend Framework:** Svelte 5 (sử dụng 100% cú pháp Runes) + SvelteKit 2.
+  - Web target: `@sveltejs/adapter-cloudflare` (giữ SSR trên Web).
+  - Mobile target: `@sveltejs/adapter-static` khi `CAPACITOR_BUILD=1` (SPA static xuất vào `build/`).
+- **Mobile Container:** Capacitor 7 (`@capacitor/core`, `@capacitor/android`, `@capacitor/ios`).
+- **Ngôn ngữ:** TypeScript 5 (Strict mode theo `tsconfig.json`).
+- **Package Manager:** `npm` + `package-lock.json`, Node.js 24. (Giữ `bun.lock` nếu có, không tự tạo/xóa lockfile).
+- **Backend / Cloud Services:**
+  - Runtime: Cloudflare Workers (SvelteKit server endpoints tại `src/routes/api/`).
+  - Database: Cloudflare D1 (SQLite-based serverless SQL).
+  - Storage: Cloudflare R2 (Audio, hình ảnh, tài liệu).
+  - Scheduled Jobs: Worker riêng tại `src/jobs/`.
+- **Styling:** CSS variables chuẩn hóa tại `src/lib/styles/tokens.css` và hướng dẫn tại `docs/design-guidelines.md`.
+- **State & Server Cache:** Svelte 5 Class Stores + `@tanstack/svelte-query` (query keys quản lý tập trung tại `src/lib/browser/server-state.ts`).
+- **Testing:** Vitest (Unit/Integration) + Playwright (E2E).
+
+---
+
+## 4. CẤU TRÚC THƯ MỤC & RANH GIỚI TRÁCH NHIỆM
+
+```
+src/
+├── routes/                  # SvelteKit routes (+page, +layout, +server API)
+│   ├── api/v1/              # RESTful API endpoints (chạy trên Cloudflare Worker)
+│   ├── (app)/               # Các trang tính năng chính của ứng dụng
+│   └── (auth)/              # Luồng đăng nhập, đăng ký, xác thực
+├── lib/
+│   ├── components/          # UI Components tái sử dụng (không import Capacitor trực tiếp)
+│   ├── stores/              # Global state dạng Svelte 5 runes (*.svelte.ts)
+│   ├── browser/             # Lớp bọc Native/Browser API, lifecycle, query keys (luôn có web fallback)
+│   ├── domain/              # Logic nghiệp vụ thuần (Pure functions, không dính UI/DB)
+│   ├── server/              # Code server-only: auth, db/migrations, repositories, services
+│   ├── contracts/           # Zod schemas & TypeScript DTOs dùng chung Client-Server
+│   ├── i18n/                # Ngôn ngữ, bản dịch và localization
+│   ├── styles/              # tokens.css, global.css và style theo phân hệ
+│   ├── utils/               # Helper thuần túy, không phụ thuộc UI
+│   └── types/               # Kiểu dữ liệu chung toàn app
+static/                      # Tài nguyên tĩnh (icon, splash, fonts)
+android/ & ios/              # Native project do Capacitor sinh (hạn chế sửa tay)
+docs/                        # Toàn bộ tài liệu kiến trúc, API contract, session logs
+```
+
+### Ranh giới nghiêm ngặt:
+- **Client tuyệt đối không import `$lib/server/*`** hoặc chứa secret/credential Cloudflare.
+- **UI Components không import trực tiếp `@capacitor/*`**: Luôn gọi qua lớp abstraction tại `$lib/browser/`.
+- **Domain Logic là pure**: Logic tính điểm, tiến độ, bài tập nằm tại `$lib/domain/`, độc lập với Svelte và D1.
+
+---
+
+## 5. QUY TẮC SVELTE 5 (RUNES ONLY)
+
+1. **Chỉ dùng cú pháp Runes:**
+   - State: `$state(...)`, `$state.raw(...)` cho dữ liệu lớn không cần deep reactivity.
+   - Derived: `$derived(...)`, `$derived.by(...)`. Ưu tiên dùng `$derived` thay vì `$effect`.
+   - Props: `let { prop1, prop2 = defaultValue }: Props = $props();`.
+   - Effect: `$effect(...)` chỉ dùng khi tương tác với ngoại cảnh (DOM, timer, native listener). Phải luôn có hàm cleanup `return () => { ... }`.
+2. **Cấm trộn cú pháp Svelte 4:** Không dùng `export let`, không dùng reactive declarations `$:`.
+3. **Kích thước component:** Giữ mỗi component nhỏ gọn, dưới ~200 dòng. Vượt quá ngưỡng này cần chủ động đề xuất tách nhỏ.
+4. **Tránh can thiệp DOM thủ công:** Ưu tiên dùng `bind:`, Svelte actions, hoặc cấu trúc điều kiện `{#if}`, `{#each}`.
+5. **Danh sách phải có key:** Mọi vòng lặp `{#each}` đều phải có key định danh: `{#each items as item (item.id)}`.
+6. **Môi trường trình duyệt an toàn:** Không truy cập `window`, `document`, `localStorage` trong lúc render ban đầu. Chỉ dùng trong `onMount` hoặc sau khi kiểm tra `if (browser)`.
+7. **Bảo mật render:** Tuyệt đối không dùng `{@html}` với dữ liệu từ người dùng hoặc nguồn không đáng tin cậy.
+
+---
+
+## 6. GIAO DIỆN & DESIGN SYSTEM (THEO GETDESIGN.MD & ANTI-AI SLOP)
+
+1. **Nguồn sự thật thiết kế:**
+   - **Bắt buộc đọc `getdesign.md`** trước khi viết hoặc sửa bất kỳ thành phần UI nào. Tuyệt đối không code giao diện khi chưa đọc kỹ quy chuẩn trong `getdesign.md`.
+   - Kết hợp chặt chẽ với nguồn CSS variables tại `src/lib/styles/tokens.css` và hướng dẫn tại `docs/design-guidelines.md`.
+2. **Duyệt UI/UX trước khi code (Bắt buộc):**
+   - Duyệt trước khi code mọi chức năng mới có giao diện, kể cả nhỏ: tạo bản xem trước trực quan (mockup hoặc prototype tách biệt) theo hệ thống thiết kế hiện có, thể hiện bố cục mobile/desktop, nội dung chính, luồng thao tác và trạng thái liên quan. Trình người dùng duyệt và chờ xác nhận rõ ràng trước khi triển khai code.
+   - Code phải bám sát UI/UX đã duyệt; không tự ý đổi hoặc "sáng tạo" ngoài bản duyệt.
+3. **Quy tắc Token & Không hardcode:**
+   - Khi có thiết kế mới hoặc cập nhật phong cách từ GetDesign (`npx getdesign add <slug>`), toàn bộ token trong `getdesign.md` phải được chuyển hóa thành CSS variables duy nhất tại `src/lib/styles/tokens.css`.
+   - Mọi màu sắc, font chữ, cỡ chữ, radius (bo góc), shadow (đổ bóng), spacing (khoảng cách) trong component bắt buộc phải dùng CSS variables từ `tokens.css` (ví dụ: `var(--color-primary)`, `var(--radius-md)`). Font giao diện dùng `var(--font-app)`.
+   - Tuyệt đối không hardcode giá trị màu hex, rgb, pixel khoảng cách tùy tiện vào component.
+   - Nếu cần một giá trị mà `getdesign.md` chưa có: Chọn giá trị gần nhất trong hệ thống token hiện có và thông báo rõ ràng, không tự ý bịa thêm token.
+4. **Ưu tiên Mobile (Mobile First & Xử lý mâu thuẫn):**
+   - `getdesign.md` thường mô tả quy chuẩn theo ngữ cảnh Web. Khi áp dụng vào ứng dụng Mobile:
+     - **Safe Area:** Luôn chừa khoảng trống tai thỏ, notch, thanh điều hướng với `env(safe-area-inset-top)`, `env(safe-area-inset-bottom)`.
+     - **Vùng chạm (Touch Target):** Tối thiểu **44×44px** cho mọi nút bấm, link hoặc icon tương tác.
+     - **Bàn phím ảo:** Đảm bảo ô nhập liệu (inputs) tự động cuộn hiển thị rõ ràng, không bị bàn phím che khuất.
+     - **Không phụ thuộc hover:** Mọi tương tác quan trọng phải hoạt động hoàn hảo bằng thao tác chạm (tap/touch).
+     - **Nếu có mâu thuẫn giữa `getdesign.md` và các quy tắc Mobile nêu trên, quy tắc Mobile luôn thắng.**
+5. **Bản sắc thiết kế & Chống sao chép mù quáng (Anti-AI Slop):**
+   - Chỉ tiếp thu **phong cách** (bảng màu, phân cấp thị giác, typography, cảm giác sản phẩm) từ `getdesign.md`.
+   - Không sao chép logo, tên thương hiệu, hoặc nội dung giả lập của template mẫu vào ứng dụng.
+   - Tránh giao diện rập khuôn vô hồn (tím gradient rập khuôn, bo góc giống nhau vô tội vạ, căn giữa đơn điệu).
+6. **Theme & Dark Mode:**
+   - Mọi màn hình mới phải hiển thị rõ ràng, tương phản tốt trên cả Light Mode và Dark Mode theo định nghĩa trong `getdesign.md` và `tokens.css`.
+7. **Trình bày kinh, chú, nghi thức & Trích dẫn kinh điển Phật giáo:**
+   - Khổ kệ, thơ, tán tụng: Căn giữa, giữ ngắt dòng và chia khổ; không gộp thành văn xuôi.
+   - Đoạn văn xuôi, hướng dẫn: Căn đều hai bên. Tiêu đề: In đậm và căn giữa.
+   - Bỏ ký hiệu chuông `(C)`. Mọi nội dung trong ngoặc đơn in nghiêng cả dấu ngoặc `*(...)*`. Không chèn link web vào nội dung hiển thị.
+   - Trích dẫn kinh điển Phật giáo: Lời phát nguyện/đại nguyện của chư Phật, Bồ Tát phải chép nguyên văn từ bản kinh đối chiếu (ưu tiên bản Việt dịch của HT Thích Trí Tịnh). Không bịa lời kinh, không diễn ý thành nguyên văn.
+
+---
+
+## 7. CAPACITOR & NỀN TẢNG HYBRID (WEB, ANDROID, IOS)
+
+1. **Nhận diện nền tảng chuẩn xác:**
+   - Sử dụng `Capacitor.isNativePlatform()` và `Capacitor.getPlatform()` (`'web' | 'android' | 'ios'`).
+   - Cấm đoán nền tảng bằng chuỗi `navigator.userAgent`.
+2. **Fallback bắt buộc cho Web:**
+   - Mọi wrapper trong `src/lib/browser/` phải hỗ trợ Web trơn tru (ví dụ: native Share -> Web Share API -> Copy Clipboard).
+   - Bọc mọi cuộc gọi Native Plugin trong khối `try/catch`.
+3. **Quyền hạn (Permissions):**
+   - Chỉ xin quyền khi người dùng bắt đầu sử dụng tính năng (Just-in-Time).
+   - Cập nhật đầy đủ `AndroidManifest.xml` và `Info.plist` kèm lý do rõ ràng khi thêm quyền mới.
+4. **Điều hướng Native:**
+   - Luôn bắt và xử lý nút cứng Back của Android qua `@capacitor/app` (`backButton`).
+   - Dùng `goto()` của SvelteKit, tuyệt đối không dùng `window.location.href`.
+
+---
+
+## 8. BACKEND CLOUDFLARE (D1, R2, WORKERS) & NGÂN SÁCH TRUY VẤN
+
+### 8.1 Ngân sách D1 bắt buộc (Budget Rules)
+- **UI thuần túy tăng 0 request API và 0 câu SQL D1:** Đổi màu, đổi layout, mở tab/modal không được kích hoạt fetch dữ liệu mới nếu dữ liệu đã có.
+- **Trước khi code tính năng mới liên quan dữ liệu:** Phải tính toán:
+  - Số HTTP Requests
+  - Số lần gọi D1 & số câu SQL thực thi
+  - Số rows đọc / ghi ước tính
+  - Cơ chế Cache / Invalidation
+
+### 8.2 Chuẩn mực SQL & D1
+- **Prepared Statements:** 100% câu lệnh dùng `.bind()` chống SQL Injection.
+- **Cấm `SELECT *` mới:** Chỉ lấy đúng các cột cần thiết cho giao diện hoặc nghiệp vụ.
+- **Tránh N+1:** Tuyệt đối không query trong vòng lặp. Dùng `JOIN`, `IN (...)`, truy vấn theo tập hoặc `db.batch()`.
+- **Phân trang bắt buộc:** Mọi danh sách trả về client phải có `limit` và con trỏ (cursor) hoặc phân trang. Không bao giờ tải toàn bộ bảng.
+- **Cache có TTL:** Cache dữ liệu ít thay đổi ở tầng phù hợp kèm chiến lược hủy cache (invalidation) minh bạch.
+
+---
+
+## 9. QUẢN LÝ DỮ LIỆU & STATE (CLIENT-SIDE)
+
+1. **Single Source of Truth:**
+   - Query client toàn cục quản lý server state.
+   - Các query key phải khai báo tập trung trong `src/lib/browser/server-state.ts`.
+2. **Tránh Fetch thừa lúc Hydrate:** Sử dụng `initialData` từ SvelteKit `data` của route để hydrate TanStack Query mà không gọi lại API lần 2.
+3. **Debounce & Hủy request:** Các thao tác tìm kiếm hay lọc dữ liệu phía server phải được debounce và hủy request cũ (AbortController).
+4. **Offline-first & Local Storage:**
+   - Không lưu token bảo mật hay mật khẩu vào `localStorage`. Dùng HttpOnly Session Cookies.
+   - Dữ liệu ngoại tuyến (offline content, tiến độ chưa đồng bộ) lưu trữ qua wrapper tại `$lib/browser/storage.ts`.
+
+---
+
+## 10. ĐA NGÔN NGỮ (i18n & LOCALIZATION)
+
+1. **Không hardcode text hiển thị:** Toàn bộ chuỗi hiển thị cho người dùng (tiêu đề, nhãn nút, thông báo lỗi, hướng dẫn) phải nằm trong thư mục `src/lib/i18n/`.
+2. **Cấu trúc khóa dịch:** Đặt tên khóa theo module có cấu trúc: `module.submodule.action_or_label` (ví dụ: `auth.login.submit_btn`, `practice.counter.target_label`).
+3. **Hỗ trợ định dạng bản địa:** Xử lý số, ngày tháng, thời gian theo đúng `Intl` API với ngôn ngữ người dùng đang chọn (mặc định: tiếng Việt `vi-VN`).
+4. **Fallback an toàn:** Luôn có ngôn ngữ mặc định (Tiếng Việt) trong trường hợp khóa dịch ở ngôn ngữ khác chưa hoàn tất.
+
+---
+
+## 11. KHẢ NĂNG TIẾP CẬN (ACCESSIBILITY - A11Y)
+
+1. **Chuẩn tương phản (Color Contrast):** Độ tương phản văn bản đạt chuẩn tối thiểu WCAG AA (tối thiểu 4.5:1 cho văn bản thường, 3:1 cho văn bản lớn).
+2. **HTML ngữ nghĩa (Semantic Elements):** Dùng đúng `<button>`, `<a>`, `<main>`, `<nav>`, `<header>`, `<article>`. Không dùng `div` thay thế nút bấm có tương tác.
+3. **Nhãn trợ năng (Accessible Labels):** Mọi nút bấm chỉ có icon đều phải có thuộc tính `aria-label` mô tả rõ chức năng.
+4. **Hỗ trợ bàn phím & Focus:** Trạng thái `:focus-visible` phải rõ ràng, không làm mất outline mặc định khi chưa có style thay thế phù hợp.
+
+---
+
+## 12. BẢO MẬT HỆ THỐNG (SECURITY HARDENING)
+
+1. **Không rò rỉ bí mật:** Tuyệt đối không đưa API Key, Secret, Private Key vào code client hoặc biến môi trường `PUBLIC_*`.
+2. **Kiểm soát xác thực & Phân quyền:**
+   - Xác thực dựa trên session với cookie HttpOnly, Secure, SameSite=Lax.
+   - Server phải kiểm tra quyền sở hữu (ownership check) trên từng tài nguyên, không tin tưởng ID gửi từ client.
+3. **Xác thực dữ liệu đầu vào (Input Validation):** Sử dụng Zod schema trong `src/lib/contracts/` để kiểm tra toàn bộ body, query param và route param trước khi xử lý.
+4. **Chống tấn công Web:**
+   - Bắt buộc kiểm tra token CSRF đối với mọi mutation request (POST, PUT, DELETE, PATCH).
+   - Thiết lập CORS đúng danh sách origin được cấp phép (Web domain và local Capacitor origins).
+   - Luôn sử dụng giao thức HTTPS. Không bật cleartext traffic trừ khi thử nghiệm môi trường local đặc thù.
+
+---
+
+## 13. NGÂN SÁCH HIỆU NĂNG (PERFORMANCE BUDGET)
+
+1. **Tối ưu Bundle:** Không import cả thư viện lớn chỉ để dùng 1 hàm (ưu tiên tree-shaking hoặc tự viết hàm tiện ích).
+2. **Hình ảnh & Âm thanh:**
+   - Ảnh phải được nén tối ưu (WebP/AVIF), dùng kích thước phù hợp và bật `loading="lazy"`.
+   - File âm thanh phục vụ tu tập/học tập lưu trữ trên R2 phải hỗ trợ streaming và caching hiệu quả.
+3. **Danh sách lớn:** Danh sách vượt quá 50 phần tử phải áp dụng phân trang tải dần (infinite scroll/pagination) hoặc virtualization.
+4. **Không chạy tính toán nặng trên Main Thread:** Tách các xử lý dữ liệu phức tạp thành Web Worker hoặc xử lý ngầm phù hợp.
+
+---
+
+## 14. QUẢN LÝ LỖI & GHI LOG (ERROR HANDLING & LOGGING)
+
+1. **Phân cấp lỗi rõ ràng:**
+   - Phân biệt lỗi người dùng (4xx: sai thông tin, hết hạn session) và lỗi hệ thống (5xx: lỗi D1, lỗi R2).
+   - Hiển thị thông điệp thân thiện, dễ hiểu, mang tính chỉ dẫn cho người dùng.
+2. **Không nuốt lỗi im lặng:** Mọi khối `try/catch` đều phải xử lý lỗi phù hợp hoặc chuyển tiếp lỗi (throw/reject).
+3. **Nguyên tắc Log:**
+   - Không log thông tin nhạy cảm: token, mật khẩu, dữ liệu cá nhân của người dùng.
+   - Dọn sạch các lệnh `console.log` thử nghiệm trước khi bàn giao mã nguồn.
+
+---
+
+## 15. CHIẾN LƯỢC KIỂM THỬ (TESTING STRATEGY)
+
+1. **Các tầng kiểm thử:**
+   - **Unit Tests:** Kiểm tra logic nghiệp vụ thuần trong `$lib/domain/`, tiện ích `$lib/utils/`.
+   - **Contract Tests:** Kiểm tra tính hợp lệ của DTOs và Zod schemas trong `$lib/contracts/`.
+   - **Budget Tests:** Kiểm tra số lượng SQL query và API call không bị vượt trần.
+   - **E2E / Integration Tests:** Kiểm tra luồng người dùng chính qua Playwright.
+2. **Cấm gian lận test:** Tuyệt đối không xóa test, không comment out test đang fail, không nâng timeout tùy tiện để "vượt ải".
+
+---
+
+## 16. QUY TRÌNH GIT & COMMIT
+
+1. **Quy chuẩn thông điệp Commit (Conventional Commits):**
+   - `feat: <nội dung>` — Thêm tính năng mới
+   - `fix: <nội dung>` — Sửa lỗi
+   - `refactor: <nội dung>` — Tái cấu trúc không đổi hành vi
+   - `perf: <nội dung>` — Cải thiện hiệu năng
+   - `test: <nội dung>` — Thêm hoặc sửa test
+   - `chore: <nội dung>` — Công việc bảo trì, cấu hình
+2. **An toàn nhánh & lịch sử:**
+   - Tuyệt đối không chạy `git push --force` hoặc `git reset --hard` trừ khi có yêu cầu cụ thể.
+   - Giữ các commit nhỏ gọn, tập trung vào một mục tiêu duy nhất.
+
+---
+
+## 17. QUY TRÌNH BUILD & DEPLOY
+
+1. **Lệnh Build chuẩn:**
+   - Web (Cloudflare): `npm run build`
+   - Mobile Static + Sync Capacitor: `npm run build:mobile`
+   - Android chuyên biệt: `npm run build:android`
+2. **Không sửa tay thư mục Native:** Thư mục `android/` và `ios/` do Capacitor đồng bộ (`cap sync`). Chỉ chỉnh sửa khi có yêu cầu đặc thù về cấu hình manifest, signing hoặc permissions.
+3. **Bảo vệ môi trường Production:** Cấm chạy lệnh deploy lên production hoặc thao tác trực tiếp với dữ liệu thật (`--remote`) khi chưa được cấp phép.
+
+---
+
+## 18. NHỮNG ĐIỀU TUYỆT ĐỐI KHÔNG TỰ Ý LÀM
+
+1. Không nâng cấp major version của Svelte, SvelteKit, Capacitor hoặc các thư viện cốt lõi.
+2. Không thay đổi cấu trúc thư mục dự án, package manager hoặc bundler (Vite).
+3. Không tự ý xóa file, xóa test, hoặc xóa logic cũ.
+4. Không thay đổi cấu trúc bảng D1 (migration/schema) mà không có kế hoạch chuyển đổi tương thích ngược.
+5. Không thay đổi `appId` (`com.tutam.app` / `vn.quangtu.tutam`) hoặc bundle identifier đã phát hành.
+6. Không chèn mã theo dõi, quảng cáo hoặc bên thứ ba chưa được thẩm định.
+
+---
+
+## 19. ĐỀ XUẤT SKILL & CÔNG CỤ CHỦ ĐỘNG THEO NGỮ CẢNH
+
+Hệ thống AI coding assistant cần **tự động phân tích ngữ cảnh** và chủ động áp dụng các skill/công cụ chuyên biệt phù hợp mà không cần người dùng nhắc nhở:
+
+| Ngữ cảnh công việc | Skill / Phương pháp bắt buộc kích hoạt |
+|-------------------|-----------------------------------------|
+| Phát hiện lỗi, bug, test fail, crash ứng dụng | `systematic-debugging` (Tìm nguyên nhân gốc trước khi sửa) |
+| Thêm tính năng mới, sửa bug, refactor code | `test-driven-development` (Viết test fail trước khi viết code) |
+| Trước khi tuyên bố hoàn tất, sửa xong | `verification-before-completion` (Chạy lệnh kiểm thử terminal thực tế) |
+| Thiết kế mới hoặc tái định hình giao diện | `frontend-design` (Tuân thủ `tokens.css`, chống giao diện rập khuôn) |
+| Kiểm tra giao diện trên trình duyệt / Playwright | `webapp-testing` (Chạy test giao diện trực quan và thu thập log) |
+| Thay đổi cấu trúc native Capacitor, plugin, safe area | Kích hoạt bộ hướng dẫn Capacitor tương ứng (`capacitor-app-development`, `capacitor-plugins`) |
+| Thao tác dữ liệu, tối ưu hóa câu truy vấn D1 | Kích hoạt phân tích Ngân sách D1 theo Mục 8 |
+
+---
+
+## 20. CHECKLIST BẮT BUỘC TRƯỚC KHI BÁO HOÀN TẤT (CỔNG KIỂM TRA)
+
+Trước khi xác nhận hoàn thành bất kỳ tác vụ code nào, trợ lý lập trình PHẢI chạy lần lượt các cổng kiểm tra sau trong terminal:
+
+```bash
+# 1. Kiểm tra Type & Svelte syntax:
+npm run check
+
+# 2. Chạy toàn bộ test suites cốt lõi:
+npm test
+
+# 3. Kiểm tra tính toàn vẹn của bản build:
+npm run build
+```
+
+### Bảng tự kiểm tra (Checklist):
+- [ ] Code chạy tốt trên Web và không gây lỗi giao diện/logic trên Android/iOS.
+- [ ] Mọi chức năng native đều có Web fallback hợp lý.
+- [ ] Giao diện tuân thủ 100% quy chuẩn `getdesign.md` & token từ `tokens.css` (không hardcode màu/cỡ chữ).
+- [ ] Safe Area, phím ảo và vùng chạm tối thiểu 44px được đảm bảo.
+- [ ] Không rò rỉ token, secret hay credentials vào client code.
+- [ ] Không làm gãy API contract và dữ liệu của các phiên bản app đã phát hành.
+- [ ] Đã kiểm tra ngân sách D1: UI thuần túy tăng 0 request / 0 SQL; không gây N+1.
+- [ ] Đã dọn sạch `console.log` thử nghiệm và code thừa.
+- [ ] Đã chạy đủ cổng kiểm tra terminal và tất cả đều **PASS**.
+- [ ] Cập nhật nhật ký phiên làm việc tại `docs/session-logs/` theo quy định.

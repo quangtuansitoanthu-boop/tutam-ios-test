@@ -1,0 +1,5 @@
+Heartbeat a-ch-m-v-l-i-web-v-o-app, 2026-11-03 17:42:52 Asia/Saigon.
+Read-only wait_threads: chat web active/inProgress, chưa chốt audit. Bộ browser release đang chạy; ca focus hộp công phu chưa đạt đang được điều tra, chưa xác định lỗi app hay kỳ vọng test cũ. Không có yêu cầu người dùng xử lý.
+Cursor mới: b0f0c264-0957-4d13-83cb-2170d7b7c15e:4.
+Chưa port Chữ mờ hoặc sửa app, không đọc/quét lại main, không build/test/sync. Chỉ ghi nhật ký. Giữ automation ACTIVE; DONT_NOTIFY vì chưa có kết quả cuối hay hành động cần người dùng.
+Tiếp tục đợi audit/gate chốt, sau đó đối chiếu lỗi với mobile và chuẩn bị preview UI theo AGENTS3b.

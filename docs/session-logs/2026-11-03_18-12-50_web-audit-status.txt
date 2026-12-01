@@ -1,0 +1,4 @@
+User hỏi audit xong chưa, nếu xong port Chữ mờ và bugfix liên quan.
+Read-only wait_threads mới: chat web vẫn active/inProgress; hơn300/704browsercases đã qua, chưa lỗi mới theo commentary. Chưa có kết luận cuối, không coi auditdone.
+Cursor tiếp theo b0f0c264-0957-4d13-83cb-2170d7b7c15e:7.
+Không sửa app/main/backend hoặc port bản dở; chưa chạy test/build/sync. Heartbeat đang ACTIVE, không tạo thêm. Khi gate chốt sẽ đối chiếu và chuẩn bị preview theo AGENTS3b trước UI mới.

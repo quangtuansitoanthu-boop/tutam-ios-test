@@ -1,0 +1,1 @@
+13/11/2026 ICT. Chỉ đọc D:/CA NHAN/A.WEB_HP/tutam-main. HEAD 1f531cf2d589ba1741aee420531a64a14e29e8af trùng mốc 12/11. Xem 4 commit gần nhất, trạng thái tracked và diff --stat cho rosary/native audio, không thấy thay đổi phù hợp trong phạm vi rà. Không áp dụng gì; không ghi main, không đụng API/D1. Các phần WIP khác chưa rà nội dung.

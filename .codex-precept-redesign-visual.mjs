@@ -1,0 +1,24 @@
+import { chromium } from '@playwright/test';
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 375, height: 850 }, serviceWorkers: 'block' });
+await page.goto('http://127.0.0.1:8793/tu-tap?action=bat-quan-trai');
+await page.waitForFunction(() => document.querySelector('[data-mounted="1"]'));
+const prepare = page.getByTestId('eight-prepare');
+console.log('Guidance groups:', await prepare.locator('.eight-guide-group').count());
+await prepare.getByRole('heading',{level:2}).click();
+await page.screenshot({path:'.codex-precept-redesign-guidance.png'});
+await prepare.getByRole('checkbox').check();
+await page.screenshot({path:'.codex-precept-redesign-guide-actions.png'});
+await prepare.getByRole('button',{name:'Tiếp tục',exact:true}).click();
+await page.getByTestId('eight-rite').waitFor();
+console.log('Vietnamese verse:', await page.getByText('Nguyện mây hương nhiệm mầu này',{exact:true}).count());
+await page.getByTestId('eight-rite').getByRole('heading',{level:2}).click();
+await page.screenshot({path:'.codex-precept-redesign-rite.png'});
+const darkPage = await browser.newPage({ viewport: { width: 375, height: 850 }, colorScheme: 'dark', serviceWorkers: 'block' });
+await darkPage.addInitScript(() => localStorage.setItem('tutam_dark_mode', '1'));
+await darkPage.goto('http://127.0.0.1:8793/tu-tap?action=bat-quan-trai');
+await darkPage.waitForFunction(() => document.querySelector('[data-mounted="1"]'));
+await darkPage.getByTestId('eight-prepare').getByRole('checkbox').check();
+await darkPage.screenshot({path:'.codex-precept-redesign-guide-dark.png'});
+await browser.close();
+

@@ -1,0 +1,31 @@
+19/11/2026 16:18:00 ICT. Rà soát toàn diện backend và các thành phần khác của app TuTam Mobile.
+
+1. Phạm vi kiểm tra và các cổng kiểm thử (Evidence-based Audit):
+- Đã chạy kiểm tra kiểu dữ liệu & cú pháp toàn diện: `npm run check` (svelte-check) -> 0 errors, 0 warnings.
+- Đã chạy kiểm thử backend API: `npm run test:api` -> 17 test files passed, 209 tests passed.
+- Đã chạy kiểm thử backend Server: `npm run test:server` -> 11 test files passed, 157 tests passed.
+- Đã chạy kiểm thử xác thực Auth: `npm run test:auth` -> 20 test files passed, 250 tests passed.
+- Đã chạy kiểm thử Scheduled Jobs/Worker: `npm run test:jobs` -> 1 test file passed, 14 tests passed.
+- Đã chạy kiểm thử Migration D1: `npm run test:migration` -> 4 test files passed, 9 tests passed (2 skipped theo cấu hình).
+- Đã chạy kiểm thử tính bảo toàn hợp đồng Parity: `npm run test:parity` -> 3 test files passed, 22 tests passed.
+- Đã chạy kiểm thử Cloudflare Worker runtime: `npm run test:worker` -> 5 test files passed, 55 tests passed.
+- Đã chạy kiểm thử PWA lifecycle & cache policy: `npm run test:pwa` -> 4 test files passed, 26 tests passed.
+- Đã chạy kiểm thử Component Practice & Editor: `npm run test:copying-editor` -> 25 test files passed, 345 tests passed.
+- Đã chạy kiểm thử đơn vị Unit Tests toàn dự án: `npm run test:unit` -> 336 test files passed, 3077 tests passed (1 skipped theo cấu hình).
+- Đã chạy kiểm thử Deployment & Release Security: `npm run test:deployment` -> 18 test files passed, 135 tests passed.
+- Đã chạy đóng gói build SvelteKit/Vite: `npm run build` -> Đạt 100% không lỗi (client + SSR bundle hoàn tất trong 30-37s).
+
+2. Các lỗi và điểm bất cập phát hiện & khắc phục:
+- [Lỗi tiềm ẩn Unhandled TypeError] `src/routes/api/vegan-week/+server.ts`:
+  Truy cập `platform?.env.MEDIA` trực tiếp dẫn tới nguy cơ ném lỗi TypeError `Cannot read properties of undefined (reading 'MEDIA')` nếu `platform.env` không tồn tại trong một số môi trường dev/test. Đã sửa an toàn thành `platform?.env?.MEDIA`.
+- [Quy chuẩn D1 Query - Chống SELECT *] `src/lib/server/repositories/vegan-repository.ts`:
+  Hai hàm `get` trong `createVeganPreferencesRepository` và `createVeganStreakRepository` sử dụng `SELECT *`. Đã chuẩn hóa chỉ định rõ ràng các cột (`owner_id, exclude_five_pungents, difficulty_max, dietary_notes, updated_at` và `owner_id, current_streak, longest_streak, last_vegan_date, total_vegan_days, updated_at`) tuân thủ nghiêm ngặt quy chuẩn mục 6.2 ("Cấm SELECT * mới").
+- [Tối ưu hóa chạy kiểm thử Deployment trên Windows] `tests/deployment/vitest.config.ts`:
+  Bộ test deployment gồm nhiều tiến trình con nặng (Wrangler, child_process, CIM/PowerShell) khi chạy song song 18 files đồng thời trên Windows dễ bị nghẽn I/O dẫn tới timeout 5s. Đã bổ sung `fileParallelism: false` và `testTimeout: 20000`, giúp bộ test chạy tuần tự cực nhanh (14.7s) và đạt 100% 18/18 files.
+
+3. Đồng bộ Native (Android & iOS):
+- Đã thực thi `npm run build:mobile` để đồng bộ toàn bộ assets web mới nhất vào 2 thư mục native (`android/app/src/main/assets/public/` và `ios/App/App/public/`).
+- Kiểm tra SHA-256 đạt đủ 1009 tài nguyên cho iOS và Android.
+- Không thực hiện lệnh đóng gói file cài đặt (APK/AAB/IPA) hoặc can thiệp main theo đúng quy định.
+
+4. Trạng thái: Toàn bộ hệ thống backend, auth, database, jobs và giao diện frontend đều hoạt động ổn định, 0 lỗi TypeScript, 100% tests pass.

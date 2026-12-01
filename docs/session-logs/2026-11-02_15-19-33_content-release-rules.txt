@@ -1,0 +1,12 @@
+Thời gian: 2026-11-02, giờ Việt Nam.
+Phạm vi: chỉ bổ sung quy tắc trong AGENTS.md của tutam-mobile; đã đọc log phiên gần nhất và trạng thái Git, giữ nguyên các WIP có sẵn. Không sửa tutam-main.
+Yêu cầu: tên kinh/chú/nghi thức trong Tu tập viết hoa toàn bộ; trước đóng APK/AAB/IPA lên cửa hàng đối chiếu quangtu.vercel.app và lấy bản web mới về đóng offline.
+Ngoại lệ người dùng chốt: được đóng offline sách Muôn kiếp nhân sinh, Trở về xứ tuyết và đủ 3 tập Muôn kiếp nhân sinh trong album pháp thoại. Sách/album khác không đóng offline vì bản quyền.
+Đã làm: cập nhật mục trình bày nội dung và thêm quy tắc kiểm tra trước đóng gói; ghi rõ giữ số lần đọc/lạy, dữ liệu người dùng và kiểm tra offline; không tự bỏ qua nếu chưa đối chiếu được web.
+Kiểm tra: đọc lại diff và git diff --check trong phạm vi. Chỉ sửa tài liệu nên không chạy test/build/sync; không kiểm tra hay tải nội dung web trong phiên này vì yêu cầu hiện tại chỉ bổ sung quy tắc. Không phát sinh HTTP API/D1/SQL của ứng dụng.
+Trạng thái: hoàn tất cập nhật quy tắc; chưa commit/push/deploy. Quy tắc chưa phải cơ chế tự động chặn build; áp dụng cho các phiên đóng gói tiếp theo. Không thay giao diện/nội dung app hiện tại.
+
+Bổ sung mới nhất của người dùng: lấy hết sách thường offline, nghi thức, vỏ album và vỏ PDF. Đã sửa quy tắc để không loại toàn bộ sách: đóng đầy đủ sách thường được phép, kinh/chú/nghi thức và vỏ (thông tin, mục lục/danh sách, ảnh bìa); không coi đóng vỏ là tải toàn bộ audio/PDF. Chỉ loại nội dung bị hạn chế bản quyền, giữ ngoại lệ hai sách và ba tập đã chốt. Bổ sung này thay thế cách diễn đạt trước đó trong log rằng mọi sách/album khác đều không đóng offline.
+Kiểm tra cuối: đọc trực tiếp các dòng quy tắc đã ghi. AGENTS.md và log đang là file untracked; git diff --check không kiểm tra nội dung untracked, không coi kết quả đó là bằng chứng kiểm tra đầy đủ. Không chạy build/test vì chỉ sửa tài liệu.
+
+Đính chính cuối theo người dùng: bỏ điều kiện loại “sách bản quyền”; chỉ loại sách/album người dùng đã chỉ định trong mục “không đóng gói”, không tự suy diễn hoặc mở rộng danh sách. Đã thay hai dòng quy tắc tương ứng trong AGENTS.md. Quyết định này thay thế các cách diễn đạt về bản quyền/ngoại lệ ở các mốc trước trong log. Chỉ sửa quy tắc, chưa đổi danh sách hay gói nội dung thực tế; không build/test/push/deploy.

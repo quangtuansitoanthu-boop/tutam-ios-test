@@ -1,0 +1,24 @@
+25/11/2026 16:27 ICT — Hoàn tất triển khai tab Thiền Kiểu 2 (Vàng đặc) & thanh cỡ chữ A−/A+ ở Hướng dẫn + đồng bộ Android/iOS
+
+1. Đối chiếu tutam-main trong ngày:
+- Đã đọc lại docs/journals/tutam-main/2026-11-25.txt trước đó (không quét lại main).
+
+2. Các hạng mục đã triển khai theo bản duyệt của người dùng (0 HTTP request, 0 D1, 0 SQL, 0 rows tăng thêm):
+- Thanh tab trong Thiền có hướng dẫn — Kiểu 2 (Vàng đặc):
+  - `src/lib/components/practice/dialog/MeditationChooser.svelte`:
+    - Đóng khung `.meditation-chooser__tabs` với `background: var(--bg2)`, `border: 1px solid var(--border)`, `border-radius: var(--radius-control)`, `padding: 4px`, `gap: 4px`.
+    - Tăng cỡ chữ nút tab lên `var(--font-size-body)`, `font-weight: 600`, `color: var(--text2)`, `min-height: 44px`.
+    - Tab đang chọn (`[aria-selected='true']`): `background: linear-gradient(145deg, var(--gold2) 0%, var(--gold) 65%, color-mix(in srgb, var(--gold) 85%, var(--on-gold)) 100%)`, `border-color: color-mix(in srgb, var(--card) 42%, var(--gold))`, `color: var(--on-gold)`, `font-weight: 700`.
+- Nút tăng/giảm cỡ chữ ở Hướng dẫn tu học & Hướng dẫn sử dụng ứng dụng:
+  - `src/routes/huong-dan/+page.svelte`:
+    - Bổ sung thanh `.guide-font-bar` (`A−`, phần trăm, `A+`) với khóa lưu trữ `tutam_guide_font_scale_v1` (`0.85`–`1.35`, bước `0.1`), áp dụng biến `--guide-font-scale` cho `.guide-sections` và `.guide-closing`.
+  - `src/lib/styles/guide-page.css`:
+    - Bổ sung style `.guide-font-bar`, `.guide-font-btn` (`min-width: 44px; min-height: 44px`) và nhân tỷ lệ `var(--guide-font-scale, 1)` cho tiêu đề, đoạn văn, danh sách, quote, FAQ và dòng kết.
+- Kiểm thử TDD đã thêm:
+  - `tests/component/guide-page.test.ts`: thêm kiểm tra thanh cỡ chữ `A−`/`A+`, `tutam_guide_font_scale_v1`, `--guide-font-scale`, vùng chạm 44×44px.
+  - `tests/unit/styles/practice-card-palette.test.ts`: thêm kiểm tra `.meditation-chooser__tabs` Kiểu 2 (`--bg2`, `--font-size-body`, gradient `--gold2`/`--gold` + `--on-gold`).
+
+3. Kết quả kiểm tra thực tế sau lần sửa cuối:
+- `npx vitest run --config tests/unit/vitest.config.ts tests/component/guide-page.test.ts tests/unit/styles/practice-card-palette.test.ts tests/component/practice/meditation-chooser.test.ts`: PASS (3 files, 24 tests).
+- `npm run check`: PASS (0 errors, 0 warnings).
+- `npm run build:mobile`: PASS (build static & sync Android/iOS hoàn tất). Chưa test trên thiết bị thật và chưa chạy Playwright E2E.

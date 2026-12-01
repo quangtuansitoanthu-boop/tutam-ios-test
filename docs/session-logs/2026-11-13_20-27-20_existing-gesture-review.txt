@@ -1,0 +1,3 @@
+Người dùng chọn giao diện app hiện có và chỉ yêu cầu nghiên cứu tương tác; không sửa source hay áp dụng mẫu.
+Rà rosary-bead-controller: chỉ dùng clientY, vuốt ngang trong vùng hạt với lệch Y dưới 5px có thể được tính là tap; khóa trong animation 240ms có thể bỏ chạm nhanh. Rà Back hiện dựa history; cần đo khôi phục cuộn khi quay lại thực tế.
+Chép kinh có visualViewport và reflow; cần thử IME thật và lựa chọn/vị trí khi đóng mở bàn phím. Chạy 4 nhóm unit cho Lần hạt, Back và caret, 40/40. 0 API/D1, chưa thử bản cài hoặc thay đổi code.

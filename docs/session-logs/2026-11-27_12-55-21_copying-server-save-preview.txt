@@ -1,0 +1,37 @@
+Yêu cầu: thêm nút Lưu trong bản chép kinh, chỉ báo thành công khi máy chủ xác nhận, lần sau mở lại đúng bản đã lưu.
+Đã đọc AGENTS/getdesign/design-guidelines/tokens, log gần nhất và log chép kinh11-12-53; dùng lại journal main27/11 (phạm vi cũ hạn chế QuanAm, không quét lại main). Không ghi main.
+Luồng hiện có: routechepkinh.save()→workspace.save()→sendCopyingSnapshot PUT /api/practice/copying; local receipt trước send và ack revision/savedAt. UI desktop+options có nút lưu, mobile giấu topbar/status. Mở lại loadLocal() chỉ local; restore server hiện qua list rồi bấm mở, có confirmation. Shared service save1SQLcommon, conflict/retry2SQL; list/read1SQLeach. Currenttable PK(user,sutra,chapter,run), chưa có indexsavedAt. Không thay schema/index/API.
+Chờ scope: đã hỏi async “mở lại trên mọi thiết bị cùng tài khoản hay chỉ thiết bị vừa chép”. Mặc định đề xuất theo tài khoản nếu không có chỉnh hướng, chưa áp dụng khi cần quyết định rõ.
+UI gate AGENTS3b: tạo preview mobile/desktop/light/dark/loading/saved/offline/error/guest/dirty conflict; chờ duyệt rõ trước code app hoặc API/service. Skill visualize dùng cho preview; không thêm dependency/brand/token vào app.
+File app có thể cần sửa sau duyệt: src/routes/tu-tap/chep-kinh/+page.svelte, owner workspace/storage/api và i18n liên quan; sẽ chốt sau chọn scope/contract. Hiện chưa sửa code triển khai.
+Ngân sách sơ bộ trước code (ước tính/source, chưa đo rows): preview0HTTP/0D1/0SQL/0rows. Nút thêm dùng lại Saveowner: không tự thêm request; Save có thay đổi1PUT→1D1call/1SQL common, ghi1row; retry/conflict tối đa2SQL; CSRF/practiceSync hiện có hạch toán riêng. Lần mở lại server cần tối thiểu1GET nếu runpointer đã biết; không có pointer cần phương án latest lookup, ngân sách/rows/index phải chốt sau scope và không N+1/polling. Chưa thực thi SQL production.
+Bảo toàn guest draft/principal/old apps/edition/run/completion/offline; nếu có nháp mới chưa gửi không tự ghi đè, cần luồng lựa chọn/backup trong preview. Không autosave mạng theo phím, không “thành công” khi chỉ lưu trên máy.
+Sauce Labs login vẫn đang user takeover từturntrước; không CUA hoặc đụng tab cho tới khi user trả quyền. Bản sửa mới phải được xét lại trước khi test iOS. Chỉ công cụ/dịch vụ miễn phí, chưa upload/build IPA/paid plan.
+2026-11-27 13:01:54 +07:00 — User đã chốt “Mọi thiết bị cùng tài khoản”. Bản xemtrước là nútLưu footer bảnchép, trạngthái ackmáychủ/đanglưu/lỗi/guest/offline, quaylại vẫn qua choose→guide→write; auto mở đúng bảnlatest, nhápchưa gửi cầnchọn giữnháp haymởcloud, không mấtdraft.
+Đề xuất kỹthuật (chưa code app):1GET latest cho account khi vào màn/cachemiss,1SQL SELECT các cộtcần thiết WHERE user_id ORDER BY saved_at DESC,run_id DESC LIMIT1 trả trực tiếpmetadata+texts để không2GET hoặcN+1. Cache keyedprincipal vàinvalidatesauack; khôngpoll/remountquerymù, khôngthêm GET/sessionrefresh vào mỗi component.
+Cần chỉmục mới idx_scripture_copy_latest(user_id,saved_at DESC,run_id DESC) vì existing chỉPK. EXPLAIN local in-memory tạo schema0035: trước SEARCHPK+USE TEMP B-TREE FOR ORDER BY; sau SEARCH idxlatest khôngTEMPBTREE. Chỉ chạyDB RAM fixture, khôngđụng database/schemarepo/production. Đây làresearch, chưa tạomigration/endpoint.
+Ngân sách trước→sau ước tính:
+Hành động|HTTP|D1calls/SQL|rows|cache/bằngchứng
+Mở chépkinh đãlogin cachemiss|0→1GETlatest|0→1/1|trả1bản; rows_read thực chưađo|indexlookup dựkiến, EXPLAINfixture trên
+Mở lặp cachehit/phímgõ/modal|0→0 mới|0→0 mới|Δ0|QueryClientcũ theo account; khôngpoll
+BấmSave cóthayđổi|1PUT→1PUT|1/1→1/1 common; conflict/retry2SQLgiữcũ|1rowdata+indexes cũ→thêm1indexwrite theo docs; sốmeta thựcchưađo|invalidate latestfamily đúngaccount sauack, khôngrefetchvôích
+Guest/mấtmạng|0→0 mới|0→0 mới|0|giữnháp/chỉmờiđăngnhập,kếtmạng
+Cloudflare https://developers.cloudflare.com/d1/platform/pricing/ xácnhận indexwrite tăngít nhất1writtenrow vàCREATEINDEX cóchi phíđọc/ghi banđầu. Cần user cho phép chỉmụcmigration theo AGENTS11 trước khi tạo; khôngmặcđịnhUIapproval là quyền chạyproduction/sharedDB(main). APIcũphảigiữnguyên; thêm latestmode/routebổsung khôngđổi field/statuscũ. Chưa đo sốlượngrowsproduction, khôngbịa1rowreturned=1rowread.
+Previewfile C:/Users/Admin/.codex/visualizations/2026/11/27/01a21b33-f4e9-71b3-a7e5-ec769dddfbf2/copying-server-save.html đã tạo. Chưa triểnkhai app. Python command hệthống khôngthực thi helper; dùng py-3 đãcósẵn, khôngcài dependency.
+
+Kết quả cuối phần chuẩn bị UI:
+- Scope đã được người dùng xác nhận: mọi thiết bị cùng tài khoản. Không cần hỏi lại phạm vi này.
+- Đã kiểm tra prototype bằng Chromium Playwright: lưu mô phỏng → chờ xác nhận → rời màn → mở lại đúng nội dung; nháp chưa gửi → giữ nháp hoặc mở bản máy chủ; khôi phục nháp được giữ trong Tùy chọn. Tất cả đạt, không có lỗi runtime. Đây là kiểm tra prototype, chưa phải kiểm tra API hay lưu thật.
+- Đã kiểm tra không tràn ngang ở 320/375/736/1024px, nút Lưu 81×44px; đã xem ảnh điện thoại sáng và desktop tối sau thay đổi cuối.
+- Hai nút Lưu desktop dùng cùng hành động trong prototype; mobile có nút Lưu ở cuối bản chép. Chỉ xác nhận thành công sau ACK, có minh họa đang lưu, chưa đăng nhập, offline và lỗi.
+- Renderer dùng Python có sẵn của Codex với visualize 1.0.109; py -3 trỏ tới đường dẫn plugin cũ đã biến mất nên không được dùng cho lần kiểm tra thành công. Không cài dependency.
+- Chờ người dùng duyệt bố cục/luồng theo AGENTS.md:108 và cho phép tạo migration bổ sung chỉ mục idx_scripture_copy_latest(user_id, saved_at DESC, run_id DESC) theo AGENTS.md:480. Chưa tạo migration hoặc sửa UI/API/service triển khai. Chưa chạy SQL production hay tác động main/backend dùng chung.
+- Bước tiếp: sau duyệt, bổ sung latest lookup có cache theo principal, dùng lại save/restore owner, kiểm tra hồi quy và build web + sync Android/iOS. Không tạo APK/IPA; Sauce Labs vẫn chờ người dùng hoàn tất đăng nhập và trả quyền điều khiển.
+- Không chạy build/test app trong phần chỉ tạo preview này. Kiểm tra prototype không chứng minh app native iOS hoạt động.
+
+2026-11-27 13:46 +07:00 — Điều chỉnh theo yêu cầu “nút lưu đưa lên phía trên”:
+- Đã chuyển nút Lưu lên góc phải thanh trên, cạnh Tùy chọn, cho cả điện thoại và desktop. Bỏ nút Lưu phía dưới và nút desktop trùng; giữ Rà soát/thời gian lưu ở dưới. Chỉ sửa prototype ngoài source app.
+- Nút duy nhất dùng lại hành động lưu; trạng thái đang lưu/ACK/lỗi giữ nguyên. Ẩn nút khi rời màn chép sang chọn kinh/hướng dẫn.
+- Playwright Chromium đạt: nút trên → ACK mô phỏng → rời/mở lại đúng nội dung. Không lỗi runtime; không tràn ở 320/375/736/1024px, nút 81×44px; đã xem điện thoại sáng và desktop tối.
+- Yêu cầu đổi vị trí không được coi là duyệt toàn bộ luồng/migration. UI/app/API/schema chưa triển khai; chỉ mục vẫn chờ cho phép theo mục 11. Không tăng request app, D1 hoặc ghi production. Sauce Labs takeover giữ nguyên, không điều khiển tab.
+- Renderer local do phiên này mở đã dừng sau kiểm tra; không tạo file test tạm/dependency mới.

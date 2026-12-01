@@ -1,0 +1,21 @@
+# Nhật ký phiên: Bổ sung dòng ghi chú dinh dưỡng theo khuyến nghị của Viện Dinh Dưỡng
+Thời gian: 2026-11-14 11:50:00 (Asia/Ho_Chi_Minh)
+Người thực hiện: Antigravity Assistant
+
+## 1. Yêu cầu người dùng
+Người dùng yêu cầu bổ sung thêm 1 dòng vào vị trí bên dưới thanh công cụ ngày/khẩu phần và phía trên thẻ thực đơn trong tab "Hôm nay":
+"Thực đơn được phối hợp cân đối đủ 4 nhóm chất (đạm thực vật, tinh bột tốt, chất béo lành mạnh, vitamin & khoáng chất) theo khuyến nghị của Viện Dinh Dưỡng." (Phương án A đã được người dùng duyệt).
+
+## 2. Các thay đổi đã thực hiện
+1. **Đa ngôn ngữ (`src/lib/i18n/vegan-ui.ts`)**:
+   - `vi.nutritionNote`: "Thực đơn được phối hợp cân đối đủ 4 nhóm chất (đạm thực vật, tinh bột tốt, chất béo lành mạnh, vitamin & khoáng chất) theo khuyến nghị của Viện Dinh Dưỡng."
+   - `en.nutritionNote`: "Meals are balanced across 4 essential food groups (plant protein, healthy carbs, beneficial fats, vitamins & minerals) following dietary recommendations."
+2. **Giao diện (`src/routes/tu-tap/an-chay/+page.svelte`)**:
+   - Thêm import icon `Leaf` từ `@lucide/svelte`.
+   - Hiển thị khối `<aside class="nutrition-note">` chứa icon mầm xanh và câu chú thích ngay dưới `.toolbar` trong tab `tab === 0` ("Hôm nay").
+   - Thiết kế styling sử dụng các token chuẩn của hệ thống: `var(--dialog-glass-background)`, `var(--dialog-glass-border)`, `var(--dialog-glass-filter)`, `var(--glass-button-shadow)`, `var(--radius-control)`, màu chữ `var(--text2)` và icon màu `var(--green-ok)`.
+
+## 3. Kiểm tra & Xác minh
+- `npm run check`: Svelte diagnostics 0 errors, 0 warnings.
+- `tests/unit/vegan`: 3 test suites, 12 tests PASS.
+- `npm run build:mobile`: Đang build và đồng bộ tự động vào `android/app/src/main/assets/public/` và `ios/App/App/public/`.

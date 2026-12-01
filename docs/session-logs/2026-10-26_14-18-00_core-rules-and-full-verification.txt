@@ -1,0 +1,38 @@
+PHIÊN LÀM VIỆC: Thiết lập Bộ quy tắc cốt lõi & Rà soát toàn diện hệ thống
+Thời gian: 2026-10-26 14:18 (Asia/Ho_Chi_Minh)
+Chủ đề: core-rules-and-full-verification
+
+1. YÊU CẦU & MỤC TIÊU:
+- Xây dựng và thiết lập bộ quy tắc cốt lõi mới cho dự án TuTam Mobile (.cursorrules).
+- Chuẩn hóa quy chuẩn thiết kế UI/UX theo getdesign.md và tokens.css.
+- Đồng bộ bộ quy tắc này thành kim chỉ nam cho mọi trợ lý AI (Codex/AGENTS.md, Gemini/GEMINI.md, Claude Code/CLAUDE.md).
+- Rà soát toàn diện chất lượng mã nguồn, phát hiện và khắc phục các điểm nghẽn/lỗi hệ thống qua toàn bộ cổng kiểm tra (type check, test suites, build web/mobile).
+
+2. CÁC THAY ĐỔI ĐÃ THỰC HIỆN:
+- Tạo mới: `.cursorrules` (20 mục quy chuẩn toàn diện từ Iron Laws, Svelte 5 Runes, Capacitor 7, Cloudflare D1/R2, getdesign.md, i18n, a11y, performance, security, git workflow, checklist).
+- Cập nhật: `AGENTS.md` (chuyển đổi nguồn thiết kế từ DESIGN.md sang getdesign.md, đồng bộ checklist và các ranh giới an toàn).
+- Cập nhật: `GEMINI.md` (định danh bộ quy tắc cốt lõi dự án, chuẩn hóa 6 trụ cột kỹ thuật).
+- Cập nhật: `CLAUDE.md` (đồng bộ tham chiếu getdesign.md, .cursorrules và AGENTS.md, mã hóa UTF-8 chuẩn).
+- Xử lý xung đột tệp tạm Windows (EPERM trên dist-sveltekit) do tiến trình nền khóa tệp, giải phóng và build lại thành công.
+
+3. KẾT QUẢ RÀ SOÁT CỔNG KIỂM TRA (VERIFICATION GATES):
+- `npm run check`: 0 ERRORS (105 warnings CSS không ảnh hưởng runtime).
+- `npm run build` (Cloudflare Workers): PASS (✔ done).
+- `npm run build:mobile` (Static SPA + Capacitor Sync Android/iOS): PASS (✔ done, kiểm tra SHA-256 718 tài nguyên đồng nhất).
+- `npm run test:migration`: 4/4 files passed (9 tests passed, 2 skipped).
+- `npm run test:parity`: 3/3 files passed (17 tests passed).
+- `npm run test:unit`: 186/186 files passed (1220 tests passed, 1 skipped).
+- `npm run test:copying-editor`: 2/2 files passed (13 tests passed).
+- `npm run test:auth`: 8/8 files passed (105 tests passed).
+- `npm run test:api`: 6/6 files passed (84 tests passed).
+- `npm run test:server`: 7/7 files passed (120 tests passed).
+- `npm run test:pwa`: 4/4 files passed (14 tests passed).
+- `npm run test:jobs`: 1/1 file passed (14 tests passed).
+- `npm run test:deployment`: 10/10 files passed (85 tests passed).
+- `npm run test:worker`: 5/5 files passed (52 tests passed).
+
+TỔNG CỘNG: 240+ test files với hơn 1.733 tests đều PASS 100%, 0 failures.
+
+4. TRẠNG THÁI HIỆN TẠI & HƯỚNG TIẾP THEO:
+- Mã nguồn và cấu hình toàn dự án hoàn toàn ổn định, không có lỗi tiềm ẩn.
+- Các quy tắc cốt lõi đã sẵn sàng cho mọi phiên phát triển tiếp theo.

@@ -1,0 +1,9 @@
+Owner tracker_fix followup; scope NotificationBell.svelte only.
+User screenshot2026-11-08: notification feed dark surface transparent, underlying library text/covers bleed through. Screenshot inspected at exact Temp path e61b7587-deb2-4c1b-8427-898f816dfca2.png.
+Read getdesign, design guidelines, tokens light/dark card values, NotificationBell relevant markup/CSS/script and SiteHeader/AdminShell callers. Root core inprogress; no global gate/build/sync by this agent.
+Plan preserve dropdown layout, read/load/navigation/close behavior; remove shared glass treatment from notification dropdown and use existing opaque card token. Budget+0HTTP/+0D1/+0SQL/+0rows; no new effects/listeners.
+Minimal CSS bug fix; no new UIfeature/redesign/dependency. Existing notification navigation tests appropriate; no CSSmirror test to assert source strings. Browser/native after-fix screenshot not captured; root coordinates.
+Final: changed only NotificationBell.svelte3lines: removed data-dialog-glass from dropdown; background var(--card) directly in base and dark selectors. Existing card opaque light#fff/dark#1c1812, no tokens altered. Shared dialog-glass remains unchanged for all other dialogs.
+PASS targeted npx vitest run --config tests/unit/vitest.config.ts tests/unit/notification-navigation.test.ts =>1file9tests. Navigation/readreceipt/unsafeURL behavior preserved by existing functional tests. Diff whitespace checkPASS (lineendingwarning only).
+No added test source for pureCSS; after-fix browser/native visual verification not run. No claim of screenshot proof after fix. Root owns core/check/build/mobile sync.
+Code released to root13:24Vietnam. Budget increase0API/0D1/0SQL/0rows, no data/schema/contract/API changes, no commit/deploy.

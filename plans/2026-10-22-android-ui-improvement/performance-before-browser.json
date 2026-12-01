@@ -1,0 +1,21 @@
+{
+  "label": "before",
+  "native": false,
+  "cpuSlowdown": 6,
+  "books": 68,
+  "frames": 229,
+  "frameP50": 16.7,
+  "frameP95": 16.8,
+  "framesOver50ms": 1,
+  "longTasks": 1,
+  "longTaskMilliseconds": 72,
+  "cardContentVisibility": "visible",
+  "navBackdrop": "none",
+  "activeAnimations": 0,
+  "metrics": {
+    "LayoutDuration": 30,
+    "RecalcStyleDuration": 51,
+    "ScriptDuration": 158,
+    "TaskDuration": 1641
+  }
+}

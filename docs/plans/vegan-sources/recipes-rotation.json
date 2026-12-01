@@ -1,0 +1,5104 @@
+[
+  {
+    "id": "dish_vegan_1",
+    "name": "Yến mạch táo quế",
+    "group": "porridge",
+    "servings": 1,
+    "minutes": 12,
+    "source": "https://www.vegansociety.com/take-action/campaigns/vegan-thriving/vegan-thriving-recipes/breakfast-porridge",
+    "adaptation": "Áp dụng cách nấu yến mạch với sữa đậu nành, điều chỉnh phần rau quả và gia vị.",
+    "ingredients": [
+      {
+        "name": "Yến mạch cán",
+        "quantity": 35,
+        "unit": "g"
+      },
+      {
+        "name": "Sữa đậu nành không đường",
+        "quantity": 160,
+        "unit": "ml"
+      },
+      {
+        "name": "Táo",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Bột quế",
+        "quantity": 0.5,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Táo rửa sạch, bổ tư, bỏ lõi rồi thái hạt lựu nhỏ để táo nhanh mềm khi nấu cùng yến mạch.",
+      "Cho yến mạch, sữa đậu nành và táo vào nồi nhỏ, khuấy đều rồi đun lửa vừa cho đến khi sữa bắt đầu sôi lăn tăn.",
+      "Hạ lửa nhỏ, nấu thêm 5–7 phút, thỉnh thoảng khuấy nhẹ sát đáy nồi cho khỏi khê. Khi yến mạch nở sánh và táo chín mềm, rắc bột quế vào khuấy đều rồi tắt bếp."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_2",
+    "name": "Yến mạch lê mè rang",
+    "group": "porridge",
+    "servings": 1,
+    "minutes": 12,
+    "source": "https://www.vegansociety.com/take-action/campaigns/vegan-thriving/vegan-thriving-recipes/breakfast-porridge",
+    "adaptation": "Áp dụng cách nấu yến mạch với sữa đậu nành, điều chỉnh phần rau quả và gia vị.",
+    "ingredients": [
+      {
+        "name": "Yến mạch cán",
+        "quantity": 35,
+        "unit": "g"
+      },
+      {
+        "name": "Sữa đậu nành không đường",
+        "quantity": 160,
+        "unit": "ml"
+      },
+      {
+        "name": "Lê",
+        "quantity": 75,
+        "unit": "g"
+      },
+      {
+        "name": "Mè trắng",
+        "quantity": 5,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Lê gọt vỏ, bỏ lõi rồi thái hạt lựu nhỏ. Cho mè trắng vào chảo nhỏ, rang lửa nhỏ khoảng 2 phút đến khi mè vàng thơm thì trút ra chén.",
+      "Cho yến mạch cán và sữa đậu nành không đường vào nồi nhỏ, đun lửa vừa đến khi sôi nhẹ. Hạ thật nhỏ lửa, khuấy đều tay khoảng 4–5 phút cho yến mạch nở mềm và sánh mịn.",
+      "Cho lê vào nồi cháo, đảo nhẹ thêm 2–3 phút để lê ngấm vị ngọt dịu. Múc cháo ra bát, rắc mè rang lên trên và dùng khi còn ấm."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_3",
+    "name": "Yến mạch ca cao và đu đủ",
+    "group": "porridge",
+    "servings": 1,
+    "minutes": 12,
+    "source": "https://www.vegansociety.com/take-action/campaigns/vegan-thriving/vegan-thriving-recipes/breakfast-porridge",
+    "adaptation": "Áp dụng cách nấu yến mạch với sữa đậu nành, điều chỉnh phần rau quả và gia vị.",
+    "ingredients": [
+      {
+        "name": "Yến mạch cán",
+        "quantity": 35,
+        "unit": "g"
+      },
+      {
+        "name": "Sữa đậu nành không đường",
+        "quantity": 160,
+        "unit": "ml"
+      },
+      {
+        "name": "Đu đủ chín",
+        "quantity": 75,
+        "unit": "g"
+      },
+      {
+        "name": "Bột ca cao không đường",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Đu đủ chín gọt vỏ, bỏ hạt rồi cắt hạt lựu nhỏ. Múc một ít sữa đậu nành khuấy tan cùng bột ca cao không đường cho mịn, không bị vón cục.",
+      "Cho phần sữa đậu nành còn lại và yến mạch cán vào nồi nhỏ, đun lửa vừa đến khi sôi lăn tăn. Hạ lửa nhỏ, rót phần sữa ca cao vào khuấy đều khoảng 5–6 phút cho cháo sánh thơm.",
+      "Tắt bếp, cho đu đủ vào trộn nhẹ để giữ nguyên vị ngọt tươi. Múc cháo ra bát và dùng ấm."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_4",
+    "name": "Yến mạch ngô ngọt sữa đậu nành",
+    "group": "porridge",
+    "servings": 1,
+    "minutes": 15,
+    "source": "https://www.vegansociety.com/take-action/campaigns/vegan-thriving/vegan-thriving-recipes/breakfast-porridge",
+    "adaptation": "Áp dụng cách nấu yến mạch với sữa đậu nành, điều chỉnh phần rau quả và gia vị.",
+    "ingredients": [
+      {
+        "name": "Yến mạch cán",
+        "quantity": 35,
+        "unit": "g"
+      },
+      {
+        "name": "Sữa đậu nành không đường",
+        "quantity": 170,
+        "unit": "ml"
+      },
+      {
+        "name": "Hạt ngô ngọt",
+        "quantity": 65,
+        "unit": "g"
+      },
+      {
+        "name": "Muối",
+        "quantity": 0.5,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Hạt ngô ngọt rửa sạch, để ráo rồi cho vào nồi nhỏ cùng sữa đậu nành không đường. Đun lửa vừa đến khi sôi nhẹ thì hạ lửa nhỏ, nấu khoảng 5 phút cho ngô tiết vị ngọt ra sữa.",
+      "Cho yến mạch cán vào nồi, khuấy đều rồi nấu tiếp trên lửa nhỏ khoảng 4–5 phút đến khi yến mạch nở mềm và sánh mịn.",
+      "Nêm thêm chút muối, khuấy đều cho vị ngọt của ngô và sữa thêm đậm đà rồi tắt bếp. Múc ra bát và dùng nóng."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_5",
+    "name": "Yến mạch xoài và đậu phộng",
+    "group": "porridge",
+    "servings": 1,
+    "minutes": 12,
+    "source": "https://www.vegansociety.com/take-action/campaigns/vegan-thriving/vegan-thriving-recipes/breakfast-porridge",
+    "adaptation": "Áp dụng cách nấu yến mạch với sữa đậu nành, điều chỉnh phần rau quả và gia vị.",
+    "ingredients": [
+      {
+        "name": "Yến mạch cán",
+        "quantity": 35,
+        "unit": "g"
+      },
+      {
+        "name": "Sữa đậu nành không đường",
+        "quantity": 160,
+        "unit": "ml"
+      },
+      {
+        "name": "Xoài chín",
+        "quantity": 75,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu phộng rang không muối",
+        "quantity": 10,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Xoài chín gọt vỏ, cắt miếng vuông nhỏ vừa ăn, chừa lại vài lát mỏng để trang trí. Đậu phộng rang giã dập vừa, đừng giã nát quá để giữ độ giòn bùi.",
+      "Cho yến mạch cán và sữa đậu nành không đường vào nồi nhỏ, đun lửa vừa đến khi sữa sôi nhẹ. Hạ nhỏ lửa, khuấy đều tay khoảng 5 phút cho cháo nở sánh.",
+      "Tắt bếp, múc cháo ra bát, xếp xoài chín lên trên rồi rắc đậu phộng rang giòn trước khi dùng."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_6",
+    "name": "Yến mạch dứa dừa sợi",
+    "group": "porridge",
+    "servings": 1,
+    "minutes": 12,
+    "source": "https://www.vegansociety.com/take-action/campaigns/vegan-thriving/vegan-thriving-recipes/breakfast-porridge",
+    "adaptation": "Áp dụng cách nấu yến mạch với sữa đậu nành, điều chỉnh phần rau quả và gia vị.",
+    "ingredients": [
+      {
+        "name": "Yến mạch cán",
+        "quantity": 35,
+        "unit": "g"
+      },
+      {
+        "name": "Sữa đậu nành không đường",
+        "quantity": 150,
+        "unit": "ml"
+      },
+      {
+        "name": "Dứa chín",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Dừa nạo",
+        "quantity": 10,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Dứa chín gọt vỏ, bỏ mắt và lõi cứng rồi thái hạt lựu nhỏ. Cho dừa nạo vào chảo khô, đảo trên lửa nhỏ khoảng 2 phút đến khi dừa dậy mùi thơm và hơi ngả vàng thì trút ra đĩa.",
+      "Cho yến mạch cán và sữa đậu nành không đường vào nồi nhỏ, đun lửa vừa đến khi sôi nhẹ. Hạ lửa nhỏ, khuấy đều khoảng 5–6 phút cho yến mạch nở mềm và sánh mịn.",
+      "Tắt bếp, cho dứa thái nhỏ vào trộn nhẹ để giữ vị thơm mát. Múc cháo ra bát, rắc dừa rang lên trên và thưởng thức."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_7",
+    "name": "Yến mạch mận và mè đen",
+    "group": "porridge",
+    "servings": 1,
+    "minutes": 12,
+    "source": "https://www.vegansociety.com/take-action/campaigns/vegan-thriving/vegan-thriving-recipes/breakfast-porridge",
+    "adaptation": "Áp dụng cách nấu yến mạch với sữa đậu nành, điều chỉnh phần rau quả và gia vị.",
+    "ingredients": [
+      {
+        "name": "Yến mạch cán",
+        "quantity": 35,
+        "unit": "g"
+      },
+      {
+        "name": "Sữa đậu nành không đường",
+        "quantity": 160,
+        "unit": "ml"
+      },
+      {
+        "name": "Mận hậu",
+        "quantity": 70,
+        "unit": "g"
+      },
+      {
+        "name": "Mè đen",
+        "quantity": 5,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Mận hậu rửa sạch, bỏ hạt rồi thái lát mỏng vừa ăn. Mè đen cho vào chảo rang lửa nhỏ khoảng 2 phút đến khi thơm, trút ra cối giã dập nhẹ cho dậy mùi.",
+      "Cho sữa đậu nành không đường và yến mạch cán vào nồi nhỏ, đun lửa vừa đến khi sôi lăn tăn. Hạ thật nhỏ lửa, khuấy đều tay khoảng 5–6 phút cho cháo nở dẻo và sánh mịn.",
+      "Tắt bếp, cho mận thái lát vào đảo nhẹ để quyện vị chua ngọt tự nhiên. Múc ra bát, rắc mè đen rang lên trên và dùng ấm."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_8",
+    "name": "Yến mạch thanh long và hạt điều",
+    "group": "porridge",
+    "servings": 1,
+    "minutes": 12,
+    "source": "https://www.vegansociety.com/take-action/campaigns/vegan-thriving/vegan-thriving-recipes/breakfast-porridge",
+    "adaptation": "Áp dụng cách nấu yến mạch với sữa đậu nành, điều chỉnh phần rau quả và gia vị.",
+    "ingredients": [
+      {
+        "name": "Yến mạch cán",
+        "quantity": 35,
+        "unit": "g"
+      },
+      {
+        "name": "Sữa đậu nành không đường",
+        "quantity": 160,
+        "unit": "ml"
+      },
+      {
+        "name": "Thanh long",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Hạt điều rang không muối",
+        "quantity": 10,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Thanh long bóc vỏ, cắt hạt lựu vừa ăn. Hạt điều rang đập hoặc bẻ nhỏ cho dễ ăn.",
+      "Cho yến mạch cán và sữa đậu nành không đường vào nồi nhỏ, đun lửa vừa đến khi sôi nhẹ. Hạ lửa nhỏ, khuấy đều khoảng 5–6 phút cho cháo chín mềm và sánh dẻo.",
+      "Tắt bếp, cho thanh long vào trộn nhẹ nhàng. Múc cháo ra bát, rắc hạt điều rang lên trên và dùng ngay khi còn ấm."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_9",
+    "name": "Cà rốt hấp chấm tương mè",
+    "group": "steamed",
+    "servings": 1,
+    "minutes": 15,
+    "source": "https://www.dienmayxanh.com/vao-bep/cach-lam-bua-com-chay-thanh-tinh-don-gian-bang-lo-vi-song-01338",
+    "adaptation": "Tham khảo cách hấp rau củ. Dùng xửng, điều chỉnh thời gian và nước chấm theo rau củ.",
+    "ingredients": [
+      {
+        "name": "Cà rốt",
+        "quantity": 110,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 350,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 4,
+        "unit": "ml"
+      },
+      {
+        "name": "Mè trắng",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Cà rốt gọt vỏ, rửa sạch rồi cắt thanh dài khoảng 5 cm, dày cỡ ngón tay út. Cho mè trắng vào chảo nhỏ, rang lửa nhỏ khoảng 2 phút đến khi vàng thơm.",
+      "Đun sôi nước lọc trong nồi hấp trên lửa lớn, xếp đều cà rốt vào xửng rồi đậy nắp. Hạ lửa vừa, hấp khoảng 7–9 phút cho cà rốt chín tới, vẫn giữ được độ giòn ngọt.",
+      "Rót nước tương ra chén, rắc mè rang vào khuấy nhẹ để làm nước chấm. Gắp cà rốt ra đĩa và dùng nóng cùng tương mè."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_10",
+    "name": "Bí ngòi hấp chanh tiêu",
+    "group": "steamed",
+    "servings": 1,
+    "minutes": 12,
+    "source": "https://www.dienmayxanh.com/vao-bep/cach-lam-bua-com-chay-thanh-tinh-don-gian-bang-lo-vi-song-01338",
+    "adaptation": "Tham khảo cách hấp rau củ. Dùng xửng, điều chỉnh thời gian và nước chấm theo rau củ.",
+    "ingredients": [
+      {
+        "name": "Bí ngòi",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 350,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước cốt chanh",
+        "quantity": 6,
+        "unit": "ml"
+      },
+      {
+        "name": "Muối",
+        "quantity": 0.5,
+        "unit": "g"
+      },
+      {
+        "name": "Tiêu xay",
+        "quantity": 0.5,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Bí ngòi rửa sạch, bỏ hai đầu cuống rồi thái khoanh tròn hoặc lát xéo dày khoảng 1 cm.",
+      "Đun sôi nước lọc trong nồi hấp trên lửa lớn. Xếp bí ngòi vào xửng, đậy nắp và hấp lửa vừa khoảng 4–5 phút cho đến khi miếng bí chuyển xanh trong, chín vừa tới mà không bị nhũn.",
+      "Khuấy đều nước cốt chanh với muối và tiêu xay trong chén nhỏ. Gắp bí ngòi ra đĩa, chấm hoặc rưới nhẹ nước chanh tiêu lên trên rồi thưởng thức."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_11",
+    "name": "Cải thảo hấp gừng mè",
+    "group": "steamed",
+    "servings": 1,
+    "minutes": 12,
+    "source": "https://www.dienmayxanh.com/vao-bep/cach-lam-bua-com-chay-thanh-tinh-don-gian-bang-lo-vi-song-01338",
+    "adaptation": "Tham khảo cách hấp rau củ. Dùng xửng, điều chỉnh thời gian và nước chấm theo rau củ.",
+    "ingredients": [
+      {
+        "name": "Cải thảo",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Gừng",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 350,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 4,
+        "unit": "ml"
+      },
+      {
+        "name": "Dầu mè",
+        "quantity": 2,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Cải thảo tách từng bẹ, rửa sạch, để ráo rồi cắt khúc khoảng 4 cm, để riêng phần cuống dày và phần lá mềm. Gừng gọt vỏ, thái sợi mảnh.",
+      "Đun sôi nước lọc trong nồi hấp trên lửa lớn. Xếp phần cuống cải thảo vào xửng trước, rải gừng lên trên, đậy nắp hấp lửa vừa 3 phút rồi mới cho phần lá vào hấp thêm 2 phút cho rau chín đều.",
+      "Gắp cải thảo và gừng ra đĩa, rưới đều nước tương và dầu mè lên trên rồi dùng nóng."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_12",
+    "name": "Bông cải trắng hấp chấm tương chanh",
+    "group": "steamed",
+    "servings": 1,
+    "minutes": 15,
+    "source": "https://www.dienmayxanh.com/vao-bep/cach-lam-bua-com-chay-thanh-tinh-don-gian-bang-lo-vi-song-01338",
+    "adaptation": "Tham khảo cách hấp rau củ. Dùng xửng, điều chỉnh thời gian và nước chấm theo rau củ.",
+    "ingredients": [
+      {
+        "name": "Bông cải trắng",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 350,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 5,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước cốt chanh",
+        "quantity": 5,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Bông cải trắng tách thành từng nhánh vừa ăn, nhánh nào cuống dày thì chẻ đôi cho chín đều. Rửa sạch kỹ các kẽ bông dưới vòi nước rồi để ráo.",
+      "Đun sôi nước lọc trong nồi hấp (để mực nước thấp hơn đáy xửng), xếp bông cải vào xửng, đậy nắp hấp lửa vừa 6–8 phút.",
+      "Dùng đầu đũa xiên thử phần cuống to nhất, thấy mềm vừa tới mà bông vẫn giữ dáng là gắp ra đĩa. Pha nước tương với nước cốt chanh trong chén để chấm."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_13",
+    "name": "Su hào hấp mè đen",
+    "group": "steamed",
+    "servings": 1,
+    "minutes": 15,
+    "source": "https://www.dienmayxanh.com/vao-bep/cach-lam-bua-com-chay-thanh-tinh-don-gian-bang-lo-vi-song-01338",
+    "adaptation": "Tham khảo cách hấp rau củ. Dùng xửng, điều chỉnh thời gian và nước chấm theo rau củ.",
+    "ingredients": [
+      {
+        "name": "Su hào",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 350,
+        "unit": "ml"
+      },
+      {
+        "name": "Mè đen",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Muối",
+        "quantity": 0.5,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Su hào gọt sạch vỏ già, rửa sạch rồi cắt thành từng thanh dài cỡ ngón tay. Cho mè đen vào chảo khô rang lửa nhỏ khoảng 2 phút đến khi dậy mùi thơm, trút ra cối giã dập nhẹ cùng muối.",
+      "Đun sôi nước lọc trong nồi hấp, xếp su hào vào xửng rồi đậy nắp, hấp lửa vừa khoảng 7–9 phút cho su hào chín mềm ngọt mà không bị nhũn.",
+      "Gắp su hào ra đĩa, rắc muối mè đen lên trên và dùng khi còn ấm."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_14",
+    "name": "Đậu que hấp chấm tương gừng",
+    "group": "steamed",
+    "servings": 1,
+    "minutes": 15,
+    "source": "https://www.dienmayxanh.com/vao-bep/cach-lam-bua-com-chay-thanh-tinh-don-gian-bang-lo-vi-song-01338",
+    "adaptation": "Tham khảo cách hấp rau củ. Dùng xửng, điều chỉnh thời gian và nước chấm theo rau củ.",
+    "ingredients": [
+      {
+        "name": "Đậu que",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 350,
+        "unit": "ml"
+      },
+      {
+        "name": "Gừng",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 5,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Đậu que nhặt bỏ hai đầu, tước sạch xơ hai bên rồi rửa sạch, cắt khúc dài khoảng 5 cm. Gừng gọt vỏ, băm hoặc mài nhuyễn rồi khuấy đều với nước tương trong chén.",
+      "Đun sôi nước lọc trong nồi hấp trên lửa lớn, cho đậu que vào xửng, đậy kín nắp rồi hấp lửa vừa 7–9 phút đến khi đậu chín xanh mướt, vẫn còn độ giòn ngọt.",
+      "Gắp đậu que ra đĩa và dọn ăn nóng cùng chén nước tương gừng."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_15",
+    "name": "Bắp cải tím hấp xốt chanh mè",
+    "group": "steamed",
+    "servings": 1,
+    "minutes": 14,
+    "source": "https://www.dienmayxanh.com/vao-bep/cach-lam-bua-com-chay-thanh-tinh-don-gian-bang-lo-vi-song-01338",
+    "adaptation": "Tham khảo cách hấp rau củ. Dùng xửng, điều chỉnh thời gian và nước chấm theo rau củ.",
+    "ingredients": [
+      {
+        "name": "Bắp cải tím",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 350,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước cốt chanh",
+        "quantity": 6,
+        "unit": "ml"
+      },
+      {
+        "name": "Mè trắng",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Muối",
+        "quantity": 0.5,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Bắp cải tím bỏ lõi cứng, tách bẹ rửa sạch rồi thái sợi to dày khoảng 1 cm. Cho mè trắng vào chảo rang lửa nhỏ khoảng 2 phút đến khi vàng thơm rồi trút ra chén.",
+      "Đun sôi nước lọc trong nồi hấp trên lửa lớn, xếp bắp cải tím vào xửng, đậy nắp hấp lửa vừa khoảng 5–6 phút cho bắp cải vừa chín mềm mà vẫn giữ màu tím đẹp.",
+      "Gắp bắp cải ra đĩa, rưới đều nước cốt chanh và chút muối, rắc mè rang lên trên rồi trộn nhẹ và thưởng thức."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_16",
+    "name": "Củ dền hấp chấm tương gừng",
+    "group": "steamed",
+    "servings": 1,
+    "minutes": 25,
+    "source": "https://www.dienmayxanh.com/vao-bep/cach-lam-bua-com-chay-thanh-tinh-don-gian-bang-lo-vi-song-01338",
+    "adaptation": "Tham khảo cách hấp rau củ. Dùng xửng, điều chỉnh thời gian và nước chấm theo rau củ.",
+    "ingredients": [
+      {
+        "name": "Củ dền",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 400,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 5,
+        "unit": "ml"
+      },
+      {
+        "name": "Gừng",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Củ dền rửa sạch, gọt vỏ rồi cắt miếng vuông vừa ăn. Gừng cạo vỏ, băm hoặc bào nhuyễn rồi khuấy vào chén nước tương.",
+      "Đun sôi nước trong nồi hấp, xếp củ dền vào xửng, đậy nắp và hấp lửa vừa khoảng 15–18 phút.",
+      "Dùng đầu đũa xiên thử miếng củ dền to nhất; nếu còn hơi cứng thì hấp thêm 2–3 phút cho chín mềm tận lõi, sau đó gắp ra đĩa và chấm cùng tương gừng."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_17",
+    "name": "Chè củ năng hạt sen đường phèn",
+    "group": "sides",
+    "servings": 2,
+    "minutes": 35,
+    "source": "https://www.nhs.uk/healthier-families/recipes/vegetable-and-lentil-soup/",
+    "adaptation": "Tham khảo cách ninh súp rau củ. Điều chỉnh rau, đậu và gia vị, bỏ hành và sữa động vật.",
+    "ingredients": [
+      {
+        "name": "Củ năng tươi gọt vỏ",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Hạt sen tươi",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Đường phèn kết tinh",
+        "quantity": 45,
+        "unit": "g"
+      },
+      {
+        "name": "Lá dứa tươi",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 500,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Củ năng gọt vỏ rửa sạch, cắt hạt lựu vừa ăn. Lá dứa rửa sạch, cuộn lại cho gọn. Hạt sen tươi tách bỏ tâm sen để chè không bị đắng.",
+      "Cho hạt sen, lá dứa và nước lọc vào nồi, đun sôi rồi hạ lửa nhỏ nấu liu riu khoảng 12–18 phút cho hạt sen bở mềm rồi mới cho đường để sen không bị sượng.",
+      "Vớt bỏ lá dứa, thêm đường phèn khuấy nhẹ cho tan, rồi thả củ năng vào nấu nhỏ lửa thêm 5–7 phút đến khi củ năng chín tới mà vẫn giữ độ giòn thì tắt bếp. Có thể ăn ấm hoặc để mát."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_18",
+    "name": "Thạch chanh leo hạt chia thanh mát",
+    "group": "sides",
+    "servings": 2,
+    "minutes": 90,
+    "source": "https://www.nhs.uk/healthier-families/recipes/vegetable-and-lentil-soup/",
+    "adaptation": "Tham khảo cách ninh súp rau củ. Điều chỉnh rau, đậu và gia vị, bỏ hành và sữa động vật.",
+    "ingredients": [
+      {
+        "name": "Nước cốt chanh leo tươi",
+        "quantity": 60,
+        "unit": "ml"
+      },
+      {
+        "name": "Hạt chia hữu cơ",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Bột rau câu agar-agar",
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "name": "Đường mía thô",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 450,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Chắt một ít nước lọc ra chén để ngâm hạt chia, vừa rắc hạt vừa khuấy đều, để 10 phút rồi khuấy lại một lần cho hạt nở tơi.",
+      "Trộn đều bột rau câu với đường cho khỏi vón, rồi rắc từ từ vào phần nước nguội còn lại trong nồi, khuấy tan và ngâm cho bột nở theo hướng dẫn trên gói.",
+      "Đặt nồi lên bếp đun lửa vừa, khuấy đều sát đáy đến khi sôi thì giữ sôi nhẹ thêm 2–3 phút cho nước rau câu trong hẳn và tan hết bột.",
+      "Tắt bếp, cho nước cốt chanh leo và hạt chia đã ngâm vào khuấy đều rồi rót ngay ra chén hoặc cốc. Chờ nguội cho mặt thạch se lại rồi cho vào ngăn mát tủ lạnh ít nhất 1 giờ cho đông hẳn trước khi dùng."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_19",
+    "name": "Chè khoai dẻo đậu xanh cốt dừa",
+    "group": "sides",
+    "servings": 2,
+    "minutes": 55,
+    "source": "https://www.nhs.uk/healthier-families/recipes/vegetable-and-lentil-soup/",
+    "adaptation": "Tham khảo cách ninh súp rau củ. Điều chỉnh rau, đậu và gia vị, bỏ hành và sữa động vật.",
+    "ingredients": [
+      {
+        "name": "Khoai lang vàng hấp tán nhuyễn",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Bột năng",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu xanh cà vỏ chín",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Nước cốt dừa tươi",
+        "quantity": 80,
+        "unit": "ml"
+      },
+      {
+        "name": "Đường phèn",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 400,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Nếu dùng nguyên liệu tươi, chuẩn bị lượng khoai sống nhiều hơn một chút và đậu xanh khô cà vỏ khoảng một phần ba so với lượng chín cần dùng. Vo sạch đậu xanh, cho vào nồi đổ nước ngập mặt đậu khoảng 2 cm, đun sôi rồi hạ lửa nấu 20–30 phút đến khi hạt đậu chín mềm bở; nếu cạn nước mà đậu chưa nhừ thì châm thêm ít nước nóng, nấu xong chắt bỏ nước dư.",
+      "Trong lúc nấu đậu, gọt vỏ khoai, thái lát dày khoảng 1 cm rồi hấp 10–15 phút đến khi xiên đũa qua dễ dàng. Tán nhuyễn khoai lúc còn nóng rồi cho bột năng vào từ từ, nhào đến khi khối bột dẻo mịn, ít dính tay (nếu bột hơi khô thì thêm từng chút nước nóng).",
+      "Se bột thành dây cỡ ngón tay rồi cắt khúc khoảng 1,5 cm. Đun sôi một nồi nước, thả từng mẻ viên khoai vào luộc; khi viên nổi lên thì luộc thêm 1–2 phút cho chín trong tận lõi, vớt ra ngâm ngay vào nước mát rồi để ráo.",
+      "Đun sôi nước lọc với đường phèn cho tan hết, cho đậu xanh vào khuấy và tán nhẹ một phần cho nước chè hơi sánh. Thả khoai dẻo vào nấu nhỏ lửa 2 phút, sau cùng rót nước cốt dừa vào khuấy nóng lại rồi tắt bếp."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_20",
+    "name": "Đĩa thanh long ruột đỏ ngọt mát",
+    "group": "sides",
+    "servings": 2,
+    "minutes": 5,
+    "source": "https://www.nhs.uk/healthier-families/recipes/vegetable-and-lentil-soup/",
+    "adaptation": "Tham khảo cách ninh súp rau củ. Điều chỉnh rau, đậu và gia vị, bỏ hành và sữa động vật.",
+    "ingredients": [
+      {
+        "name": "Thanh long ruột đỏ tươi",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Hạt điều rang giã nhuyễn",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Lá bạc hà trang trí",
+        "quantity": 5,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Thanh long nguyên quả và lá bạc hà rửa sạch, để ráo. Bổ dọc quả làm đôi, dùng thìa lớn lách nhẹ sát vỏ để lấy trọn phần thịt.",
+      "Úp nửa quả thanh long xuống thớt, cắt lát dày khoảng 2 cm rồi thái thành miếng vừa ăn. Hạt điều rang cho vào cối giã dập vừa.",
+      "Xếp thanh long ra đĩa, trước khi ăn mới rắc hạt điều và vài lá bạc hà lên trên để hạt điều giữ được độ giòn bùi."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_21",
+    "name": "Chè đậu đỏ hạt sen trần bì dưỡng tâm",
+    "group": "sides",
+    "servings": 2,
+    "minutes": 25,
+    "source": "https://www.nhs.uk/healthier-families/recipes/vegetable-and-lentil-soup/",
+    "adaptation": "Tham khảo cách ninh súp rau củ. Điều chỉnh rau, đậu và gia vị, bỏ hành và sữa động vật.",
+    "ingredients": [
+      {
+        "name": "Đậu đỏ ngâm mềm luộc chín",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Hạt sen khô ninh bùi",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Trần bì (vỏ quýt khô)",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Đường phèn",
+        "quantity": 45,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 500,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Nếu dùng đậu đỏ và hạt sen khô (lấy khoảng một nửa lượng hạt chín cần dùng), nhặt rửa sạch đậu đỏ rồi ngâm nước gấp ba lần lượng hạt trong ngăn mát 6–8 giờ. Đổ bỏ nước ngâm, cho nước mới ngập đậu, đun sôi mạnh 30 phút (châm thêm nước nóng nếu cạn) rồi hạ lửa ninh tiếp đến khi đậu bở mềm tận lõi.",
+      "Trong lúc ninh đậu, rửa sạch hạt sen khô, bỏ tâm xanh còn sót rồi nấu riêng với lửa nhỏ khoảng 30–50 phút cho sen chín bở. Trần bì ngâm nước ấm 10 phút cho mềm, cạo bớt lớp xơ trắng bên trong rồi thái sợi mảnh.",
+      "Cho nước lọc nấu chè vào nồi cùng đậu đỏ chín, hạt sen chín và trần bì, đun sôi rồi hạ lửa nấu khoảng 10 phút (tổng thời gian nấu chè từ lúc có đậu và sen chín khoảng 25 phút). Thêm đường phèn, khuấy nhẹ và nấu tiếp 3–5 phút cho tan đường rồi tắt bếp."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_22",
+    "name": "Đĩa dưa hấu tươi giải nhiệt",
+    "group": "sides",
+    "servings": 2,
+    "minutes": 5,
+    "source": "https://www.nhs.uk/healthier-families/recipes/vegetable-and-lentil-soup/",
+    "adaptation": "Tham khảo cách ninh súp rau củ. Điều chỉnh rau, đậu và gia vị, bỏ hành và sữa động vật.",
+    "ingredients": [
+      {
+        "name": "Dưa hấu tươi ướp lạnh",
+        "quantity": 350,
+        "unit": "g"
+      },
+      {
+        "name": "Mè rang thơm",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Lá húng lủi tươi",
+        "quantity": 5,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Dưa hấu rửa sạch vỏ, bổ dọc làm tư. Lá húng lủi rửa sạch, vẩy ráo nước. Nếu dùng mè sống, cho vào chảo khô rang lửa nhỏ khoảng 2 phút đến khi vàng thơm rồi đổ ra chén cho nguội.",
+      "Gọt bỏ phần vỏ xanh trắng, lọc bớt hạt lớn rồi thái thịt dưa thành từng miếng dày khoảng 2 cm vừa ăn.",
+      "Xếp dưa mát ra đĩa, ngay lúc dọn ăn mới rắc mè rang và lá húng lủi lên trên để mè giữ được độ giòn."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_23",
+    "name": "Đậu hũ áp chảo cải thìa",
+    "group": "rice",
+    "servings": 1,
+    "minutes": 20,
+    "source": "https://www.bbcgoodfood.com/recipes/tofu-chilli-greens",
+    "adaptation": "Áp dụng cách áp chảo đậu hũ và nêm nước tương, điều chỉnh rau củ và bỏ ngũ vị tân.",
+    "ingredients": [
+      {
+        "name": "Đậu hũ trắng",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Cải thìa",
+        "quantity": 90,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu thực vật",
+        "quantity": 6,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 6,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Gừng",
+        "quantity": 3,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Đậu hũ trắng thấm ráo nước rồi cắt lát vuông dày khoảng 1,5 cm. Cải thìa tách bẹ, rửa sạch để ráo. Gừng gọt vỏ, thái sợi mảnh.",
+      "Làm nóng chảo chống dính với dầu thực vật trên lửa vừa, xếp đậu hũ vào áp chảo khoảng 3 phút mỗi mặt cho vàng đều bên ngoài mà bên trong vẫn mềm.",
+      "Xếp cải thìa và gừng sợi vào chảo quanh phần đậu, rưới nước tương và nước lọc vào rồi đậy nắp om khoảng 2–3 phút cho cải vừa chín xanh và thấm vị. Gắp ra đĩa, rưới phần nước xốt lên trên và dùng nóng với cơm."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_24",
+    "name": "Đậu hũ rim cà chua và bắp non",
+    "group": "rice",
+    "servings": 1,
+    "minutes": 20,
+    "source": "https://www.bbcgoodfood.com/recipes/tofu-chilli-greens",
+    "adaptation": "Áp dụng cách áp chảo đậu hũ và nêm nước tương, điều chỉnh rau củ và bỏ ngũ vị tân.",
+    "ingredients": [
+      {
+        "name": "Đậu hũ trắng",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Cà chua",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Bắp non",
+        "quantity": 45,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu thực vật",
+        "quantity": 5,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 5,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 25,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Đậu hũ thấm ráo nước, cắt miếng vuông dày khoảng 1,5 cm. Cà chua rửa sạch, bỏ cuống rồi thái hạt lựu. Bắp non rửa sạch, chẻ đôi theo chiều dọc, trái to thì chẻ tư.",
+      "Làm nóng dầu trong chảo trên lửa vừa, xếp đậu hũ vào áp chảo khoảng 3 phút cho mặt dưới se vàng rồi lật nhẹ, áp tiếp mặt còn lại khoảng 2 phút và gắp ra đĩa.",
+      "Cho cà chua, bắp non và nước lọc vào cùng chảo đó, đậy nắp rim lửa nhỏ 5–7 phút đến khi cà chua mềm nhừ và bắp non chín tới. Trút đậu hũ và nước tương vào, đảo nhẹ và rim thêm 2 phút cho xốt quyện đều quanh miếng đậu."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_25",
+    "name": "Đậu hũ áp chảo xốt cam",
+    "group": "rice",
+    "servings": 1,
+    "minutes": 20,
+    "source": "https://www.bbcgoodfood.com/recipes/tofu-chilli-greens",
+    "adaptation": "Áp dụng cách áp chảo đậu hũ và nêm nước tương, điều chỉnh rau củ và bỏ ngũ vị tân.",
+    "ingredients": [
+      {
+        "name": "Đậu hũ trắng",
+        "quantity": 110,
+        "unit": "g"
+      },
+      {
+        "name": "Nước cam",
+        "quantity": 45,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 5,
+        "unit": "ml"
+      },
+      {
+        "name": "Bột bắp",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu thực vật",
+        "quantity": 5,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 15,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Đậu hũ trắng thấm khô, cắt lát chữ nhật dày khoảng 1,5 cm. Khuấy tan nước cam tươi cùng nước tương, bột bắp và nước lọc trong chén nhỏ cho bột không bị lắng.",
+      "Làm nóng dầu thực vật trên lửa vừa, xếp đậu hũ vào áp chảo khoảng 3 phút mỗi mặt cho vàng đều.",
+      "Hạ lửa nhỏ, khuấy đều lại chén nước xốt rồi rưới vào chảo, lắc nhẹ chảo hoặc trở đậu trong 1–2 phút cho đến khi xốt cam sánh lại và áo đều quanh miếng đậu. Gắp ra đĩa và dùng nóng."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_26",
+    "name": "Đậu hũ xào mướp và mè",
+    "group": "rice",
+    "servings": 1,
+    "minutes": 18,
+    "source": "https://www.bbcgoodfood.com/recipes/tofu-chilli-greens",
+    "adaptation": "Áp dụng cách áp chảo đậu hũ và nêm nước tương, điều chỉnh rau củ và bỏ ngũ vị tân.",
+    "ingredients": [
+      {
+        "name": "Đậu hũ trắng",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Mướp hương",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu thực vật",
+        "quantity": 5,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 5,
+        "unit": "ml"
+      },
+      {
+        "name": "Mè trắng",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Mướp hương gọt vỏ, rửa sạch rồi thái lát xéo dày khoảng 1 cm. Đậu hũ thấm ráo nước, cắt khối vuông nhỏ. Mè trắng rang trong chảo nhỏ trên lửa nhỏ khoảng 2 phút đến khi vàng thơm rồi trút ra chén.",
+      "Làm nóng dầu thực vật trên lửa vừa, cho đậu hũ vào áp chảo khoảng 3–4 phút cho các mặt se vàng để khi xào không bị nát.",
+      "Cho mướp hương vào xào nhanh tay cùng đậu trên lửa vừa lớn khoảng 3 phút cho mướp vừa chín tới. Nêm nước tương, đảo đều thêm 1 phút cho thấm vị rồi tắt bếp. Múc ra đĩa, rắc mè rang lên trên và dùng với cơm nóng."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_27",
+    "name": "Đậu hũ om bắp cải tím",
+    "group": "rice",
+    "servings": 1,
+    "minutes": 20,
+    "source": "https://www.bbcgoodfood.com/recipes/tofu-chilli-greens",
+    "adaptation": "Áp dụng cách áp chảo đậu hũ và nêm nước tương, điều chỉnh rau củ và bỏ ngũ vị tân.",
+    "ingredients": [
+      {
+        "name": "Đậu hũ trắng",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Bắp cải tím",
+        "quantity": 90,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 35,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 5,
+        "unit": "ml"
+      },
+      {
+        "name": "Dầu thực vật",
+        "quantity": 5,
+        "unit": "ml"
+      },
+      {
+        "name": "Gừng",
+        "quantity": 4,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Đậu hũ trắng thấm khô, cắt miếng vuông vừa ăn. Bắp cải tím rửa sạch, thái miếng rộng khoảng 2 cm. Gừng gọt vỏ, thái sợi mảnh.",
+      "Làm nóng dầu thực vật trong chảo trên lửa vừa, áp chảo đậu hũ khoảng 3 phút cho các mặt hơi vàng.",
+      "Cho bắp cải tím và gừng sợi vào đảo nhẹ với đậu, thêm nước lọc và nước tương rồi đậy nắp om lửa nhỏ khoảng 5 phút cho bắp cải chín mềm và thấm gia vị. Múc ra đĩa dùng nóng với cơm."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_28",
+    "name": "Đậu hũ xào đậu Hà Lan và cà rốt",
+    "group": "rice",
+    "servings": 1,
+    "minutes": 20,
+    "source": "https://www.bbcgoodfood.com/recipes/tofu-chilli-greens",
+    "adaptation": "Áp dụng cách áp chảo đậu hũ và nêm nước tương, điều chỉnh rau củ và bỏ ngũ vị tân.",
+    "ingredients": [
+      {
+        "name": "Đậu hũ trắng",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu Hà Lan",
+        "quantity": 55,
+        "unit": "g"
+      },
+      {
+        "name": "Cà rốt",
+        "quantity": 55,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu thực vật",
+        "quantity": 5,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 5,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 25,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Đậu hũ thấm khô, cắt miếng vuông vừa ăn. Cà rốt gọt vỏ, thái hạt lựu cỡ hạt đậu. Đậu Hà Lan tách sẵn hạt (nếu dùng đậu đông lạnh thì để ráo hoặc cho thẳng vào nấu).",
+      "Làm nóng dầu trong chảo trên lửa vừa, xếp đậu hũ vào áp chảo khoảng 3 phút cho mặt dưới vàng rồi lật mặt, áp thêm 1–2 phút và gắp ra đĩa.",
+      "Cho cà rốt cùng nước lọc vào chảo, đậy nắp đun lửa vừa 3 phút. Trút đậu Hà Lan vào đậy nắp nấu tiếp 3–5 phút đến khi cà rốt và đậu chín mềm. Cho đậu hũ trở lại chảo, nêm nước tương, đảo nhẹ khoảng 1 phút rồi tắt bếp."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_29",
+    "name": "Bún xào bắp cải tím và đậu hũ",
+    "group": "noodles",
+    "servings": 1,
+    "minutes": 22,
+    "source": "https://www.dienmayxanh.com/vao-bep/cach-lam-mi-xao-tom-rau-cu-hap-dan-thom-ngon-de-lam-doi-vi-09391",
+    "adaptation": "Tham khảo kỹ thuật xử lý sợi mì và rau. Điều chỉnh sợi, rau và nước xốt, bỏ tôm và ngũ vị tân.",
+    "ingredients": [
+      {
+        "name": "Bún gạo khô",
+        "quantity": 45,
+        "unit": "g"
+      },
+      {
+        "name": "Bắp cải tím",
+        "quantity": 75,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu hũ trắng",
+        "quantity": 70,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu thực vật",
+        "quantity": 5,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 6,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 450,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Đun sôi nước lọc, luộc bún gạo khô khoảng 3–4 phút (hoặc theo hướng dẫn trên gói) đến khi sợi mềm dai, vớt ra xả nước lạnh cho tơi rồi để thật ráo. Bắp cải tím rửa sạch, thái sợi nhỏ. Đậu hũ trắng thấm khô, cắt thanh dài vừa ăn.",
+      "Làm nóng dầu thực vật trên lửa vừa, cho đậu hũ vào áp chảo khoảng 4–5 phút cho vàng đều các mặt rồi gắp riêng ra đĩa.",
+      "Dùng lại chảo, xào bắp cải tím trên lửa vừa lớn khoảng 2–3 phút cho vừa chín tới mà vẫn giòn ngọt. Cho bún và đậu hũ vào, rưới nước tương rồi dùng đũa xới nhẹ khoảng 1 phút cho sợi bún tơi và thấm đều gia vị. Bày ra đĩa dùng ấm."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_30",
+    "name": "Miến trộn dưa leo mè chanh",
+    "group": "noodles",
+    "servings": 1,
+    "minutes": 15,
+    "source": "https://www.dienmayxanh.com/vao-bep/cach-lam-mi-xao-tom-rau-cu-hap-dan-thom-ngon-de-lam-doi-vi-09391",
+    "adaptation": "Tham khảo kỹ thuật xử lý sợi mì và rau. Điều chỉnh sợi, rau và nước xốt, bỏ tôm và ngũ vị tân.",
+    "ingredients": [
+      {
+        "name": "Miến đậu xanh khô",
+        "quantity": 45,
+        "unit": "g"
+      },
+      {
+        "name": "Dưa leo",
+        "quantity": 90,
+        "unit": "g"
+      },
+      {
+        "name": "Mè trắng",
+        "quantity": 6,
+        "unit": "g"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 6,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước cốt chanh",
+        "quantity": 8,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 450,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Dưa leo rửa sạch, bổ dọc, bỏ bớt phần ruột nhiều nước rồi thái sợi. Mè cho vào chảo khô rang lửa nhỏ khoảng 2 phút đến khi hơi vàng và thơm thì trút ra chén.",
+      "Đun sôi nước lọc, cho miến vào luộc khoảng 2–3 phút (theo hướng dẫn trên gói) đến khi sợi miến trong và mềm đều thì vớt ra xả ngay nước mát. Để ráo rồi dùng kéo cắt ngắn cho dễ gắp.",
+      "Khuấy đều nước tương với nước cốt chanh. Cho miến và dưa leo vào tô, rưới nước trộn lên và xới tơi cho thấm đều. Rắc mè rang lên trên ngay trước khi dùng."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_31",
+    "name": "Phở khô trộn đậu hũ xốt cam",
+    "group": "noodles",
+    "servings": 1,
+    "minutes": 22,
+    "source": "https://www.dienmayxanh.com/vao-bep/cach-lam-mi-xao-tom-rau-cu-hap-dan-thom-ngon-de-lam-doi-vi-09391",
+    "adaptation": "Tham khảo kỹ thuật xử lý sợi mì và rau. Điều chỉnh sợi, rau và nước xốt, bỏ tôm và ngũ vị tân.",
+    "ingredients": [
+      {
+        "name": "Bánh phở khô",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu hũ trắng",
+        "quantity": 75,
+        "unit": "g"
+      },
+      {
+        "name": "Nước cam",
+        "quantity": 30,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 5,
+        "unit": "ml"
+      },
+      {
+        "name": "Dầu thực vật",
+        "quantity": 5,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 500,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Đậu hũ thấm khô, cắt thanh dày khoảng 1 cm. Đun sôi nước lọc, luộc bánh phở khô theo hướng dẫn trên gói đến khi sợi mềm dai vừa tới thì vớt ra xả nước mát, để thật ráo.",
+      "Làm nóng dầu trong chảo trên lửa vừa, xếp đậu hũ vào áp chảo khoảng 3 phút cho mặt dưới vàng nhẹ, rồi lật mặt áp thêm 2–3 phút.",
+      "Hạ nhỏ lửa, đổ nước cam và nước tương vào chảo, trở nhẹ miếng đậu và đun sôi liu riu 1–2 phút cho ngấm vị, giữ lại phần xốt để trộn. Cho bánh phở vào tô, xếp đậu lên trên, rưới đều xốt cam rồi trộn tơi trước khi ăn."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_32",
+    "name": "Mì gạo xào cà tím và mè",
+    "group": "noodles",
+    "servings": 1,
+    "minutes": 20,
+    "source": "https://www.dienmayxanh.com/vao-bep/cach-lam-mi-xao-tom-rau-cu-hap-dan-thom-ngon-de-lam-doi-vi-09391",
+    "adaptation": "Tham khảo kỹ thuật xử lý sợi mì và rau. Điều chỉnh sợi, rau và nước xốt, bỏ tôm và ngũ vị tân.",
+    "ingredients": [
+      {
+        "name": "Mì gạo khô",
+        "quantity": 45,
+        "unit": "g"
+      },
+      {
+        "name": "Cà tím",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu thực vật",
+        "quantity": 6,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 6,
+        "unit": "ml"
+      },
+      {
+        "name": "Mè trắng",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 500,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Mè cho vào chảo khô rang lửa nhỏ khoảng 2 phút đến khi vàng thơm rồi trút ra chén. Cà tím rửa sạch, để nguyên vỏ và cắt thanh dày khoảng 1 cm.",
+      "Đun sôi nước, luộc mì gạo theo thời gian trên gói đến khi sợi vừa mềm tới; múc lại một ít nước luộc rồi vớt mì ra rổ cho ráo.",
+      "Làm nóng dầu trong chảo trên lửa vừa, đảo cà tím khoảng 3 phút cho hơi xém mặt, thêm ít nước luộc mì rồi đậy nắp om 4–6 phút cho cà chín mềm (nếu cạn nước thì châm thêm chút nước luộc).",
+      "Khi cà tím đã mềm hẳn, trút mì và nước tương vào chảo, dùng đũa xới tơi khoảng 1 phút cho mì nóng đều và thấm xốt. Tắt bếp, rắc mè rang lên trên và dùng nóng."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_33",
+    "name": "Hủ tiếu xào cải thảo gừng",
+    "group": "noodles",
+    "servings": 1,
+    "minutes": 20,
+    "source": "https://www.dienmayxanh.com/vao-bep/cach-lam-mi-xao-tom-rau-cu-hap-dan-thom-ngon-de-lam-doi-vi-09391",
+    "adaptation": "Tham khảo kỹ thuật xử lý sợi mì và rau. Điều chỉnh sợi, rau và nước xốt, bỏ tôm và ngũ vị tân.",
+    "ingredients": [
+      {
+        "name": "Hủ tiếu khô",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Cải thảo",
+        "quantity": 90,
+        "unit": "g"
+      },
+      {
+        "name": "Gừng",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu thực vật",
+        "quantity": 5,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 6,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 500,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Đun sôi nước lọc, luộc hủ tiếu khô khoảng 3–4 phút cho sợi mềm dai, vớt ra xả nhanh nước mát rồi để ráo. Cải thảo rửa sạch, thái khúc xéo khoảng 3 cm, để riêng phần cuống và phần lá. Gừng gọt vỏ, thái sợi mảnh.",
+      "Làm nóng dầu thực vật trên lửa vừa lớn, cho gừng sợi vào phi thơm rồi trút cuống cải thảo vào xào nhanh 2 phút cho giòn ngọt, sau đó thêm phần lá vào đảo thêm 1 phút.",
+      "Cho hủ tiếu vào chảo, rưới nước tương lên rồi dùng đũa xới tơi khoảng 1 phút trên lửa vừa cho sợi hủ tiếu thấm đều gia vị. Múc ra đĩa và dùng nóng."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_34",
+    "name": "Bún trộn cà rốt và xốt mè",
+    "group": "noodles",
+    "servings": 1,
+    "minutes": 18,
+    "source": "https://www.dienmayxanh.com/vao-bep/cach-lam-mi-xao-tom-rau-cu-hap-dan-thom-ngon-de-lam-doi-vi-09391",
+    "adaptation": "Tham khảo kỹ thuật xử lý sợi mì và rau. Điều chỉnh sợi, rau và nước xốt, bỏ tôm và ngũ vị tân.",
+    "ingredients": [
+      {
+        "name": "Bún gạo khô",
+        "quantity": 45,
+        "unit": "g"
+      },
+      {
+        "name": "Cà rốt",
+        "quantity": 65,
+        "unit": "g"
+      },
+      {
+        "name": "Mè trắng",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 5,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước cốt chanh",
+        "quantity": 6,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 450,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Cà rốt gọt vỏ, bào sợi mảnh. Mè cho vào chảo khô rang lửa nhỏ khoảng 2 phút đến khi vàng thơm, để nguội rồi giã nhuyễn nhẹ cho hạt vỡ dập.",
+      "Đun sôi nước, luộc bún theo hướng dẫn trên gói; ở phút cuối thả cà rốt vào chần chung. Chắt lại một ít nước luộc ấm rồi đổ bún và cà rốt ra rổ, xả nước mát và để thật ráo.",
+      "Trộn mè giã với nước tương và nước cốt chanh, thêm từng thìa nước luộc ấm khuấy đều cho xốt sánh mượt. Rưới xốt lên bún và cà rốt, trộn đều rồi thưởng thức."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_35",
+    "name": "Bánh áp chảo chuối yến mạch",
+    "group": "breakfast",
+    "servings": 1,
+    "minutes": 18,
+    "source": "https://www.vegansociety.com/system/files/WEB_Issue_2_2022_The_Vegan.pdf",
+    "adaptation": "Áp dụng cách làm bánh áp chảo yến mạch, điều chỉnh rau quả và gia vị.",
+    "ingredients": [
+      {
+        "name": "Chuối chín",
+        "quantity": 75,
+        "unit": "g"
+      },
+      {
+        "name": "Yến mạch cán",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Bột mì",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Sữa đậu nành không đường",
+        "quantity": 65,
+        "unit": "ml"
+      },
+      {
+        "name": "Dầu thực vật",
+        "quantity": 4,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Chuối chín bóc vỏ, dùng nĩa dằm nhuyễn vừa. Trộn đều chuối với yến mạch, bột mì và sữa đậu nành cho hết bột khô, rồi để nghỉ 5 phút cho yến mạch nở.",
+      "Làm nóng chảo chống dính trên lửa vừa nhỏ, quét lớp dầu mỏng. Múc từng thìa bột vào chảo, dàn thành bánh tròn nhỏ gọn và mỏng vừa phải, chừa khoảng trống để dễ lật.",
+      "Áp mỗi mặt bánh khoảng 2–3 phút cho đến khi viền bánh se lại và hai mặt vàng đều, phần ruột chín mềm không còn bột sống. Nếu thấy mặt ngoài nhanh sậm màu, bạn hạ nhỏ lửa hơn ở mẻ sau."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_36",
+    "name": "Bánh áp chảo bí đỏ yến mạch",
+    "group": "breakfast",
+    "servings": 1,
+    "minutes": 30,
+    "source": "https://www.vegansociety.com/system/files/WEB_Issue_2_2022_The_Vegan.pdf",
+    "adaptation": "Áp dụng cách làm bánh áp chảo yến mạch, điều chỉnh rau quả và gia vị.",
+    "ingredients": [
+      {
+        "name": "Bí đỏ",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Yến mạch cán",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Bột mì",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Sữa đậu nành không đường",
+        "quantity": 55,
+        "unit": "ml"
+      },
+      {
+        "name": "Dầu thực vật",
+        "quantity": 4,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 350,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Bí đỏ gọt vỏ, bỏ ruột và hạt, thái lát dày khoảng 1 cm rồi xếp vào xửng hấp 8–12 phút từ lúc nước sôi đến khi bí chín mềm.",
+      "Tán nhuyễn bí đỏ khi còn nóng, trộn đều với yến mạch, bột mì và rót từ từ sữa đậu nành vào khuấy cho hết bột khô. Để bột nghỉ 5 phút cho yến mạch hút sữa và đặc sánh lại.",
+      "Quét một lớp dầu mỏng lên chảo chống dính, làm nóng trên lửa vừa nhỏ. Múc từng thìa bột dàn thành bánh tròn nhỏ gọn, dày vừa phải, áp khoảng 3 phút cho mặt dưới vàng se rồi lật mặt.",
+      "Áp thêm 2–3 phút cho mặt còn lại chín vàng đều, bên trong bánh chín ráo không còn bột ướt là hoàn thành."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_37",
+    "name": "Bánh áp chảo khoai lang mè",
+    "group": "breakfast",
+    "servings": 1,
+    "minutes": 30,
+    "source": "https://www.vegansociety.com/system/files/WEB_Issue_2_2022_The_Vegan.pdf",
+    "adaptation": "Áp dụng cách làm bánh áp chảo yến mạch, điều chỉnh rau quả và gia vị.",
+    "ingredients": [
+      {
+        "name": "Khoai lang",
+        "quantity": 90,
+        "unit": "g"
+      },
+      {
+        "name": "Bột mì",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Sữa đậu nành không đường",
+        "quantity": 45,
+        "unit": "ml"
+      },
+      {
+        "name": "Mè trắng",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu thực vật",
+        "quantity": 4,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 350,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Khoai lang gọt vỏ, rửa sạch, thái khoanh dày khoảng 1 cm rồi hấp 10–15 phút từ lúc nước sôi đến khi khoai chín bở. Lấy khoai ra tán nhuyễn lúc còn nóng.",
+      "Trộn đều khoai với bột mì, rót từ từ sữa đậu nành vào khuấy cho mịn hẳn, không còn vón bột khô để được hỗn hợp mềm sánh. Chia mè thành hai phần để rắc hai mặt bánh.",
+      "Quét một lớp dầu mỏng lên chảo chống dính, làm nóng lửa vừa nhỏ. Rắc ít mè lên mặt chảo, múc từng thìa bột lên trên rồi dàn thành bánh tròn nhỏ, mỏng vừa phải, sau đó rắc nốt phần mè còn lại lên mặt bánh và ấn nhẹ.",
+      "Áp mặt dưới 3–4 phút đến khi vàng thơm thì lật nhẹ, áp mặt kia thêm 2–3 phút cho bánh chín mềm tận trong. Nếu thấy mè dễ cháy sậm, bạn hạ bớt lửa ở mẻ tiếp theo."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_38",
+    "name": "Bánh áp chảo táo quế",
+    "group": "breakfast",
+    "servings": 1,
+    "minutes": 20,
+    "source": "https://www.vegansociety.com/system/files/WEB_Issue_2_2022_The_Vegan.pdf",
+    "adaptation": "Áp dụng cách làm bánh áp chảo yến mạch, điều chỉnh rau quả và gia vị.",
+    "ingredients": [
+      {
+        "name": "Táo",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Yến mạch cán",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Bột mì",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Sữa đậu nành không đường",
+        "quantity": 60,
+        "unit": "ml"
+      },
+      {
+        "name": "Bột quế",
+        "quantity": 0.5,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu thực vật",
+        "quantity": 4,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Táo rửa sạch, bỏ lõi và hạt rồi bào sợi nhỏ (giữ lại cả phần nước táo). Trộn đều bột mì với bột quế cho thơm đều.",
+      "Trộn táo bào với hỗn hợp bột, yến mạch và sữa đậu nành cho đến khi hết bột khô, để nghỉ 5 phút cho yến mạch nở sánh.",
+      "Quét lớp dầu mỏng lên chảo chống dính, làm nóng lửa vừa nhỏ. Múc từng thìa bột dàn thành bánh tròn nhỏ mỏng vừa, áp khoảng 3 phút cho đáy vàng rồi lật, áp thêm 2–3 phút đến khi táo mềm và bánh chín ráo ở giữa."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_39",
+    "name": "Bánh áp chảo bắp ngọt",
+    "group": "breakfast",
+    "servings": 1,
+    "minutes": 20,
+    "source": "https://www.vegansociety.com/system/files/WEB_Issue_2_2022_The_Vegan.pdf",
+    "adaptation": "Áp dụng cách làm bánh áp chảo yến mạch, điều chỉnh rau quả và gia vị.",
+    "ingredients": [
+      {
+        "name": "Hạt ngô ngọt",
+        "quantity": 65,
+        "unit": "g"
+      },
+      {
+        "name": "Bột mì",
+        "quantity": 35,
+        "unit": "g"
+      },
+      {
+        "name": "Yến mạch cán",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Sữa đậu nành không đường",
+        "quantity": 65,
+        "unit": "ml"
+      },
+      {
+        "name": "Muối",
+        "quantity": 0.5,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu thực vật",
+        "quantity": 4,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Hạt ngô rửa sạch, để ráo rồi giã hoặc băm dập một nửa số hạt cho hòa quyện vào bột, phần hạt còn lại giữ nguyên (nếu hạt to thì cắt đôi cho dễ dàn bánh).",
+      "Khuấy đều bột mì, yến mạch và chút muối với sữa đậu nành cho hết bột khô, sau đó trộn toàn bộ ngô vào và để nghỉ 5 phút cho yến mạch nở.",
+      "Quét lớp dầu mỏng lên chảo chống dính, làm nóng lửa vừa nhỏ. Múc từng thìa bột dàn thành bánh tròn nhỏ gọn, áp khoảng 3–4 phút cho mặt dưới vàng se.",
+      "Lật mặt bánh, áp thêm khoảng 3 phút nữa cho hạt ngô chín mềm và phần bột ở giữa chín đều không còn nhão. Nếu thấy mặt bánh vàng nhanh, bạn hạ nhỏ lửa thêm một chút."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_vegan_40",
+    "name": "Bánh áp chảo cà rốt gừng",
+    "group": "breakfast",
+    "servings": 1,
+    "minutes": 20,
+    "source": "https://www.vegansociety.com/system/files/WEB_Issue_2_2022_The_Vegan.pdf",
+    "adaptation": "Áp dụng cách làm bánh áp chảo yến mạch, điều chỉnh rau quả và gia vị.",
+    "ingredients": [
+      {
+        "name": "Cà rốt",
+        "quantity": 65,
+        "unit": "g"
+      },
+      {
+        "name": "Bột mì",
+        "quantity": 35,
+        "unit": "g"
+      },
+      {
+        "name": "Yến mạch cán",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Sữa đậu nành không đường",
+        "quantity": 65,
+        "unit": "ml"
+      },
+      {
+        "name": "Gừng",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Muối",
+        "quantity": 0.5,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu thực vật",
+        "quantity": 4,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Cà rốt gọt vỏ, rửa sạch rồi bào sợi thật mảnh để bánh nhanh chín (không cần vắt nước). Gừng gọt vỏ, băm hoặc bào nhuyễn.",
+      "Cho bột mì, yến mạch và chút muối vào tô, rót sữa đậu nành vào khuấy tan hết bột khô rồi trộn cà rốt và gừng vào cùng. Để bột nghỉ 5 phút rồi đảo đều lại.",
+      "Làm nóng chảo chống dính trên lửa vừa nhỏ với lớp dầu mỏng, múc từng thìa bột dàn thành bánh tròn nhỏ, mỏng vừa phải. Áp khoảng 3–4 phút cho mặt dưới vàng se rồi lật bánh.",
+      "Áp mặt còn lại khoảng 3 phút nữa cho cà rốt chín mềm và ruột bánh ráo bột. Nếu vỏ ngoài nhanh sậm màu mà bên trong còn ướt, bạn hạ nhỏ lửa và dàn bánh mỏng hơn ở mẻ sau."
+    ],
+    "region": "multiple"
+  },
+  {
+    "id": "dish_351",
+    "name": "Phở cuốn chay thập cẩm Hà Nội",
+    "group": "breakfast",
+    "region": "north",
+    "servings": 2,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "name": "Bánh phở cuốn tươi",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu hũ trắng",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Nấm đùi gà",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Chả lụa chay",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Xà lách và rau thơm",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Dưa leo",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 30,
+        "unit": "ml"
+      },
+      {
+        "name": "Đường",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Nước cốt chanh",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Hạt nêm nấm chay",
+        "quantity": 5,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Đậu hũ trắng thấm khô, cắt thanh dài rồi áp chảo vàng đều các mặt. Nấm đùi gà rửa sạch, xé sợi rồi xào nhanh với chút hạt nêm nấm chay cho săn thơm. Chả lụa chay và dưa leo cũng thái thanh dài.",
+      "Xà lách và rau thơm (rau mùi, húng quế) rửa sạch, để thật ráo. Pha nước chấm bằng nước tương, đường, nước cốt chanh và 30 ml nước lọc, khuấy tan đều.",
+      "Trải từng lá bánh phở ra đĩa, xếp xà lách, rau thơm, dưa leo, đậu hũ, nấm đùi gà và chả lụa chay vào một đầu rồi cuốn tròn gọn tay. Dùng kèm nước chấm chua ngọt."
+    ]
+  },
+  {
+    "id": "dish_352",
+    "name": "Bún thang chay Hà Thành",
+    "group": "noodles",
+    "region": "north",
+    "servings": 2,
+    "minutes": 55,
+    "ingredients": [
+      {
+        "name": "Bún tươi",
+        "quantity": 350,
+        "unit": "g"
+      },
+      {
+        "name": "Củ đậu (củ sắn)",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Bắp ngọt",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Nấm đông cô khô",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Nấm đùi gà",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Tàu hũ ky lá khô",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Củ cải muối",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 1200,
+        "unit": "ml"
+      },
+      {
+        "name": "Hạt nêm nấm chay",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Nước mắm chay",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Rau răm và ngò rí",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Gừng tươi",
+        "quantity": 10,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Nấm đông cô khô ngâm nở mềm. Củ đậu gọt vỏ, bắp ngọt cắt khúc, đem ninh cùng nấm đông cô và gừng nướng đập dập trong 1200 ml nước ở lửa nhỏ khoảng 35 phút để lấy nước dùng ngọt thanh. Chắt lọc nước dùng, nêm hạt nêm nấm chay và nước mắm chay vừa ăn.",
+      "Củ cải muối ngâm nước cho bớt mặn, vắt ráo rồi xào sơ với chút đường. Nấm đùi gà luộc chín, xé sợi mảnh. Tàu hũ ky chiên vàng giòn, thái chỉ. Rau răm và ngò rí rửa sạch, thái nhỏ.",
+      "Trụng bún tươi qua nước sôi cho vào tô, xếp nấm xé sợi, tàu hũ ky thái chỉ, củ cải muối và nấm đông cô gọn đẹp lên mặt. Chan nước dùng đang sôi rồi rắc rau răm, ngò rí lên trên."
+    ]
+  },
+  {
+    "id": "dish_353",
+    "name": "Miến dong xào mộc nhĩ nấm hương",
+    "group": "noodles",
+    "region": "north",
+    "servings": 2,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "name": "Miến dong khô",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Nấm hương khô",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Mộc nhĩ khô",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Cà rốt",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Cải ngọt",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Dầu mè",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Tiêu xay",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Ngò rí",
+        "quantity": 10,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Miến dong ngâm nước ấm 10 phút cho mềm vừa, vớt ráo, cắt khúc vừa ăn rồi trộn đều với 5 ml dầu mè để sợi tơi không bết dính. Nấm hương và mộc nhĩ ngâm nở, rửa sạch, bỏ chân cứng rồi thái sợi.",
+      "Cà rốt gọt vỏ thái sợi, cải ngọt cắt khúc khoảng 4 cm. Làm nóng dầu ăn, xào nấm hương, mộc nhĩ và cà rốt trước 3 phút với nửa lượng nước tương cho thấm, rồi cho cải ngọt vào đảo nhanh.",
+      "Trút miến dong cùng phần nước tương còn lại vào chảo, đảo đều trên lửa lớn 2–3 phút đến khi sợi miến săn bóng và mềm tơi. Tắt bếp, rắc tiêu xay và ngò rí lên trên rồi dùng nóng."
+    ]
+  },
+  {
+    "id": "dish_354",
+    "name": "Bánh khúc chay lá nếp đậu xanh",
+    "group": "breakfast",
+    "region": "north",
+    "servings": 3,
+    "minutes": 65,
+    "ingredients": [
+      {
+        "name": "Gạo nếp cái hoa vàng",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Bột nếp",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Lá dứa tươi (hoặc lá khúc)",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu xanh cà vỏ",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Nấm hương khô",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Hạt nêm nấm chay",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Tiêu xay",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Muối",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Nước ấm",
+        "quantity": 120,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Gạo nếp và đậu xanh vo sạch, ngâm riêng mỗi loại 4 giờ rồi để ráo. Lá dứa xay nhuyễn với 120 ml nước ấm, lọc lấy nước cốt rồi nhồi cùng bột nếp và chút muối thành khối bột dẻo mịn.",
+      "Đậu xanh hấp chín rồi tán nhuyễn. Nấm hương ngâm nở, băm nhỏ, xào thơm với dầu ăn và hạt nêm nấm chay, sau đó cho đậu xanh và tiêu xay vào đảo đều, vo thành từng viên nhân tròn.",
+      "Chia bột nếp thành các phần bằng nhau, ấn dẹt, bọc kín viên nhân đậu xanh rồi lăn đều qua lớp gạo nếp đã ráo. Xếp bánh vào xửng hấp 35–40 phút đến khi lớp xôi bên ngoài chín dẻo thơm."
+    ]
+  },
+  {
+    "id": "dish_355",
+    "name": "Cháo sườn chay nấm rơm Hà Nội",
+    "group": "porridge",
+    "region": "north",
+    "servings": 2,
+    "minutes": 35,
+    "ingredients": [
+      {
+        "name": "Bột gạo tẻ",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Bột gạo nếp",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Nấm rơm",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu hũ non",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Quẩy chay",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 1000,
+        "unit": "ml"
+      },
+      {
+        "name": "Hạt nêm nấm chay",
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Tiêu xay",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Khuấy tan bột gạo tẻ và bột gạo nếp với 1000 ml nước lọc cùng 3 g hạt nêm nấm chay, ngâm khoảng 15 phút cho bột nở mịn.",
+      "Đặt nồi lên bếp đun lửa vừa, khuấy đều tay liên tục để cháo không bị vón hay khê đáy; khi cháo sôi sánh lại thì hạ nhỏ lửa nấu thêm 10 phút.",
+      "Nấm rơm rửa sạch, thái lát mỏng rồi xào thơm với dầu ăn, nước tương và phần hạt nêm còn lại. Múc cháo ra bát, thêm nấm xào, đậu hũ non cắt nhỏ, quẩy chay cắt khúc và rắc chút tiêu xay."
+    ]
+  },
+  {
+    "id": "dish_356",
+    "name": "Bún đậu mắm tôm chay Bắc Bộ",
+    "group": "noodles",
+    "region": "north",
+    "servings": 2,
+    "minutes": 35,
+    "ingredients": [
+      {
+        "name": "Bún lá (hoặc bún tươi)",
+        "quantity": 350,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu hũ trắng",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Chả cốm chay",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Dưa leo",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Rau kinh giới và tía tô",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Chao trắng",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Tương bần (tương đậu nành)",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước cốt tắc (quất)",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "Đường",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 100,
+        "unit": "ml"
+      },
+      {
+        "name": "Ớt tươi",
+        "quantity": 5,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Đậu hũ trắng thấm khô, cắt miếng vuông vừa ăn rồi chiên ngập dầu đến khi vàng giòn đều các mặt, vớt ra giấy thấm dầu. Chả cốm chay chiên vàng trên lửa vừa rồi thái miếng vát.",
+      "Pha chén chấm chay bằng cách nghiền mịn chao trắng với tương bần, đường, nước cốt tắc và ớt băm, đánh đều tay đến khi hỗn hợp hơi sủi bọt và quyện vị hài hòa.",
+      "Kinh giới và tía tô rửa sạch, để ráo; dưa leo thái lát. Bày bún lá cắt miếng, đậu rán giòn, chả cốm và rau sống ra mẹt hoặc đĩa lớn, dọn ăn nóng cùng chén chấm."
+    ]
+  },
+  {
+    "id": "dish_357",
+    "name": "Cháo trai chay nấm bào ngư",
+    "group": "porridge",
+    "region": "north",
+    "servings": 2,
+    "minutes": 40,
+    "ingredients": [
+      {
+        "name": "Gạo tẻ",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Gạo nếp",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Nấm bào ngư",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 1100,
+        "unit": "ml"
+      },
+      {
+        "name": "Gừng tươi",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Rau răm",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Hạt nêm nấm chay",
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "name": "Nước mắm chay",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Tiêu xay",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Vo sạch gạo tẻ và gạo nếp, giã dập nhẹ rồi ngâm 20 phút. Đun sôi 1100 ml nước, cho gạo vào ninh ở lửa nhỏ khoảng 25 phút đến khi cháo nở nhừ và sánh mịn.",
+      "Nấm bào ngư rửa sạch, vắt ráo rồi xé sợi vừa ăn. Gừng gọt vỏ băm nhỏ, phi thơm với dầu ăn rồi cho nấm bào ngư vào xào nhanh trên lửa lớn cho săn lại, nêm nước mắm chay và hạt nêm nấm chay.",
+      "Trút nấm xào vào nồi cháo, khuấy nhẹ và nấu thêm 3 phút cho cháo ngọt vị. Múc ra bát, rắc rau răm thái nhỏ và tiêu xay rồi dùng nóng."
+    ]
+  },
+  {
+    "id": "dish_358",
+    "name": "Nem rán chay Hà Nội nhân khoai môn",
+    "group": "rice",
+    "region": "north",
+    "servings": 3,
+    "minutes": 45,
+    "ingredients": [
+      {
+        "name": "Bánh đa nem Hà Nội",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Khoai môn",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu hũ trắng",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Cà rốt",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Miến dong khô",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Mộc nhĩ và nấm hương khô",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Giá đỗ",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Hạt nêm nấm chay",
+        "quantity": 6,
+        "unit": "g"
+      },
+      {
+        "name": "Tiêu xay",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 180,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Khoai môn và cà rốt gọt vỏ, bào sợi nhỏ. Miến dong, mộc nhĩ và nấm hương ngâm nở, vắt ráo rồi băm nhỏ. Đậu hũ bóp nhuyễn, vắt ráo bớt nước.",
+      "Trộn đều khoai môn, cà rốt, miến, mộc nhĩ, nấm hương, đậu hũ và giá đỗ với hạt nêm nấm chay cùng tiêu xay. Trải bánh đa nem, múc lượng nhân vừa đủ rồi cuốn gọn đều tay, đừng cuốn chặt quá kẻo dễ rách vỏ khi rán.",
+      "Đun nóng dầu ăn vừa độ, rán nem ngập dầu hai lần lửa cho vỏ nem vàng giòn lâu và nhân chín thơm. Vớt ra giấy thấm dầu, ăn nóng cùng cơm hoặc bún chấm nước mắm chay chua ngọt."
+    ]
+  },
+  {
+    "id": "dish_359",
+    "name": "Canh chua dọc mùng chay miền Bắc",
+    "group": "steamed",
+    "region": "north",
+    "servings": 2,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "name": "Dọc mùng (bạc hà)",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Cà chua",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Dứa (thơm)",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu hũ chiên",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Me chua",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 850,
+        "unit": "ml"
+      },
+      {
+        "name": "Rau ngổ và mùi tàu",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Hạt nêm nấm chay",
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "name": "Đường",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 10,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Dọc mùng tước sạch vỏ xơ, thái lát vát mỏng, bóp nhẹ với chút muối hạt rồi rửa lại nhiều lần và vắt ráo để không bị ngứa. Me dầm với nước ấm, lọc lấy nước cốt.",
+      "Cà chua bổ múi cau, dứa thái lát mỏng, đậu hũ chiên cắt miếng vừa ăn. Làm nóng dầu ăn, xào cà chua và dứa khoảng 2 phút cho lên màu đẹp rồi đổ 850 ml nước lọc vào đun sôi.",
+      "Thêm nước cốt me, đậu hũ chiên, hạt nêm nấm chay và đường vào nồi, nêm vị chua ngọt dịu vừa miệng. Thả dọc mùng vào nấu sôi bùng lại khoảng 2 phút rồi tắt bếp, rắc rau ngổ và mùi tàu thái nhỏ lên trên."
+    ]
+  },
+  {
+    "id": "dish_360",
+    "name": "Đậu phụ tẩm bột chiên sả ớt",
+    "group": "rice",
+    "region": "north",
+    "servings": 2,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "name": "Đậu hũ trắng",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Bột chiên giòn",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Sả băm",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Ớt sừng băm",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Hạt nêm nấm chay",
+        "quantity": 6,
+        "unit": "g"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Đường",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 120,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Đậu hũ trắng thấm thật khô, cắt miếng vuông dày khoảng 2 cm rồi áo đều một lớp mỏng bột chiên giòn.",
+      "Làm nóng dầu ăn, chiên đậu vàng giòn các mặt rồi vớt ra để ráo dầu. Chắt bớt dầu trong chảo, chừa lại khoảng 10 ml rồi cho sả băm và ớt băm vào phi thơm vàng.",
+      "Trút đậu chiên vào lại chảo, thêm nước tương, đường và hạt nêm nấm chay rồi xóc đều trên lửa nhỏ khoảng 1 phút cho sả ớt bám đều quanh miếng đậu. Dọn ăn nóng với cơm."
+    ]
+  },
+  {
+    "id": "dish_361",
+    "name": "Chuối xanh om đậu phụ nghệ tươi",
+    "group": "rice",
+    "region": "north",
+    "servings": 2,
+    "minutes": 40,
+    "ingredients": [
+      {
+        "name": "Chuối tiêu xanh",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu hũ trắng",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Nấm rơm (hoặc nấm đùi gà)",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Nghệ tươi giã vắt nước",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Lá tía tô và lá lốt",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Mẻ chua lọc",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 450,
+        "unit": "ml"
+      },
+      {
+        "name": "Hạt nêm nấm chay",
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 25,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Chuối xanh tước bỏ vỏ, cắt khúc 4 cm rồi chẻ làm tư, ngâm ngay vào thau nước pha chút muối và chanh khoảng 10 phút cho khỏi thâm. Sau đó luộc sơ chuối 3 phút, vớt ra để ráo. Đậu hũ cắt miếng vừa ăn, chiên vàng.",
+      "Ướp chuối xanh và nấm với nước cốt nghệ, mẻ chua, nước tương cùng hạt nêm nấm chay khoảng 10 phút cho thấm gia vị. Bắc chảo dầu nóng, cho chuối và nấm vào xào đều 3 phút.",
+      "Chế 450 ml nước xâm xấp mặt, thả đậu hũ chiên vào om lửa nhỏ 15 phút đến khi chuối chín bở và nước om sánh vàng. Thêm lá tía tô, lá lốt thái sợi đảo đều rồi tắt bếp."
+    ]
+  },
+  {
+    "id": "dish_362",
+    "name": "Cải chíp xào nấm đông cô dầu hào chay",
+    "group": "steamed",
+    "region": "north",
+    "servings": 2,
+    "minutes": 15,
+    "ingredients": [
+      {
+        "name": "Cải chíp (cải thìa)",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Nấm đông cô tươi",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Gừng tươi",
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu hào chay",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "Bột năng",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 60,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Cải chíp tách bẹ, rửa sạch rồi chần nhanh khoảng 1 phút trong nồi nước sôi có pha vài giọt dầu ăn, vớt ngay ra thau nước lạnh để rau giữ màu xanh mướt rồi xếp ra đĩa.",
+      "Nấm đông cô tươi lau sạch, khứa nhẹ hình chữ thập trên mặt nấm. Đun nóng chút dầu ăn, phi thơm gừng thái sợi rồi cho nấm vào xào lửa vừa khoảng 3 phút.",
+      "Hòa tan dầu hào chay, nước tương và bột năng với 60 ml nước, rưới vào chảo nấm, đảo đều thêm 1–2 phút đến khi xốt sánh bóng thì múc rưới lên đĩa cải chíp."
+    ]
+  },
+  {
+    "id": "dish_363",
+    "name": "Chả cốm chay chiên giòn",
+    "group": "rice",
+    "region": "north",
+    "servings": 2,
+    "minutes": 35,
+    "ingredients": [
+      {
+        "name": "Cốm dẹp (cốm khô)",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu hũ trắng",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Khoai môn hấp chín",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Bột năng",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Hạt nêm nấm chay",
+        "quantity": 6,
+        "unit": "g"
+      },
+      {
+        "name": "Tiêu xay",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 40,
+        "unit": "ml"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 100,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Cốm dẹp rửa sơ, vẩy ráo nước rồi ủ khoảng 10 phút cho hạt cốm mềm dẻo. Đậu hũ trắng bóp nhuyễn, vắt ráo nước; khoai môn hấp chín rồi tán mịn.",
+      "Trộn đều cốm, đậu hũ, khoai môn cùng bột năng, hạt nêm nấm chay và tiêu xay thành hỗn hợp dẻo mịn, nặn thành từng miếng tròn dẹt vừa ăn.",
+      "Xếp chả vào xửng hấp khoảng 10 phút cho định hình, để nguội bớt rồi chiên lửa vừa đến khi vàng giòn hai mặt. Vớt ra giấy thấm dầu, cắt miếng vừa ăn để dùng nóng với cơm hoặc bún."
+    ]
+  },
+  {
+    "id": "dish_364",
+    "name": "Chè cốm đậu xanh lá dứa Hà Nội",
+    "group": "sides",
+    "region": "north",
+    "servings": 3,
+    "minutes": 40,
+    "ingredients": [
+      {
+        "name": "Cốm dẹp Hà Nội",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu xanh cà vỏ",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Đường phèn",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Bột sắn dây (hoặc bột năng)",
+        "quantity": 35,
+        "unit": "g"
+      },
+      {
+        "name": "Lá dứa tươi",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 900,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước cốt dừa",
+        "quantity": 80,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Đậu xanh ngâm 2 giờ rồi hấp chín mềm, tán nhuyễn. Lá dứa rửa sạch, cuộn gọn. Hòa tan bột sắn dây với 100 ml nước nguội.",
+      "Đun sôi 800 ml nước cùng lá dứa và đường phèn cho tan ngọt rồi vớt bỏ lá dứa. Vặn nhỏ lửa, rót từ từ nước bột sắn dây vào nồi, khuấy đều tay đến khi nước chè sánh trong.",
+      "Cho đậu xanh tán nhuyễn vào khuấy quyện, tiếp tục thả cốm dẹp vào đảo nhẹ tay khoảng 2 phút cho hạt cốm nở dẻo mà không nát rồi tắt bếp. Múc ra chén, có thể chan thêm chút nước cốt dừa."
+    ]
+  },
+  {
+    "id": "dish_365",
+    "name": "Tào phớ nước đường gừng hoa nhài",
+    "group": "sides",
+    "region": "north",
+    "servings": 3,
+    "minutes": 30,
+    "ingredients": [
+      {
+        "name": "Sữa đậu nành không đường",
+        "quantity": 600,
+        "unit": "ml"
+      },
+      {
+        "name": "Bột rau câu dẻo (hoặc đường nho)",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Đường thốt nốt",
+        "quantity": 90,
+        "unit": "g"
+      },
+      {
+        "name": "Gừng tươi",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 250,
+        "unit": "ml"
+      },
+      {
+        "name": "Hoa nhài khô (tùy chọn)",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Hòa tan bột rau câu dẻo với sữa đậu nành, khuấy đều rồi đun lửa nhỏ đến khi sôi lăn tăn. Hớt sạch bọt, đổ ra tô để nguội rồi cho vào ngăn mát đến khi đông mềm mịn.",
+      "Đun sôi 250 ml nước với đường thốt nốt và gừng thái lát mỏng khoảng 8 phút cho nước đường sánh nhẹ, dậy mùi gừng. Tắt bếp, thả vài bông hoa nhài khô vào ủ hương 3 phút rồi vớt bỏ xác hoa.",
+      "Hớt từng lát tào phớ mỏng vào chén, chan nước đường gừng hoa nhài ấm hoặc mát tùy thích."
+    ]
+  },
+  {
+    "id": "dish_366",
+    "name": "Bánh gio mật mía Bắc Bộ",
+    "group": "sides",
+    "region": "north",
+    "servings": 3,
+    "minutes": 20,
+    "ingredients": [
+      {
+        "name": "Bánh gio (bánh tro)",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Mật mía",
+        "quantity": 90,
+        "unit": "ml"
+      },
+      {
+        "name": "Gừng tươi",
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "name": "Mè trắng rang",
+        "quantity": 10,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Bóc bỏ lớp lá gói bánh gio, dùng dây chỉ hoặc dao nhúng ướt cắt bánh thành từng miếng vừa ăn rồi xếp ra đĩa.",
+      "Đun nhẹ mật mía với vài lát gừng tươi giã dập khoảng 3 phút cho thơm ấm, rót ra chén nhỏ và rắc thêm mè trắng rang.",
+      "Chấm từng miếng bánh gio thanh mát vào mật mía gừng ngọt dịu để thưởng thức."
+    ]
+  },
+  {
+    "id": "dish_367",
+    "name": "Bánh xu xê nhân đậu xanh dừa",
+    "group": "sides",
+    "region": "north",
+    "servings": 3,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "name": "Bột năng",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu xanh cà vỏ",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Dừa nạo sợi",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Đường cát trắng",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Nước cốt lá dứa",
+        "quantity": 220,
+        "unit": "ml"
+      },
+      {
+        "name": "Mè trắng rang",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 10,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Đậu xanh ngâm nở, hấp chín rồi tán nhuyễn. Sên đậu xanh cùng 30 g đường và dừa sợi trên lửa nhỏ đến khi dẻo quánh, để nguội bớt rồi vo viên tròn.",
+      "Khuấy tan bột năng với 50 g đường, nước cốt lá dứa và dầu ăn, bắc lên bếp khuấy lửa nhỏ đến khi bột hơi sánh lại thì tắt bếp.",
+      "Thoa chút dầu vào khuôn nhỏ, múc một lớp bột lót đáy, đặt viên nhân đậu xanh dừa vào giữa rồi phủ thêm bột lên trên. Hấp cách thủy 12–15 phút đến khi bánh trong, để nguội và rắc mè rang."
+    ]
+  },
+  {
+    "id": "dish_368",
+    "name": "Chè hoa cau (chè táo xọn) miền Bắc",
+    "group": "sides",
+    "region": "north",
+    "servings": 3,
+    "minutes": 35,
+    "ingredients": [
+      {
+        "name": "Đậu xanh cà vỏ",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Bột sắn dây",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Đường phèn",
+        "quantity": 110,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 900,
+        "unit": "ml"
+      },
+      {
+        "name": "Lá dứa tươi",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Tinh dầu hoa bưởi",
+        "quantity": 2,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Đậu xanh vo sạch, ngâm 2 giờ rồi để thật ráo. Đem hấp khoảng 15 phút cho hạt đậu chín tơi, mềm bùi mà vẫn giữ nguyên hạt như hoa cau.",
+      "Đun sôi 800 ml nước cùng lá dứa và đường phèn đến khi đường tan hết rồi vớt bỏ lá dứa. Hòa tan bột sắn dây với 100 ml nước nguội, rót từ từ vào nồi và khuấy đều tay cho chè sánh trong.",
+      "Thả đậu xanh hấp tơi vào khuấy nhẹ để hạt đậu nổi đều, tắt bếp rồi nhỏ thêm vài giọt tinh dầu hoa bưởi cho thơm dịu."
+    ]
+  },
+  {
+    "id": "dish_369",
+    "name": "Đĩa nhãn lồng Hưng Yên thanh ngọt",
+    "group": "sides",
+    "region": "north",
+    "servings": 2,
+    "minutes": 5,
+    "ingredients": [
+      {
+        "name": "Nhãn lồng tươi",
+        "quantity": 350,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Nhãn lồng rửa sạch, để ráo nước rồi cho vào ngăn mát khoảng 20 phút trước khi ăn.",
+      "Ngắt bỏ cuống, xếp nhãn ra đĩa (hoặc bóc sẵn vỏ, bỏ hạt cho tiện), dùng tráng miệng cho thanh mát."
+    ]
+  },
+  {
+    "id": "dish_370",
+    "name": "Đĩa hồng xiêm Xuân Đỉnh chín ngọt",
+    "group": "sides",
+    "region": "north",
+    "servings": 2,
+    "minutes": 8,
+    "ingredients": [
+      {
+        "name": "Hồng xiêm (sapoche) chín",
+        "quantity": 300,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Chọn hồng xiêm chín mềm đều, rửa sạch vỏ rồi lau khô.",
+      "Gọt bỏ lớp vỏ mỏng, bổ múi cau vừa ăn, tách bỏ hạt đen rồi xếp ra đĩa dùng tráng miệng."
+    ]
+  },
+  {
+    "id": "dish_371",
+    "name": "Cao lầu chay Hội An",
+    "group": "noodles",
+    "region": "central",
+    "servings": 2,
+    "minutes": 45,
+    "ingredients": [
+      {
+        "name": "Sợi cao lầu tươi (hoặc mì udon bản dẹt)",
+        "quantity": 350,
+        "unit": "g"
+      },
+      {
+        "name": "Mì căn",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Tàu hũ ky lá khô",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Giá đỗ",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Rau thơm Trà Quế (xà lách, húng quế)",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 35,
+        "unit": "ml"
+      },
+      {
+        "name": "Ngũ vị hương",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Đường thốt nốt",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu màu điều",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước dừa tươi",
+        "quantity": 120,
+        "unit": "ml"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 30,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Mì căn cắt lát vừa ăn, ướp với nước tương, ngũ vị hương, đường thốt nốt và dầu màu điều khoảng 20 phút cho thấm. Tàu hũ ky cắt miếng vuông nhỏ, chiên vàng giòn làm tóp mỡ chay.",
+      "Áp chảo mì căn cho săn vàng hai mặt, rồi trút nước ướp cùng nước dừa tươi vào rim lửa nhỏ đến khi nước xốt sánh kẹo, thơm đậm vị xá xíu chay.",
+      "Trụng sợi cao lầu qua nước sôi cho mềm nóng, chần sơ giá đỗ. Xếp rau thơm, giá đỗ và cao lầu vào tô, bày xá xíu mì căn và tóp mỡ tàu hũ ky lên trên, chan 2–3 muỗng xốt rim rồi trộn đều."
+    ]
+  },
+  {
+    "id": "dish_372",
+    "name": "Bánh bèo chén chay nhân đậu xanh nấm",
+    "group": "breakfast",
+    "region": "central",
+    "servings": 2,
+    "minutes": 40,
+    "ingredients": [
+      {
+        "name": "Bột gạo tẻ",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Bột năng",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 450,
+        "unit": "ml"
+      },
+      {
+        "name": "Đậu xanh cà vỏ",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Củ sắn (củ đậu)",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Nấm đùi gà",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu màu điều",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước mắm chay",
+        "quantity": 30,
+        "unit": "ml"
+      },
+      {
+        "name": "Đường",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Nước cốt chanh",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "Ớt tươi",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Muối",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Khuấy tan bột gạo và bột năng với 450 ml nước cùng 2 g muối, để bột nghỉ 20 phút. Thoa chút dầu vào từng chén nhỏ, xếp vào xửng làm nóng trước 3 phút rồi rót bột vào chừng 2/3 chén, hấp 10–12 phút đến khi bánh chín và có xoáy lõm ở giữa.",
+      "Đậu xanh hấp chín tán mịn. Củ sắn và nấm đùi gà băm nhỏ, xào ráo với dầu màu điều và chút hạt nêm chay, sau đó cho đậu xanh vào đảo tơi thành nhân tôm chấy chay vàng ươm.",
+      "Pha nước mắm chay với đường, nước cốt chanh, 50 ml nước ấm và ớt băm. Rắc nhân tôm chấy chay lên từng chén bánh bèo, chan nước mắm chua ngọt khi dùng."
+    ]
+  },
+  {
+    "id": "dish_373",
+    "name": "Bánh cuốn thịt nướng chay xứ Huế",
+    "group": "breakfast",
+    "region": "central",
+    "servings": 2,
+    "minutes": 35,
+    "ingredients": [
+      {
+        "name": "Bánh ướt (hoặc bánh tráng mỏng)",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Nấm đùi gà",
+        "quantity": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Sả băm",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Ngũ vị hương",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu điều",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "Xà lách và rau thơm",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Dưa leo",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu phộng rang giã dập",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Tương đậu phộng (hoặc tương đen)",
+        "quantity": 50,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Đường",
+        "quantity": 15,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Nấm đùi gà cắt thanh dài dày khoảng 1 cm, ướp với sả băm, ngũ vị hương, dầu điều, 10 ml nước tương và 5 g đường trong 15 phút. Đem áp chảo hoặc nướng đến khi hai mặt nấm cháy cạnh thơm lừng.",
+      "Nấu nước chấm tương đậu phộng: đun nhẹ tương đen với 10 ml nước tương, 10 g đường và 60 ml nước đến khi sánh mịn rồi rắc đậu phộng rang giã dập.",
+      "Trải bánh ướt ra đĩa, xếp xà lách, rau thơm, dưa leo thái thanh và nấm nướng sả lên rồi cuốn gọn. Chấm kèm nước tương đậu phộng béo bùi."
+    ]
+  },
+  {
+    "id": "dish_374",
+    "name": "Mì Quảng trộn chay nấm đùi gà",
+    "group": "noodles",
+    "region": "central",
+    "servings": 2,
+    "minutes": 30,
+    "ingredients": [
+      {
+        "name": "Sợi mì Quảng tươi",
+        "quantity": 350,
+        "unit": "g"
+      },
+      {
+        "name": "Nấm đùi gà",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu hũ chiên",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Sả băm",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Bột nghệ",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu phộng rang",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Bánh tráng mè nướng",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Rau sống (bắp chuối, xà lách, rau thơm)",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Hạt nêm nấm chay",
+        "quantity": 6,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 20,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Thái lát nấm đùi gà và đậu hũ chiên. Phi thơm sả băm và bột nghệ với chút dầu ăn, cho nấm và đậu hũ vào xào săn, nêm nước tương, hạt nêm nấm chay cùng 80 ml nước rồi rim lửa nhỏ 8 phút cho thấm vị.",
+      "Trụng mì Quảng qua nước sôi cho mềm nóng, để ráo rồi cho vào tô cùng rau sống thái nhỏ.",
+      "Múc nấm và đậu hũ kho nghệ kèm nước xốt sệt lên tô mì, rắc đậu phộng rang giã dập và bẻ bánh tráng mè nướng ăn kèm."
+    ]
+  },
+  {
+    "id": "dish_375",
+    "name": "Cháo nấm tràm chay Quảng Trị",
+    "group": "porridge",
+    "region": "central",
+    "servings": 2,
+    "minutes": 35,
+    "ingredients": [
+      {
+        "name": "Gạo tẻ dẻo",
+        "quantity": 110,
+        "unit": "g"
+      },
+      {
+        "name": "Nấm bào ngư (hoặc nấm tràm)",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 1000,
+        "unit": "ml"
+      },
+      {
+        "name": "Rau đắng (hoặc cải xanh)",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Gừng tươi",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Hạt nêm nấm chay",
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "name": "Nước mắm chay",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Tiêu xay",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Gạo vo sạch, nấu với 1000 ml nước ở lửa vừa đến khi hạt gạo nở nhừ, cháo sánh mịn.",
+      "Nấm bào ngư xé nhỏ, rửa qua nước muối loãng rồi vắt ráo. Phi thơm gừng băm với dầu ăn, cho nấm vào xào săn cùng hạt nêm nấm chay và nước mắm chay.",
+      "Trút nấm đã xào vào nồi cháo, đun sôi thêm 3 phút. Múc cháo nóng ra tô, thêm rau đắng hoặc cải xanh thái nhỏ cùng chút tiêu xay rồi dùng ngay."
+    ]
+  },
+  {
+    "id": "dish_376",
+    "name": "Bún nghệ chay xào đậu hũ",
+    "group": "noodles",
+    "region": "central",
+    "servings": 2,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "name": "Bún tươi sợi nhỏ",
+        "quantity": 350,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu hũ chiên",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Mộc nhĩ khô",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Nghệ tươi giã nhuyễn",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Rau răm",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Hạt nêm nấm chay",
+        "quantity": 6,
+        "unit": "g"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Tiêu xay",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Mộc nhĩ ngâm nở, thái sợi. Đậu hũ chiên cắt lát mỏng. Rau răm nhặt rửa sạch, thái nhỏ.",
+      "Đun nóng dầu ăn, cho nghệ tươi giã nhuyễn vào đảo thơm rồi cho mộc nhĩ và đậu hũ vào xào 2 phút với hạt nêm nấm chay và nước tương.",
+      "Cho bún tươi vào chảo, đảo đều tay ở lửa vừa 3–4 phút cho sợi bún áo màu nghệ vàng ươm và thấm gia vị. Tắt bếp, trộn thêm rau răm và rắc tiêu xay."
+    ]
+  },
+  {
+    "id": "dish_377",
+    "name": "Bánh mì ép chay Đà Nẵng",
+    "group": "breakfast",
+    "region": "central",
+    "servings": 2,
+    "minutes": 20,
+    "ingredients": [
+      {
+        "name": "Bánh mì đặc ruột",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Pate nấm chay",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Chả lụa chay",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Dưa leo",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Rau răm",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Sa tế chay",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 10,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Xẻ dọc ổ bánh mì, phết đều lớp pate nấm chay vào ruột bánh. Xếp chả lụa chay thái lát, dưa leo thái dọc, rau răm, chút sa tế chay và rưới thêm ít nước tương vào giữa.",
+      "Làm nóng chảo phẳng với chút dầu ăn, đặt bánh mì lên rồi dùng nắp nồi hoặc vật nặng ép dẹt, nướng lửa vừa khoảng 2–3 phút mỗi mặt đến khi vỏ bánh giòn rụm.",
+      "Cắt đôi ổ bánh mì ép nóng giòn và thưởng thức ngay."
+    ]
+  },
+  {
+    "id": "dish_378",
+    "name": "Cơm âm phủ chay xứ Huế",
+    "group": "rice",
+    "region": "central",
+    "servings": 2,
+    "minutes": 40,
+    "ingredients": [
+      {
+        "name": "Cơm trắng nấu dẻo",
+        "quantity": 350,
+        "unit": "g"
+      },
+      {
+        "name": "Chả lụa chay",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu hũ chiên",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Nấm đùi gà",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Dưa leo",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Cà rốt và củ cải ngâm chua ngọt",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Rau thơm",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Sả băm",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Nước mắm chay",
+        "quantity": 30,
+        "unit": "ml"
+      },
+      {
+        "name": "Đường",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Nước cốt chanh",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "Ớt tươi",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 15,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Chả lụa chay, đậu hũ chiên và dưa leo thái sợi nhỏ đều nhau. Nấm đùi gà thái sợi, xào săn với sả băm, chút dầu ăn và nước mắm chay.",
+      "Pha nước mắm chay chua ngọt với đường, nước cốt chanh, 20 ml nước và ớt băm.",
+      "Ép cơm trắng vào chén nhỏ rồi úp gọn vào giữa đĩa lớn. Bày xung quanh từng góc riêng gồm chả lụa, đậu hũ, nấm xào sả, đồ chua, dưa leo và rau thơm. Khi ăn chan nước mắm chay lên và trộn đều."
+    ]
+  },
+  {
+    "id": "dish_379",
+    "name": "Mít non trộn chay xứ Quảng",
+    "group": "sides",
+    "region": "central",
+    "servings": 2,
+    "minutes": 30,
+    "ingredients": [
+      {
+        "name": "Mít non luộc sẵn (hoặc mít non tươi)",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu phộng rang giã dập",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Mè trắng rang",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Rau răm và húng lủi",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Bánh tráng mè nướng",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Nước mắm chay",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Đường",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Nước cốt chanh",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Ớt băm",
+        "quantity": 5,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Nếu dùng mít non tươi, gọt sạch vỏ xanh rồi luộc chín mềm với chút muối, để nguội và xé miếng vừa ăn.",
+      "Khuấy tan nước mắm chay với đường, nước cốt chanh và ớt băm làm nước trộn gỏi.",
+      "Trộn đều mít non xé nhỏ với nước trộn gỏi, rau răm, húng lủi thái rối, một nửa chỗ đậu phộng rang và mè rang. Bày ra đĩa, rắc nốt đậu phộng còn lại lên trên rồi xúc ăn cùng bánh tráng mè nướng."
+    ]
+  },
+  {
+    "id": "dish_380",
+    "name": "Nấm rơm kho tiêu tộ miền Trung",
+    "group": "rice",
+    "region": "central",
+    "servings": 2,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "name": "Nấm rơm búp",
+        "quantity": 280,
+        "unit": "g"
+      },
+      {
+        "name": "Tiêu đen đập dập",
+        "quantity": 6,
+        "unit": "g"
+      },
+      {
+        "name": "Ớt trái",
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 30,
+        "unit": "ml"
+      },
+      {
+        "name": "Đường thốt nốt",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Nước màu dừa",
+        "quantity": 5,
+        "unit": "ml"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 60,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Nấm rơm gọt sạch chân, ngâm nước muối loãng 5 phút rồi rửa lại cho ráo, nấm to bổ đôi. Phi thơm tiêu đập dập với chút dầu ăn trong nồi đất nhỏ.",
+      "Cho nấm rơm vào đảo săn, thêm nước tương, đường thốt nốt, nước màu dừa, 60 ml nước và vài trái ớt nguyên quả.",
+      "Kho rim trên lửa nhỏ khoảng 12–15 phút đến khi nước kho sánh sệt, áo đều quanh nấm. Rắc thêm tiêu đen lên mặt, ăn nóng với cơm trắng rất bắt vị."
+    ]
+  },
+  {
+    "id": "dish_381",
+    "name": "Vả trộn chay mè rang xứ Huế",
+    "group": "sides",
+    "region": "central",
+    "servings": 2,
+    "minutes": 30,
+    "ingredients": [
+      {
+        "name": "Quả vả tươi (hoặc chuối chát)",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Nấm mèo khô",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu hũ chiên",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Rau răm",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Mè trắng rang",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu phộng rang",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Đường",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Nước cốt chanh",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 10,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Quả vả gọt sạch vỏ xanh, luộc chín mềm khoảng 12 phút, vớt ra ngâm nước lạnh rồi thái lát mỏng, vắt nhẹ cho ráo.",
+      "Nấm mèo ngâm nở, thái sợi nhỏ rồi xào sơ với chút dầu ăn và nước tương. Đậu hũ chiên thái sợi mảnh.",
+      "Trộn đều vả thái lát, nấm mèo, đậu hũ chiên và rau răm thái nhỏ với nước tương, đường, nước cốt chanh, mè rang và đậu phộng giã dập. Món này xúc cùng bánh tráng nướng rất hợp."
+    ]
+  },
+  {
+    "id": "dish_382",
+    "name": "Canh mít non nấu lá lốt chay",
+    "group": "steamed",
+    "region": "central",
+    "servings": 2,
+    "minutes": 30,
+    "ingredients": [
+      {
+        "name": "Mít non gọt vỏ",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Nấm rơm",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu phộng tươi giã dập",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Lá lốt",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 850,
+        "unit": "ml"
+      },
+      {
+        "name": "Hạt nêm nấm chay",
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "name": "Muối",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 10,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Mít non thái miếng vừa ăn, luộc sơ 5 phút rồi xả lại nước sạch cho bớt nhựa. Lá lốt rửa sạch, thái sợi.",
+      "Đun nóng chút dầu ăn, xào sơ mít non và nấm rơm với hạt nêm nấm chay, sau đó đổ 850 ml nước và đậu phộng giã dập vào đun sôi.",
+      "Hạ lửa vừa nấu khoảng 15 phút cho mít chín mềm, ngọt nước. Nêm lại muối và hạt nêm cho vừa miệng, thả lá lốt vào khuấy đều rồi tắt bếp."
+    ]
+  },
+  {
+    "id": "dish_383",
+    "name": "Đậu hũ kho thơm sả ớt miền Trung",
+    "group": "rice",
+    "region": "central",
+    "servings": 2,
+    "minutes": 30,
+    "ingredients": [
+      {
+        "name": "Đậu hũ trắng",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Dứa (thơm) chín",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Sả băm",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Ớt băm",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 30,
+        "unit": "ml"
+      },
+      {
+        "name": "Đường",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 80,
+        "unit": "ml"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 25,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Đậu hũ thấm khô, cắt miếng vuông vừa ăn rồi chiên vàng đều các mặt. Dứa gọt vỏ, bỏ mắt, thái lát tam giác mỏng.",
+      "Phi thơm sả băm và ớt băm với chút dầu ăn, cho dứa vào đảo khoảng 2 phút cùng đường cho dậy mùi thơm ngọt.",
+      "Xếp đậu hũ chiên vào chảo, thêm nước tương và 80 ml nước, kho liu riu khoảng 12 phút đến khi nước kho sánh nhẹ, thấm đều vào đậu và dứa thì tắt bếp."
+    ]
+  },
+  {
+    "id": "dish_384",
+    "name": "Chè bột lọc nhân dừa đậu phộng xứ Huế",
+    "group": "sides",
+    "region": "central",
+    "servings": 3,
+    "minutes": 45,
+    "ingredients": [
+      {
+        "name": "Bột năng",
+        "quantity": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Nước sôi già",
+        "quantity": 140,
+        "unit": "ml"
+      },
+      {
+        "name": "Cùi dừa non",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu phộng rang nguyên hạt",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Đường phèn",
+        "quantity": 130,
+        "unit": "g"
+      },
+      {
+        "name": "Gừng tươi",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Lá dứa",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 900,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Cùi dừa cắt hạt lựu nhỏ. Chế từ từ nước sôi già vào bột năng, khuấy đều rồi nhồi đến khi bột thành khối dẻo mịn, không dính tay.",
+      "Ngắt từng viên bột nhỏ, ấn dẹt, đặt một miếng dừa hoặc hạt đậu phộng vào giữa rồi vo tròn kín mép. Thả vào nồi nước sôi luộc đến khi viên bột nổi lên và trong suốt thì vớt ra ngâm nước lạnh.",
+      "Nấu 900 ml nước với đường phèn, lá dứa và gừng thái sợi cho tan thơm rồi vớt bỏ lá dứa. Thả các viên bột lọc vào đun sôi nhẹ 3 phút cho thấm vị ngọt dịu rồi tắt bếp."
+    ]
+  },
+  {
+    "id": "dish_385",
+    "name": "Chè kê đậu xanh Quảng Nam",
+    "group": "sides",
+    "region": "central",
+    "servings": 3,
+    "minutes": 35,
+    "ingredients": [
+      {
+        "name": "Hạt kê vàng đã xát vỏ",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu xanh cà vỏ",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Đường phèn",
+        "quantity": 110,
+        "unit": "g"
+      },
+      {
+        "name": "Gừng tươi",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Bánh tráng mè nướng",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 950,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Hạt kê và đậu xanh đãi sạch, ngâm nước ấm 1 giờ rồi để ráo.",
+      "Cho kê, đậu xanh cùng 950 ml nước vào nồi, đun sôi rồi hạ lửa nhỏ ninh khoảng 20 phút, thi thoảng khuấy nhẹ để kê và đậu nở bung sánh mịn mà không bị bén đáy.",
+      "Thêm đường phèn và gừng giã dập vào khuấy tan, đun thêm 3 phút rồi tắt bếp. Múc chè nóng ra chén, bẻ bánh tráng mè nướng giòn xúc ăn kèm."
+    ]
+  },
+  {
+    "id": "dish_386",
+    "name": "Chè chuối nướng nước cốt dừa Huế",
+    "group": "sides",
+    "region": "central",
+    "servings": 3,
+    "minutes": 35,
+    "ingredients": [
+      {
+        "name": "Chuối sứ chín",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Xôi nếp nấu chín",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Nước cốt dừa",
+        "quantity": 200,
+        "unit": "ml"
+      },
+      {
+        "name": "Bột năng",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Đường",
+        "quantity": 35,
+        "unit": "g"
+      },
+      {
+        "name": "Muối",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu phộng rang giã dập",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Lá dứa",
+        "quantity": 15,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Trộn đều xôi nếp chín với 10 g đường và 1 g muối. Chuối sứ bóc vỏ, bọc kín một lớp xôi mỏng bên ngoài rồi đem nướng hoặc áp chảo lửa nhỏ đến khi lớp nếp vàng giòn đều.",
+      "Đun nước cốt dừa với 25 g đường, lá dứa và bột năng hòa chút nước, khuấy đều đến khi sánh mịn, thơm béo thì tắt bếp.",
+      "Cắt chuối nếp nướng thành khoanh vừa ăn, xếp ra đĩa hoặc chén, chan nước cốt dừa sánh béo và rắc đậu phộng rang lên trên."
+    ]
+  },
+  {
+    "id": "dish_387",
+    "name": "Chè bắp Cẩm Nam Hội An",
+    "group": "sides",
+    "region": "central",
+    "servings": 3,
+    "minutes": 35,
+    "ingredients": [
+      {
+        "name": "Bắp nếp non tươi",
+        "quantity": 350,
+        "unit": "g"
+      },
+      {
+        "name": "Đường phèn",
+        "quantity": 110,
+        "unit": "g"
+      },
+      {
+        "name": "Lá dứa tươi",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 900,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước cốt dừa",
+        "quantity": 150,
+        "unit": "ml"
+      },
+      {
+        "name": "Bột năng",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Muối",
+        "quantity": 1,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Bắp nếp non bào mỏng hạt, giữ lại lõi bắp luộc cùng 900 ml nước và lá dứa khoảng 15 phút lấy nước ngọt thanh rồi vớt bỏ lõi và lá dứa.",
+      "Cho bắp bào vào nồi nước luộc, khuấy đều tay trên lửa vừa 10–12 phút cho hạt bắp chín trong và chè sánh tự nhiên, thêm đường phèn khuấy tan.",
+      "Đun sôi nước cốt dừa với 1 g muối và bột năng pha loãng cho sánh lại. Múc chè bắp ra chén rồi chan nước cốt dừa béo mịn lên trên."
+    ]
+  },
+  {
+    "id": "dish_388",
+    "name": "Bánh ít lá gai nhân dừa đậu xanh Bình Định",
+    "group": "sides",
+    "region": "central",
+    "servings": 3,
+    "minutes": 50,
+    "ingredients": [
+      {
+        "name": "Bột nếp",
+        "quantity": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Lá gai (hoặc lá dứa)",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Đường thốt nốt",
+        "quantity": 90,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu xanh cà vỏ",
+        "quantity": 70,
+        "unit": "g"
+      },
+      {
+        "name": "Dừa nạo sợi",
+        "quantity": 50,
+        "unit": "g"
+      },
+      {
+        "name": "Mè trắng rang",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước ấm",
+        "quantity": 130,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Đậu xanh ngâm mềm, hấp chín tán mịn rồi sên cùng dừa nạo sợi, 40 g đường thốt nốt và mè rang đến khi dẻo quyện, vo thành từng viên nhân tròn.",
+      "Xay nhuyễn lá gai với nước ấm, lọc lấy nước cốt rồi đun tan cùng 50 g đường thốt nốt. Rót nước đường còn ấm vào bột nếp, thêm chút dầu ăn và nhồi thật dẻo mịn.",
+      "Chia bột nếp bọc kín nhân đậu xanh dừa, đặt lên miếng lá chuối hoặc giấy nến có thoa dầu rồi hấp cách thủy 20 phút đến khi bánh chín dẻo thơm."
+    ]
+  },
+  {
+    "id": "dish_389",
+    "name": "Chè khoai tía (khoai mỡ) cốt dừa miền Trung",
+    "group": "sides",
+    "region": "central",
+    "servings": 3,
+    "minutes": 30,
+    "ingredients": [
+      {
+        "name": "Khoai mỡ tím",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Đường phèn",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Bột năng",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Nước cốt dừa",
+        "quantity": 150,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 700,
+        "unit": "ml"
+      },
+      {
+        "name": "Muối",
+        "quantity": 1,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Khoai mỡ tím gọt vỏ, cắt miếng nhỏ, hấp chín mềm rồi tán thật nhuyễn.",
+      "Đun sôi 600 ml nước với đường phèn cho tan, trút khoai mỡ tán nhuyễn vào khuấy đều trên lửa nhỏ đến khi chè lên màu tím sánh mịn.",
+      "Hòa tan bột năng với 100 ml nước, rót từ từ vào nồi chè và khuấy đều cho sánh. Thêm 1 g muối cùng nước cốt dừa, khuấy nhẹ cho sôi lại rồi tắt bếp."
+    ]
+  },
+  {
+    "id": "dish_390",
+    "name": "Đĩa thanh trà (bưởi Huế) ngọt thanh",
+    "group": "sides",
+    "region": "central",
+    "servings": 2,
+    "minutes": 8,
+    "ingredients": [
+      {
+        "name": "Bưởi thanh trà Huế",
+        "quantity": 350,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Quả thanh trà gọt sạch vỏ xanh và cùi trắng rồi tách rời từng múi.",
+      "Lột bỏ lớp vỏ lụa bên ngoài để giữ múi bưởi nguyên vẹn, tép giòn mọng nước, xếp gọn ra đĩa dùng tráng miệng."
+    ]
+  },
+  {
+    "id": "dish_391",
+    "name": "Hủ tiếu Mỹ Tho chay nước dùng củ quả",
+    "group": "noodles",
+    "region": "south",
+    "servings": 2,
+    "minutes": 50,
+    "ingredients": [
+      {
+        "name": "Hủ tiếu dai Mỹ Tho",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Củ cải trắng",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Củ sắn (củ đậu)",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Lê hoặc táo tươi",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Nấm rơm",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Mì căn",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Tàu hũ ky lá chiên giòn",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Giá đỗ và cần tàu",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 1200,
+        "unit": "ml"
+      },
+      {
+        "name": "Hạt nêm nấm chay",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Đường phèn",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 15,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Củ cải trắng, củ sắn và lê cắt khúc, hầm với 1200 ml nước ở lửa nhỏ 35 phút cho ra nước dùng ngọt thanh. Lọc lấy nước trong rồi nêm hạt nêm nấm chay và đường phèn cho vừa miệng.",
+      "Mì căn thái lát, ướp chút nước tương rồi chiên vàng. Nấm rơm gọt sạch, xào sơ cho thơm rồi thả vào nồi nước dùng nấu thêm 5 phút.",
+      "Trụng hủ tiếu dai qua nước sôi rồi xả nhanh nước nguội cho sợi tơi, xếp vào tô cùng giá đỗ, mì căn chiên, tàu hũ ky giòn và cần tàu cắt khúc, chan nước dùng nóng hổi."
+    ]
+  },
+  {
+    "id": "dish_392",
+    "name": "Bánh mì phá lấu chay Nam Bộ",
+    "group": "breakfast",
+    "region": "south",
+    "servings": 2,
+    "minutes": 45,
+    "ingredients": [
+      {
+        "name": "Mì căn ống",
+        "quantity": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Tàu hũ ky cọng tươi",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Nước dừa tươi",
+        "quantity": 350,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước cốt dừa",
+        "quantity": 120,
+        "unit": "ml"
+      },
+      {
+        "name": "Ngũ vị hương",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Bột cà ri",
+        "quantity": 3,
+        "unit": "g"
+      },
+      {
+        "name": "Hoa hồi",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Bánh mì ổ",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 30,
+        "unit": "ml"
+      },
+      {
+        "name": "Đường thốt nốt",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 20,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Mì căn và tàu hũ ky cắt miếng vừa ăn, chiên sơ cho vàng rồi ướp với ngũ vị hương, bột cà ri, nước tương và đường thốt nốt khoảng 15 phút.",
+      "Đun nóng chút dầu ăn, cho mì căn và tàu hũ ky đã ướp vào xào săn, rồi đổ nước dừa tươi cùng hoa hồi vào hầm lửa nhỏ 20 phút cho mềm thấm.",
+      "Chế nước cốt dừa vào nồi phá lấu, đun sôi nhẹ cho nước sánh béo vừa ăn thì tắt bếp. Múc ra chén, chấm cùng bánh mì nóng giòn."
+    ]
+  },
+  {
+    "id": "dish_393",
+    "name": "Bì cuốn chay Nam Bộ nước tương me",
+    "group": "breakfast",
+    "region": "south",
+    "servings": 2,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "name": "Bánh tráng cuốn",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Củ sắn (củ đậu)",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Khoai môn",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Tàu hũ ky lá chiên giòn",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Thính gạo rang",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Bún tươi",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Xà lách và rau thơm",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Nước mắm chay",
+        "quantity": 30,
+        "unit": "ml"
+      },
+      {
+        "name": "Đường",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Nước cốt chanh",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 40,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Củ sắn và khoai môn thái sợi nhỏ, chiên hoặc áp chảo cho vàng ráo dầu. Trộn củ sắn, khoai môn và tàu hũ ky bóp vụn với thính gạo rang cùng chút muối tiêu thành bì chay thơm bùi.",
+      "Pha nước mắm chay chua ngọt với đường, nước cốt chanh và 30 ml nước ấm.",
+      "Thoa chút nước cho bánh tráng mềm, xếp xà lách, rau thơm, bún tươi và bì chay lên rồi cuốn chặt tay, chấm cùng nước mắm chay chua ngọt."
+    ]
+  },
+  {
+    "id": "dish_394",
+    "name": "Bún Thái chay chua cay Nam Bộ",
+    "group": "noodles",
+    "region": "south",
+    "servings": 2,
+    "minutes": 40,
+    "ingredients": [
+      {
+        "name": "Bún tươi",
+        "quantity": 350,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu hũ chiên",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Nấm kim châm và nấm rơm",
+        "quantity": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Dứa (thơm) và cà chua",
+        "quantity": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Sả cây và riềng lát",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Lá chanh",
+        "quantity": 4,
+        "unit": "g"
+      },
+      {
+        "name": "Me chua",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Sa tế chay",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 1100,
+        "unit": "ml"
+      },
+      {
+        "name": "Rau muống chẻ và rau nhút",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Hạt nêm nấm chay",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Đường",
+        "quantity": 15,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Đun nóng chút dầu, phi thơm sả đập dập, riềng lát và sa tế chay, cho cà chua với dứa thái miếng vào xào mềm rồi chế 1100 ml nước vào nấu sôi.",
+      "Me dầm lấy nước cốt trút vào nồi nước dùng, nêm hạt nêm nấm chay, đường và lá chanh vò nhẹ cho dậy vị chua cay đậm đà. Thả đậu hũ chiên và nấm vào nấu thêm 5 phút.",
+      "Xếp bún tươi, rau muống chẻ và rau nhút vào tô, chan nước dùng bún Thái nóng hổi lên rồi dùng ngay."
+    ]
+  },
+  {
+    "id": "dish_395",
+    "name": "Bánh tằm bì chay nước cốt dừa",
+    "group": "breakfast",
+    "region": "south",
+    "servings": 2,
+    "minutes": 35,
+    "ingredients": [
+      {
+        "name": "Sợi bánh tằm bột gạo hấp sẵn",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu hũ chiên thái sợi",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Củ sắn chiên sợi",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Thính gạo rang",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Nước cốt dừa",
+        "quantity": 150,
+        "unit": "ml"
+      },
+      {
+        "name": "Bột năng",
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "name": "Dưa leo và giá đỗ",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Rau thơm",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Nước mắm chay",
+        "quantity": 30,
+        "unit": "ml"
+      },
+      {
+        "name": "Đường",
+        "quantity": 20,
+        "unit": "g"
+      },
+      {
+        "name": "Nước cốt chanh",
+        "quantity": 10,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Trộn đều đậu hũ chiên thái sợi và củ sắn chiên sợi với thính gạo rang cùng chút muối tiêu thành bì chay.",
+      "Đun sôi nước cốt dừa với 5 g đường, chút muối và bột năng pha loãng, khuấy đều đến khi sánh mượt. Pha nước mắm chay chua ngọt với 15 g đường, nước cốt chanh và 30 ml nước.",
+      "Hấp nóng sợi bánh tằm rồi xếp ra đĩa cùng dưa leo thái sợi, giá, rau thơm và bì chay. Chan nước cốt dừa béo sánh với nước mắm chay lên rồi trộn đều."
+    ]
+  },
+  {
+    "id": "dish_396",
+    "name": "Cháo nấm mối chay (nấm đùi gà) miền Tây",
+    "group": "porridge",
+    "region": "south",
+    "servings": 2,
+    "minutes": 35,
+    "ingredients": [
+      {
+        "name": "Gạo tẻ rang thơm",
+        "quantity": 110,
+        "unit": "g"
+      },
+      {
+        "name": "Nấm đùi gà (hoặc nấm mối)",
+        "quantity": 160,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 1100,
+        "unit": "ml"
+      },
+      {
+        "name": "Gừng non thái sợi",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Ngò rí",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Hạt nêm nấm chay",
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Tiêu xay",
+        "quantity": 2,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Gạo tẻ rang sơ cho thơm rồi nấu với 1100 ml nước khoảng 25 phút cho hạt gạo nở bung mềm.",
+      "Nấm đùi gà xé sợi dài, xào lửa lớn với dầu ăn, nước tương và hạt nêm nấm chay đến khi nấm săn lại, dậy mùi ngọt.",
+      "Trút nấm vào nồi cháo khuấy đều, đun sôi lại 3 phút. Múc cháo ra tô, rắc gừng non, ngò rí và chút tiêu xay."
+    ]
+  },
+  {
+    "id": "dish_397",
+    "name": "Mì xào giòn chay thập cẩm Sài Gòn",
+    "group": "noodles",
+    "region": "south",
+    "servings": 2,
+    "minutes": 35,
+    "ingredients": [
+      {
+        "name": "Mì vắt chay khô",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Cải thìa",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Bông cải xanh",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Cà rốt",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Nấm đông cô tươi",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu hũ chiên",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Bột năng",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu hào chay",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 250,
+        "unit": "ml"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 150,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Mì vắt trụng nước sôi khoảng 1 phút, vớt ra để thật ráo rồi chiên ngập dầu đến khi sợi mì phồng vàng giòn rụm, gắp ra đĩa.",
+      "Cải thìa, bông cải xanh, cà rốt và nấm đông cô cắt miếng vừa ăn, chần sơ rau 1 phút. Xào nấm cùng đậu hũ chiên với chút dầu ăn trong 2 phút.",
+      "Chế 250 ml nước, dầu hào chay và nước tương vào chảo rau nấm, nấu sôi rồi rót bột năng hòa nước vào khuấy đến khi nước xốt sánh bóng. Chan xốt nóng lên đĩa mì giòn và dùng ngay."
+    ]
+  },
+  {
+    "id": "dish_398",
+    "name": "Canh chua chay Nam Bộ bông điên điển",
+    "group": "steamed",
+    "region": "south",
+    "servings": 2,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "name": "Bông điên điển (hoặc bông so đũa)",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu bắp",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Cà chua",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Dứa (thơm)",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Giá đỗ",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu hũ trắng",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Me chua",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Ngò om và ngò gai",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 900,
+        "unit": "ml"
+      },
+      {
+        "name": "Đường",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Hạt nêm nấm chay",
+        "quantity": 8,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 10,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Me dầm với nước ấm, lọc lấy nước cốt. Cà chua bổ múi cau, dứa thái lát, đậu bắp cắt xéo, đậu hũ trắng cắt miếng vừa ăn.",
+      "Xào sơ cà chua và dứa với chút dầu ăn, đổ 900 ml nước vào nấu sôi. Cho nước cốt me, đường và hạt nêm nấm chay vào nêm vị chua ngọt hài hòa.",
+      "Thả đậu hũ và đậu bắp vào nấu 3 phút, sau đó cho giá đỗ với bông điên điển vào nhúng sôi lại 1 phút rồi tắt bếp, rắc ngò om và ngò gai cho thơm."
+    ]
+  },
+  {
+    "id": "dish_399",
+    "name": "Cà tím nướng mỡ dầu mè đậu phộng",
+    "group": "steamed",
+    "region": "south",
+    "servings": 2,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "name": "Cà tím dài",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu mè (hoặc dầu ăn)",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Ngò rí thái nhỏ",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu phộng rang giã dập",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Nước mắm chay",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Đường",
+        "quantity": 12,
+        "unit": "g"
+      },
+      {
+        "name": "Nước cốt chanh",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "Ớt băm",
+        "quantity": 5,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Cà tím rửa sạch, dùng tăm xăm vài lỗ nhỏ quanh thân rồi nướng trên bếp hoặc nồi chiên không dầu ở 200 độ C khoảng 15–18 phút đến khi cà chín mềm.",
+      "Khi cà còn ấm, bóc bỏ vỏ rồi xẻ dọc trải ra đĩa. Pha nước mắm chay chua ngọt với đường, nước cốt chanh và ớt băm.",
+      "Trộn dầu mè ấm với ngò rí thái nhỏ rưới đều lên cà tím, rắc đậu phộng rang giã dập và chan nước mắm chay chua ngọt."
+    ]
+  },
+  {
+    "id": "dish_400",
+    "name": "Cà ri chay khoai lang nước cốt dừa",
+    "group": "rice",
+    "region": "south",
+    "servings": 3,
+    "minutes": 45,
+    "ingredients": [
+      {
+        "name": "Khoai lang mật",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Khoai môn",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Nấm đùi gà",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu hũ chiên",
+        "quantity": 150,
+        "unit": "g"
+      },
+      {
+        "name": "Bột cà ri",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Sả cây đập dập",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Nước dừa tươi",
+        "quantity": 400,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước cốt dừa",
+        "quantity": 200,
+        "unit": "ml"
+      },
+      {
+        "name": "Đường",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Hạt nêm nấm chay",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 25,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Khoai lang và khoai môn gọt vỏ, cắt khối vừa ăn rồi chiên sơ các mặt cho bùi và khỏi nát. Nấm đùi gà cắt khúc, ướp với một nửa bột cà ri và chút hạt nêm.",
+      "Phi thơm sả đập dập và chỗ bột cà ri còn lại với dầu ăn, cho nấm vào xào săn rồi đổ nước dừa tươi cùng 200 ml nước vào đun sôi.",
+      "Thả khoai lang, khoai môn và đậu hũ chiên vào nấu lửa vừa khoảng 15 phút cho khoai chín mềm. Rót nước cốt dừa vào, nêm đường và hạt nêm nấm chay vừa miệng, đun sôi nhẹ lại rồi tắt bếp."
+    ]
+  },
+  {
+    "id": "dish_401",
+    "name": "Sườn non chay ram mặn ngọt miền Nam",
+    "group": "rice",
+    "region": "south",
+    "servings": 2,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "name": "Sườn non chay khô",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Nước dừa tươi",
+        "quantity": 150,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước tương",
+        "quantity": 25,
+        "unit": "ml"
+      },
+      {
+        "name": "Đường thốt nốt",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Mè trắng rang",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Tiêu xay",
+        "quantity": 2,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 50,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Sườn non chay ngâm nước ấm 20 phút cho nở mềm, vắt thật ráo rồi xé miếng vừa ăn. Chiên sườn lửa vừa đến khi vàng giòn hai mặt rồi gắp ra.",
+      "Hòa tan nước dừa tươi, nước tương và đường thốt nốt, cho vào chảo đun sôi lăn tăn rồi thả sườn chiên vào đảo đều trên lửa nhỏ.",
+      "Ram đến khi nước xốt rút cạn, sánh bóng bám đều quanh từng miếng sườn thì rắc tiêu xay và mè rang lên."
+    ]
+  },
+  {
+    "id": "dish_402",
+    "name": "Gỏi ngó sen chay đậu hũ giòn",
+    "group": "sides",
+    "region": "south",
+    "servings": 2,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "name": "Ngó sen tươi",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Cà rốt",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Cần tàu",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu hũ chiên giòn",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu phộng rang giã dập",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Rau răm",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Nước mắm chay",
+        "quantity": 30,
+        "unit": "ml"
+      },
+      {
+        "name": "Đường",
+        "quantity": 25,
+        "unit": "g"
+      },
+      {
+        "name": "Nước cốt chanh",
+        "quantity": 20,
+        "unit": "ml"
+      },
+      {
+        "name": "Ớt thái sợi",
+        "quantity": 5,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Ngó sen rửa sạch, cắt khúc 5 cm rồi chẻ đôi, ngâm ngay vào nước đá có pha một nửa nước cốt chanh khoảng 10 phút cho trắng giòn rồi vớt ra để thật ráo.",
+      "Cà rốt thái sợi, cần tàu và rau răm cắt khúc, đậu hũ chiên thái miếng nhỏ. Pha nước trộn gỏi từ nước mắm chay, đường, chỗ nước cốt chanh còn lại và ớt.",
+      "Ngay trước khi dọn ăn, trộn đều ngó sen, cà rốt, cần tàu, rau răm và đậu hũ với nước trộn gỏi, bày ra đĩa rồi rắc đậu phộng rang lên trên."
+    ]
+  },
+  {
+    "id": "dish_403",
+    "name": "Bông bí xào nấm rơm chay",
+    "group": "steamed",
+    "region": "south",
+    "servings": 2,
+    "minutes": 15,
+    "ingredients": [
+      {
+        "name": "Bông bí tươi",
+        "quantity": 250,
+        "unit": "g"
+      },
+      {
+        "name": "Nấm rơm",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Hạt nêm nấm chay",
+        "quantity": 6,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu hào chay",
+        "quantity": 10,
+        "unit": "ml"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 15,
+        "unit": "ml"
+      },
+      {
+        "name": "Tiêu xay",
+        "quantity": 1,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Bông bí tước sạch xơ cuống, bỏ nhụy trong hoa rồi rửa nhẹ tay để ráo. Nấm rơm gọt sạch chân, bổ đôi.",
+      "Đun nóng dầu ăn, cho nấm rơm vào xào lửa lớn 2 phút cùng hạt nêm nấm chay.",
+      "Thả bông bí và dầu hào chay vào đảo nhanh tay khoảng 2 phút cho bông bí vừa chín tới, giữ được độ xanh giòn rồi tắt bếp, rắc chút tiêu xay."
+    ]
+  },
+  {
+    "id": "dish_404",
+    "name": "Bánh da lợn đậu xanh lá dứa Nam Bộ",
+    "group": "sides",
+    "region": "south",
+    "servings": 3,
+    "minutes": 55,
+    "ingredients": [
+      {
+        "name": "Bột năng",
+        "quantity": 180,
+        "unit": "g"
+      },
+      {
+        "name": "Bột gạo",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu xanh cà vỏ",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Nước cốt lá dứa",
+        "quantity": 180,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước cốt dừa",
+        "quantity": 220,
+        "unit": "ml"
+      },
+      {
+        "name": "Đường cát trắng",
+        "quantity": 130,
+        "unit": "g"
+      },
+      {
+        "name": "Muối",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "Dầu ăn",
+        "quantity": 10,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Đậu xanh ngâm 2 giờ rồi hấp chín, xay nhuyễn mịn cùng 100 ml nước cốt dừa, 60 g đường và một nửa chỗ bột năng pha ít bột gạo để làm lớp đậu xanh.",
+      "Chỗ bột còn lại trộn đều với nước cốt lá dứa, 120 ml nước cốt dừa, 70 g đường và 1 g muối để làm lớp lá dứa.",
+      "Thoa dầu vào khuôn, hấp cách thủy lần lượt từng lớp mỏng, mỗi lớp hấp 5–6 phút cho se mặt rồi đổ xen kẽ màu xanh và vàng đậu xanh. Chờ bánh nguội hẳn mới cắt miếng."
+    ]
+  },
+  {
+    "id": "dish_405",
+    "name": "Bánh tằm khoai mì dừa nạo cốt dừa",
+    "group": "sides",
+    "region": "south",
+    "servings": 3,
+    "minutes": 40,
+    "ingredients": [
+      {
+        "name": "Khoai mì (sắn) mài nhuyễn",
+        "quantity": 350,
+        "unit": "g"
+      },
+      {
+        "name": "Bột năng",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Nước cốt lá dứa",
+        "quantity": 60,
+        "unit": "ml"
+      },
+      {
+        "name": "Đường",
+        "quantity": 60,
+        "unit": "g"
+      },
+      {
+        "name": "Dừa nạo sợi",
+        "quantity": 80,
+        "unit": "g"
+      },
+      {
+        "name": "Nước cốt dừa",
+        "quantity": 150,
+        "unit": "ml"
+      },
+      {
+        "name": "Mè trắng rang",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Muối",
+        "quantity": 1,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Khoai mì mài vắt bớt nước, trộn đều với bột năng, 40 g đường, chút muối và nước cốt lá dứa thành khối dẻo. Vo thành sợi dài nhỏ hoặc dàn mỏng rồi hấp chín 15 phút.",
+      "Cắt khoai mì hấp thành từng sợi đều rồi lăn ngay qua dừa nạo sợi cho tơi, không bị dính nhau.",
+      "Đun sôi nước cốt dừa với 20 g đường, 1 g muối và chút bột năng pha loãng đến khi sánh lại. Chan nước cốt dừa lên bánh tằm khoai mì và rắc thêm mè rang."
+    ]
+  },
+  {
+    "id": "dish_406",
+    "name": "Chè sầu riêng đậu xanh cốt dừa",
+    "group": "sides",
+    "region": "south",
+    "servings": 3,
+    "minutes": 30,
+    "ingredients": [
+      {
+        "name": "Đậu xanh cà vỏ",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Cơm sầu riêng chín",
+        "quantity": 120,
+        "unit": "g"
+      },
+      {
+        "name": "Bột rau câu giòn",
+        "quantity": 5,
+        "unit": "g"
+      },
+      {
+        "name": "Nước cốt dừa",
+        "quantity": 200,
+        "unit": "ml"
+      },
+      {
+        "name": "Đường phèn",
+        "quantity": 100,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 800,
+        "unit": "ml"
+      },
+      {
+        "name": "Lá dứa",
+        "quantity": 15,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Nấu bột rau câu giòn với 400 ml nước, lá dứa và 40 g đường cho tan hết, đổ khuôn để nguội rồi cắt hạt lựu. Đậu xanh hấp chín mềm, tán nhuyễn một nửa.",
+      "Đun 400 ml nước còn lại với 60 g đường phèn cho tan, cho đậu xanh và nước cốt dừa vào nấu sôi nhẹ.",
+      "Tắt bếp đợi chè nguội bớt rồi dằm cơm sầu riêng vào khuấy quyện. Múc chè ra chén, thêm thạch rau câu lá dứa và dùng mát."
+    ]
+  },
+  {
+    "id": "dish_407",
+    "name": "Chè trôi nước ba màu Nam Bộ",
+    "group": "sides",
+    "region": "south",
+    "servings": 3,
+    "minutes": 50,
+    "ingredients": [
+      {
+        "name": "Bột nếp",
+        "quantity": 200,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu xanh cà vỏ",
+        "quantity": 90,
+        "unit": "g"
+      },
+      {
+        "name": "Nước cốt lá dứa",
+        "quantity": 60,
+        "unit": "ml"
+      },
+      {
+        "name": "Nước cốt lá cẩm (hoặc củ dền)",
+        "quantity": 60,
+        "unit": "ml"
+      },
+      {
+        "name": "Đường thốt nốt",
+        "quantity": 140,
+        "unit": "g"
+      },
+      {
+        "name": "Gừng tươi",
+        "quantity": 15,
+        "unit": "g"
+      },
+      {
+        "name": "Nước cốt dừa",
+        "quantity": 150,
+        "unit": "ml"
+      },
+      {
+        "name": "Mè trắng rang",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Nước lọc",
+        "quantity": 800,
+        "unit": "ml"
+      }
+    ],
+    "steps": [
+      "Đậu xanh hấp chín, tán nhuyễn rồi sên với 30 g đường đến khi dẻo, vo viên nhân tròn. Chia bột nếp thành 3 phần, nhồi riêng với nước ấm, nước cốt lá dứa và nước cốt lá cẩm để có 3 màu.",
+      "Bọc kín từng viên nhân đậu xanh bằng 3 màu bột, thả vào nồi nước sôi luộc đến khi viên chè nổi lên thì vớt ra ngâm nước nguội.",
+      "Nấu 800 ml nước với 110 g đường thốt nốt và gừng thái lát mỏng cho tan thơm, thả viên trôi nước vào nấu thêm 5 phút. Múc ra chén, chan nước cốt dừa béo và rắc mè rang."
+    ]
+  },
+  {
+    "id": "dish_408",
+    "name": "Kem chuối nước cốt dừa đậu phộng",
+    "group": "sides",
+    "region": "south",
+    "servings": 3,
+    "minutes": 25,
+    "ingredients": [
+      {
+        "name": "Chuối sứ chín",
+        "quantity": 300,
+        "unit": "g"
+      },
+      {
+        "name": "Nước cốt dừa",
+        "quantity": 200,
+        "unit": "ml"
+      },
+      {
+        "name": "Bột năng",
+        "quantity": 10,
+        "unit": "g"
+      },
+      {
+        "name": "Đường",
+        "quantity": 30,
+        "unit": "g"
+      },
+      {
+        "name": "Muối",
+        "quantity": 1,
+        "unit": "g"
+      },
+      {
+        "name": "Đậu phộng rang giã dập",
+        "quantity": 40,
+        "unit": "g"
+      },
+      {
+        "name": "Dừa nạo sợi",
+        "quantity": 40,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Đun sôi nước cốt dừa với đường, muối và bột năng hòa 30 ml nước, khuấy đều đến khi hỗn hợp sệt mịn thì tắt bếp, để nguội hoàn toàn.",
+      "Chuối sứ bóc vỏ, kẹp vào màng bọc thực phẩm rồi ép nhẹ cho dẹt mỏng đều.",
+      "Phết đều nước cốt dừa lên hai mặt miếng chuối, rắc kín đậu phộng rang giã dập và dừa nạo sợi, bọc gọn lại rồi cho vào ngăn đông tủ lạnh 4 giờ trước khi ăn."
+    ]
+  },
+  {
+    "id": "dish_409",
+    "name": "Đĩa chôm chôm nhãn ngọt mọng",
+    "group": "sides",
+    "region": "south",
+    "servings": 2,
+    "minutes": 8,
+    "ingredients": [
+      {
+        "name": "Chôm chôm nhãn tươi",
+        "quantity": 350,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Chôm chôm rửa sạch vỏ, để ráo rồi cho vào ngăn mát 20 phút cho trái mát giòn.",
+      "Khía nhẹ một vòng quanh giữa vỏ hoặc tách sẵn nửa vỏ cho tiện ăn rồi xếp ra đĩa tráng miệng."
+    ]
+  },
+  {
+    "id": "dish_410",
+    "name": "Đĩa măng cụt chín ngọt thanh",
+    "group": "sides",
+    "region": "south",
+    "servings": 2,
+    "minutes": 10,
+    "ingredients": [
+      {
+        "name": "Măng cụt chín",
+        "quantity": 350,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Chọn măng cụt chín vỏ sẫm, ấn nhẹ thấy mềm đều, rửa sạch rồi lau khô.",
+      "Khía vòng quanh phần vỏ giữa quả, tách nhẹ nắp vỏ để lộ múi trắng bên trong rồi xếp ra đĩa."
+    ]
+  }
+]

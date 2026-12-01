@@ -1,0 +1,179 @@
+Scope: investigate reported meditation R2 and Quang Tu Facebook book video failures; broader core audit.
+Daily main review reused docs/journals/tutam-main/2026-11-06.txt; no main writes/rescan.
+Baseline: heavily dirty checkout (1864 status entries); preserve all existing work. Read latest session and on-demand media session log.
+Owners: meditation sub-agent, Facebook video sub-agent, root build packaging and gates.
+Findings: meditation CDN object 404, video CDN sizes differ from compressed bundled manifest. No shared R2 writes/deploy authorized.
+Budget: download cache miss 1 direct media GET, hit 0; 0 additional API / D1 / SQL / rows. Payload actual media bytes; not assumed equal manifest estimate.
+Core baseline npm test running; no success claim yet.
+UI new feature N/A: restoring existing playback/download contracts.
+Diagnostic core: check/web build passed; migration 4 files pass (2 skipped), parity 3 pass; unit 281 files pass, 2 fail from newly added audio/video regressions (4 failures). This run overlaps red regression additions and is not a frozen checkout baseline. Found invalid nested button SSR warning in meditation chooser; separate fix in progress. Core will rerun after edits.
+User refinement: permanently bundle all three meditation music tracks, remove download/delete for music. Other download surfaces remain. Ambient bundled source retained for current native bridge compatibility, while existing cache/download controls remain. No R2/shared backend writes. CDN video HEAD verified all20: originals 399172561 bytes vs bundled compressed 76782513; preserve local hashes/bytes and add remote sizing.
+Fix milestone: music all3 isDefault built-in no download/delete; cache web restart hydration + invalid HTML entry cleanup; native uses bundled paths; build manifest requires10 practice audio files. Video content-length validation/remote sizing + toast + cancellation lifecycle. Targeted audio40/40, video9/9, component download7/7, chooser compiler1/1 pass. Final npm test running session29734; E2E+mobile sync pending.
+User explicitly requested replace20 R2 originals with app compressed files and remove old copies; shared main impact explained and user confirmed. Wrangler OAuth expired, renewed via user-controlled in-app-browser login. Account verified expected configured account. Validated all20 local SHA256+size and ffprobe H264/AAC/duration. Same-key overwrite avoids delete gap, target bucket quangtu/videos/fb-video-*.mp4 only; no source main writes. Upload sequential with per-object remote SHA256 verification now running session30816; receipts temporary .codex-r2-video-receipt.json. Compression399172561->76782513 bytes. CDN purge/manifest update pending successful upload.
+
+R2 completed20/20 same-key overwrites. Full remote SHA256 verified per object, old399172561 -> new76782513 bytes (saved322390048,80.76%). CDN single-URL purge left Origin-keyed stale variant; exact20 full-object prefixes purged via Cloudflare dashboard, success toast observed. OAuth API purge returned401, no action; UI fallback succeeded. Canonical iOS-origin Range206 checked all20 with correct compressed total/prefix; Android-origin HEAD checked20. No D1/SQL/schema/auth data writes.
+Upload receipt (no credentials):
+{"bucket":"quangtu","completed":[{"key":"videos/fb-video-1590804654-1.mp4","bytes":18801953,"sha256":"1cd0338429b48fc470a79adff21cdc0457f2f805a78b1cb644fdee02d9daa9b5","verifiedAt":"2026-11-06T03:59:19.546Z"},{"key":"videos/fb-video-1591018490-2.mp4","bytes":9526368,"sha256":"71293e4c7420e0ddd7ffa9d081f99a6ddb6d9aad38632ddafd02d887fed71629","verifiedAt":"2026-11-06T03:59:26.940Z"},{"key":"videos/fb-video-1591763549-3.mp4","bytes":613880,"sha256":"96c8fbdb2033532c5b4a3089b66b4461f42b4cc9967d35d214e4450b25bf9d76","verifiedAt":"2026-11-06T03:59:30.778Z"},{"key":"videos/fb-video-1592019733-4.mp4","bytes":1154153,"sha256":"b6921dabec34cabecbbce33d620ef98a29ac427669c90a7d182d82b7aa25a4cb","verifiedAt":"2026-11-06T03:59:35.911Z"},{"key":"videos/fb-video-1592923020-5.mp4","bytes":7602386,"sha256":"3a1c48cf211c8c09d3daf0a1ab4443c0598596fbf202025ab462499848221559","verifiedAt":"2026-11-06T03:59:44.800Z"},{"key":"videos/fb-video-1593854504-6.mp4","bytes":304128,"sha256":"936f733e7c2eef02e64cb9a672093b318414912e1df5977b3ccc17e86f3f04a2","verifiedAt":"2026-11-06T03:59:48.389Z"},{"key":"videos/fb-video-1594656098-7.mp4","bytes":2612938,"sha256":"166263688b44e5dd157ae06776afc6877962af3ea83aae5e1d9a1fd3a2334b8b","verifiedAt":"2026-11-06T03:59:54.263Z"},{"key":"videos/fb-video-1620178775-8.mp4","bytes":5939893,"sha256":"fe90270cbc51284dce032b788f95f6576b0bae12de80621a904013f2d90c52a7","verifiedAt":"2026-11-06T04:00:01.454Z"},{"key":"videos/fb-video-1668917410-9.mp4","bytes":769966,"sha256":"f15f1b3e08e624ddb84ecc30d99d0975dae22af36a794e794924ce3f526afdea","verifiedAt":"2026-11-06T04:00:07.192Z"},{"key":"videos/fb-video-1693096928-10.mp4","bytes":54734,"sha256":"cec061fa42a20213f9ea11c534d0e53082e0bcf26efc5148d839907f4e6cbcf1","verifiedAt":"2026-11-06T04:00:10.149Z"},{"key":"videos/fb-video-1694707441-11.mp4","bytes":405656,"sha256":"c3b84e004faf9b47b13858c0f9ded468034ac5c8529908099b0012045cdd68e7","verifiedAt":"2026-11-06T04:00:13.923Z"},{"key":"videos/fb-video-1701847998-12.mp4","bytes":1375182,"sha256":"57ae69ac8f33e2d31f3af0dbb2ebb13be564d23c03eb3186340009af03000a39","verifiedAt":"2026-11-06T04:00:19.104Z"},{"key":"videos/fb-video-1703661284-13.mp4","bytes":10844408,"sha256":"89394cb228ba0258934be8b731ccdc9d14d96d99eca5fab62994d7ac1e162dff","verifiedAt":"2026-11-06T04:00:38.499Z"},{"key":"videos/fb-video-1706533871-14.mp4","bytes":201358,"sha256":"bb8ac79a8db2fd4e2f9a18920551b9521d1a9a8a74e5c83f5d7e319e38ed8fab","verifiedAt":"2026-11-06T04:00:43.107Z"},{"key":"videos/fb-video-1720746478-15.mp4","bytes":812182,"sha256":"613e207260fbc0261cacb74610534fcd590a1db16226d96e9248e07cac7b5a06","verifiedAt":"2026-11-06T04:00:47.522Z"},{"key":"videos/fb-video-1729941530-16.mp4","bytes":4784496,"sha256":"a6a4f98a13c38f1a01014ed3173eb382bee9ac5cc692250946c8dcef0403fb2a","verifiedAt":"2026-11-06T04:01:00.701Z"},{"key":"videos/fb-video-1777021689-17.mp4","bytes":1976613,"sha256":"3029260a27f2be5bc47d778cd4bf5403635a861ac366594b2eea061c8d06ee92","verifiedAt":"2026-11-06T04:01:07.072Z"},{"key":"videos/fb-video-1777104506-18.mp4","bytes":1478171,"sha256":"0f67ac96edc92e8e4b44a881ad261b4ee7d6470f6bfbc18296040c773e11c546","verifiedAt":"2026-11-06T04:01:13.665Z"},{"key":"videos/fb-video-1777106226-19.mp4","bytes":2410249,"sha256":"3545d005824de88c2d74e9808197bdc0264fb866458977beee5899b2a188958c","verifiedAt":"2026-11-06T04:01:19.179Z"},{"key":"videos/fb-video-1777134680-20.mp4","bytes":5113799,"sha256":"7219d75370bfe4b4b5124d3dd206a8d89520f0ab367bfdd7358cc16602166f53","verifiedAt":"2026-11-06T04:01:29.470Z"}]}
+
+E2E first run:37/40 pass;3 failures in bundled-book-illustrations. Two stale modal selectors/choice-key expectations corrected against current interface; video test used ambiguous title selecting non-video chapter, now unique match asserted. Actual image download error was behind top-layer dialog; error now inline role=alert. Final core rerun session55408 due this app fix and verified compressed manifest update.
+Additional media audit: first mission illustration R2 GET returned200 image/webp, exact116524 bytes and SHA256/CORS iOS match. No change required. Chooser browser screenshots verified at375 light/dark and1440; 3 music tiles show built-in/no download/delete, no overflow. Scope budget runtime remains0 extra API/D1/SQL/rows; maintenance20PUT +20 full verification GET +directHEAD/Range checks and precise CDN purges,0 D1 writes. Remote compressed size manifest now76782513.
+Verification milestone: latest npm test (session55408) exited0. All core stages passed: check0 errors/104 warnings, web build, migration9 pass2 skip, parity17, unit2390 pass1 skip, component176, auth167, API146, server150, PWA20, jobs14, deployment109, worker52. Total3250 passed tests,3 skipped. E2E latest40 cases running session12218 against this web build; no shared production network used in E2E (local-only guard).
+Budget (media owner; root session/presence unchanged; no new lookups):
+Action | API before->after | D1 calls/SQL before->after | rows read/write | cache/invalidation | evidence
+Open chooser/select music |0->0 |0/0->0/0 |0/0 |local metadata |unit built-in3 + chooser browser
+Play music |0->0 |0/0->0/0 |0/0 |bundled native/local source;1 local resource load |native path regressions + pending synced files
+Download music |0->0 |0/0->0/0 |0/0 |removed action;3 always built-in,0 CDN GET |3 parameterized tests
+Ambient download |0->0 |0/0->0/0 |0/0 |cachehit0HTTP;miss1local GET;missing local<=1local+1R2 GET |cache regression tests
+Video download |0->0 |0/0->0/0 |0/0 |cachehit0HTTP;miss1R2 GET;no global invalidation |video9 unit/component7 + pending E2E
+Media payload total now76782513 bytes for20 compressed videos; returned media bytes are not D1 scanned rows. Runtime0 additional D1/SQL, no migration/schema/index changes.
+E2E final:40 distinct scenarios passed against final web build (39 pass latest full run + remaining optional-image scenario1/1 pass after E2E-only real-toolbar interaction correction). Covered native browser fallback, Facebook R2 source->download->offline blob, images offline/error/retry, reader/session/practice initial links, meditation completion, chooser375/1440 light/dark +320/375/667/1440 safe-area layouts, mobile talk video controls, settings and personal reminder storage safety. No remaining failed app assertion. Browser harness is not native device verification.
+Mobile build/sync now running session20407 via npm run build:mobile. No APK/AAB/IPA or native Gradle packaging requested/run.
+
+FINAL: npm run build:mobile exited0; Android+ iOS assets synced sequentially. Build offline snapshot2HTTP/565590bytes/changedArticles0/talks48/writesToServer0. Build verified817 Android and809 iOS assets SHA256 plus bootstrap IDs288tq1/lsykux. Independently compared10 audio files on each native output byte-for-byte with source (29194507 bytes total per platform), all3 meditation tracks retained. Native videos directory absent as intended (on-demand). No APK/AAB/IPA compiled, no app/backend deploy, no D1 writes/migration. iOS cap sync warned missing CocoaPods/xcodebuild on Windows; no Xcode/native real device validation.
+Changed owners: scripts/build-mobile.mjs; src/lib/browser/{practice-audio-cache.ts,practice-audio.ts,ambient-sound.ts,quang-tu-facebook-videos.ts}; src/lib/data/quang-tu-facebook-videos.json; src/lib/components/practice/dialog/MeditationChooser.svelte; src/lib/components/reader/{ReaderVideoDownload.svelte,ReaderMediaModal.svelte}; src/lib/components/library/ReaderBoundary.svelte. Regression tests: tests/unit/practice/{practice-audio-cache.test.ts,practice-audio.test.ts}, tests/unit/ambient-sound.test.ts, tests/unit/reading/quang-tu-facebook-videos.test.ts, tests/component/practice/meditation-chooser.test.ts, tests/component/reader/native-download.browser.spec.ts, tests/e2e/{meditation-chooser-layout.spec.ts,bundled-book-illustrations.spec.ts}.
+Source/main filesystem untouched. Shared R2 changes limited20 approved object overwrites + precise cache purges; no remaining originals at those keys, no separate delete-first gap. Existing user dirty changes preserved; no commit/push. Rollback code only reverse this session's hunks, never restore entire dirty files. Do not replay R2 mutations blindly: receipts confirm completion. Remaining verification: actual Android/iOS device playback/download/low-memory behavior; iOS CocoaPods/Xcode native compile.
+Docs retrieved for CLI/API: https://developers.cloudflare.com/r2/objects/upload-objects/ and https://developers.cloudflare.com/api/resources/cache/methods/purge/ . Screenshot proof: docs/session-logs/2026-11-06_r2-video-cache-purge.png
+Canonical post-purge Range verification:
+[
+  {
+    "key": "videos/fb-video-1590804654-1.mp4",
+    "status": 206,
+    "bytes": 18801953,
+    "cache": "MISS",
+    "cors": "capacitor://localhost"
+  },
+  {
+    "key": "videos/fb-video-1591018490-2.mp4",
+    "status": 206,
+    "bytes": 9526368,
+    "cache": "MISS",
+    "cors": "capacitor://localhost"
+  },
+  {
+    "key": "videos/fb-video-1591763549-3.mp4",
+    "status": 206,
+    "bytes": 613880,
+    "cache": "MISS",
+    "cors": "capacitor://localhost"
+  },
+  {
+    "key": "videos/fb-video-1592019733-4.mp4",
+    "status": 206,
+    "bytes": 1154153,
+    "cache": "MISS",
+    "cors": "capacitor://localhost"
+  },
+  {
+    "key": "videos/fb-video-1592923020-5.mp4",
+    "status": 206,
+    "bytes": 7602386,
+    "cache": "MISS",
+    "cors": "capacitor://localhost"
+  },
+  {
+    "key": "videos/fb-video-1593854504-6.mp4",
+    "status": 206,
+    "bytes": 304128,
+    "cache": "MISS",
+    "cors": "capacitor://localhost"
+  },
+  {
+    "key": "videos/fb-video-1594656098-7.mp4",
+    "status": 206,
+    "bytes": 2612938,
+    "cache": "MISS",
+    "cors": "capacitor://localhost"
+  },
+  {
+    "key": "videos/fb-video-1620178775-8.mp4",
+    "status": 206,
+    "bytes": 5939893,
+    "cache": "MISS",
+    "cors": "capacitor://localhost"
+  },
+  {
+    "key": "videos/fb-video-1668917410-9.mp4",
+    "status": 206,
+    "bytes": 769966,
+    "cache": "MISS",
+    "cors": "capacitor://localhost"
+  },
+  {
+    "key": "videos/fb-video-1693096928-10.mp4",
+    "status": 206,
+    "bytes": 54734,
+    "cache": "MISS",
+    "cors": "capacitor://localhost"
+  },
+  {
+    "key": "videos/fb-video-1694707441-11.mp4",
+    "status": 206,
+    "bytes": 405656,
+    "cache": "MISS",
+    "cors": "capacitor://localhost"
+  },
+  {
+    "key": "videos/fb-video-1701847998-12.mp4",
+    "status": 206,
+    "bytes": 1375182,
+    "cache": "MISS",
+    "cors": "capacitor://localhost"
+  },
+  {
+    "key": "videos/fb-video-1703661284-13.mp4",
+    "status": 206,
+    "bytes": 10844408,
+    "cache": "MISS",
+    "cors": "capacitor://localhost"
+  },
+  {
+    "key": "videos/fb-video-1706533871-14.mp4",
+    "status": 206,
+    "bytes": 201358,
+    "cache": "MISS",
+    "cors": "capacitor://localhost"
+  },
+  {
+    "key": "videos/fb-video-1720746478-15.mp4",
+    "status": 206,
+    "bytes": 812182,
+    "cache": "MISS",
+    "cors": "capacitor://localhost"
+  },
+  {
+    "key": "videos/fb-video-1729941530-16.mp4",
+    "status": 206,
+    "bytes": 4784496,
+    "cache": "MISS",
+    "cors": "capacitor://localhost"
+  },
+  {
+    "key": "videos/fb-video-1777021689-17.mp4",
+    "status": 206,
+    "bytes": 1976613,
+    "cache": "MISS",
+    "cors": "capacitor://localhost"
+  },
+  {
+    "key": "videos/fb-video-1777104506-18.mp4",
+    "status": 206,
+    "bytes": 1478171,
+    "cache": "MISS",
+    "cors": "capacitor://localhost"
+  },
+  {
+    "key": "videos/fb-video-1777106226-19.mp4",
+    "status": 206,
+    "bytes": 2410249,
+    "cache": "MISS",
+    "cors": "capacitor://localhost"
+  },
+  {
+    "key": "videos/fb-video-1777134680-20.mp4",
+    "status": 206,
+    "bytes": 5113799,
+    "cache": "MISS",
+    "cors": "capacitor://localhost"
+  }
+]
+Follow-up size measurement (read-only, no build): Android public157253797 bytes=157.25MB/149.97MiB; iOS public154147380 bytes=154.15MB/147.01MiB. Existing releaseAPK183325613 bytes (2026-11-06 07:40), releaseAAB176321993 bytes (07:39) predate fixes; no current APK/AAB size claim. No additional app code changes/test/sync needed.

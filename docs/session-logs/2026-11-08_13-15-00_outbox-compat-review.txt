@@ -1,0 +1,10 @@
+Scope: independent read-only review of completed-log deletion retry fix; root/outbox_fix owns application files.
+Read current outbox collect/drain, storage.deleteLog/getDeletedLogIds, principal-storage and existing/new tests; daily main review reused, no main access/write.
+Review sent to root and outbox_fix: prune pending only by explicit principal-scoped tombstones; skip tombstoned stale local entries while collecting. Do not infer cancellation from absence of local record. Preserve successful in-flight receipts and owner generation checks; keep old exported deletion key and string unchanged.
+Ambiguous network-loss success: cancellation of future retry is not remote reversal. Existing accepted progress may remain; do not invent server DELETE or claim remote contribution removed.
+Budget: review adds0HTTP/D1/SQL/rows. Proposed prune uses existing local storage and reduces or preserves existing retry POSTs; no backend writes requested.
+No code edits/tests/build/sync/browser; targeted tests being run by owner/root to avoid duplicate work. Pending final patch inspection.
+Current test evidence read only: new tests cover offline delete/reload, stale snapshot/accountB sameID, in-flight accepted receipt; no results claimed from reading.
+Final patch review: collect now reads the existing deletion key from scoped storage, prunes only matching localLogId, skips deleted stale logs, and leaves acknowledged receipts intact. parse failure/non-array preserves pending work. No API or server mutation was added. practice-storage reexports prior constant; string unchanged.
+No blocker found in current bounded fix. Owner reports3targeted tests pass; reviewer did not rerun and does not claim independent execution. Additional missing-snapshot/invalid-marker/between-batch tests are being added by owner.
+Remaining inherent limitation: a request already accepted remotely before local delete cannot be retroactively canceled by this client-only fix; server receipt is retained on success to prevent duplicate contributions. Main project untouched; no build/native actions.

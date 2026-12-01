@@ -1,0 +1,61 @@
+# Nhật ký phiên: Bổ sung món tráng miệng & Tối ưu bữa sáng nhanh ngày trong tuần cho Ăn Chay Thanh Tịnh
+Thời gian: 2026-11-16 20:05:00 - 21:00:00 (Asia/Ho_Chi_Minh)
+Người thực hiện: Antigravity Assistant
+
+## 1. Yêu cầu người dùng
+1. "nghiên cứu bổ sung thêm món tráng miệng trong mỗi bữa ăn tại ăn chay thanh tịnh ngoài ra lưu ý bữa sáng các ngày trong tuần ưu tiên các món dễ nấu làm nhanh ví dụ khoai lang hấp, khoai sọ hấp, bánh bao chay, bánh ít......có thể thêm sữa đậu nanh...bạn làm cho phù hợp"
+2. "phần giao diện cứ giữ nguyên tập trung sửa phần nội dung tôi nói ấy bạn hiểu chứ"
+
+## 2. Kế hoạch & Quyết định kỹ thuật
+- **Giữ nguyên 100% giao diện**: Không thêm nút, không thay đổi thẻ hay can thiệp vào bố cục UI tại `src/routes/tu-tap/an-chay/+page.svelte`. Giữ nguyên cấu trúc 3 món/bữa (Sáng 3 món, Trưa 3 món, Tối 3 món).
+- **Phân bổ món tráng miệng trong mỗi bữa ăn**:
+  * Bữa trưa: Slot 5 (`lunchSide`) được phân bổ cố định các món tráng miệng thanh mát giải nhiệt (Chè hạt sen bọc bột lọc, Chè thưng cốt dừa, Thạch xoài cốt dừa, Chè đậu ván, Đĩa quýt đường, Đĩa mận hậu...).
+  * Bữa tối: Slot 8 (`dinnerSide`) được phân bổ cố định các món tráng miệng dưỡng tâm an thần (Đu đủ chín rắc hạt chia, Chè hạt sen long nhãn đường phèn, Chè hạt é mủ trôm, Chè long nhãn táo đỏ tuyết nhĩ, Chè bưởi An Giang, Thạch dưa gang sữa dừa...).
+  * Bữa sáng: Slot 2 (`breakfastSide`) ưu tiên các món củ hấp/bánh hấp thanh lành (Khoai lang mật hấp mè rang, Khoai sọ hấp chấm muối vừng mè đen, Su hào hấp mè đen, Bông cải trắng hấp, Đậu que hấp gừng...) cùng thức uống thanh tịnh (Sữa đậu nành tươi lá dứa ấm).
+- **Tối ưu Bữa sáng Ngày trong tuần (Thứ 2 đến Thứ 6)**:
+  * 100% món ăn sáng từ Thứ 2 đến Thứ 6 là món dễ nấu, làm nhanh (12–20 phút):
+    - Khoai sọ hấp chấm muối vừng mè đen (20p)
+    - Khoai lang mật hấp mè rang (20p)
+    - Sữa đậu nành tươi lá dứa ấm (15p)
+    - Bánh bao chay nhân nấm và đậu hũ (15p)
+    - Bánh bao đậu xanh dừa (15p)
+    - Bánh ít trần nhân nấm và đậu xanh (15p)
+    - Bánh giò chay nhân bắp hạt sen (15p)
+    - Bánh mì hấp bì chay (15p)
+    - Cháo trắng gạo rang, Cháo yến mạch ngô ngọt (15–20p).
+  * Các món cầu kỳ 50–75 phút (Xôi vò miền Bắc, Xôi đậu phộng cốt dừa, Bánh cống chay, Xôi đậu đen...) được chuyển toàn bộ về cuối tuần (Thứ 7 & Chủ Nhật).
+- **Ngân sách kỹ thuật**:
+  * Tăng 0 request HTTP, 0 câu SQL D1, 0 dòng đọc/ghi D1.
+  * Catalog duy trì đúng 190 món (150 món metric + 40 món rotation).
+  * Chu kỳ 21 ngày sử dụng 189 món không trùng lặp `id` và `name`.
+  * Bảo vệ tuyệt đối `tutam-main` (không truy cập hay sửa đổi).
+
+## 3. Các tệp đã cập nhật
+1. `docs/plans/vegan-sources/recipes-metric.json`:
+   - Bổ sung và tinh chỉnh 26 món tráng miệng thanh tịnh ba miền (Chè sen long nhãn Phố Hiến, Chè đỗ đen đường phèn, Chè trôi nước gừng, Chè sen bọc bột lọc xứ Huế, Chè đậu ngự hoàng cung, Chè bà ba Nam Bộ, Chè bưởi An Giang, Chè chuối chưng, Chè thưng, Thạch nha đam lá dứa, Chè sương sa hạt lựu, Đĩa xoài cát chín, Đĩa bưởi da xanh...).
+   - Đảm bảo 100% các bước nấu (`steps`) bằng văn phong tiếng Việt tự nhiên, không chứa placeholder `{n}`.
+2. `docs/plans/vegan-sources/recipes-reviewed.json`:
+   - Đồng bộ đầy đủ các công thức đã cập nhật.
+3. `docs/plans/vegan-sources/recipes-rotation.json`:
+   - Thay thế 6 món súp lặp đi lặp lại bằng 6 món tráng miệng thanh tịnh (`dish_vegan_17` đến `dish_vegan_22`): Chè củ năng hạt sen, Thạch chanh leo hạt chia, Chè khoai dẻo đậu xanh cốt dừa, Đĩa thanh long ruột đỏ, Chè đậu đỏ hạt sen trần bì dưỡng tâm, Đĩa dưa hấu tươi giải nhiệt.
+4. `src/lib/contracts/vegan-week.ts`:
+   - Cập nhật thuật toán quay vòng `rotatingVeganDays`:
+     * Bữa sáng: tách nhóm nhanh cho 15 ngày trong tuần (T2–T6) và nhóm thong thả cho 6 ngày cuối tuần (T7–CN).
+     * `breakfastSide`: 15 món hấp nhanh nhất cho ngày thường (12–20p).
+     * `lunchSide`: lấy 21 món từ `sides` (món tráng miệng trưa).
+     * `dinnerSide`: lấy 21 món từ `sides` (món tráng miệng tối).
+5. `static/vegan/weeks/v5/`:
+   - Tái tạo thành công 3 tệp gói tuần: `2026-11-09.json`, `2026-11-16.json`, `2026-11-23.json`.
+
+## 4. Kết quả kiểm chứng thực tế (Verification)
+1. `npx vitest run --config tests/unit/vitest.config.ts tests/unit/vegan-week`:
+   - `tests/unit/vegan-week.test.ts`: 4 passed.
+   - `tests/unit/vegan-week-cache.test.ts`: 2 passed.
+   - `tests/unit/vegan-week-publisher.test.ts`: 6 passed.
+   - Tổng cộng: 3 test files passed (12/12 tests).
+2. `npm run check`:
+   - `svelte-check found 0 errors and 0 warnings`.
+3. `npm run test:jobs`:
+   - `src/jobs/index.test.ts`: 14 passed.
+4. `npm run build:mobile`:
+   - Đồng bộ thành công toàn bộ mã nguồn web vào `android/app/src/main/assets/public/` và `ios/App/App/public/`.

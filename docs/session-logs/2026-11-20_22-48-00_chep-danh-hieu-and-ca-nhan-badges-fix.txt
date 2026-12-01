@@ -1,0 +1,69 @@
+# Nhật ký phiên làm việc (Session Log)
+Thời gian: 2026-11-20 22:48:00 (Giờ Việt Nam - Asia/Ho_Chi_Minh)
+Chủ đề: Sửa lỗi phím "Tiếp" nhảy 2 dòng và ẩn tab khi lướt trong Chép danh hiệu; Sửa lỗi hiển thị huy hiệu trong Cá nhân / Tài khoản
+
+---
+
+## 1. Yêu cầu người dùng
+1. Fix lỗi nhảy 2 dòng khi bấm "Tiếp" trên bàn phím điện thoại ở Chép danh hiệu 1 (Tu tập).
+2. Khi lướt xuống trong Chép danh hiệu thì bị hiện 2 tab (Tổng số danh hiệu và nút Hoàn thành) làm xấu giao diện, yêu cầu ẩn đi khi lướt xuống.
+3. Phần huy hiệu trong Cá nhân / Tài khoản chưa hiển thị đúng, yêu cầu fix luôn.
+
+---
+
+## 2. Nguyên nhân gốc (Root Cause Analysis)
+1. **Lỗi phím "Tiếp" nhảy 2 dòng trong Chép danh hiệu**:
+   - Khi người dùng gõ hoàn thành câu danh hiệu, hàm `inputLine()` kích hoạt `advanceFromCompletedLine()` tự động chuyển focus xuống dòng tiếp theo (`index + 1`).
+   - Trên bàn phím ảo điện thoại (Android Gboard/Samsung, iOS), nút hành động trên form gửi mã phím `Tab` (keyCode 9) hoặc `Enter` (keyCode 13).
+   - Hàm `focusNext()` trước đây chỉ kiểm tra `event.key === 'Enter'`, nên khi phím gửi `Tab`, `event.preventDefault()` không được gọi, khiến trình duyệt thực hiện hành vi Tab navigation mặc định, nhảy tiếp thêm 1 dòng nữa từ dòng 1 sang dòng 2 (nhảy cóc 2 dòng).
+   - Ngoài ra, việc thiếu cơ chế debounce khiến sự kiện bấm phím sau khi vừa auto-advance bị kích hoạt lần 2.
+
+2. **Lỗi 2 tab bị dính (sticky) khi lướt xuống trong Chép danh hiệu**:
+   - Class `.total-bar` chứa `<p class="total">` (Tổng số danh hiệu) và `<button class="complete-btn">` (Hoàn thành) trước đây được gán CSS `position: sticky; top: var(--nav-h); z-index: 2;` và `.total-bar{top:var(--copying-header-height)}`.
+   - Thuộc tính sticky này làm cho thanh tổng số và nút hoàn thành luôn bám dính ở đỉnh màn hình trong suốt quá trình cuộn qua 108 dòng, chiếm dụng không gian dọc quý giá khi bàn phím mở và làm giao diện chật chội, xấu đi.
+
+3. **Lỗi hiển thị huy hiệu trong Cá nhân / Tài khoản**:
+   - Trong `src/routes/ca-nhan/+page.svelte`, `progressQuery` bị khóa điều kiện quá chặt:
+     `enabled: browser && currentTab === "account" && Boolean(accountPrincipal) && sessionStore.verification === "verified"`
+     + Khi ở màn hình chính Cá nhân (`currentTab === "main"`), query hoàn toàn bị vô hiệu hóa, dẫn đến `accountProgress`, `avatarBadge`, `highestBadge`, `rank` luôn là undefined.
+     + Khi ở tab Tài khoản (`currentTab === "account"`), nếu session ở trạng thái `'cached'` (trạng thái mở app thông thường trên mobile khi dùng token offline/cached trước khi refresh), query cũng bị chặn.
+   - Banner chào `cn-welcome-banner` ở màn hình chính Cá nhân hoàn toàn không có `avatar-ring`, không có icon huy hiệu `<PracticeBadgeIcon>`, và không hiển thị danh hiệu tu tập (`cn-practice-rank`).
+   - Ở tab Tài khoản, class của danh hiệu dùng `class:earned={Boolean(highestBadge)}`. Với người dùng mới đạt danh hiệu đầu tiên "Mới phát tâm" (PRACTICE_STARTER_BADGE), `highestBadge` là undefined, dẫn đến `earned` bị false và không có viền viền vàng vinh danh.
+   - Kích thước badge avatar `.cn-avatar-award` đặt `--practice-badge-size: 38px` quá lớn so với avatar 56px-62px trên mobile, làm đè lấn khuôn mặt avatar. Component `.practice-badge-icon` thiếu `flex-shrink: 0`.
+
+---
+
+## 3. Các thay đổi đã thực hiện
+1. **`src/lib/domain/practice/name-copying.ts`**:
+   - Bổ sung hàm pure `isNameCopyingNextKey(key, keyCode)` nhận diện cả `Enter`, `Tab`, `keyCode: 13`, `keyCode: 9`.
+   - Bổ sung hàm pure `shouldAdvanceNameCopyingKey(...)` với cơ chế debounce 400ms chống nhảy đúp, kiểm tra bộ gõ IME Telex, và kiểm tra tính hợp lệ của dòng hiện tại.
+2. **`src/lib/components/practice/name-copying/NameCopying.svelte`**:
+   - Sử dụng `shouldAdvanceNameCopyingKey` và luôn gọi `event.preventDefault()` khi gặp phím Next/Tab/Enter để triệt tiêu hành vi nhảy form mặc định của trình duyệt.
+   - Thêm `enterkeyhint={index === NAME_COPYING_ROUND_SIZE - 1 ? 'done' : 'next'}` vào `<input>`.
+   - Xóa bỏ `position: sticky; top: ...` trên `.total-bar`, chuyển về flex container tĩnh bình thường. Khi người dùng cuộn xuống chép bài, thanh tổng và nút hoàn thành cuộn biến mất tự nhiên theo phần đầu trang.
+3. **`src/lib/components/practice/community/PracticeBadgeIcon.svelte`**:
+   - Thêm `flex-shrink: 0;` để đảm bảo icon huy hiệu không bao giờ bị méo thành hình elip trong flex layout.
+4. **`src/routes/ca-nhan/+page.svelte`**:
+   - Đơn giản hóa `enabled: browser && Boolean(accountPrincipal)` cho `progressQuery`, kích hoạt tải dữ liệu tiến độ và huy hiệu trên cả màn hình Cá nhân lẫn Tài khoản, không bị chặn bởi `'cached'` session.
+   - Bổ sung viền hào quang `avatar-ring`, icon huy hiệu `cn-avatar-award` và thẻ danh hiệu tu tập `cn-practice-rank` có liên kết trực tiếp tới `/tien-do-tu-tap` vào `cn-welcome-banner` trên màn hình chính Cá nhân.
+   - Sửa `class:earned={Boolean(rank)}` ở cả màn hình Cá nhân và Tài khoản để huy hiệu khởi đầu "Mới phát tâm" cũng được vinh danh viền vàng trang trọng.
+   - Chuẩn hóa kích thước icon huy hiệu góc avatar thành `--practice-badge-size: 28px` (22px trên welcome banner 48px), đặt `right: -2px; bottom: -2px;` hài hòa, cân đối.
+5. **Kiểm thử (Unit tests)**:
+   - Thêm test suite `tests/unit/ca-nhan-badges.test.ts` (5/5 tests passed).
+   - Thêm 6 test cases mới vào `tests/unit/practice/name-copying.test.ts` (24/24 tests passed).
+
+---
+
+## 4. Kết quả xác minh thực tế (Evidence)
+- `npx vitest run tests/unit/ca-nhan-badges.test.ts tests/unit/practice/name-copying.test.ts`: PASS (29/29 tests).
+- `npm run check`: PASS (0 errors, 0 warnings).
+- `npm run test:parity`: PASS (22/22 tests).
+- `node scripts/build-mobile.mjs --platform android`: PASS (1011 resources, SHA-256 integrity verified, bootstrap: 1ymx9zl).
+- `node scripts/build-mobile.mjs --platform ios`: PASS (1011 resources, SHA-256 integrity verified, bootstrap: 8ibxo8).
+- `npm run test:deployment`: PASS (18 test files, 135/135 tests passed).
+
+---
+
+## 5. Trạng thái và bước tiếp theo
+- Hoàn thành đầy đủ 3 yêu cầu của người dùng mà không gây hồi quy, không làm tăng ngân sách D1 (0 D1 requests), không ảnh hưởng dự án `tutam-main`.
+- Đã đồng bộ tài nguyên mobile vào cả Android (`android/app/src/main/assets/public/`) và iOS (`ios/App/App/public/`).

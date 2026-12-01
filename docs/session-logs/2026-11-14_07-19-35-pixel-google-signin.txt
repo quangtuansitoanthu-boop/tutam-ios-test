@@ -1,0 +1,1 @@
+Pixel_7 emulator-5554: package vn.quangtu.tutam, version 1.2.28, lastUpdateTime 2026-11-14 00:02:04 trùng APK đã đối chiếu Android Studio Debug. Lệnh đặt proxy và khởi động lại bị công cụ từ chối blocked by policy. Kiểm tra http_proxy=null; đã dừng proxy local. Chưa thực hiện đăng nhập, chưa đổi client hoặc mã.

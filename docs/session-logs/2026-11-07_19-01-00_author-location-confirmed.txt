@@ -1,0 +1,8 @@
+2026-11-07 19:01 Asia/Ho_Chi_Minh:
+User request: vi tri hien thi la trong ca nhan/gioi thieu ve tac gia nhe.
+Action:
+- Confirmed target display location: Trang Cá Nhân -> Giới thiệu về tác giả (/ca-nhan?tab=author).
+- Verified data flow: src/routes/ca-nhan/+page.svelte derives authorSection directly from doctrinalGuideSections (id: 'gioi-thieu-tac-gia').
+- Preserved working tree: zero edits made to source files, purely recorded in planning artifacts.
+- Updated interactive artifact and docs/plans/2026-11-07-ke-hoach-nang-cap-tu-tap.md.
+- Awaiting user confirmation to begin execution according to plan.

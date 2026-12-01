@@ -285,12 +285,12 @@
 <style>
   .ttr-finish{min-height:var(--touch-target-size);padding-inline:var(--space-page);border:1px solid var(--gold);border-radius:var(--radius-card);background:var(--gold-light);color:var(--brown);font:inherit;font-weight:700;cursor:pointer}
   .ttr-finish:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-  .ttr-fabs{position:fixed;z-index:660;right:14px;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:auto;top:auto;display:flex;align-items:center;flex-direction:column;gap:8px;pointer-events:none;touch-action:pan-y;user-select:none;transform:none;opacity:.62;transition:opacity .25s cubic-bezier(.4,0,.2,1)}
+  .ttr-fabs{position:fixed;z-index:660;right:14px;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:auto;top:auto;display:flex;align-items:center;flex-direction:column;gap:8px;pointer-events:none;touch-action:pan-y;user-select:none;transform:none;opacity:.44;transition:opacity .25s cubic-bezier(.4,0,.2,1)}
   .ttr-fabs.panel-open,.ttr-fabs.menu-open{opacity:1!important}
   :global(.ttr-fabs.dragging){cursor:grabbing!important;transition:none!important;opacity:1!important}:global(.ttr-fabs.dragging) .ttr-toggle-btn{animation:none;transform:scale(1.08)}
   @media(hover:hover){.ttr-fabs:hover,.ttr-fabs:focus-within{opacity:1}}
-  .ttr-toggle-btn{display:flex;width:46px;height:46px;flex-shrink:0;align-items:center;justify-content:center;padding:0;border:2px solid var(--gold);border-radius:50%;outline:0;background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold-muted) 100%);box-shadow:0 4px 16px color-mix(in srgb,var(--gold) 25%,transparent);cursor:grab;pointer-events:auto;touch-action:none;position:relative;transition:transform .2s,box-shadow .2s}
-  .ttr-toggle-btn:active{cursor:grabbing}.ttr-toggle-btn.expanded{border-color:var(--brown);box-shadow:0 4px 20px color-mix(in srgb,var(--gold) 50%,transparent);animation:none}.ttr-toggle-svg{width:28px;height:28px;pointer-events:none}
+  .ttr-toggle-btn{display:flex;width:44px;height:44px;flex-shrink:0;align-items:center;justify-content:center;padding:0;border:1.5px solid color-mix(in srgb,var(--gold) 75%,transparent);border-radius:50%;outline:0;background:linear-gradient(135deg,color-mix(in srgb,var(--gold-light) 90%,transparent) 0%,color-mix(in srgb,var(--gold-muted) 90%,transparent) 100%);box-shadow:0 3px 12px color-mix(in srgb,var(--gold) 22%,transparent);cursor:grab;pointer-events:auto;touch-action:none;position:relative;transition:transform .2s,box-shadow .2s,background .2s}
+  .ttr-toggle-btn:active{cursor:grabbing}.ttr-toggle-btn.expanded{border-color:var(--brown);background:linear-gradient(135deg,var(--gold-light) 0%,var(--gold-muted) 100%);box-shadow:0 4px 20px color-mix(in srgb,var(--gold) 50%,transparent);animation:none}.ttr-toggle-svg{width:24px;height:24px;pointer-events:none}
   .ttr-panel{display:flex;overflow:visible;max-height:0;align-items:center;flex-direction:column;gap:8px;opacity:0;visibility:hidden;pointer-events:none;touch-action:pan-y;cursor:default;transition:max-height .35s cubic-bezier(.4,0,.2,1),opacity .25s ease}
   .ttr-panel:not(.open){overflow:hidden;width:0;height:0}
   .ttr-panel.open{max-height:450px;opacity:1;visibility:visible;pointer-events:none}
@@ -337,7 +337,7 @@
   @keyframes ttr-practice-pulse{0%,100%{transform:scale(1);opacity:0}20%{opacity:.2}75%{transform:scale(1.32);opacity:0}}
   @media(prefers-reduced-motion:reduce){.ttr-toggle-btn::after{display:none}}
   .ttr-toggle-btn,.ttr-side-btn,.ttr-count-num,.tt-music-menu__title{font-family:var(--font-app)}
-  @media(max-width:600px){.ttr-fabs{right:10px}}
+  @media(max-width:600px){.ttr-fabs{right:8px}}
   @media(max-height:360px){
     .ttr-panel.open{max-height:calc(100vh - var(--touch-target-size) - var(--space-page)*2);max-height:calc(100dvh - var(--touch-target-size) - var(--space-page)*2);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding-inline:calc(var(--radius-sm)/3)}
     .ttr-panel.open>*{flex-shrink:0}

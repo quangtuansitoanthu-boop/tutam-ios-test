@@ -1,0 +1,3 @@
+Chỉnh hai nút Hôm nay và Xem lịch tháng cùng nền gold-muted, viền gold với ngày được chọn. Chromium Android / WebKit iOS đạt ở chế độ sáng/tối, lịch tuần/tháng.
+Ảnh tiếp theo: sửa nền dải báo lỗi Thông báo dùng token card đặc. Pixel_7 bản cũ trả 403 invalid_origin cho POST read-state khi đang dùng Worker. Thử thay Origin ngay tại bridge cho thao tác Thử lại: 200 và dải lỗi biến mất. Mã sửa tại native-api.ts chỉ cho endpoint read-state, cùng CSRF và cookie. Không đổi backend hay ngân sách API/D1. Unit transport 8/8 qua.
+Đồng bộ Android/iOS cuối và xác minh dải nền đặc trong CSS cả hai gói. Thử 200 trên Android bằng bridge tạm thời; chưa test native iOS.

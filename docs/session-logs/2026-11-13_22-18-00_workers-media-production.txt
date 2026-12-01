@@ -1,0 +1,4 @@
+Được phép triển khai tuyến đọc dùng chung. Wrangler đã xác thực lại. Chỉ vá bản Worker đang chạy; không deploy cả checkout mobile hoặc migrate.
+R2 quangtu: v5 thực đơn và poster tải được, 10 object audio/practice đều 404, mõ xác nhận lại bằng Wrangler remote get. Không ghi R2.
+Đã tạo candidate từ live b0ac41f5-783c-4237-bc20-71f87567d3f7, chỉ chèn handler đọc. Upload versions trả HTTP 500 / 10013 lặp lại cả metadata kế thừa và khai báo rõ. Không có version mới được xác nhận; không promote. Health 200 và tuyến mới 404. Chưa có bài test production cache trống Android/iOS.
+10 audio upload và đọc lại SHA256 đạt. Upload Worker thành công khi giữ secrets qua keep_bindings và khai báo lại cấu hình assets gốc; bindings/runtime so sánh bằng nhau. Production version a8dcd43c-630e-4d76-9267-97fc50e63746 100%. Health OK, manifest/SW SHA trùng. Cache trống Chromium/WebKit chặn miền cũ: thực đơn render, poster decode, HTTP 206 ảnh/audio/video. Chưa test phát native.

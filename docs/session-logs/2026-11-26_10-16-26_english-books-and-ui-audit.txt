@@ -1,0 +1,48 @@
+Thời gian: 2026-11-26 10:16:26 +07:00 (Asia/Ho_Chi_Minh)
+Chủ đề: Rà soát toàn bộ sách tiếng Anh, sửa mục lục Pháp Ngữ, và vá các điểm sót tiếng Việt ở giao diện tiếng Anh
+
+1. Nguyên nhân gốc & phát hiện chính
+- Toàn bộ 103 mục trong offline-bundled-articles.json:
+  - Trước phiên làm việc: chỉ có 74 file chapters-en/*.json; thiếu 8 đầu sách trong offline-books-en.json; thiếu 24 đầu sách/kinh/nghi thức nhiều chương (1 từ tutam-main, 22 chưa dịch; 3 mục còn lại là PDF truyện tranh chỉ có ảnh); Kinh Địa Tạng (tt_1780910773084) thiếu chương mở đầu (-1) và hồi hướng (13); các sách đơn bài viết trong articles-en.json (như book_1788147908838_8001cf50 - Niệm Phật Thập Yếu) bị fetchChapters()/offline-bundled-resolver.ts rơi về chapters/*.json 1 chương tiếng Việt.
+  - Pháp Ngữ (book_8d90cc08f2897b4fd7d5712cf1372e94): bản local đã tách đủ 20 chương (Part 1–Part 20, 229,312 bytes) khớp bản tiếng Việt, nhưng bản đang lưu trên Cloudflare R2 (https://media.quangtu.vn/offline-data/english-pack-manifest.json) và bên ../tutam-main vẫn là bản cũ 3 chương (223,479 bytes).
+- Giao diện tiếng Anh:
+  - Nhiều chuỗi hardcoded tiếng Việt trong ReaderBoundary, PdfCanvasReader, QuoteCardModal, DownloadGate, ReadingAnnotations, PdfAnnotations, ReaderImageLightbox, ReaderMediaModal, ReaderToolbar, MostViewedArticles, ReadingAdoptionPrompt, AudioCatalog, PracticePreview và các route ca-nhan, kinh-sach, trich-dan-cua-toi; cộng thêm các khóa localizeUi() còn thiếu trong interface-en.json và copying-interface-en.json.
+
+2. Thay đổi đã thực hiện (chỉ trong tutam-mobile)
+- Resolver & trình đọc đơn bài viết:
+  - src/lib/browser/offline-bundled-resolver.ts (bổ sung fallback sang static/offline-data/articles-en.json trước khi rơi về chapters tiếng Việt)
+  - src/lib/components/library/ReaderBoundary.svelte (early-return trong fetchChapters cho sách đơn bài viết không mục lục; bản địa hóa nhãn, chú thích, nút đánh dấu)
+- Dữ liệu sách/kinh/nghi thức tiếng Anh & metadata:
+  - Sao chép chỉ đọc static/offline-data/chapters-en/kinh-duy-ma-cat.json (14 chương) từ ../tutam-main
+  - Bổ sung chương -1 và 13 cho static/offline-data/chapters-en/tt_1780910773084.json (15/15 chương khớp tiếng Việt, giữ chuẩn chú ngữ & định dạng nghi thức)
+  - Dịch bổ sung & chuẩn hóa 22 file chapters-en/*.json còn thiếu (bao gồm tt_1783430466781_shqcq - Chuyện Tiền Thân Đức Phật 22 chương, 3 kinh, 3 nghi thức chuẩn hóa riêng, Thiên Đường Du Ký 47 chương, và 14 đầu Sách Khuyến Thiện), tổng 97 file chapters-en/*.json
+  - Cập nhật 8 đầu sách + bí danh book_* còn thiếu vào src/lib/data/offline-books-en.json (162 keys)
+  - Chạy scripts/i18n/sync-english-coverage.mjs -> cập nhật src/lib/data/chapters-en-availability.json (97 mục)
+  - Chạy scripts/i18n/build-english-pack-manifest.mjs -> cập nhật src/lib/data/english-pack-manifest.json & static/offline-data/english-pack-manifest.json (97 sách)
+- Giao diện tiếng Anh & i18n:
+  - src/lib/i18n/interface-en.json (3,179 keys), src/lib/i18n/copying-interface-en.json
+  - src/lib/components/reader/{DownloadGate,MostViewedArticles,PdfAnnotations,PdfCanvasReader,QuoteCardModal,ReaderImageLightbox,ReaderMediaModal,ReaderToolbar,ReadingAdoptionPrompt,ReadingAnnotations}.svelte
+  - src/lib/components/audio/AudioCatalog.svelte
+  - src/lib/components/practice/reader/PracticePreview.svelte
+  - src/routes/{ca-nhan,kinh-sach,trich-dan-cua-toi}/+page.svelte
+- Kiểm thử:
+  - tests/unit/localized-article.test.ts (bổ sung test sách đơn bài viết + test kiểm tra 100% đầu sách/kinh/nghi thức không phải truyện tranh ảnh đều có đủ metadata + nội dung tiếng Anh)
+  - tests/component/english-ui.test.ts (test render các thành phần reader EN + khớp đủ 100% key localizeUi non-admin)
+  - tests/component/reader/reader-phase5.test.ts & tests/component/library/library-components.test.ts (cập nhật assertion khớp localizeUi / getLocalizedArticle)
+
+3. Kết quả kiểm tra thực tế (đã chạy sau chỉnh sửa cuối cùng)
+- npm run check (svelte-kit sync && svelte-check): PASS — 0 errors, 0 warnings.
+- npm run test:unit: PASS — Test Files: 359 passed | 1 skipped (360); Tests: 3423 passed | 1 skipped (3424).
+- npm run build (web Cloudflare SSR): PASS.
+- Mobile sync:
+  - Chạy npm run build:mobile: bước Android PASS (1047 tài nguyên android, ✓ Đã giữ lại các nghi thức tiếng Anh đóng gói trong android assets/public); bước iOS trong lần chạy gộp gặp lỗi khóa file tạm thời trên Windows ở prebuild, sau đó chạy trực tiếp `node scripts/build-mobile.mjs --platform ios`: PASS (1047 tài nguyên ios, sync Xcode/Capacitor assets hoàn tất).
+
+4. Cập nhật đồng bộ R2 & tutam-main (sau khi được người dùng xác nhận "ok")
+- Sửa scripts/deploy/upload-english-pack.mjs để so sánh sha256 với manifest live trên R2 và chỉ đẩy phần chênh lệch (25 file thay đổi/mới + english-pack-manifest.json, bỏ qua 72 file giữ nguyên).
+- Đã đẩy R2 thành công sau khi người dùng xác nhận & đăng nhập `wrangler` (`NODE_OPTIONS=--use-system-ca node scripts/deploy/upload-english-pack.mjs`):
+  - Lọc delta so sánh SHA-256: bỏ qua 72 file trùng khớp, tải lên & xác minh SHA-256 + CORS thành công **25/25 file thay đổi/mới** và publish `english-pack-manifest.json` (97 entries) lên bucket `quangtu` (`https://media.quangtu.vn/offline-data/`).
+  - Đã xác minh live trực tiếp từ `media.quangtu.vn`: manifest 97 mục, *Pháp Ngữ* (`book_8d90cc08f2897b4fd7d5712cf1372e94.json`) đủ 20 chương, *Chuyện Tiền Thân Đức Phật* (`tt_1783430466781_shqcq.json`) đủ 22 chương.
+- Đã đồng bộ sang ../tutam-main (quangtu.vn):
+  - Chép 25 file chapters-en/*.json thay đổi/mới; cập nhật ../tutam-main/src/lib/data/english-books-manifest.json (98 file, 3.238 chương, gồm Pháp Ngữ 20 chương và toàn bộ sách mới).
+  - Bổ sung các khóa thiếu vào ../tutam-main/src/lib/i18n/{interface-en.json,copying-interface-en.json} và bản địa hóa các thông báo/nhãn tiếng Việt sót trong ReadingAnnotations.svelte, PdfAnnotations.svelte, PdfCanvasReader.svelte, QuoteCardModal.svelte, PracticePreview.svelte, MostViewedArticles.svelte, routes/trich-dan-cua-toi/+page.svelte.
+  - Chạy `npm run check` bên ../tutam-main: PASS (0 errors, 67 warnings từ các CSS/a11y cảnh báo sẵn có).

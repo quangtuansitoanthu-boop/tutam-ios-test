@@ -1,0 +1,106 @@
+2026-11-04 Asia/Ho_Chi_Minh. Scope: offline album recommendation hides after 10 seconds per album entry, never shown for downloaded albums. Existing extensive WIP retained. Daily main journal read; limited audit reused, main untouched.
+Additional request: investigate MB metadata for all albums; prepare frosted-glass dialog preview for approval before application implementation per AGENTS 3b.
+Skill: local capacitor-testing. Budget banner open/reopen/theme/cache miss/hit: API unchanged (+0), D1 calls/SQL/rows unchanged (+0), payload +0; code-path inspection, not production measurements. Local IndexedDB snapshot reused. No new dependency/schema/storage/player/API.
+Checks pending; no commit/deploy.
+Progress 10:33 VN: 20 agents used as requested, parent sole gate runner. Icon app guide changed book->phone in ca-nhan/+page.svelte; study remains book. Banner adds 10s per-selection effect cleanup + offline snapshot ready + retains all snapshot IDs when filtering. Initial browser test baseline failed 10s assertion; harness session registration corrected to model real registered root before child mount. Six cases passed; reviewer added two filtered-album cases pending rerun.
+Core npm test: check/build/migration/parity/unit/component/auth/api/server/pwa/jobs passed at that point, deployment failed ios-content-policy expected98 books actual99; worker suite not reached. No unrelated book changes made. Later metadata/backend/banner followup needs final rechecks.
+User approved SELECT-only production D1 read via async reply. Wrangler default CA initially failed refresh; NODE_USE_SYSTEM_CA=1 successfully authenticated existing OAuth; no login/secret edits. Used skill wrangler + local help/current D1 docs. Executed same scoped public-album SELECT twice: file execution returned summary only (rows_read1651,rows_written0); command execution returned1507 file rows (rows_read3157,rows_written0,changed_dbfalse). Total2SQL/4808rows_read/0written; no migration/deploy/main writes. Derived exact canonical URL sizes for45 downloadable public albums1472 tracks, src/lib/data/audio-download-sizes.json91884B, checkedAt timestamp included. Main shown album45831145B=45.8MB.3online-only Archive albums checked3metadataGETs,35/35matched;163920529/253277957/677047472B for volumes3/2/1; no media downloads/policy changes.
+Backend optional additive endpoint GET /api/talks/:id/download-size prepared locally,1indexed setSQL/no upstream,root+visibility scope,no-store. Not deployed. Client adding lazy bundled first choice so45current albums modal0API/SQL (first web use loads metadata JS chunk; native local); newer absent album1metadataAPI+1SQL plus existing auth middleware,rows unmeasured. New endpoint not present on old backend=>unknown fallback preserved.
+Glass preview authored outside repo in thread visualization directory; light/mobile + dark/desktop PNGs rendered with Playwright, button interaction and375px no horizontal overflow passed. Actual glass UI implementation awaiting explicit async approval per AGENTS3b; no glass app code written yet. Preview MB128.5 is labeled illustration, not real album bytes. Missing Svelte autofixer; use check/build/browser regressions. Native Android/iOS real devices not verified; no APK/IPA/deploy/push/commit.
+Approval: user approved glass preview with two equal-width bottom buttons on mobile. Implemented 40+ actual dialog/picker/chrome surfaces across audio,reader,practice,auth,admin,notifications,feedback/guide; preserved paper/fullscreen meditation scenes. Browser app-owned confirm/alert/prompt replaced shared root AppDialogHost/controller with VI/EN labels, queue, focus/Back/Escape, navigation/teardown/principal cancellation; browser/OS beforeunload/permissions/install/share/file pickers remain platform-owned. Async writes recheck principal/target and relevant pending guards. Two-action groups use responsive equal-column CSS.
+Validated progress: targeted metadata/helper/data unit40/40; final core check/build pass; migration9pass2skip,parity17pass,unit2112pass1skip,component85pass,auth136,api115,server127,pwa20,jobs14 allpass; deployment97pass1fail: same expected98books/actual99, recorded earlier baseline. Worker not reached by core; running separately in final sequence. Host later gained session cancellation; banner later waits tick before snapshot principal capture to align actual root parent-onMount order (harness restored original order). Final check/build/component+worker recheck in progress. Browser component new session cases11total pending rerun. No autofixer tool available. No production writes/deploy, no main writes.
+
+FINAL 2026-11-04 11:03 Asia/Ho_Chi_Minh.
+User approved glass with equal-width mobile buttons. Shared rules now src/lib/styles/dialog-glass.css, imported by root. Route-specific global.css was insufficient on direct Phap Thoai; browser test found filter:none and this was corrected. Marked reader-tools panel exempted from native/efficient blur-off; reading paper and meditation scenes retained.
+Final verification:
+- npm run check: PASS0errors,121warnings13files; autofixer unavailable.
+- npm run build: PASS Cloudflare final source.
+- Unit targeted audio-downloads/audio-download-sizes/app-dialog: PASS40/40 again after content sync. Full unit earlier2112pass1skip.
+- Full component89/89; later final audio hydration+shared host focused20/20 (9audio,11host). Root onMount order and principal change during first snapshot included.
+- Server127/127, Worker52/52 PASS. Local EXPLAIN uses indexed SEARCH for talks PK, sources album and files album; no index/migration.
+- Core npm test remains FAIL at iOS content policy expected98books/actual99, same earlier baseline failure; not hidden or changed. Other reached suites pass. Worker separately passed.
+- Final build:android + build:mobile -- --platform ios with TUTAM_BUNDLE_SYNCED=1 both PASS and automatic cap sync, SHA256836Android/828iOS assets. Earlier all-platform attempt synced published content (2HTTP,563171B,changedArticles0,talks48,serverWrites0) and was stopped to correct CSS; final platform builds completed. No APK/AAB/IPA, native Gradle/Xcode compile or device install.
+- Worker-backed Playwright NOT PASS: CLI and existing DevEnv fallback hit ProxyController/ProxyWorker Network connection lost, page.goto/JS hydration fail. Trusted system CA did not resolve it. Updated admin/copying/Drive E2E cases are not claimed run successfully; no timeout/retry/assertion weakening.
+- Final built SPA browser QA localhost4186 with mocked API/session and external traffic blocked: PASS375/1440 x light/dark. Actual45.8MB,0metadata API/0audio/download-access requests;blur22px/78%surface;mobile buttons141.5px each,44.39px high;Escape/focus/nested share prompt;reduced transparency filter:none;real10.1s hint hide and reopen reset;no horizontal overflow/pageerrors. Screenshots actual-album-{375,1440}-{light,dark}.png in thread visualization directory. This is frontend evidence with mocks, not Worker integration or real native WebView. Local server stopped.
+Skills: capacitor-testing; wrangler(local4.127 help/current D1 docs); backend agent workers-best-practices. No skill/MCP/dependency installed.
+Budget: incremental UI costs, unknown baseline costs not invented.
+Action | API before -> after | D1 calls/SQL before -> after | rows read/write | cache/invalidation | evidence
+Open/reopen/theme/dialog UI | unchanged+0 | unchanged+0/+0 | +0/+0 | existing owners | source+browser mocks
+45bundled Drive modal | metadata0->0 | metadata0/0->0/0 |0/0 | lazy module cached; first web static chunk approximately47.8KB gzip(source), native local | unit40+SPA45.8MB
+Unbundled/new Drive modal | metadata0->1 | metadata0/0->1/1 plus existing auth | actualrows unmeasured/output cap501;0write | no-store/one-open guard | server/client tests+local EXPLAIN; endpoint not deployed
+Fully saved album size | metadata0->0 |0/0->0/0 |0/0 | existing IndexedDB | unit tests
+Archive3online-only audit |3external metadataHTTP |0D1/0SQL |0D1rows | policy retained |35/35tracks,0media download
+Production metadata audit | control-plane HTTP count unmeasured |2D1executions/2SELECT |4808read/0write | public target IDs only | D1 meta changed_dbfalse
+Existing published sync script |2HTTP/563171B | backend D1 cost unmeasured |serverWrites0 |changedArticles0 | build log
+Preserved API fields/storage keys/offline blobs/player IDs/exclusions/guide navigation. Endpoint additive; old backend404 retains unknown fallback. No main filesystem writes, production mutations, commit/push/deploy.
+Rollback only task hunks/new files, preserving pre-existing WIP; no schema/data rollback or storage clear.
+Remaining: separate98/99release assertion; stable Worker runtime for updated E2E journeys; actual Android/iOS keyboard/Back/device QA. Installed apps require existing rebuild/install distribution. Source scope approved and complete; these validation limits remain.
+
+Source owners touched; pre-existing WIP retained:
+docs/api-contract.md
+src/lib/browser/app-dialog.ts
+src/lib/browser/audio-downloads.ts
+src/lib/components/admin/articles/ArticleAdminModal.svelte
+src/lib/components/admin/articles/RejectReasonModal.svelte
+src/lib/components/admin/articles/article-admin-modal.css
+src/lib/components/admin/books/BookManager.svelte
+src/lib/components/admin/books/ChapterComposer.svelte
+src/lib/components/admin/books/ChapterEditor.svelte
+src/lib/components/admin/books/ChapterImageInsertDialog.svelte
+src/lib/components/admin/books/ImportJsonModal.svelte
+src/lib/components/admin/books/import-json-modal.css
+src/lib/components/admin/editor/ProfessionalRichTextEditor.svelte
+src/lib/components/admin/members/AdminMemberConfirmDialog.svelte
+src/lib/components/admin/members/AdminMemberDialog.svelte
+src/lib/components/admin/members/AdminMemberManager.svelte
+src/lib/components/admin/members/AdminMemberSuspendDialog.svelte
+src/lib/components/admin/practice/AdminPracticeCampaigns.svelte
+src/lib/components/admin/practice/AdminPracticeManager.svelte
+src/lib/components/admin/settings/FacebookImportSettings.svelte
+src/lib/components/audio/AudioAdminEditor.svelte
+src/lib/components/audio/AudioAdminPanel.svelte
+src/lib/components/audio/AudioCatalog.svelte
+src/lib/components/audio/AudioMiniPlayer.svelte
+src/lib/components/audio/AudioResumePrompt.svelte
+src/lib/components/auth/SessionStatus.svelte
+src/lib/components/feedback/FeedbackEmailModal.svelte
+src/lib/components/guide/GuideConfirmModal.svelte
+src/lib/components/home/ContentUpdateControl.svelte
+src/lib/components/layout/AppDialogHost.svelte
+src/lib/components/library/ReaderBoundary.svelte
+src/lib/components/library/TopTenDialog.svelte
+src/lib/components/notifications/NotificationBell.svelte
+src/lib/components/notifications/NotificationPromptModal.svelte
+src/lib/components/phap-bao/PhapBaoModal.svelte
+src/lib/components/practice/catalog/PracticeContinueReadingShelf.svelte
+src/lib/components/practice/dialog/MeditationChooser.svelte
+src/lib/components/practice/dialog/PracticeConfirmDialog.svelte
+src/lib/components/practice/le-phat/BuddhaProfileDialog.svelte
+src/lib/components/practice/le-phat/LePhatScreen.svelte
+src/lib/components/practice/meditation/MeditationScreen.svelte
+src/lib/components/practice/reminder/DeletePersonalEventDialog.svelte
+src/lib/components/practice/reminder/PersonalEventsModal.svelte
+src/lib/components/practice/rosary/RosarySelect.svelte
+src/lib/components/practice/thanh-tinh/ThanhTinhScreen.svelte
+src/lib/components/practice/tracker/PracticeLogModal.svelte
+src/lib/components/reader/BookImageDownload.svelte
+src/lib/components/reader/PdfAnnotations.svelte
+src/lib/components/reader/PdfCanvasReader.svelte
+src/lib/components/reader/QuoteCardModal.svelte
+src/lib/components/reader/ReaderToolsPanel.svelte
+src/lib/components/reader/ReadingAnnotations.svelte
+src/lib/data/audio-download-sizes.json
+src/lib/i18n/app-dialog.ts
+src/lib/server/http/api-handler.ts
+src/lib/server/repositories/talks-repository.ts
+src/lib/server/services/talks.ts
+src/lib/styles/admin-member-management.css
+src/lib/styles/dialog-glass.css
+src/lib/styles/interaction-performance.css
+src/routes/+layout.svelte
+src/routes/ca-nhan/+page.svelte
+src/routes/trich-dan-cua-toi/+page.svelte
+src/routes/tu-tap/+page.svelte
+src/routes/tu-tap/chep-kinh/+page.svelte
+
+Handoff close: final targeted diff --check PASS (CRLF conversion notices only). Temporary production-read SQL/JSON and task .cache logs removed after recording results here; standard test-results traces/screenshots retained as verification artifacts. Local SPA server4186 stopped. Final check/unit commands exited0; no build/test process left running from this task.
