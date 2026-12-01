@@ -17,6 +17,8 @@ final class PracticeSounds {
     private final Context context;
     private final Handler handler;
     private MediaPlayer ambient;
+    private MediaPlayer ownedCue;
+    private String ownedCueId;
     private boolean ambientPrepared;
     private boolean suspended;
     private final Set<AudioTrack> cues = new HashSet<>();
@@ -57,6 +59,7 @@ final class PracticeSounds {
 
     void cue(String kind, int delayMs) {
         if (!kind.equals("bell") && !kind.equals("bowl") && !kind.equals("khánh") && !kind.equals("wooden-fish")) throw new IllegalArgumentException("Invalid cue");
+        stopOwnedCue();
         if (suspended || pending.size() + cues.size() + bowls.size() + beats.size() >= 12) return;
         Runnable task = new Runnable() {
             @Override public void run() {
@@ -83,6 +86,51 @@ final class PracticeSounds {
         };
         pending.put(task, kind);
         handler.postDelayed(task, delayMs);
+    }
+
+    void divinationCue(String kind, String ownerId, float volume) throws Exception {
+        final String asset;
+        switch (kind) {
+            case "divination-shake": asset = "public/assets/audio/divination/divination-shake.wav"; break;
+            case "divination-coins": asset = "public/assets/audio/divination/divination-coins.wav"; break;
+            case "divination-moc": asset = "public/assets/audio/divination/divination-moc.wav"; break;
+            default: throw new IllegalArgumentException("Invalid divination cue");
+        }
+        if (ownerId == null || !ownerId.matches("divination-[a-z0-9-]{1,80}")) throw new IllegalArgumentException("Invalid cue owner");
+        stopOwnedCue();
+        // A paused talk/meditation queue must not mute a later foreground divination gesture.
+        // DharmaAudioPlugin fences foreground; onPause and ownership cleanup cancel late prepare.
+        MediaPlayer next = new MediaPlayer();
+        ownedCue = next; ownedCueId = ownerId;
+        try (AssetFileDescriptor file = context.getAssets().openFd(asset)) {
+            next.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).build());
+            next.setDataSource(file.getFileDescriptor(), file.getStartOffset(), file.getLength());
+            next.setVolume(volume, volume);
+            next.setOnPreparedListener(player -> {
+                if (ownedCue != player) return;
+                try { player.start(); }
+                catch (IllegalStateException error) { releaseOwnedCue(player); }
+            });
+            next.setOnCompletionListener(this::releaseOwnedCue);
+            next.setOnErrorListener((player, what, extra) -> { releaseOwnedCue(player); return true; });
+            next.prepareAsync();
+        } catch (Exception error) { releaseOwnedCue(next); throw error; }
+    }
+
+    void stopOwnedCue(String ownerId) {
+        if (ownerId != null && ownerId.equals(ownedCueId)) stopOwnedCue();
+    }
+
+    void stopOwnedCue() {
+        MediaPlayer current = ownedCue;
+        if (current != null) releaseOwnedCue(current);
+    }
+
+    private void releaseOwnedCue(MediaPlayer current) {
+        // A stale prepare/completion callback must not clear the next caller's player.
+        if (ownedCue != current) return;
+        ownedCue = null; ownedCueId = null;
+        current.release();
     }
 
     // Cùng tần số, hòa âm và đường bao của ambient-sound.ts/practice-audio.ts.
@@ -184,6 +232,7 @@ final class PracticeSounds {
             for (AudioTrack track : bowls) track.release();
             bowls.clear();
         } else if (channel.equals("cue")) {
+            stopOwnedCue();
             for (Runnable task : pending.keySet()) handler.removeCallbacks(task);
             pending.clear();
             for (AudioTrack track : cues) track.release();

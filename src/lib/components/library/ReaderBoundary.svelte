@@ -2571,4 +2571,10 @@
   .reader-modal .reader-top-bar{box-sizing:border-box;height:auto;min-height:calc(50px + var(--app-safe-top,env(safe-area-inset-top,0px)));padding-top:var(--app-safe-top,env(safe-area-inset-top,0px))}
   .toc-search-input{min-height:var(--touch-target-size);height:var(--touch-target-size);padding-right:var(--touch-target-size)}
   .toc-search-clear{right:0;width:var(--touch-target-size);height:var(--touch-target-size)}
+  @supports (content-visibility: auto) and (contain-intrinsic-block-size: auto 1px) {
+    .reader-content:not(:has(.tts-word.active)):not(:has(mark[data-reading-annotation])) :global(.tt-converted-book > :is(p, .footnote, .boxed, .table-scroll)) {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 3em;
+    }
+  }
 </style>

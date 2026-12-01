@@ -24,7 +24,7 @@ allprojects {
     }
     configurations.all {
         resolutionStrategy {
-            force 'com.google.android.gms:play-services-auth:18.1.0'
+            force 'com.google.android.gms:play-services-auth:20.7.0'
         }
     }
 }

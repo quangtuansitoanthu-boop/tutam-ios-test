@@ -53,6 +53,14 @@ export function createRosaryWater(area: HTMLElement, canvas: HTMLCanvasElement, 
   let lastPoint: { x: number; y: number; time: number } | null = null;
   let waves: Wave[] = [];
   let sceneDirty = true;
+  let boundsDirty = true;
+  let themeDirty = true;
+  let cachedBounds: DOMRect | null = null;
+  let cachedBg = '';
+  let cachedGradient: { top: number; height: number; stop0: string; stop1: string } | null = null;
+  let textureWidth = 0;
+  let textureHeight = 0;
+  const uniforms = new Float32Array(32);
   const shaders: WebGLShader[] = [];
   const program = gl?.createProgram();
   const buffer = gl?.createBuffer();
@@ -111,8 +119,20 @@ export function createRosaryWater(area: HTMLElement, canvas: HTMLCanvasElement, 
     canvas.dataset.waterActive = 'false';
   }
 
+  function isEfficientMode() {
+    return document.documentElement.dataset.performance === 'efficient';
+  }
+
+  function getBounds(): DOMRect {
+    if (!cachedBounds || boundsDirty) {
+      cachedBounds = area.getBoundingClientRect();
+      boundsDirty = false;
+    }
+    return cachedBounds;
+  }
+
   function add(x: number, y: number, strength = 1) {
-    if (!ready || !enabled || disposed || document.hidden) return;
+    if (!ready || !enabled || disposed || document.hidden || isEfficientMode()) return;
     if (!waves.length) sceneDirty = true;
     waves.push({ x, y, started: performance.now(), strength });
     if (waves.length > 8) waves.shift();
@@ -121,7 +141,7 @@ export function createRosaryWater(area: HTMLElement, canvas: HTMLCanvasElement, 
 
   function draw(now: number) {
     frame = 0;
-    if (!enabled || disposed || document.hidden || !gl || !context || !ready) { clear(); return; }
+    if (!enabled || disposed || document.hidden || isEfficientMode() || !gl || !context || !ready) { clear(); return; }
     if (lastDraw && now - lastDraw < minFrameInterval - 1) {
       frame = requestAnimationFrame(draw);
       return;
@@ -141,7 +161,7 @@ export function createRosaryWater(area: HTMLElement, canvas: HTMLCanvasElement, 
       canvas.dataset.waterActive = 'false';
       return;
     }
-    const bounds = area.getBoundingClientRect();
+    const bounds = getBounds();
     // Giới hạn độ phân giải, số sóng và chỉ render trong lúc nước còn chuyển động.
     const ratio = Math.min(window.devicePixelRatio || 1, 1.5, 900 / Math.max(bounds.width, bounds.height, 1));
     const width = Math.max(1, Math.round(bounds.width * ratio));
@@ -153,40 +173,55 @@ export function createRosaryWater(area: HTMLElement, canvas: HTMLCanvasElement, 
     }
     if (sceneDirty || area.classList.contains('animating')) {
       context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      const host = area.closest('.tt-rosary') ?? area;
-      const hostStyle = getComputedStyle(host);
+      if (themeDirty || boundsDirty) {
+        const host = area.closest('.tt-rosary') ?? area;
+        const hostStyle = getComputedStyle(host);
+        cachedBg = hostStyle.getPropertyValue('--bg');
+        cachedGradient = null;
+        // Đọc hai stop từ gradient thật của màn, không chép bảng màu vào renderer.
+        const background = hostStyle.backgroundImage;
+        if (background.startsWith('linear-gradient(')) {
+          const parts: string[] = [];
+          let depth = 0; let start = 16;
+          for (let i = start; i < background.length - 1; i++) {
+            if (background[i] === '(') depth++;
+            if (background[i] === ')') depth--;
+            if (background[i] === ',' && depth === 0) { parts.push(background.slice(start, i).trim()); start = i + 1; }
+          }
+          parts.push(background.slice(start, -1).trim());
+          const last = parts[1]?.match(/^(.*)\s+([\d.]+)%$/);
+          if (parts.length === 2 && last) {
+            const hostBounds = host === area ? bounds : host.getBoundingClientRect();
+            const top = hostBounds.top - bounds.top;
+            cachedGradient = {
+              top,
+              height: hostBounds.height * Number(last[2]) / 100,
+              stop0: parts[0],
+              stop1: last[1]
+            };
+          }
+        }
+        themeDirty = false;
+      }
       context.clearRect(0, 0, bounds.width, bounds.height);
-      context.fillStyle = hostStyle.getPropertyValue('--bg');
+      context.fillStyle = cachedBg;
       context.fillRect(0, 0, bounds.width, bounds.height);
-      // Đọc hai stop từ gradient thật của màn, không chép bảng màu vào renderer.
-      const background = hostStyle.backgroundImage;
-      if (background.startsWith('linear-gradient(')) {
-        const parts: string[] = [];
-        let depth = 0; let start = 16;
-        for (let i = start; i < background.length - 1; i++) {
-          if (background[i] === '(') depth++;
-          if (background[i] === ')') depth--;
-          if (background[i] === ',' && depth === 0) { parts.push(background.slice(start, i).trim()); start = i + 1; }
-        }
-        parts.push(background.slice(start, -1).trim());
-        const last = parts[1]?.match(/^(.*)\s+([\d.]+)%$/);
-        if (parts.length === 2 && last) {
-          const hostBounds = host.getBoundingClientRect();
-          const top = hostBounds.top - bounds.top;
-          const gradient = context.createLinearGradient(0, top, 0, top + hostBounds.height * Number(last[2]) / 100);
-          gradient.addColorStop(0, parts[0]);
-          gradient.addColorStop(1, last[1]);
-          context.fillStyle = gradient;
-          context.fillRect(0, 0, bounds.width, bounds.height);
-        }
+      if (cachedGradient) {
+        const gradient = context.createLinearGradient(0, cachedGradient.top, 0, cachedGradient.top + cachedGradient.height);
+        gradient.addColorStop(0, cachedGradient.stop0);
+        gradient.addColorStop(1, cachedGradient.stop1);
+        context.fillStyle = gradient;
+        context.fillRect(0, 0, bounds.width, bounds.height);
       }
       options?.paintBackground?.(context, bounds);
-      const beads = Array.from(area.querySelectorAll<HTMLElement>('.tt-rosary__bead'));
-      beads.sort((a,b) => Number(getComputedStyle(a).zIndex)-Number(getComputedStyle(b).zIndex));
-      for (const bead of beads) {
+      const beads = Array.from(area.querySelectorAll<HTMLElement>('.tt-rosary__bead')).map((bead) => ({
+        bead,
+        style: getComputedStyle(bead)
+      }));
+      beads.sort((a, b) => Number(a.style.zIndex) - Number(b.style.zIndex));
+      for (const { bead, style } of beads) {
         const image = bead.querySelector('img');
         if (!image?.complete || !image.naturalWidth) continue;
-        const style = getComputedStyle(bead);
         const matrix = new DOMMatrix(style.transform);
         const beadWidth = bead.offsetWidth;
         const beadHeight = bead.offsetHeight;
@@ -202,12 +237,18 @@ export function createRosaryWater(area: HTMLElement, canvas: HTMLCanvasElement, 
         context.restore();
       }
       gl.bindTexture(gl.TEXTURE_2D, texture ?? null);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+      if (textureWidth !== width || textureHeight !== height) {
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source);
+        textureWidth = width;
+        textureHeight = height;
+      } else {
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, source);
+      }
       sceneDirty = false;
     }
     gl.viewport(0, 0, width, height);
     gl.uniform2f(sizeLocation, bounds.width, bounds.height);
-    const uniforms = new Float32Array(32);
+    uniforms.fill(0);
     waves.forEach((wave, index) => {
       const age = (now-wave.started)/1000;
       uniforms.set([wave.x, wave.y, 12+age*155, Math.pow(Math.max(0,1-age/1.35),1.3)*wave.strength], index*4);
@@ -220,11 +261,12 @@ export function createRosaryWater(area: HTMLElement, canvas: HTMLCanvasElement, 
   }
 
   function point(event: PointerEvent) {
-    const bounds = area.getBoundingClientRect();
+    const bounds = getBounds();
     return { x: event.clientX-bounds.left, y: event.clientY-bounds.top };
   }
   function pointerDown(event: PointerEvent) {
-    if (!enabled || event.isPrimary === false || event.button !== 0 || activePointer !== null) return;
+    if (!enabled || isEfficientMode() || event.isPrimary === false || event.button !== 0 || activePointer !== null) return;
+    boundsDirty = true;
     // Dải hạt có feedback riêng sau khi owner chấp nhận lần niệm.
     const target = point(event);
     if (options?.canStartPointer ? !options.canStartPointer(event) : Math.abs(target.x-area.clientWidth/2) <= 70) return;
@@ -250,8 +292,16 @@ export function createRosaryWater(area: HTMLElement, canvas: HTMLCanvasElement, 
   window.addEventListener('pointercancel', pointerEnd);
   document.addEventListener('visibilitychange', visibilityChanged);
   canvas.addEventListener('webglcontextlost', contextLost);
-  const themeObserver = new MutationObserver(() => { sceneDirty = true; });
-  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  const resizeObserver = typeof ResizeObserver !== 'undefined'
+    ? new ResizeObserver(() => { boundsDirty = true; sceneDirty = true; })
+    : null;
+  resizeObserver?.observe(area);
+  const themeObserver = new MutationObserver(() => {
+    themeDirty = true;
+    sceneDirty = true;
+    if (isEfficientMode()) clear();
+  });
+  themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-performance'] });
   return {
     setEnabled(value: boolean) { enabled = value; if (!value) clear(); },
     invalidate() { sceneDirty = true; },
@@ -265,6 +315,7 @@ export function createRosaryWater(area: HTMLElement, canvas: HTMLCanvasElement, 
       window.removeEventListener('pointercancel', pointerEnd);
       document.removeEventListener('visibilitychange', visibilityChanged);
       canvas.removeEventListener('webglcontextlost', contextLost);
+      resizeObserver?.disconnect();
       themeObserver.disconnect();
       shaders.forEach(shader => gl?.deleteShader(shader));
       if (buffer) gl?.deleteBuffer(buffer);

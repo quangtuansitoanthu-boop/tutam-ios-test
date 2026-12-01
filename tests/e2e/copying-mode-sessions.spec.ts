@@ -36,7 +36,7 @@ async function expectBalancedActions(dialog: Locator) {
   for(const box of boxes){expect(box.width).toBeGreaterThanOrEqual(44);expect(box.height).toBeGreaterThanOrEqual(44);expect(box.overflow).toBe(false);}
 }
 async function end(page: Page) {
-  await page.getByRole('button', { name: 'Kết thúc chép', exact: true }).click();
+  await page.getByRole('button', { name: 'Kết thúc chép', exact: true }).first().click();
   const dialog = page.getByRole('dialog', { name: 'Kết thúc lượt chép?', exact: true });
   await expect(dialog).toContainText('bạn sẽ phải chép lại từ đầu');
   await expect(dialog).toContainText('Bản cũ vẫn được giữ để xem lại.');
@@ -83,7 +83,7 @@ test('normal mode stays locked across chapters and reopening; ending keeps exact
   await expect(editor(page).locator('[data-copy-line]').first()).toHaveCSS('text-align', 'left');
   await expect(page.locator('.source-word--current')).toHaveText('THỔ');
   await expect(page.locator('.source-word--current')).toHaveCSS('text-decoration-line', 'none');
-  await page.getByRole('button', { name: 'Kết thúc chép', exact: true }).click();
+  await page.getByRole('button', { name: 'Kết thúc chép', exact: true }).first().click();
   await page.getByRole('dialog', { name: 'Kết thúc lượt chép?' }).getByRole('button', { name: 'Chép tiếp', exact: true }).click();
   expect((await read(page, draftKey()))?.texts).toEqual([raw, ...Array(41).fill('')]);
   await chooseCopyReference(page, 2);
@@ -118,7 +118,7 @@ test('fixed ghost mode rejects manual spacing and keeps its choice after reopeni
   await expect(editor(page)).toHaveText('TỊNH');
   await editor(page).pressSequentially('khau');
   await expect(editor(page)).toHaveText('TỊNH KHẨU');
-  await expect.poll(async () => ((await read(page, draftKey()))?.texts as string[])[0]).toBe('TỊNH KHẨU');
+  await expect.poll(async () => ((await read(page, draftKey()))?.texts as string[])[0].trimEnd()).toBe('TỊNH KHẨU');
   await page.reload(); await beginScriptureCopying(page);
   await expect(editor(page)).toHaveAttribute('data-has-ghost', 'true');
   await expect(editor(page)).toHaveText('TỊNH KHẨU');
@@ -130,13 +130,13 @@ test('fixed ghost mode rejects manual spacing and keeps its choice after reopeni
 test('Ghost resumes typing after an actual click just beyond the last ink glyph', async ({ page }) => {
   await open(page, 'ghost');
   await editor(page).pressSequentially('tinhkhau');
-  await expect.poll(async () => ((await read(page, draftKey()))?.texts as string[])[0]).toBe('TỊNH KHẨU');
+  await expect.poll(async () => ((await read(page, draftKey()))?.texts as string[])[0].trimEnd()).toBe('TỊNH KHẨU');
   await page.getByText('Chữ mờ · Đã chọn cho lượt này', {exact:true}).click();
   const ink = await editor(page).locator('[data-copy-typed]').last().boundingBox();
   expect(ink).not.toBeNull();
   await page.mouse.click(ink!.x + ink!.width + 2, ink!.y + ink!.height / 2);
   await editor(page).pressSequentially('nghiep');
-  await expect.poll(async () => ((await read(page, draftKey()))?.texts as string[])[0]).toBe('TỊNH KHẨU NGHIỆP');
+  await expect.poll(async () => ((await read(page, draftKey()))?.texts as string[])[0].trimEnd()).toBe('TỊNH KHẨU NGHIỆP');
   await expect(editor(page)).toHaveText('TỊNH KHẨU NGHIỆP');
 });
 

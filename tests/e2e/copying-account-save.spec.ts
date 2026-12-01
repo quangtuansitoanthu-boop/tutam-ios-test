@@ -162,7 +162,10 @@ test('opening a newer server copy preserves and recovers an unsent draft without
   await expect.poll(() => localAccountText(page)).toBe(unsent);
   cloud = { ...snapshot('Bản lưu mới từ thiết bị khác'), revision: 2, savedAt: '2026-11-27T06:00:00.000Z' };
   page.on('dialog', dialog => dialog.accept());
-  await page.reload(); await beginScriptureCopying(page);
+  await page.reload();
+  await page.getByTestId('start-copying').click();
+  await expect(page.getByTestId('copying-preparation')).toBeVisible();
+  await page.getByTestId('confirm-copying-guide').click();
   const conflict = page.getByRole('dialog', { name: 'Có phần chép mới chưa lưu lên máy chủ', exact: true });
   await expect(conflict).toBeVisible();
   await conflict.getByRole('button', { name: 'Mở bản đã lưu', exact: true }).click();
@@ -205,7 +208,10 @@ test('switching to a saved older edition keeps the current-edition unsent draft 
   cloud = { ...snapshot('Bản lưu theo kinh cũ'), sourceVersion: legacy.version,
     texts: legacy.chapters[0].blocks.map((_, index) => index === 0 ? 'Bản lưu theo kinh cũ' : '') };
   page.on('dialog', dialog => dialog.accept());
-  await page.reload(); await beginScriptureCopying(page);
+  await page.reload();
+  await page.getByTestId('start-copying').click();
+  await expect(page.getByTestId('copying-preparation')).toBeVisible();
+  await page.getByTestId('confirm-copying-guide').click();
   const conflict = page.getByRole('dialog', { name: 'Có phần chép mới chưa lưu lên máy chủ', exact: true });
   await expect(conflict).toBeVisible();
   await conflict.getByRole('button', { name: 'Mở bản đã lưu', exact: true }).click();

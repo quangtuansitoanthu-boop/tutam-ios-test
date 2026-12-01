@@ -13,7 +13,10 @@ public class ExternalLinksPlugin extends Plugin {
     @PluginMethod
     public void openStore(PluginCall call) {
         String url = call.getString("url");
-        if (!"https://play.google.com/store/apps/details?id=vn.quangtu.tutam".equals(url)) {
+        Uri uri = url == null ? null : Uri.parse(url);
+        if (uri == null || !"https".equals(uri.getScheme()) || !"play.google.com".equalsIgnoreCase(uri.getHost())
+            || uri.getUserInfo() != null || !"/store/apps/details".equals(uri.getPath())
+            || !"vn.quangtu.tutam".equals(uri.getQueryParameter("id"))) {
             call.reject("Invalid Play Store URL");
             return;
         }
@@ -22,7 +25,7 @@ public class ExternalLinksPlugin extends Plugin {
         activity.runOnUiThread(() -> {
             if (activity.isFinishing() || activity.isDestroyed()) { call.reject("Activity unavailable"); return; }
             try {
-                Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                Intent intent = new Intent(Intent.ACTION_VIEW, uri);
                 intent.setPackage("com.android.vending");
                 activity.startActivity(intent);
                 call.resolve();

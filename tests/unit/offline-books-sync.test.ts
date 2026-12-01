@@ -1,13 +1,15 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { LibraryArticle } from '$lib/components/library/article';
-import { downloadAllNewBooks, downloadBookOffline, DOWNLOADED_BOOKS_STORAGE_KEY, readDownloadedBooks } from '$lib/browser/offline-books-sync';
+import { downloadAllNewBooks, downloadBookOffline, DOWNLOADED_BOOKS_STORAGE_KEY, isBookOffline, readDownloadedBooks } from '$lib/browser/offline-books-sync';
 import { readOfflineApiResponse } from '$lib/browser/native-api-cache';
 
 vi.mock('$lib/browser/native-api', () => ({
   resolveApiUrl: (path: string) => path,
   isHtmlResponse: (response: Response) => (response.headers.get('content-type') ?? '').includes('text/html'),
 }));
-vi.mock('$lib/data/offline-bundled-articles.json', () => ({ default: [] }));
+vi.mock('$lib/data/bundled-book-ids.json', () => ({ default: ['bundled-book-1'] }));
 vi.mock('$lib/browser/offline-bundled-resolver', () => ({
   resolveOfflineBundledResponse: async () => null,
   readUpdatedBundledContentResponse: async () => null,
@@ -155,5 +157,12 @@ describe('legacy offline book completion', () => {
     vi.stubGlobal('localStorage', { getItem: () => null, setItem: () => { throw new DOMException('Full', 'QuotaExceededError'); } });
     await expect(downloadBookOffline(book)).rejects.toThrow();
     expect(dispatchEvent).not.toHaveBeenCalled();
+  });
+
+  it('does not statically import offline-bundled-articles.json and recognizes bundled-book-ids.json in isBookOffline', () => {
+    const source = readFileSync(resolve('src/lib/browser/offline-books-sync.ts'), 'utf8');
+    expect(source).not.toContain('offline-bundled-articles.json');
+    expect(isBookOffline('bundled-book-1')).toBe(true);
+    expect(isBookOffline('unbundled-book')).toBe(false);
   });
 });

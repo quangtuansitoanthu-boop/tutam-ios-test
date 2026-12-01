@@ -29,6 +29,7 @@ export function createPracticeAutoScrollController(
   let maxScrollY = 0;
   let lastMetricsAt = 0;
   let lastTime = 0;
+  let lastStepTime = 0;
 
   function refreshScrollLimit(now: number): void {
     maxScrollY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
@@ -44,8 +45,13 @@ export function createPracticeAutoScrollController(
 
   function step(time: number): void {
     if (!active) return;
+    if (lastStepTime && time - lastStepTime < 15) {
+      frame = requestAnimationFrame(step);
+      return;
+    }
     const elapsed = lastTime ? time - lastTime : 16.6;
     lastTime = time;
+    lastStepTime = time;
     if (time - lastMetricsAt >= 1000) refreshScrollLimit(time);
     const currentY = window.scrollY;
     if (Math.abs(currentY - exactScrollY) > 2) {
@@ -82,6 +88,7 @@ export function createPracticeAutoScrollController(
     exactScrollY = window.scrollY;
     lastAppliedY = Math.round(exactScrollY);
     lastTime = performance.now();
+    lastStepTime = 0;
     refreshScrollLimit(lastTime);
     onActiveChange(true);
     frame = requestAnimationFrame(step);

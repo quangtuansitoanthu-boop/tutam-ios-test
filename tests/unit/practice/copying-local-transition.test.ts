@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, it, vi } from 'vitest';
 import ts from 'typescript';
 import { editCopyingPage } from '../../../src/lib/domain/practice/copying-pages';
+import { updateFormatSpansOnEdit } from '../../../src/lib/domain/practice/copying-typed-format';
 
 const route = readFileSync('src/routes/tu-tap/chep-kinh/+page.svelte', 'utf8');
 const script = route.match(/<script lang="ts">([\s\S]*?)<\/script>/u)![1];
@@ -28,6 +29,7 @@ it.each(['resolve', 'reject'] as const)('places typing in the selected passage b
     },
     syncView() { state.draft = snapshot(); }, tick: async () => {}, scheduleEditorReflow: vi.fn(),
     followEditorCaret: vi.fn(), checkTypingAutoAdvance: vi.fn(), editCopyingPage,
+    updateFormatSpansOnEdit, userFormatSpans: [], activeBold: false, activeItalic: false,
     localizeUi: (value: string) => value, isBlockedCopyInput: () => false,
   };
   // Execute actual route owners; the workspace retains its synchronous block mutation.

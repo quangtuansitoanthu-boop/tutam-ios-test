@@ -179,14 +179,6 @@ export function createAmbientSoundController(nativeMixing: () => boolean = () =>
     strikeMaster.connect(destination);
     const group: typeof activeNodes = [strikeMaster];
 
-    // Slow pulsation (theta-wave beat at 3.5Hz)
-    const lfo = ctx.createOscillator();
-    lfo.frequency.setValueAtTime(3.5, now);
-    const lfoGain = ctx.createGain();
-    lfoGain.gain.setValueAtTime(0.08, now);
-    lfo.connect(lfoGain.gain);
-    group.push({ disconnect: () => lfo.disconnect() }, lfoGain);
-
     for (const h of harmonics) {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();

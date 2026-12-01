@@ -227,10 +227,10 @@ it('strips nested DEBUG regions while preserving all release whitespace and othe
 
 it('keeps release bytes, footer schema, public numeric sampling, caps and observer counts unchanged', () => {
   const release = stripDebugRegions(source);
-  // Frozen R02 baseline: public remove + historyFile(createDirectory:).
+  // Frozen R02 baseline + DivinationHistory SHA-256 fallback & ExternalLinks URLComponents:
   // Pre-R02: 20273 bytes, SHA256 a1ea83f292e700d6146b19f898aaef0fe0e5c62cbb591d8eee0ff7ad5c393afc.
-  expect(Buffer.byteLength(release)).toBe(21180);
-  expect(createHash('sha256').update(release).digest('hex')).toBe('81d85713b0e350f1ecd33f0f5c6ed6c03180a716e7b671c8765d6cabba2c4b52');
+  expect(Buffer.byteLength(release)).toBe(21951);
+  expect(createHash('sha256').update(release).digest('hex')).toBe('60ba030c378047d7f2a4aa3c68807f48012d09ab1b10a4bc3aba0957c907db60');
   expect(release).not.toContain('libraryInputTokens');
   expect(release).not.toContain('native-library-search-state');
   expect(release).not.toContain('TuTapQADivinationRemovalProbe');

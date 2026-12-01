@@ -385,13 +385,22 @@ public class DharmaAudioPlugin extends Plugin {
                 if (selectedGeneration != principalGeneration) throw new IllegalStateException("Audio principal changed");
                 if (practiceSounds == null) practiceSounds = new PracticeSounds(getContext(), main);
                 String channel = call.getString("channel", "");
-                if (call.getBoolean("stop", false)) practiceSounds.stop(channel);
+                String ownerId = call.getString("ownerId");
+                String cue = call.getString("cue", "");
+                if (call.getBoolean("stop", false)) {
+                    if (channel.equals("cue") && ownerId != null) practiceSounds.stopOwnedCue(ownerId);
+                    else practiceSounds.stop(channel);
+                }
                 else if (channel.equals("ambient")) {
                     float volume = (float) Math.max(0, Math.min(1, call.getDouble("volume", 0.5)));
                     if (call.getString("source") == null) practiceSounds.volume(volume);
                     else practiceSounds.ambient(call.getString("source", ""), volume);
                 }
-                else if (channel.equals("cue")) practiceSounds.cue(call.getString("cue", ""),
+                else if (channel.equals("cue") && (cue.equals("divination-shake") || cue.equals("divination-coins") || cue.equals("divination-moc"))) {
+                    if (foreground) practiceSounds.divinationCue(cue, ownerId,
+                        (float) Math.max(0, Math.min(1, call.getDouble("volume", 0.65))));
+                }
+                else if (channel.equals("cue")) practiceSounds.cue(cue,
                     Math.max(0, Math.min(5000, call.getInt("delayMs", 0))));
                 else throw new IllegalArgumentException("Invalid sound channel");
                 call.resolve();
@@ -401,6 +410,7 @@ public class DharmaAudioPlugin extends Plugin {
 
     @Override protected void handleOnPause() {
         foreground = false;
+        if (practiceSounds != null) practiceSounds.stopOwnedCue();
         updateTicker();
         super.handleOnPause();
     }

@@ -568,4 +568,10 @@
     border-radius:var(--radius-control);
     box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(60,40,10,.08),0 2px 6px rgba(60,40,10,.06);
   }
+  @supports (content-visibility: auto) and (contain-intrinsic-block-size: auto 1px) {
+    .ttp-content > :global(:is(p, blockquote, .tt-content__line)) {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 2.4em;
+    }
+  }
 </style>

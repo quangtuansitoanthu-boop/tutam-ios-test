@@ -85,7 +85,7 @@ public class AppSystemBarsPlugin extends Plugin {
             if (activity.isFinishing() || activity.isDestroyed()) { call.reject("Activity unavailable"); return; }
             try {
                 android.view.Window window = activity.getWindow();
-                SystemBarStyle style = dark ? SystemBarStyle.dark(background) : SystemBarStyle.light(background, background);
+                SystemBarStyle style = dark ? SystemBarStyle.dark(Color.TRANSPARENT) : SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT);
                 EdgeToEdge.enable(activity, style, style);
                 WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(window, window.getDecorView());
                 controller.setAppearanceLightStatusBars(!dark);

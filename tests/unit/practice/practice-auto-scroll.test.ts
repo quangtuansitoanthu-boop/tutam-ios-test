@@ -81,4 +81,30 @@ describe('practice auto-scroll lifecycle', () => {
     expect(controller.isActive()).toBe(false);
     controller.destroy();
   });
+
+  it('caps 120Hz rAF steps to ~60fps without losing elapsed time', () => {
+    const controller = createPracticeAutoScrollController(() => undefined, 2);
+    controller.start();
+
+    pendingFrame?.(16.6);
+    expect(browserWindow.scrollTo).toHaveBeenCalledTimes(1);
+    expect(browserWindow.scrollTo).toHaveBeenLastCalledWith({
+      behavior: 'instant',
+      left: 0,
+      top: 2
+    });
+
+    pendingFrame?.(24.9);
+    expect(browserWindow.scrollTo).toHaveBeenCalledTimes(1);
+
+    pendingFrame?.(33.2);
+    expect(browserWindow.scrollTo).toHaveBeenCalledTimes(2);
+    expect(browserWindow.scrollTo).toHaveBeenLastCalledWith({
+      behavior: 'instant',
+      left: 0,
+      top: 4
+    });
+
+    controller.destroy();
+  });
 });

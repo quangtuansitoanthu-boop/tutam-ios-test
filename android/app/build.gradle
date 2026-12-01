@@ -26,8 +26,8 @@ android {
         applicationId "vn.quangtu.tutam"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 35
-        versionName "1.2.31"
+        versionCode 41
+        versionName "1.2.36"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -55,7 +55,7 @@ android {
     }
     lint {
         abortOnError false
-        checkReleaseBuilds false
+        checkReleaseBuilds true
     }
 }
 

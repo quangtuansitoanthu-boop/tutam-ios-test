@@ -2060,7 +2060,7 @@
   .copy-writing .copy-note,.copy-writing .review-actions strong{color:var(--copy-paper-ink)}
   .editor-review-btn,.editor-finish-btn{flex-shrink:0;white-space:nowrap}
   .copy-writing .editor-tools>.icon-button{color:var(--text)}
-  .editor-fmt-btn,.editor-align-btn{min-width:44px;min-height:44px;padding:0;font-family:var(--font-reader);font-size:1rem}
+  .editor-fmt-btn,.editor-align-btn{flex-shrink:0;min-width:44px;min-height:44px;padding:0;font-family:var(--font-reader);font-size:1rem}
   .editor-fmt-bold{font-weight:800}
   .editor-fmt-italic{font-style:italic;font-weight:700}
   .editor-fmt-btn[aria-pressed="true"],.editor-align-btn[aria-pressed="true"]{background:var(--gold-light);border-color:var(--gold);color:var(--brown)}
@@ -2257,7 +2257,7 @@
     .copy-writing .source-tools:not(.tools-open){display:none}
     .copy-writing .source-tools.tools-open,.copy-writing .editor-tools.tools-open{display:flex;padding:0 var(--radius-sm) var(--radius-sm);gap:4px;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
     .copy-writing .editor-tools.tools-open{padding:0;border:0;width:100%;align-items:center}
-    .copy-writing .editor-tools .compact-editor-display{flex:0 1 auto}
+    .copy-writing .editor-tools .compact-editor-display{flex:0 0 auto}
     .copy-writing .editor-tools .editor-pages{gap:calc(var(--radius-sm) / 2)}
     .copy-writing .source-tools .source-font-controls{display:flex}
     .source-tools .sample-speech{font-size:var(--font-size-meta);padding-inline:var(--radius-sm)}

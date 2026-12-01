@@ -3,7 +3,7 @@ import { isOnlineOnlyBook } from '$lib/domain/online-only-policy';
 import { isContentAvailable } from './ios-content-policy';
 import { isHtmlResponse, resolveApiUrl } from '$lib/browser/native-api';
 import { storeDownloadedBookResponse } from './native-api-cache';
-import offlineArticlesRaw from '$lib/data/offline-bundled-articles.json';
+import bundledBookIdsRaw from '$lib/data/bundled-book-ids.json';
 
 export const DOWNLOADED_BOOKS_STORAGE_KEY = 'tutam_downloaded_books_v1';
 export const DISMISSED_NEW_BOOKS_STORAGE_KEY = 'tutam_dismissed_new_books_v1';
@@ -17,11 +17,8 @@ export interface DownloadedBookInfo {
 }
 
 // Tập hợp ID các sách đã được đóng gói sẵn trong file app tĩnh
-const bundledArticles = Array.isArray(offlineArticlesRaw) ? offlineArticlesRaw : [];
 const bundledBookIds = new Set<string>(
-  bundledArticles
-    .filter((a: any) => Boolean(a.has_muc_luc || (Number(a.so_tap || 0) > 0)))
-    .map((a: any) => String(a.id || ''))
+  Array.isArray(bundledBookIdsRaw) ? bundledBookIdsRaw.map((id) => String(id || '')).filter(Boolean) : []
 );
 
 function getStorage(): Storage | null {

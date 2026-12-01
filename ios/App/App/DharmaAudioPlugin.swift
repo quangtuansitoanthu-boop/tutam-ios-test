@@ -93,7 +93,7 @@ public class DharmaAudioPlugin: CAPPlugin, CAPBridgedPlugin {
         }
         timeObserver = observedPlayer.addPeriodicTimeObserver(forInterval: CMTime(seconds: 1, preferredTimescale: 600), queue: .main) { [weak self, weak observedPlayer] _ in
             guard let self = self, self.player === observedPlayer, !self.queueID.isEmpty else { return }
-            self.publish()
+            self.publish(syncSystemMetadata: false)
         }
     }
 
@@ -440,10 +440,12 @@ public class DharmaAudioPlugin: CAPPlugin, CAPBridgedPlugin {
         if includeAlbum && !queueID.isEmpty { value["album"] = album }
         return value
     }
-    private func publish() {
+    private func publish(syncSystemMetadata: Bool = true) {
         tickSleep()
-        updateRemoteCommands()
-        updateNowPlaying()
+        if syncSystemMetadata {
+            updateRemoteCommands()
+            updateNowPlaying()
+        }
         publishWidget()
         notifyListeners("state", data: state())
     }

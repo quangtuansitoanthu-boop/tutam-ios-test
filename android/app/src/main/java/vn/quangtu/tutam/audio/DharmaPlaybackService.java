@@ -51,7 +51,7 @@ public class DharmaPlaybackService extends MediaSessionService {
             .setAudioAttributes(new AudioAttributes.Builder().setUsage(C.USAGE_MEDIA)
                 .setContentType(C.AUDIO_CONTENT_TYPE_SPEECH).build(), true)
             .setHandleAudioBecomingNoisy(true)
-            .setWakeMode(C.WAKE_MODE_NETWORK)
+            .setWakeMode(C.WAKE_MODE_LOCAL)
             .setSeekBackIncrementMs(10000).setSeekForwardIncrementMs(30000)
             .build();
         // WebView đã giải mã hình của MP4, dịch vụ phát nền chỉ cần phần tiếng.
@@ -59,6 +59,7 @@ public class DharmaPlaybackService extends MediaSessionService {
             .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, true).build());
         // Phục hồi trước listener/ticker để queue rỗng lúc cold start không xóa snapshot.
         DharmaAudioWidgetStore.restore(this, player);
+        updateWakeMode();
         org.json.JSONObject savedDisplay = DharmaAudioWidgetStore.read(this).optJSONObject("display");
         if (savedDisplay != null && player.getMediaItemCount() > 0) {
             recoveredCheckpoint = savedDisplay;
@@ -70,6 +71,7 @@ public class DharmaPlaybackService extends MediaSessionService {
             @Override public void onTimelineChanged(androidx.media3.common.Timeline timeline, int reason) {
                 DharmaAudioWidgetStore.invalidateQueue();
                 DharmaAudioPlugin.flushCacheEvictions(DharmaPlaybackService.this);
+                updateWakeMode();
             }
             @Override public void onPlaybackStateChanged(int state) {
                 // playWhenReady can remain true in STATE_ENDED. Publish a stopped
@@ -92,6 +94,7 @@ public class DharmaPlaybackService extends MediaSessionService {
                     player.pause();
                     setSleep(0, false);
                 }
+                updateWakeMode();
             }
             @Override public void onEvents(Player changed, Player.Events events) { publishWidget(); }
         });
@@ -302,6 +305,27 @@ public class DharmaPlaybackService extends MediaSessionService {
     }
     long getSleepRemainingMs() { return sleepRemainingMs; }
     boolean getSleepAtEnd() { return sleepAtEnd; }
+
+    private void updateWakeMode() {
+        if (player == null) return;
+        MediaItem item = player.getCurrentMediaItem();
+        android.net.Uri uri = item != null && item.localConfiguration != null ? item.localConfiguration.uri : null;
+        if (uri == null) {
+            player.setWakeMode(C.WAKE_MODE_LOCAL);
+            return;
+        }
+        String scheme = uri.getScheme();
+        boolean isLocal = "file".equals(scheme) || "asset".equals(scheme)
+            || "content".equals(scheme) || "android.resource".equals(scheme);
+        if (!isLocal) {
+            android.net.Uri resolved = DharmaAudioPlugin.resolveCached(this, uri);
+            if (resolved != null && "file".equals(resolved.getScheme())) {
+                isLocal = true;
+            }
+        }
+        boolean isNetwork = !isLocal && ("http".equals(scheme) || "https".equals(scheme));
+        player.setWakeMode(isNetwork ? C.WAKE_MODE_NETWORK : C.WAKE_MODE_LOCAL);
+    }
 
     @Override public MediaSession onGetSession(MediaSession.ControllerInfo controllerInfo) { return session; }
     @Override public void onDestroy() {

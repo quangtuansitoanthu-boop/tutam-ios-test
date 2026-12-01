@@ -74,6 +74,12 @@ for (const [book, count] of [[diaTang, 15], [phapHoa, 28], [langNghiem, 10], [du
     await page.locator('.books button').filter({ hasText: new RegExp(book.title, 'i') }).click();
     await expect(page.getByTestId('copying-preparation')).toBeVisible();
     await page.getByTestId('confirm-copying-guide').click();
+    const modeHeading = page.getByRole('heading', { name: /^(Chọn cách chép kinh|Choose how to copy)$/ });
+    await expect(modeHeading.or(page.locator('#copy-text'))).toBeVisible();
+    if (await modeHeading.isVisible()) {
+      await page.getByRole('radio', { name: /^(Chép chữ thường|Free writing)/ }).check();
+      await page.getByRole('button', { name: /^(Bắt đầu chép|Start copying)$/ }).click();
+    }
     const toc = await openCopyReferenceToc(page);
     await expect(toc.getByRole('navigation', { name: 'Mục lục kinh mẫu', exact: true }).getByRole('button')).toHaveCount(count);
     await toc.evaluate(element => {
@@ -86,7 +92,7 @@ for (const [book, count] of [[diaTang, 15], [phapHoa, 28], [langNghiem, 10], [du
     await toc.getByRole('button', { name: 'Đóng', exact: true }).click();
     await expect(toc).toHaveCount(0);
     await expect(page.locator('html')).toHaveAttribute('data-copy-toc-closed-connected', 'true');
-    await expect(page.getByRole('button', { name: 'Chữ mờ', exact: true })).toBeVisible();
+    await expect(page.locator('#copy-text')).toHaveAttribute('data-has-ghost', 'false');
     await expect(page.getByRole('button', { name: 'Tùy chọn và bản đã lưu', exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Lưu lên máy chủ', exact: true })).toBeVisible();
 

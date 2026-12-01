@@ -4,7 +4,21 @@ import book from '../../src/lib/data/scripture-copying/dia-tang.json' with {type
 import {copySourceText} from '../../src/lib/domain/practice/copying-formatting';
 
 async function saved(page:Page){return page.evaluate(()=>new Promise<Array<{chapter:number;block:number;texts:string[];runId:string;savedTexts:string[];revision:number;pending:unknown}>>((resolve,reject)=>{const request=indexedDB.open('tutam-scripture-copying-v1');request.onerror=()=>reject(request.error);request.onsuccess=()=>{const db=request.result,tx=db.transaction('drafts'),read=tx.objectStore('drafts').getAll();tx.oncomplete=()=>{resolve(read.result.filter(row=>row.sutraId==='dia-tang'));db.close();};tx.onerror=()=>reject(tx.error);};}));}
-async function begin(page:Page,chapter:number){await page.goto('/tu-tap/chep-kinh');await page.locator('.books button').filter({hasText:/KINH ĐỊA TẠNG/i}).click();await expect(page.getByTestId('copying-preparation')).toBeVisible();await page.locator('#copy-chapter').selectOption(String(chapter));await expect(page.getByTestId('confirm-copying-guide')).toBeEnabled();await page.getByTestId('confirm-copying-guide').click();await expect(page.locator('#copy-text')).toBeVisible();}
+async function begin(page:Page,chapter:number,mode:'normal'|'ghost'='normal'){
+ await page.goto('/tu-tap/chep-kinh');
+ await page.locator('.books button').filter({hasText:/KINH ĐỊA TẠNG/i}).click();
+ await expect(page.getByTestId('copying-preparation')).toBeVisible();
+ await page.locator('#copy-chapter').selectOption(String(chapter));
+ await expect(page.getByTestId('confirm-copying-guide')).toBeEnabled();
+ await page.getByTestId('confirm-copying-guide').click();
+ const modeHeading=page.getByRole('heading',{name:/^(Chọn cách chép kinh|Choose how to copy)$/});
+ await expect(modeHeading.or(page.locator('#copy-text'))).toBeVisible();
+ if(await modeHeading.isVisible()){
+  await page.getByRole('radio',{name:mode==='ghost'?/^(Chép chữ mờ|Trace faint text)/:/^(Chép chữ thường|Free writing)/}).check();
+  await page.getByRole('button',{name:/^(Bắt đầu chép|Start copying)$/}).click();
+ }
+ await expect(page.locator('#copy-text')).toBeVisible();
+}
 async function selectBlock(page:Page,block:number){await page.getByRole('button',{name:'Tùy chọn và bản đã lưu',exact:true}).click();await page.locator('#mobile-copy-block').selectOption(String(block));await page.getByRole('button',{name:'Đóng tùy chọn',exact:true}).click();}
 const words=(text:string)=>text.normalize('NFC').replace(/\s+/gu,' ').trim();
 
@@ -12,7 +26,7 @@ test('Dia Tang 2 → 1 → 2 keeps both durable drafts and ghost follows the sel
  test.setTimeout(90000);await page.setViewportSize({width:393,height:851});await deferStartupNotification(page);page.on('dialog',dialog=>dialog.accept());
  const writes:string[]=[];page.on('request',r=>{if(new URL(r.url()).pathname==='/api/practice/copying')writes.push(r.method());});
  await begin(page,2);await selectBlock(page,1);
- const editor=page.locator('#copy-text'),ghost=page.getByRole('button',{name:'Chữ mờ',exact:true});
+ const editor=page.locator('#copy-text');
  const secondPrefix=copySourceText(book.chapters[1].blocks[1]).slice(0,45);
  await editor.pressSequentially(secondPrefix);
  await expect.poll(async()=> (await saved(page)).find(row=>row.chapter===2)?.texts[1]).toBe(secondPrefix);
@@ -23,26 +37,30 @@ test('Dia Tang 2 → 1 → 2 keeps both durable drafts and ghost follows the sel
  await editor.pressSequentially('BÀI KỆ KHAI KINH');
  await expect.poll(async()=> (await saved(page)).find(row=>row.chapter===1)?.texts[19]).toBe('BÀI KỆ KHAI KINH');
  const first=(await saved(page)).find(row=>row.chapter===1)!;
- for(let n=0;n<2;n++){
-  await ghost.click();await expect(ghost).toHaveAttribute('aria-pressed','true');
-  await expect(page.locator('.source-panel')).toHaveCount(0);
-  await expect(page.locator('.rich-copy-ghost')).toContainText('THẦN THÔNG');
-  await expect(page.locator('.rich-copy-ghost')).not.toContainText('PHÂN THÂN TẬP HỘI');
-  await ghost.click();await expect(ghost).toHaveAttribute('aria-pressed','false');
- }
  expect((await saved(page)).find(row=>row.chapter===1)).toEqual(first);
  expect((await saved(page)).find(row=>row.chapter===2)).toEqual(second);
  await chooseCopyReference(page,2);
  await expect(page.locator('.copy-chapter-location')).toHaveText(book.chapters[1].title);
  await expect.poll(async()=>words(await editor.innerText())).toBe(words(secondPrefix));
- await ghost.click();await expect(ghost).toHaveAttribute('aria-pressed','true');
- expect(words(await page.locator('.rich-copy-ghost').innerText())).toContain(words(copySourceText(book.chapters[1].blocks[1]).slice(secondPrefix.length,secondPrefix.length+70)));
  expect((await saved(page)).find(row=>row.chapter===2)).toEqual(second);
  await page.reload();await begin(page,2);
- await expect(ghost).toHaveAttribute('aria-pressed','true');
+ await expect(editor).toHaveAttribute('data-has-ghost','false');
  await expect.poll(async()=>words(await editor.innerText())).toBe(words(secondPrefix));
  expect((await saved(page)).find(row=>row.chapter===1)).toEqual(first);
  expect((await saved(page)).find(row=>row.chapter===2)).toEqual(second);
+ await page.getByRole('button',{name:'Kết thúc chép',exact:true}).first().click();
+ const endDialog=page.getByRole('dialog',{name:'Kết thúc lượt chép?'});
+ await expect(endDialog).toBeVisible();
+ await endDialog.getByRole('button',{name:'Kết thúc lượt này',exact:true}).click();
+ await page.getByRole('button',{name:'Bắt đầu lượt mới',exact:true}).click();
+ await page.getByRole('radio',{name:/^Chép chữ mờ/}).check();
+ await page.getByRole('button',{name:'Bắt đầu chép',exact:true}).click();
+ await expect(editor).toHaveAttribute('data-has-ghost','true');
+ await expect(page.locator('.source-panel')).toHaveCount(0);
+ await expect(page.locator('.rich-copy-ghost')).toContainText('THẦN THÔNG');
+ await expect(page.locator('.rich-copy-ghost')).not.toContainText('PHÂN THÂN TẬP HỘI');
+ await page.reload();await begin(page,2,'ghost');
+ await expect(editor).toHaveAttribute('data-has-ghost','true');
  expect(writes).toEqual([]);
 });
 
@@ -67,7 +85,7 @@ test('a delayed durable write blocks chapter switching and ghost until the outgo
  await expect.poll(()=>page.evaluate(()=>(window as Window & {heldCopyWrites?:Array<()=>void>}).heldCopyWrites?.length??0)).toBeGreaterThan(0);
  const toc=await openCopyReferenceToc(page);
  await toc.getByRole('navigation').getByRole('button').nth(2).click();
- await expect(page.getByRole('button',{name:'Chữ mờ',exact:true})).toBeDisabled();
+ await expect(page.getByRole('button',{name:'Tùy chọn và bản đã lưu',exact:true})).toBeDisabled();
   await expect(page.getByRole('button',{name:'Lưu lên máy chủ',exact:true})).toBeDisabled();
  await expect(editor).toHaveAttribute('contenteditable','false');
  await expect(page.locator('.copy-chapter-location')).toHaveText(book.chapters[0].title);

@@ -253,15 +253,33 @@
     return audioEl;
   }
 
+  function startCheckInTimer(): void {
+    if (timerInterval) return;
+    timerInterval = setInterval(() => {
+      if (document.visibilityState === 'hidden') return;
+      refreshCheckInClock(new Date());
+    }, 1000);
+  }
+
+  function stopCheckInTimer(): void {
+    if (!timerInterval) return;
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+
   onMount(() => {
     mounted = true;
     const foreground = () => {
-      if (open && document.visibilityState !== 'hidden') {
-        refreshCheckInClock(new Date(), true);
-        audioCountdown.refresh();
-        sosCountdown.refresh();
-        if (isPlaying || isSosAlarmPlaying) void holdWakeLock();
+      if (!open) return;
+      if (document.visibilityState === 'hidden') {
+        stopCheckInTimer();
+        return;
       }
+      refreshCheckInClock(new Date(), true);
+      startCheckInTimer();
+      audioCountdown.refresh();
+      sosCountdown.refresh();
+      if (isPlaying || isSosAlarmPlaying) void holdWakeLock();
     };
     window.addEventListener('focus', foreground);
     document.addEventListener('visibilitychange', foreground);
@@ -276,7 +294,7 @@
   onDestroy(() => {
     audioDisposed = true;
     openGeneration++;
-    if (timerInterval) clearInterval(timerInterval);
+    stopCheckInTimer();
     audioCountdown.stop();
     stopAudio();
     if (localAudioBlobUrl) {
@@ -660,12 +678,11 @@
       openGeneration++;
       now = new Date();
       void openAbstinence();
-      timerInterval = setInterval(() => { refreshCheckInClock(new Date()); }, 1000);
+      if (document.visibilityState !== 'hidden') startCheckInTimer();
     } else if (!open && previousOpen) {
       previousOpen = false;
       openGeneration++;
-      if (timerInterval) clearInterval(timerInterval);
-      timerInterval = null;
+      stopCheckInTimer();
       stopSosAlarm();
       stopTibetanSingingBowl();
       stopAudio();

@@ -84,9 +84,108 @@ async function optimizeLePhat() {
   console.log(`✓ Optimized ${count} Le Phat images. Saved: ${(totalSaved / 1024 / 1024).toFixed(2)} MB`);
 }
 
+async function optimizeStaticImages() {
+  const imagesDir = path.resolve('static/images');
+  if (!fs.existsSync(imagesDir)) return;
+  const THRESHOLD_BYTES = 250 * 1024;
+  let totalSaved = 0;
+  let count = 0;
+
+  function walk(dir) {
+    const entries = fs.readdirSync(dir, { withFileTypes: true });
+    const out = [];
+    for (const entry of entries) {
+      const fullPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        if (entry.name === 'le-phat') continue;
+        out.push(...walk(fullPath));
+      } else if (entry.isFile()) {
+        out.push(fullPath);
+      }
+    }
+    return out;
+  }
+
+  const files = walk(imagesDir);
+  console.log(`Checking ${files.length} images in static/images (> 250 KB)...`);
+  for (const filePath of files) {
+    const baseName = path.basename(filePath);
+    if (baseName === 'temple-maskable-512.png') continue;
+
+    const stat = fs.statSync(filePath);
+    if (stat.size <= THRESHOLD_BYTES) continue;
+
+    const ext = path.extname(baseName).toLowerCase();
+    const origSize = stat.size;
+
+    try {
+      const inBuf = fs.readFileSync(filePath);
+      let pipeline = sharp(inBuf);
+      if (baseName === 'hat-kim-cang-bo-de-clean-20261023.png') {
+        pipeline = pipeline.resize({ width: 512, withoutEnlargement: true });
+      } else {
+        pipeline = pipeline.resize({ width: 1024, withoutEnlargement: true });
+      }
+
+      let outBuf;
+      if (ext === '.png') {
+        outBuf = await pipeline.png({ compressionLevel: 9, palette: true, quality: 90 }).toBuffer();
+      } else if (ext === '.jpg' || ext === '.jpeg') {
+        outBuf = await pipeline.jpeg({ quality: 82, mozjpeg: true, progressive: true }).toBuffer();
+      } else if (ext === '.webp') {
+        outBuf = await pipeline.webp({ quality: 82, effort: 5 }).toBuffer();
+      } else {
+        continue;
+      }
+
+      if (outBuf.length < origSize * 0.95) {
+        fs.writeFileSync(filePath, outBuf);
+        totalSaved += (origSize - outBuf.length);
+        count++;
+      }
+    } catch (err) {
+      console.warn(`Could not optimize ${baseName}:`, err.message);
+    }
+  }
+
+  console.log(`✓ Optimized ${count} heavy static/images files. Saved: ${(totalSaved / 1024 / 1024).toFixed(2)} MB`);
+}
+
+async function optimizeBranding() {
+  const targets = [
+    path.resolve('assets/branding/lotus-mark.png'),
+    path.resolve('assets/branding/tu-tap-logo.png'),
+  ];
+  let totalSaved = 0;
+  let count = 0;
+
+  for (const filePath of targets) {
+    if (!fs.existsSync(filePath)) continue;
+    const origSize = fs.statSync(filePath).size;
+    try {
+      const inBuf = fs.readFileSync(filePath);
+      const outBuf = await sharp(inBuf)
+        .png({ compressionLevel: 9, palette: true, quality: 90 })
+        .toBuffer();
+
+      if (outBuf.length < origSize * 0.95) {
+        fs.writeFileSync(filePath, outBuf);
+        totalSaved += (origSize - outBuf.length);
+        count++;
+      }
+    } catch (err) {
+      console.warn(`Could not optimize ${path.basename(filePath)}:`, err.message);
+    }
+  }
+
+  console.log(`✓ Optimized ${count} branding images. Saved: ${(totalSaved / 1024 / 1024).toFixed(2)} MB`);
+}
+
 async function run() {
   await optimizeCovers();
   await optimizeLePhat();
+  await optimizeStaticImages();
+  await optimizeBranding();
 }
 
 run().catch(console.error);

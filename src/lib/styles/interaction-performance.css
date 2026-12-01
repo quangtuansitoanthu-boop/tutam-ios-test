@@ -1,7 +1,10 @@
 :root:is([data-native-app='true'], [data-performance='efficient']) :is(
   .qts-nav, .qts-bottom-nav, .tt-topbar, .qt-top-floating-banners,
   .art-left-panel, .card-status-badge, .pt-toolbar, .pt-tabs,
-  .pt-mini-player, .pt-mp-restore-card, .pt-fp-backdrop,
+  .pt-mini-player, .pt-mp-restore-card, .pt-fp-backdrop, .pt-fp-sheet::backdrop,
+  .notification-modal-card::backdrop, .meditation-background-picker, .meditation-screen__guide-list,
+  .lp, .lp__header, .lp__footer, .lp__dropdowns-panel, .lp__arrow-btn, .lp__badge,
+  .lp__dialog-backdrop, .lp-fullscreen-back-btn, .lp-fullscreen-finish-btn, .lp-fullscreen-danh-hieu,
   .reader-boundary, .reader-tools-panel:not([data-dialog-glass]), .sheet-backdrop
 ) {
   backdrop-filter: none !important;
@@ -9,9 +12,12 @@
 }
 
 :root:is([data-native-app='true'], [data-performance='efficient']) :is(
-  .pt-mp-spin-ring, .pt-restore-disc, .playing-bars i,
+  .pt-mp-spin-ring, .pt-restore-disc, .playing-bars i, .pt-as-playing-bars i,
   .pt-mp-expand-hint, .pt-mp-hint-badge, .pt-mp-hint-hand, .pt-mp-hint-pointer,
-  .pt-mp-circle-action-btn.expand.has-hint, .art-card, .tt-card
+  .pt-mp-circle-action-btn.expand.has-hint, .art-card, .tt-card,
+  .lp__halo, .lp__badge-dot, .pb-congrats-lotus, .countdown-pulse,
+  .pb-hint-pill, .pb-hint-badge, .pb-hint-hand, .pb-btn-shopee-ready,
+  .sos-alarm-pulsing, .alarm-siren-flashing, .tt-music-bars .bar
 ) {
   animation: none !important;
 }

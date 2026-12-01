@@ -285,8 +285,8 @@ public class MainActivity extends BridgeActivity {
                         return super.shouldInterceptRequest(view, request);
                     }
                     String path = url.getPath();
-                    if (path != null) {
-                        if (path.startsWith("/assets/") || path.startsWith("/covers/") || path.startsWith("/offline-data/") || path.startsWith("/_app/") || path.startsWith("/images/") || path.startsWith("/vendor/") || path.equals("/offline-bundled-articles.json") || path.equals("/manifest.json")) {
+                    if (path != null && !path.contains("..")) {
+                        if (path.startsWith("/assets/") || path.startsWith("/covers/") || path.startsWith("/offline-data/") || path.startsWith("/_app/") || path.startsWith("/images/") || path.startsWith("/vendor/") || path.startsWith("/fonts/") || path.startsWith("/vegan/") || path.startsWith("/practice-badges/") || path.equals("/offline-bundled-articles.json") || path.equals("/manifest.json")) {
                             try {
                                 String cleanPath = path.startsWith("/") ? path.substring(1) : path;
                                 String assetPath = "public/" + cleanPath;
@@ -319,6 +319,9 @@ public class MainActivity extends BridgeActivity {
                 if (lower.endsWith(".mp3")) return "audio/mpeg";
                 if (lower.endsWith(".m4a")) return "audio/mp4";
                 if (lower.endsWith(".aac")) return "audio/aac";
+                if (lower.endsWith(".wav")) return "audio/wav";
+                if (lower.endsWith(".ogg")) return "audio/ogg";
+                if (lower.endsWith(".webm")) return lower.contains("/audio/") ? "audio/webm" : "video/webm";
                 if (lower.endsWith(".json")) return "application/json";
                 if (lower.endsWith(".png")) return "image/png";
                 if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "image/jpeg";

@@ -1,6 +1,7 @@
 import UIKit
 import Capacitor
 import WebKit
+import CryptoKit
 #if DEBUG
 import CoreFoundation
 
@@ -1044,6 +1045,16 @@ public class DivinationHistoryPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(name: "remove", returnType: CAPPluginReturnPromise)
     ]
 
+    private func historyFileName(for key: String) -> String {
+        let legacyFileName = Data(key.utf8).base64EncodedString().replacingOccurrences(of: "/", with: "_") + ".json"
+        if legacyFileName.utf8.count <= 255 {
+            return legacyFileName
+        }
+        let digest = SHA256.hash(data: Data(key.utf8))
+        let hex = digest.map { String(format: "%02x", $0) }.joined()
+        return "divination-sha256." + hex + ".json"
+    }
+
     private func historyFile(_ call: CAPPluginCall, createDirectory: Bool = true) throws -> URL {
         guard let key = call.getString("key"), !key.isEmpty, key.count <= 160 else {
             throw CocoaError(.fileWriteInvalidFileName)
@@ -1058,8 +1069,7 @@ public class DivinationHistoryPlugin: CAPPlugin, CAPBridgedPlugin {
             values.isExcludedFromBackup = true
             try directory.setResourceValues(values)
         }
-        let name = Data(key.utf8).base64EncodedString().replacingOccurrences(of: "/", with: "_")
-        return directory.appendingPathComponent(name + ".json")
+        return directory.appendingPathComponent(historyFileName(for: key))
     }
 
     @objc public func read(_ call: CAPPluginCall) {
@@ -1147,7 +1157,14 @@ public class ExternalLinksPlugin: CAPPlugin, CAPBridgedPlugin {
     }
 
     @objc public func openStore(_ call: CAPPluginCall) {
-        guard call.getString("url") == "https://apps.apple.com/app/id6829182305",
+        guard let urlString = call.getString("url"),
+              let components = URLComponents(string: urlString),
+              components.scheme?.lowercased() == "https",
+              components.host?.lowercased() == "apps.apple.com",
+              components.user == nil,
+              components.password == nil,
+              !components.path.contains(".."),
+              (components.path == "/app/id6829182305" || components.path.hasSuffix("/id6829182305")),
               let url = URL(string: "itms-apps://apps.apple.com/app/id6829182305"),
               let fallback = URL(string: "https://apps.apple.com/app/id6829182305") else {
             call.reject("Invalid App Store URL")

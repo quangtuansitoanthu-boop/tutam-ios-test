@@ -3,6 +3,7 @@ package vn.quangtu.tutam.widgets;
 import static org.junit.Assert.*;
 
 import android.content.Context;
+import android.content.ContextWrapper;
 import android.content.res.Configuration;
 import android.view.View;
 import android.widget.FrameLayout;
@@ -18,7 +19,64 @@ import vn.quangtu.tutam.R;
 
 @RunWith(AndroidJUnit4.class)
 public class CalendarWidgetRenderingTest {
-    // Fixture chỉ áp dụng lên View trong test, không ghi snapshot hay thay lịch đang dùng.
+    @Test public void absentAlarmManagerKeepsTheIsolatedCalendarSnapshotAndTickToken() throws Exception {
+        Context target = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        assertTrue("Only the isolated QA package may exercise this native fault", target.getPackageName().endsWith(".securityqa"));
+        assertEquals(android.content.pm.PackageManager.PERMISSION_DENIED,
+            target.checkSelfPermission(android.Manifest.permission.INTERNET));
+        android.appwidget.AppWidgetManager manager = android.appwidget.AppWidgetManager.getInstance(target);
+        assertNotNull(manager);
+        for (Class<?> owner : new Class<?>[]{BuddhistCalendarWidgetProvider.Small.class,
+                BuddhistCalendarWidgetProvider.Medium.class, BuddhistCalendarWidgetProvider.Large.class}) {
+            assertEquals("No QA launcher instance may be updated by this fault test", 0,
+                manager.getAppWidgetIds(new android.content.ComponentName(target, owner)).length);
+        }
+        java.io.File cache = target.getCacheDir().getCanonicalFile();
+        java.io.File directory = new java.io.File(cache, "calendar-null-alarm-" + java.util.UUID.randomUUID()).getCanonicalFile();
+        assertEquals(cache, directory.getParentFile());
+        assertTrue(directory.mkdir());
+        java.io.File snapshot = new java.io.File(directory, "buddhist-calendar-widget-v1.json");
+        byte[] original = new JSONObject().put("version", 1).put("locale", "vi")
+            .put("days", new org.json.JSONArray().put(day("2026-11-28"))).toString()
+            .getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        java.util.concurrent.atomic.AtomicInteger alarmLookups = new java.util.concurrent.atomic.AtomicInteger();
+        java.util.concurrent.atomic.AtomicInteger snapshotLookups = new java.util.concurrent.atomic.AtomicInteger();
+        Context isolated = new ContextWrapper(target) {
+            @Override public Context getApplicationContext() { return this; }
+            @Override public java.io.File getNoBackupFilesDir() { snapshotLookups.incrementAndGet(); return directory; }
+            @Override public Object getSystemService(String name) {
+                if (Context.ALARM_SERVICE.equals(name)) { alarmLookups.incrementAndGet(); return null; }
+                return super.getSystemService(name);
+            }
+        };
+        android.content.Intent tick = new android.content.Intent(target, BuddhistCalendarWidgetProvider.class)
+            .setAction("vn.quangtu.tutam.CALENDAR_WIDGET_TICK");
+        int lookupFlags = android.app.PendingIntent.FLAG_NO_CREATE | android.app.PendingIntent.FLAG_IMMUTABLE;
+        // Read-only lookups: never create, cancel or replace a pre-existing QA alarm token.
+        try {
+            android.app.PendingIntent before = android.app.PendingIntent.getBroadcast(target, 1510301, tick, lookupFlags);
+            java.nio.file.Files.write(snapshot.toPath(), original);
+            InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> BuddhistCalendarWidgetProvider.updateAll(isolated));
+            assertTrue("The real calendar owner must read only the redirected snapshot", snapshotLookups.get() > 0);
+            assertTrue("The test must reach the absent AlarmManager branch", alarmLookups.get() > 0);
+            assertArrayEquals(original, java.nio.file.Files.readAllBytes(snapshot.toPath()));
+            assertEquals("No snapshot sidecars or owner files may be created", 1, directory.list().length);
+            android.app.PendingIntent after = android.app.PendingIntent.getBroadcast(target, 1510301, tick, lookupFlags);
+            if (before == null) assertNull("An absent alarm service must not create a calendar tick token", after);
+            else assertEquals("Leave the pre-existing QA token intact", before, after);
+        } finally {
+            assertEquals(cache, directory.getCanonicalFile().getParentFile());
+            java.io.File[] files = directory.listFiles();
+            assertNotNull(files);
+            for (java.io.File file : files) {
+                assertEquals(directory, file.getCanonicalFile().getParentFile());
+                assertTrue(file.delete());
+            }
+            assertTrue(directory.delete());
+        }
+    }
+
+    // Các ca render bên dưới chỉ áp dụng fixture lên View, không thay snapshot đang dùng.
     private JSONObject day(String date) throws Exception {
         return new JSONObject().put("date", date).put("solarDate", "Thứ Hai, 02/11/2026")
             .put("solarDateShort", "02/11/2026").put("lunarDay", "24")

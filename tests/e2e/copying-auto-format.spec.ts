@@ -12,17 +12,31 @@ test.beforeEach(async ({ page }) => {
   page.on('dialog', dialog => dialog.accept());
 });
 
-async function openBook(page: Page, id: BookId = 'dia-tang') {
+async function enableAutoAlign(page: Page) {
+  const alignBtn = page.locator('.editor-align-btn');
+  if (await alignBtn.isVisible() && await alignBtn.getAttribute('aria-pressed') !== 'true') {
+    await alignBtn.click();
+    await expect(alignBtn).toHaveAttribute('aria-pressed', 'true');
+  }
+}
+
+async function openBook(page: Page, id: BookId = 'dia-tang', mode: 'normal' | 'ghost' = 'normal') {
   await page.goto('/tu-tap/chep-kinh');
   await expect(page.getByTestId('start-copying')).toBeEnabled();
   if (id === 'duoc-su') {
     await page.locator('.books').getByRole('button', { name: /KINH DƯỢC SƯ/u }).click();
     await expect(page.getByTestId('copying-preparation')).toBeVisible();
     await page.getByTestId('confirm-copying-guide').click();
-  } else await beginScriptureCopying(page);
+    const modeHeading = page.getByRole('heading', { name: /^(Chọn cách chép kinh|Choose how to copy)$/ });
+    await expect(modeHeading.or(editorFor(page))).toBeVisible();
+    if (await modeHeading.isVisible()) {
+      await page.getByRole('radio', { name: mode === 'ghost' ? /^(Chép chữ mờ|Trace faint text)/ : /^(Chép chữ thường|Free writing)/ }).check();
+      await page.getByRole('button', { name: /^(Bắt đầu chép|Start copying)$/ }).click();
+    }
+  } else await beginScriptureCopying(page, mode);
   await expect(editorFor(page)).toBeVisible();
-  await expect(page.locator('.editor-scroll-mode-toggle')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.editor-pages')).toHaveCount(0);
+  if (mode === 'normal') await enableAutoAlign(page);
 }
 
 async function withOptions(page: Page, action: (options: Locator) => Promise<void>) {
@@ -51,17 +65,7 @@ async function selectPassage(page: Page, block: number) {
 }
 
 async function continuousWriting(page: Page) {
-  if ((page.viewportSize()?.width ?? 1440) <= 700) {
-    await expect(page.locator('.editor-scroll-mode-toggle')).toBeHidden();
-    await expect(page.locator('.editor-scroll-mode-toggle')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('.editor-pages')).toHaveCount(0);
-    return;
-  }
-  const tools = page.locator('.editor-tools-trigger');
-  if (await tools.isVisible() && await tools.getAttribute('aria-expanded') !== 'true') await tools.click();
-  const continuous = page.getByRole('button', { name: 'Cuộn liên tục', exact: true });
-  await expect(continuous).toBeVisible();
-  if (await continuous.getAttribute('aria-pressed') !== 'true') await continuous.click();
+  await expect(page.locator('.editor-pages')).toHaveCount(0);
 }
 
 async function draft(page: Page, id: BookId, chapter = 1) {
@@ -236,19 +240,16 @@ test('ghost and scaled font reflow preserve caret and formatting while reference
   const editor = editorFor(page), typed = 'TỊNH KHẨU NGHIỆP';
   await editor.pressSequentially(typed);
   await expectRaw(page, 'dia-tang', 0, typed);
-  const ghost = page.getByRole('button', { name: 'Chữ mờ', exact: true });
-  await ghost.click();
-  await expect(ghost).toHaveAttribute('aria-pressed', 'true');
   await expect(editor).toBeFocused();
   await editor.focus(); await editor.press('ControlOrMeta+Home'); await editor.press('ArrowRight'); await editor.press('ArrowRight');
   const caret = await selectionOffsets(editor);
   expect(caret).toEqual([2, 2]);
   const before = await draft(page, 'dia-tang');
   const closingBefore = await draft(page, 'dia-tang', 13);
-  await expect(page.locator('.source-panel')).toHaveCount(0);
-  await ghost.click();
-  await expect(ghost).toHaveAttribute('aria-pressed', 'false');
+  await page.locator('.editor-align-btn').click();
   await expect(editor).toBeFocused();
+  expect(await selectionOffsets(editor)).toEqual(caret);
+  await page.locator('.editor-align-btn').click();
   expect(await selectionOffsets(editor)).toEqual(caret);
   expect(await draft(page, 'dia-tang')).toEqual(before);
   const toc = await openCopyReferenceToc(page);
@@ -269,9 +270,6 @@ test('ghost and scaled font reflow preserve caret and formatting while reference
   // Chapter navigation may move the caret; restore it with real keys before testing font reflow.
   await editor.focus(); await editor.press('ControlOrMeta+Home'); await editor.press('ArrowRight'); await editor.press('ArrowRight');
   expect(await selectionOffsets(editor)).toEqual(caret);
-  await ghost.click();
-  await expect(ghost).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.source-panel')).toHaveCount(0);
   for (const font of [{ id: 'reader', family: 'Bookerly', size: '20', pixels: 20 },
     { id: 'brignola', family: 'CopyBrignola', size: '28', pixels: 37.8 }]) {
     await page.setViewportSize({ width: 375, height: 1000 });
@@ -295,8 +293,6 @@ test('ghost and scaled font reflow preserve caret and formatting while reference
       expect(await draft(page, 'dia-tang')).toEqual(before);
     }
   }
-  await ghost.click();
-  await expect(ghost).toHaveAttribute('aria-pressed', 'false');
   await expect(editor).toBeFocused();
   await expectRaw(page, 'dia-tang', 0, typed);
   await expectLine(page, typed, 'center', true);
@@ -311,10 +307,9 @@ for (const [tag, form] of [['div', 'NFC'], ['p', 'NFD']] as const) test(`native 
   await beginScriptureCopying(page);
   await expect(editorFor(page)).toBeVisible();
   await continuousWriting(page);
-  const editor = editorFor(page), ghost = page.getByRole('button', { name: 'Chữ mờ', exact: true });
-  if (await ghost.getAttribute('aria-pressed') === 'true') await ghost.click();
-  await expect(ghost).toHaveAttribute('aria-pressed', 'false');
-  await expect(page.getByRole('button', { name: 'Cuộn liên tục', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await enableAutoAlign(page);
+  const editor = editorFor(page);
+  await expect(editor).toHaveAttribute('data-has-ghost', 'false');
   const title = 'TỊNH KHẨU NGHIỆP CHƠN NGÔN'.normalize(form);
   const verse = 'Tu rị tu rị, ma ha tu rị tu tu rị, ta bà ha (3 lần).'.normalize(form);
   const note = '(3 lần)'.normalize(form), raw = title + '\n\n' + verse;
@@ -369,12 +364,12 @@ for (const enabled of [false, true]) test(`canonical heading casing keeps raw co
   page.on('request', request => { if (new URL(request.url()).pathname === '/api/practice/copying') requests.push(request.method()); });
   await page.goto('/tu-tap/chep-kinh', { waitUntil: 'domcontentloaded' });
   await expect(page.getByTestId('start-copying')).toBeEnabled({ timeout: 15_000 });
-  await beginScriptureCopying(page);
-  const editor = editorFor(page), ghost = page.getByRole('button', { name: 'Chữ mờ', exact: true });
+  await beginScriptureCopying(page, enabled ? 'ghost' : 'normal');
+  const editor = editorFor(page);
   await expect(editor).toBeVisible();
   await continuousWriting(page);
-  if (await ghost.getAttribute('aria-pressed') !== String(enabled)) await ghost.click();
-  await expect(ghost).toHaveAttribute('aria-pressed', String(enabled));
+  await expect(editor).toHaveAttribute('data-has-ghost', String(enabled));
+  if (!enabled) await enableAutoAlign(page);
   const title = 'TỊNH KHẨU NGHIỆP CHƠN NGÔN';
   const verse = 'Tu rị tu rị, ma ha tu rị tu tu rị, ta bà ha.';
   // Bỏ hướng dẫn tùy chọn (3 lần) như luồng người dùng; chữ mờ giữ dấu xuống dòng nguồn.
@@ -424,26 +419,25 @@ for (const enabled of [false, true]) test(`canonical heading casing keeps raw co
   await expect.poll(() => editor.textContent()).toBe(committed);
   await expect.poll(() => selectionOffsets(editor)).toEqual([committed.length, committed.length]);
   await expect.poll(async () => (await heading.innerText()).trim()).toBe('TỊNH TAM');
-  // Tắt chữ mờ trước khi gõ tiếp để kiểm tra riêng trình bày, không yêu cầu đổi contract canonical của phím kế tiếp.
-  if (enabled) await ghost.click();
-  await expect(ghost).toHaveAttribute('aria-pressed', 'false');
-  const body = 'Án ta phạ bà phạ, truật đà ta phạ, đạt mạ ta phạ, bà phạ truật độ hám (3 lần).';
-  const continuation = ' NGHIỆP CHÂN NGÔN ' + body;
-  await editor.pressSequentially(continuation);
-  const full = committed + continuation;
-  await expectRaw(page, 'dia-tang', 0, full);
-  await expect.poll(() => editor.textContent()).toBe(full);
-  await expect.poll(async () => (await heading.innerText()).trim()).toBe('TỊNH TAM NGHIỆP CHÂN NGÔN');
-  await expectLine(page, body, 'center', true);
-  await expect.poll(async () => (await editor.locator(':scope > [data-copy-line="3"]').innerText()).trim()).toBe(body);
-  await expectItalicNote(page, '(3 lần)');
-  await selectPassage(page, 20);
-  const prose = 'Lúc đó, bất khả thuyết bất khả thuyết tất cả chư Phật và đại Bồ Tát';
-  await editor.pressSequentially(prose);
-  await expectRaw(page, 'dia-tang', 20, prose);
-  await expectLine(page, prose, 'justify', true);
-  await expect.poll(async () => (await editor.innerText()).trim()).toBe(prose);
-  await selectPassage(page, 0);
-  await expectRaw(page, 'dia-tang', 0, full);
+  if (!enabled) {
+    const body = 'Án ta phạ bà phạ, truật đà ta phạ, đạt mạ ta phạ, bà phạ truật độ hám (3 lần).';
+    const continuation = ' NGHIỆP CHÂN NGÔN ' + body;
+    await editor.pressSequentially(continuation);
+    const full = committed + continuation;
+    await expectRaw(page, 'dia-tang', 0, full);
+    await expect.poll(() => editor.textContent()).toBe(full);
+    await expect.poll(async () => (await heading.innerText()).trim()).toBe('TỊNH TAM NGHIỆP CHÂN NGÔN');
+    await expectLine(page, body, 'center', true);
+    await expect.poll(async () => (await editor.locator(':scope > [data-copy-line="3"]').innerText()).trim()).toBe(body);
+    await expectItalicNote(page, '(3 lần)');
+    await selectPassage(page, 20);
+    const prose = 'Lúc đó, bất khả thuyết bất khả thuyết tất cả chư Phật và đại Bồ Tát';
+    await editor.pressSequentially(prose);
+    await expectRaw(page, 'dia-tang', 20, prose);
+    await expectLine(page, prose, 'justify', true);
+    await expect.poll(async () => (await editor.innerText()).trim()).toBe(prose);
+    await selectPassage(page, 0);
+    await expectRaw(page, 'dia-tang', 0, full);
+  }
   expect(requests).toEqual([]);
 });

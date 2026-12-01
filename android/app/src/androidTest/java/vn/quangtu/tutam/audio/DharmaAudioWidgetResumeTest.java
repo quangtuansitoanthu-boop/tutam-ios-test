@@ -36,6 +36,107 @@ import org.junit.runner.RunWith;
 
 @RunWith(AndroidJUnit4.class)
 public class DharmaAudioWidgetResumeTest {
+    private static final class CacheChunkCall extends PluginCall {
+        final CountDownLatch finished = new CountDownLatch(1);
+        final AtomicInteger resolved = new AtomicInteger();
+        final AtomicInteger rejected = new AtomicInteger();
+        Exception failure;
+        CacheChunkCall(JSObject options) { super(null, "DharmaAudio", "cache-rename-audit", "cacheChunk", options); }
+        @Override public void resolve() { resolved.incrementAndGet(); finished.countDown(); }
+        @Override public void resolve(JSObject result) { resolved.incrementAndGet(); finished.countDown(); }
+        @Override public void reject(String message, String code, Exception error, JSObject data) {
+            failure = error; rejected.incrementAndGet(); finished.countDown();
+        }
+    }
+
+    @Test public void cacheRenamePermissionFailurePreservesCompletedBytesAndRetriesPartial() throws Exception {
+        Context target = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        assertTrue("Only the isolated QA package may exercise a filesystem fault", target.getPackageName().endsWith(".securityqa"));
+        assertEquals(android.content.pm.PackageManager.PERMISSION_DENIED,
+            target.checkSelfPermission(android.Manifest.permission.INTERNET));
+        assertEquals("Filesystem permissions must be tested under the real QA app UID",
+            target.getApplicationInfo().uid, android.os.Process.myUid());
+        android.appwidget.AppWidgetManager widgets = android.appwidget.AppWidgetManager.getInstance(target);
+        assertNotNull(widgets);
+        for (Class<?> owner : new Class<?>[]{DharmaAudioWidgetProvider.Small.class,
+                DharmaAudioWidgetProvider.Medium.class, DharmaAudioWidgetProvider.Large.class}) {
+            assertEquals("No QA launcher instance may share this fault test", 0,
+                widgets.getAppWidgetIds(new android.content.ComponentName(target, owner)).length);
+        }
+        File cache = target.getCacheDir().getCanonicalFile();
+        File directory = new File(cache, "cache-rename-fault-" + java.util.UUID.randomUUID()).getCanonicalFile();
+        assertEquals(cache, directory.getParentFile());
+        assertTrue(directory.mkdir());
+        File mediaDirectory = new File(directory, "dharmatalks").getCanonicalFile();
+        assertEquals(directory, mediaDirectory.getParentFile());
+        Context isolated = new ContextWrapper(target) {
+            @Override public Context getApplicationContext() { return this; }
+            @Override public File getCacheDir() { return directory; }
+        };
+        DharmaAudioPlugin plugin = new DharmaAudioPlugin() {
+            @Override public Context getContext() { return isolated; }
+        };
+        String key = "qa-cache-rename-" + java.util.UUID.randomUUID();
+        StringBuilder digest = new StringBuilder();
+        for (byte value : java.security.MessageDigest.getInstance("SHA-256").digest(key.getBytes(StandardCharsets.UTF_8))) {
+            digest.append(String.format(java.util.Locale.ROOT, "%02x", value));
+        }
+        File completed = new File(mediaDirectory, digest + ".audio");
+        File partial = new File(mediaDirectory, digest + ".partial");
+        File unrelated = new File(mediaDirectory, "unrelated.audio");
+        byte[] oldBytes = "previous completed audio fixture".getBytes(StandardCharsets.UTF_8);
+        byte[] newBytes = "replacement audio fixture awaiting atomic commit".getBytes(StandardCharsets.UTF_8);
+        byte[] unrelatedBytes = "unrelated cache fixture".getBytes(StandardCharsets.UTF_8);
+        try {
+            assertTrue(mediaDirectory.mkdir());
+            java.nio.file.Files.write(completed.toPath(), oldBytes);
+            java.nio.file.Files.write(partial.toPath(), new byte[0]);
+            java.nio.file.Files.write(unrelated.toPath(), unrelatedBytes);
+            assertTrue("The existing partial must remain writable after the directory becomes read-only", partial.canWrite());
+            assertEquals(directory, mediaDirectory.getCanonicalFile().getParentFile());
+            // Only this verified UUID fixture directory loses write permission. Opening an existing
+            // writable partial still works; replacing its directory entry must fail in the real OS.
+            android.system.Os.chmod(mediaDirectory.getAbsolutePath(), 0500);
+            CacheChunkCall blocked = new CacheChunkCall(new JSObject().put("key", key).put("offset", 0)
+                .put("data", android.util.Base64.encodeToString(newBytes, android.util.Base64.NO_WRAP)).put("last", true));
+            plugin.cacheChunk(blocked);
+            assertTrue("cacheChunk must settle its failed commit", blocked.finished.await(2, TimeUnit.SECONDS));
+            assertEquals(0, blocked.resolved.get());
+            assertEquals(1, blocked.rejected.get());
+            assertTrue("The failure must be the real native rename, not an earlier file-write failure", blocked.failure instanceof android.system.ErrnoException);
+            assertEquals(android.system.OsConstants.EACCES, ((android.system.ErrnoException) blocked.failure).errno);
+            assertArrayEquals("Failed replacement must retain the previous completed bytes", oldBytes, java.nio.file.Files.readAllBytes(completed.toPath()));
+            assertArrayEquals("The finished partial must remain retryable", newBytes, java.nio.file.Files.readAllBytes(partial.toPath()));
+            assertArrayEquals(unrelatedBytes, java.nio.file.Files.readAllBytes(unrelated.toPath()));
+
+            android.system.Os.chmod(mediaDirectory.getAbsolutePath(), 0700);
+            CacheChunkCall retry = new CacheChunkCall(new JSObject().put("key", key).put("offset", newBytes.length)
+                .put("data", "").put("last", true));
+            plugin.cacheChunk(retry);
+            assertTrue("Retrying the same finished partial must settle", retry.finished.await(2, TimeUnit.SECONDS));
+            assertEquals(1, retry.resolved.get());
+            assertEquals(0, retry.rejected.get());
+            assertNull(retry.failure);
+            assertArrayEquals("Restored directory access must atomically commit the new bytes", newBytes, java.nio.file.Files.readAllBytes(completed.toPath()));
+            assertFalse(partial.exists());
+            assertArrayEquals(unrelatedBytes, java.nio.file.Files.readAllBytes(unrelated.toPath()));
+        } finally {
+            assertEquals(cache, directory.getCanonicalFile().getParentFile());
+            assertEquals(directory, mediaDirectory.getCanonicalFile().getParentFile());
+            if (mediaDirectory.isDirectory()) {
+                android.system.Os.chmod(mediaDirectory.getAbsolutePath(), 0700);
+                File[] files = mediaDirectory.listFiles();
+                assertNotNull(files);
+                for (File file : files) {
+                    assertEquals(mediaDirectory, file.getCanonicalFile().getParentFile());
+                    assertTrue(file.delete());
+                }
+                assertTrue(mediaDirectory.delete());
+            }
+            assertTrue(directory.delete());
+        }
+    }
+
     private static final class ConnectionCall extends PluginCall {
         final CountDownLatch finished = new CountDownLatch(1);
         JSObject result;
