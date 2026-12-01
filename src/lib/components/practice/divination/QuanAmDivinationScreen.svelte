@@ -14,8 +14,6 @@
   import { getLocaleContext } from '$lib/stores/locale.svelte';
   import { getDivinationCopy } from '$lib/i18n/divination-ui';
   import {
-    QUAN_AM_DAILY_VOW_NOTE,
-    QUAN_AM_PRAYER_CHANT,
     QUAN_AM_TOPICS,
     canDrawQuanAmTopicToday,
     drawQuanAmStickId,
@@ -23,6 +21,8 @@
     findAspectForTopic,
     formatVietnamDateKey,
     getQuanAmStick,
+    getQuanAmStickEn,
+    loadQuanAmSticksEn,
     tossKeoCoins,
     type DivinationHistoryEntry,
     type KeoKind,
@@ -53,6 +53,23 @@
   let stickLanded = $state(false);
   let drawnStickId = $state<number | null>(null);
   let currentStick = $state<QuanAmStick | null>(null);
+  let enSticks = $state<ReadonlyMap<number, QuanAmStick> | null>(null);
+
+  $effect(() => {
+    if (locale.current === 'en' && !enSticks) {
+      void loadQuanAmSticksEn().then((map) => {
+        if (!disposed) enSticks = map;
+      });
+    }
+  });
+
+  const displayStick = $derived(
+    currentStick
+      ? locale.current === 'en'
+        ? (enSticks?.get(currentStick.id) ?? getQuanAmStickEn(currentStick.id) ?? currentStick)
+        : currentStick
+      : null,
+  );
 
   let pendingToss = $state<KeoToss | null>(null);
   const coinTossing = $derived(pendingToss !== null);
@@ -79,13 +96,13 @@
     if (selectedTopicId === 'other') {
       return customTopicNote.trim() || copy.privateWish;
     }
-    return selectedTopic?.label ?? '';
+    return selectedTopic ? (copy.quanAm.topics[selectedTopic.id] ?? selectedTopic.label) : '';
   });
 
   const dailyTopicGuard = $derived(canDrawQuanAmTopicToday(history, selectedTopicId, todayKey));
   const keoEval = $derived(evaluateKeoRounds(keoTosses));
   const matchedAspect = $derived(
-    currentStick && selectedTopicId !== 'other' ? findAspectForTopic(currentStick, selectedTopicId) : null,
+    displayStick && selectedTopicId !== 'other' ? findAspectForTopic(displayStick, selectedTopicId) : null,
   );
 
   function showToast(msg: string): void {
@@ -103,15 +120,11 @@
   }
 
   function keoLabel(kind: KeoKind): string {
-    if (kind === 'thanh') return 'Thánh keo (1 Sấp · 1 Ngửa)';
-    if (kind === 'am') return 'Âm keo (2 Sấp)';
-    return 'Tiếu keo (2 Ngửa)';
+    return copy.quanAm.keoLabel(kind);
   }
 
   function keoShort(kind: KeoKind): string {
-    if (kind === 'thanh') return 'Thánh keo';
-    if (kind === 'am') return 'Âm keo';
-    return 'Tiếu keo';
+    return copy.quanAm.keoShort(kind);
   }
 
   function handleBackStep(): void {
@@ -220,7 +233,7 @@
     if (!currentStick || stage !== 'keo' || !(asReference ? keoEval.needsRedraw : keoEval.approved)) return;
     referenceOnly = asReference;
     stage = 'result';
-    if (!referenceOnly) void persistDraw(currentStick, false);
+    if (!referenceOnly) void persistDraw(displayStick ?? currentStick, false);
   }
 
   async function persistDraw(stick: QuanAmStick, manualToast: boolean): Promise<void> {
@@ -236,7 +249,7 @@
       dateKey: drawDateKey,
       createdAt: new Date().toISOString(),
       resultNumber: stick.id,
-      title: `Quẻ số ${stick.id} — ${stick.title}`,
+      title: copy.quanAm.historyTitle(stick.id, stick.title),
       topicId: selectedTopicId,
       topicLabel: effectiveTopicLabel || copy.noTopic,
       summary: `${stick.level} · ${stick.comment || stick.omen || stick.story}`,
@@ -294,9 +307,10 @@
     showToast(res.ok ? copy.clearedHistoryToast : copy.storageErrorToast);
   }
 
-  function levelBadgeTone(level: string): 'upper' | 'mid' | 'low' {
-    if (/Thượng/i.test(level)) return 'upper';
-    if (/Trung/i.test(level)) return 'mid';
+  function levelBadgeTone(level: string, levelRaw = ''): 'upper' | 'mid' | 'low' {
+    const source = levelRaw || level;
+    if (/Thượng|Supreme/i.test(source)) return 'upper';
+    if (/Trung|Moderate/i.test(source)) return 'mid';
     return 'low';
   }
 </script>
@@ -316,31 +330,31 @@
     <div class="div-card div-card--padded qa-stage">
       <details class="qa-prayer-box" bind:open={prayerOpen}>
         <summary class="qa-prayer-summary">
-          <span>Lời khấn nguyện &amp; Quy tắc định tâm</span>
-          <span class="qa-prayer-toggle">{prayerOpen ? 'Thu gọn' : 'Mở xem'}</span>
+          <span>{copy.quanAm.prayerSummary}</span>
+          <span class="qa-prayer-toggle">{prayerOpen ? copy.quanAm.collapse : copy.quanAm.expand}</span>
         </summary>
         <div class="qa-prayer-content">
           <p class="qa-chant">
-            <ItalicParensText text={QUAN_AM_PRAYER_CHANT} />
+            <ItalicParensText text={copy.quanAm.prayerChant} />
           </p>
           <p class="qa-rule-callout">
-            <ItalicParensText text={QUAN_AM_DAILY_VOW_NOTE} />
+            <ItalicParensText text={copy.quanAm.dailyVowNote} />
           </p>
         </div>
       </details>
 
       <div class="qa-topic-field">
-        <label for="qaTopicSelect" class="qa-field-label">Chọn 1 việc cần thỉnh ý hôm nay</label>
+        <label for="qaTopicSelect" class="qa-field-label">{copy.quanAm.topicLabel}</label>
         <select id="qaTopicSelect" class="qa-select" disabled={bambooShaking || stickLanded} bind:value={selectedTopicId}>
           <option value="">{copy.noTopicChoice}</option>
           {#each QUAN_AM_TOPICS as topic (topic.id)}
-            <option value={topic.id}>{topic.label}</option>
+            <option value={topic.id}>{copy.quanAm.topics[topic.id] ?? topic.label}</option>
           {/each}
         </select>
 
         {#if selectedTopicId === 'other'}
           <label for="qaCustomNote" class="qa-field-label qa-field-label--sub">
-            Ghi chú việc cần cầu <span class="qa-opt">(không bắt buộc)</span>
+            {copy.quanAm.customNoteLabel} <span class="qa-opt">{copy.quanAm.optionalTag}</span>
           </label>
           <textarea
             id="qaCustomNote"
@@ -348,7 +362,7 @@
             rows="2"
             bind:value={customTopicNote}
             disabled={bambooShaking || stickLanded}
-            placeholder="Ví dụ: Xin hỏi thuận duyên cho việc học tập, công việc mới…"
+            placeholder={copy.quanAm.customNotePlaceholder}
           ></textarea>
         {/if}
       </div>
@@ -356,16 +370,15 @@
       {#if !dailyTopicGuard.allowed && dailyTopicGuard.existingEntry}
         <div class="div-warning-box qa-daily-guard" role="status">
           <p class="qa-daily-guard-text">
-            Hôm nay bạn đã xin quẻ cho việc <strong>“{effectiveTopicLabel}”</strong>
-            (<em>Quẻ số {dailyTopicGuard.existingEntry.resultNumber}</em>). Mỗi ngày xin 1 việc gì chỉ
-            nên gieo đúng 1 lần để giữ tâm chí thành thanh tịnh.
+            {copy.quanAm.dailyGuardBeforeTopic}<strong>“{effectiveTopicLabel}”</strong>
+            (<em>{copy.quanAm.dailyGuardMid(dailyTopicGuard.existingEntry.resultNumber).trim()}</em>){copy.quanAm.dailyGuardAfter}
           </p>
           <button
             type="button"
             class="div-btn div-btn--soft qa-guard-view-btn"
             onclick={() => dailyTopicGuard.existingEntry && openHistoryEntry(dailyTopicGuard.existingEntry)}
           >
-            Xem lại quẻ đã xin hôm nay →
+            {copy.quanAm.dailyGuardViewBtn}
           </button>
         </div>
       {/if}
@@ -380,11 +393,11 @@
 
           <p class="qa-stage-caption" aria-live="polite">
             {#if bambooShaking}
-              Đang thành tâm lắc ống tre…
+              {copy.quanAm.shakingCaption}
             {:else if stickLanded && drawnStickId !== null}
               {copy.oracleStickLanded(drawnStickId)}
             {:else}
-              Sau khi niệm danh hiệu Đức Quán Thế Âm Bồ Tát <em>(3 lần)</em>, bấm nút dưới để lắc xăm.
+              {copy.quanAm.idleCaptionBefore}<em>{copy.quanAm.idleCaptionCount}</em>{copy.quanAm.idleCaptionAfter}
             {/if}
           </p>
         </div>
@@ -396,27 +409,25 @@
           onclick={startBambooShake}
         >
           {bambooShaking
-            ? 'Đang lắc ống tre…'
+            ? copy.quanAm.shakingBtn
             : dailyTopicGuard.allowed
-              ? 'Thành tâm lắc ống tre'
-              : 'Hôm nay đã gieo cho việc này'}
+              ? copy.quanAm.shakeBtn
+              : copy.quanAm.alreadyDrawnBtn}
         </button>
       </div>
     </div>
   {:else if stage === 'keo'}
     <div class="div-card div-card--padded qa-stage">
       <div class="qa-keo-header">
-        <span class="qa-keo-badge">BƯỚC 2 · XIN KEO ÂM DƯƠNG XÁC CHỨNG</span>
-        <h2 class="qa-keo-title">THẺ XĂM SỐ {drawnStickId}</h2>
+        <span class="qa-keo-badge">{copy.quanAm.keoBadge}</span>
+        <h2 class="qa-keo-title">{copy.quanAm.stickTitle(drawnStickId ?? 0)}</h2>
         <p class="qa-keo-sub">
-          <ItalicParensText
-            text="Tung 2 đồng tiền cổ tối đa (3 lần); cần ít nhất (1 lần Thánh keo) — tức 1 mặt Sấp (Âm) và 1 mặt Ngửa (Dương) — để Bồ Tát chuẩn y quẻ này."
-          />
+          <ItalicParensText text={copy.quanAm.keoSub} />
         </p>
       </div>
 
       <!-- 3 ô tiến trình -->
-      <div class="qa-round-pills" aria-label="Kết quả 3 lần xin keo">
+      <div class="qa-round-pills" aria-label={copy.quanAm.keoRoundsAria}>
         {#each [1, 2, 3] as idx (idx)}
           {@const toss = keoTosses[idx - 1]}
           <div
@@ -424,7 +435,7 @@
             class:qa-round-pill--thanh={toss?.kind === 'thanh'}
             class:qa-round-pill--other={toss && toss.kind !== 'thanh'}
           >
-            <span class="qa-round-label">Lần {idx}</span>
+            <span class="qa-round-label">{copy.quanAm.roundLabel(idx)}</span>
             <strong class="qa-round-val">
               {toss ? keoShort(toss.kind) : '—'}
             </strong>
@@ -450,16 +461,15 @@
 
         <p class="qa-keo-status" aria-live="polite">
           {#if coinTossing}
-            Đang tung 2 đồng tiền cổ…
+            {copy.quanAm.tossingCoins}
           {:else if keoEval.needsRedraw}
-            Cả 3 lần đều chưa có <strong>Thánh keo</strong> (0/3). Theo lệ xin xăm, hãy tĩnh tâm bấm
-            <strong>Gieo lại</strong> từ đầu.
+            {copy.quanAm.keoNeedsRedrawPrefix}<strong>{copy.quanAm.keoNeedsRedrawWord}</strong>{copy.quanAm.keoNeedsRedrawMid}<strong>{copy.quanAm.keoNeedsRedrawAction}</strong>{copy.quanAm.keoNeedsRedrawSuffix}
           {:else if keoEval.approved}
-            Đã ứng <strong>Thánh keo</strong> — đang mở lời giải quẻ…
+            {copy.quanAm.keoApprovedPrefix}<strong>{copy.quanAm.keoApprovedWord}</strong>{copy.quanAm.keoApprovedSuffix}
           {:else if keoTosses.length > 0}
-            Kết quả Lần {keoTosses.length}: <strong>{keoLabel(keoTosses[keoTosses.length - 1].kind)}</strong>
+            {copy.quanAm.keoRoundResult(keoTosses.length)} <strong>{keoLabel(keoTosses[keoTosses.length - 1].kind)}</strong>
           {:else}
-            Bấm nút dưới để tung 2 đồng tiền (Lần 1 / 3).
+            {copy.quanAm.keoPromptFirst}
           {/if}
         </p>
       </div>
@@ -467,10 +477,10 @@
       <div class="qa-keo-actions">
         {#if keoEval.needsRedraw}
           <button type="button" class="div-btn div-btn--primary div-btn--full" onclick={resetToDraw}>
-            Gieo lại
+            {copy.quanAm.redrawBtn}
           </button>
           <button type="button" class="qa-ref-link" onclick={() => approveAndShowResult(true)}>
-            Xem nội dung Quẻ số {drawnStickId} để tham khảo (không lưu vào lượt hôm nay)
+            {copy.quanAm.referenceStickBtn(drawnStickId ?? 0)}
           </button>
         {:else}
           <button
@@ -481,38 +491,41 @@
             onclick={handleKeoToss}
           >
             {coinTossing
-              ? 'Đang tung đồng tiền…'
-              : `Tung đồng tiền (Lần ${Math.min(3, keoTosses.length + 1)} / 3)`}
+              ? copy.quanAm.tossingBtn
+              : copy.quanAm.tossBtn(keoTosses.length + 1)}
           </button>
         {/if}
       </div>
     </div>
-  {:else if currentStick}
-    {@const tone = levelBadgeTone(currentStick.level)}
+  {:else if displayStick}
+    {@const tone = levelBadgeTone(displayStick.level, displayStick.levelRaw)}
     <article class="div-card qa-result-card">
       <!-- Đầu phiếu quẻ -->
       <header class="qa-res-hero">
-        <span class="qa-level-badge qa-level-badge--{tone}">{currentStick.level}</span>
-        <h2 class="qa-res-title">QUẺ SỐ {currentStick.id} — {currentStick.title}</h2>
+        <span class="qa-level-badge qa-level-badge--{tone}">{displayStick.level}</span>
+        <h2 class="qa-res-title">{copy.quanAm.resultTitle(displayStick.id, displayStick.title)}</h2>
+        {#if locale.current === 'en' && !enSticks && copy.vietnameseContentNotice}
+          <p class="qa-res-topic-meta">{copy.vietnameseContentNotice}</p>
+        {/if}
         {#if referenceOnly}
           <p class="qa-res-topic-meta">{copy.referenceOnly}</p>
         {/if}
         {#if effectiveTopicLabel}
-          <p class="qa-res-topic-meta">Việc thỉnh ý: <strong>{effectiveTopicLabel}</strong></p>
+          <p class="qa-res-topic-meta">{copy.quanAm.topicMetaLabel} <strong>{effectiveTopicLabel}</strong></p>
         {/if}
 
         <div class="qa-poem-block">
-          {#if !currentStick.poem.length}<p class="qa-phonetic-line">{copy.phoneticOnly}</p>{/if}
-          {#each (currentStick.poem.length ? currentStick.poem : currentStick.poemPhonetic) as line, i (i)}
+          {#if !displayStick.poem.length}<p class="qa-phonetic-line">{copy.phoneticOnly}</p>{/if}
+          {#each (displayStick.poem.length ? displayStick.poem : displayStick.poemPhonetic) as line, i (i)}
             <p class="qa-poem-line">{line}</p>
           {/each}
         </div>
 
-        {#if currentStick.poem.length}
+        {#if displayStick.poem.length}
           <details class="qa-phonetic-details">
-            <summary>Xem nguyên văn phiên âm Hán – Việt</summary>
+            <summary>{copy.quanAm.phoneticSummary}</summary>
             <div class="qa-phonetic-lines">
-              {#each currentStick.poemPhonetic as line, i (i)}
+              {#each displayStick.poemPhonetic as line, i (i)}
                 <p class="qa-phonetic-line">{line}</p>
               {/each}
             </div>
@@ -523,7 +536,7 @@
       <!-- Luận giải riêng cho việc đã chọn -->
       {#if matchedAspect}
         <div class="qa-matched-topic">
-          <h3 class="div-section-accent-heading">Đối chiếu việc bạn đã khấn ({effectiveTopicLabel})</h3>
+          <h3 class="div-section-accent-heading">{copy.quanAm.matchedTopicHeading(effectiveTopicLabel)}</h3>
           <p class="qa-matched-value">
             <strong>{matchedAspect.label}:</strong> {matchedAspect.value}
           </p>
@@ -532,33 +545,33 @@
 
       <div class="qa-res-sections">
         <section class="qa-res-sec">
-          <h3 class="div-section-accent-heading">Phân tích mở rộng từ thơ xăm &amp; Lời bàn</h3>
-          {#if currentStick.comment}
+          <h3 class="div-section-accent-heading">{copy.quanAm.analysisHeading}</h3>
+          {#if displayStick.comment}
             <p class="qa-prose qa-prose--highlight">
-              <strong>Lời bàn cổ nhân:</strong> {currentStick.comment}
+              <strong>{copy.quanAm.ancientCommentLabel}</strong> {displayStick.comment}
             </p>
           {/if}
-          {#each currentStick.analysis.split('\n\n') as paragraph, index (index)}
+          {#each displayStick.analysis.split('\n\n') as paragraph, index (index)}
             <p class="qa-prose">{paragraph}</p>
           {/each}
         </section>
 
         <section class="qa-res-sec qa-res-sec--divider">
           <details class="qa-story-details">
-            <summary>Điển tích cổ &amp; Điềm quẻ ứng ({currentStick.story})</summary>
+            <summary>{copy.quanAm.storySummary(displayStick.story)}</summary>
             <div class="qa-story-body">
-              <p class="qa-prose"><strong>Tích cổ:</strong> {currentStick.story}</p>
-              {#if currentStick.omen}
-                <p class="qa-prose"><strong>Điềm quẻ ứng:</strong> {currentStick.omen}</p>
+              <p class="qa-prose"><strong>{copy.quanAm.storyLabel}</strong> {displayStick.story}</p>
+              {#if displayStick.omen}
+                <p class="qa-prose"><strong>{copy.quanAm.omenLabel}</strong> {displayStick.omen}</p>
               {/if}
             </div>
           </details>
         </section>
 
         <section class="qa-res-sec qa-res-sec--divider">
-          <h3 class="div-section-accent-heading">Chi tiết từng phương diện</h3>
+          <h3 class="div-section-accent-heading">{copy.quanAm.aspectsHeading}</h3>
           <div class="qa-aspects-table">
-            {#each currentStick.aspects as aspect, idx (idx)}
+            {#each displayStick.aspects as aspect, idx (idx)}
               {@const isMatch = matchedAspect?.label === aspect.label}
               <div class="qa-aspect-row" class:qa-aspect-row--matched={isMatch}>
                 <span class="qa-aspect-key">{isMatch ? `★ ${aspect.label}` : aspect.label}</span>
@@ -569,8 +582,8 @@
         </section>
 
         <section class="qa-res-sec qa-res-sec--divider">
-          <h3 class="div-section-accent-heading">Hướng tu tâm &amp; chuyển hóa theo quẻ</h3>
-          {#each currentStick.cultivationAdvice.split('\n\n') as paragraph, index (index)}
+          <h3 class="div-section-accent-heading">{copy.quanAm.cultivationHeading}</h3>
+          {#each displayStick.cultivationAdvice.split('\n\n') as paragraph, index (index)}
             <p class="qa-prose">{paragraph}</p>
           {/each}
         </section>
@@ -582,13 +595,13 @@
             type="button"
             class="div-btn div-btn--soft"
             disabled={historyPending}
-            onclick={() => currentStick && persistDraw(currentStick, true)}
+            onclick={() => displayStick && persistDraw(displayStick, true)}
           >
             {copy.saveHistoryBtn}
           </button>
         {/if}
         <button type="button" class="div-btn div-btn--primary" onclick={resetToDraw}>
-          Gieo quẻ khác
+          {copy.quanAm.drawAnotherBtn}
         </button>
       </footer>
     </article>
@@ -599,7 +612,7 @@
   {/if}
 
   <DivinationHistoryPanel
-    title="Lịch sử Quan Âm Linh Xăm (trên máy)"
+    title={copy.quanAm.historyPanelTitle}
     entries={history}
     onSelectEntry={openHistoryEntry}
     onClear={handleClearHistory}

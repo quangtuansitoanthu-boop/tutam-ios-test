@@ -156,6 +156,24 @@ export const MOC_LUAN_HAN_NUMERALS: Record<number, string> = {
 
 const QUAN_AM_STICKS = quanAmData as readonly QuanAmStick[];
 const QUAN_AM_MAP = new Map<number, QuanAmStick>(QUAN_AM_STICKS.map((item) => [item.id, item]));
+let quanAmEnMap: ReadonlyMap<number, QuanAmStick> | null = null;
+let quanAmEnPromise: Promise<ReadonlyMap<number, QuanAmStick>> | null = null;
+
+export async function loadQuanAmSticksEn(): Promise<ReadonlyMap<number, QuanAmStick>> {
+  if (quanAmEnMap) return quanAmEnMap;
+  if (!quanAmEnPromise) {
+    quanAmEnPromise = import('$lib/data/quan-am-linh-xam-en.json').then((mod) => {
+      const list = (mod.default ?? mod) as readonly QuanAmStick[];
+      quanAmEnMap = new Map<number, QuanAmStick>(list.map((item) => [item.id, item]));
+      return quanAmEnMap;
+    });
+  }
+  return quanAmEnPromise;
+}
+
+export function getQuanAmStickEn(id: number): QuanAmStick | null {
+  return quanAmEnMap?.get(id) ?? null;
+}
 
 interface RawMocLuanDataset {
   ritual: MocLuanRitual;
@@ -177,6 +195,29 @@ interface RawMocLuanDataset {
 
 const MOC_LUAN_DATASET = mocLuanData as unknown as RawMocLuanDataset;
 const MOC_LUAN_MAP = new Map(MOC_LUAN_DATASET.verses.map((item) => [item.id, item]));
+
+export interface MocLuanEnBundle {
+  ritual: MocLuanRitual;
+  verses: ReadonlyMap<number, RawMocLuanDataset['verses'][number]>;
+}
+
+let mocLuanEnBundle: MocLuanEnBundle | null = null;
+let mocLuanEnPromise: Promise<MocLuanEnBundle> | null = null;
+
+export async function loadMocLuanDatasetEn(): Promise<MocLuanEnBundle> {
+  if (mocLuanEnBundle) return mocLuanEnBundle;
+  if (!mocLuanEnPromise) {
+    mocLuanEnPromise = import('$lib/data/moc-luan-chiem-sat-en.json').then((mod) => {
+      const raw = (mod.default ?? mod) as unknown as RawMocLuanDataset;
+      mocLuanEnBundle = {
+        ritual: raw.ritual,
+        verses: new Map(raw.verses.map((item) => [item.id, item])),
+      };
+      return mocLuanEnBundle;
+    });
+  }
+  return mocLuanEnPromise;
+}
 
 export function getAllQuanAmSticks(): readonly QuanAmStick[] {
   return QUAN_AM_STICKS;
@@ -230,7 +271,10 @@ export function evaluateKeoRounds(tosses: readonly KeoToss[]): KeoEvaluation {
 export function findAspectForTopic(stick: QuanAmStick, topicId: string): QuanAmAspect | null {
   const topic = QUAN_AM_TOPICS.find((t) => t.id === topicId);
   if (!topic || !topic.aspectKeywords.length) return null;
+  const sourceStick = QUAN_AM_MAP.get(stick.id) ?? stick;
   for (const kw of topic.aspectKeywords) {
+    const idx = sourceStick.aspects.findIndex((a) => a.label.toLowerCase().includes(kw));
+    if (idx >= 0 && stick.aspects[idx]) return stick.aspects[idx];
     const matched = stick.aspects.find((a) => a.label.toLowerCase().includes(kw));
     if (matched) return matched;
   }
@@ -303,8 +347,20 @@ export function getMocLuanScope(total: number): MocLuanScopeInfo {
 }
 
 export function resolveMocLuanEntry(total: number): MocLuanResolvedEntry | null {
+  return resolveMocLuanFromMap(total, MOC_LUAN_MAP, false);
+}
+
+export function resolveMocLuanEntryEn(total: number, bundle: MocLuanEnBundle): MocLuanResolvedEntry | null {
+  return resolveMocLuanFromMap(total, bundle.verses, true);
+}
+
+function resolveMocLuanFromMap(
+  total: number,
+  map: ReadonlyMap<number, RawMocLuanDataset['verses'][number]>,
+  isEn: boolean,
+): MocLuanResolvedEntry | null {
   if (!Number.isInteger(total) || total < 1 || total > 189) return null;
-  const raw = MOC_LUAN_MAP.get(total);
+  const raw = map.get(total);
   if (!raw) return null;
 
   const scope = getMocLuanScope(total);
@@ -319,7 +375,9 @@ export function resolveMocLuanEntry(total: number): MocLuanResolvedEntry | null 
     lecture: raw.lectureSummary,
     deepMeaning: raw.analysis,
     guidance: raw.guidance,
-    topicGuide: 'Đối chiếu ý chính của câu kinh với đúng việc đã tác bạch. Nếu hai việc khác nhau, hãy đọc kết quả như một lời nhắc tu học chung.',
+    topicGuide: isEn
+      ? 'Compare the core meaning of the sutra outcome with your petition. If they differ, read the outcome as general spiritual guidance.'
+      : 'Đối chiếu ý chính của câu kinh với đúng việc đã tác bạch. Nếu hai việc khác nhau, hãy đọc kết quả như một lời nhắc tu học chung.',
     practice: raw.practice,
   };
 }

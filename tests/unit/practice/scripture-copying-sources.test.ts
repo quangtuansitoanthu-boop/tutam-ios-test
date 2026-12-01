@@ -83,3 +83,45 @@ it('loads Medicine Buddha in isolation without loading another book or the legac
     vi.resetModules();
   }
 });
+
+it('resolves English copying editions by locale or explicit immutable version without altering Vietnamese defaults', async () => {
+  const { loadCopyBook, copyBookEditionKeys } = await import('../../../src/lib/browser/scripture-copying-sources');
+  const { buildCopyReferenceSections, projectCopyReferenceSection } = await import('../../../src/lib/domain/practice/copying-reference');
+  const { formatGhostRuns, reconcileGhostTyping } = await import('../../../src/lib/domain/practice/copying-ghost-format');
+  const { copyingSentences } = await import('../../../src/lib/domain/practice/copying-follow');
+
+  for (const id of ['dia-tang', 'phap-hoa', 'lang-nghiem', 'duoc-su'] as const) {
+    const enBook = getCopyBook(id, undefined, 'en');
+    expect(enBook).toBeDefined();
+    expect(enBook!.id).toBe(id);
+    expect(enBook!.version.startsWith('en-v1-')).toBe(true);
+    expect(getCopyBook(id, enBook!.version)).toBe(enBook);
+    expect(await loadCopyBook(id, undefined, 'en')).toEqual(enBook);
+    expect(await loadCopyBook(id, enBook!.version)).toEqual(enBook);
+    expect(copyBookEditionKeys(enBook!)).toEqual([enBook]);
+  }
+
+  const diaTangEn = getCopyBook('dia-tang', undefined, 'en')!;
+  const sections = buildCopyReferenceSections(diaTangEn);
+  expect(sections).toHaveLength(15);
+  expect(sections[0]).toMatchObject({ id: 'dia-tang:opening', title: 'OPENING PRAYERS BEFORE SUTRA RECITATION', chapter: 1 });
+  expect(sections.at(-1)).toMatchObject({ id: 'dia-tang:closing', title: 'VOWS & MERIT DEDICATION', chapter: 13 });
+
+  const openingProj = projectCopyReferenceSection(diaTangEn, sections[0]);
+  expect(openingProj.lines.some(line => line.align === 'center' && line.parts.some(part => part.bold))).toBe(true);
+  expect(openingProj.lines.flatMap(line => line.parts).some(part => part.italic && part.text.includes('('))).toBe(true);
+
+  const sentences = copyingSentences(diaTangEn.chapters[0].blocks, 0);
+  const ghostText = formatGhostRuns(sentences).map(run => run.text).join('');
+  expect(ghostText).toContain('PURIFICATION OF SPEECH MANTRA');
+  const firstWord = ghostText.trim().split(/\s+/)[0];
+  let typed = '';
+  let state;
+  for (const ch of firstWord.toLowerCase()) {
+    const res = reconcileGhostTyping(ghostText, typed, { incoming: ch }, state);
+    expect(res.mismatch).toBe(false);
+    typed = res.text;
+    state = res.state;
+  }
+  expect(typed).toBe(firstWord);
+});

@@ -31,7 +31,7 @@
     : articles.filter((article) => article.category === key).length;
 </script>
 
-<nav class="section-nav" aria-label="Danh mục bài viết">
+<nav class="section-nav" aria-label={localeStore.current === 'en' ? 'Article categories' : 'Danh mục bài viết'}>
   <div class="section-nav-inner">
     {#each LIBRARY_SECTIONS.filter((section) => section.key === 'all' || count(section.key) > 0) as section}
       <button

@@ -93,13 +93,23 @@
   <div class="reminders-content">
     <!-- 1. Thập Trai / Vía Phật / Lời dạy Thọ Khang Bảo Giám -->
     <div class="thaptrai-card" class:thaptrai-card--special={isSpecialDay}>
-      <div class="thaptrai-lunar-pill" aria-hidden="true">
-        <span class="thaptrai-lunar-pill__day">{lunar.day}/{lunar.month}</span>
-        <span class="thaptrai-lunar-pill__sub">{isEn ? 'Lunar' : 'Âm lịch'}</span>
+      <div class="thaptrai-top">
+        <div class="thaptrai-lunar-pill" aria-hidden="true">
+          <span class="thaptrai-lunar-pill__month">
+            {isEn ? `Month ${lunar.month}${lunar.leap ? ' · Leap' : ''}` : `Tháng ${lunar.month}${lunar.leap ? ' nhuận' : ''}`}
+          </span>
+          <span class="thaptrai-lunar-pill__day">{lunar.day}</span>
+          <span class="thaptrai-lunar-pill__sub">{isEn ? 'Lunar' : 'Âm lịch'}</span>
+        </div>
+        <div class="thaptrai-body">
+          <ThapTraiBannerMessage {eventInfo} {lunar} {selectedDate} part="main" />
+        </div>
       </div>
-      <div class="thaptrai-body">
-        <ThapTraiBannerMessage {eventInfo} {lunar} {selectedDate} />
-      </div>
+      {#if eventInfo?.kiengDam}
+        <div class="thaptrai-warning-full">
+          <ThapTraiBannerMessage {eventInfo} {lunar} {selectedDate} part="warning" />
+        </div>
+      {/if}
     </div>
 
     <!-- 2. Khung Hiển Thị Toàn Bộ Danh Sách Ngày Lễ Cá Nhân Dưới Thập Trai -->
@@ -521,21 +531,34 @@
 
   /* Thập Trai Banner Card */
   .thaptrai-card {
-    display: grid;
-    grid-template-columns: 60px minmax(0, 1fr);
-    align-items: center;
-    gap: 12px;
-    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
     border-radius: var(--radius-card);
     background: var(--card);
     border: 1px solid var(--border);
     border-left: 3.5px solid var(--gold);
     box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .thaptrai-top {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px;
+  }
+
+  .thaptrai-warning-full {
+    width: 100%;
+    min-width: 0;
   }
 
   .thaptrai-card--special {
     background: color-mix(in srgb, var(--gold) 8%, var(--card));
-    border-color: color-mix(in srgb, var(--gold) 40%, var(--border));
+    border-color: color-mix(in srgb, var(--gold) 45%, var(--border));
     border-left-color: var(--gold);
   }
 
@@ -543,34 +566,65 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    min-height: 54px;
-    padding: 6px 4px;
-    border-radius: 13px;
-    background: var(--gold-light);
-    border: 1px solid var(--gold-muted);
+    justify-content: space-between;
+    gap: 8px;
+    padding: 3px 12px 3px 2px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    border-inline-end: 1px solid color-mix(in srgb, var(--gold) 24%, transparent);
     text-align: center;
   }
 
-  .thaptrai-lunar-pill__day {
-    font-size: 15px;
+  .thaptrai-lunar-pill__month {
+    font-size: calc(12px * var(--ui-font-scale, 1));
     font-weight: 800;
-    color: var(--brown);
-    line-height: 1.15;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--brown-dark) 75%, var(--gold));
+    line-height: 1.2;
+  }
+
+  .thaptrai-lunar-pill__day {
+    font-size: calc(64px * var(--ui-font-scale, 1));
+    font-weight: 800;
+    color: var(--brown-dark);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
     font-variant-numeric: tabular-nums;
   }
 
   .thaptrai-lunar-pill__sub {
-    margin-top: 2px;
-    font-size: var(--font-size-meta);
+    font-size: calc(14px * var(--ui-font-scale, 1));
     font-weight: 700;
-    color: var(--muted);
-    letter-spacing: 0.02em;
+    color: var(--brown);
+    line-height: 1.15;
   }
 
   .thaptrai-body {
     min-width: 0;
     color: var(--text);
+    font-size: var(--font-size-card-title);
+    font-weight: 500;
+    line-height: 1.56;
+  }
+
+  .thaptrai-body :global(strong) {
+    font-weight: 800;
+    color: color-mix(in srgb, var(--brown-dark) 75%, var(--gold));
+  }
+
+  :global([data-theme='dark']) .thaptrai-lunar-pill__month,
+  :global([data-theme='dark']) .thaptrai-body :global(strong) {
+    color: var(--gold2);
+  }
+
+  :global([data-theme='dark']) .thaptrai-lunar-pill__day {
+    color: var(--gold2);
+  }
+
+  :global([data-theme='dark']) .thaptrai-lunar-pill__sub {
+    color: var(--brown2);
   }
 
   @media (prefers-reduced-motion: reduce) {

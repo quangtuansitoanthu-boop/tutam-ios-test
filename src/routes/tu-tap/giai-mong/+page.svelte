@@ -11,7 +11,7 @@
 </script>
 
 <svelte:head>
-  <title>{copy.title} · Tu Tập Phật Pháp</title>
+  <title>{copy.title} · {locale.current === 'en' ? 'Buddhist Practice' : 'Tu Tập Phật Pháp'}</title>
 </svelte:head>
 
 {#key principal}

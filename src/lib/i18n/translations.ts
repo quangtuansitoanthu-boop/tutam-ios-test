@@ -946,9 +946,9 @@ export const translations = {
       personal: 'Profile',
     },
     header: {
-      appTitle: 'Tu Tập Phật Pháp',
-      appTitleLine1: 'Tu Tập',
-      appTitleLine2: 'Phật Pháp',
+      appTitle: 'Buddhist Practice',
+      appTitleLine1: 'Buddhist',
+      appTitleLine2: 'Practice',
       appTagline: 'Karma · Rebirth · Compassion',
       login: 'Sign in',
       logout: 'Sign out',
@@ -965,7 +965,7 @@ export const translations = {
       talksTagline: 'Listen · Awaken · Enlighten',
     },
     footer: {
-      brandName: 'Tu Tập Phật Pháp',
+      brandName: 'Buddhist Practice',
       tagline: 'Cause & Effect · Rebirth · Compassionate Action',
       copyright: (year: number) => `© ${year} Quang Tu — Buddhist Teachings Platform`,
       moto: 'Sow good seeds · Reap good fruits · Live in peace',

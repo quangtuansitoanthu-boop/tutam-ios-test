@@ -517,4 +517,25 @@ describe('name copying drafts', () => {
       expect(reconcileNameCopyingInput(target, 'nam mo a di ba phat', true)).toBe('NAM MÔ A DI ba PHẬT');
     });
   });
+
+  describe('English locale name copying', () => {
+    it('localizes all sacred names for English and validates/reconciles English input without breaking Vietnamese drafts', async () => {
+      const mod = await import('../../../src/lib/domain/practice/name-copying');
+      expect(typeof (mod as Record<string, unknown>).nameCopyingPhraseForLocale).toBe('function');
+      const phraseForLocale = (mod as unknown as {
+        nameCopyingPhraseForLocale: (phrase: typeof NAME_COPYING_PHRASES[number], locale: 'vi' | 'en') => string;
+      }).nameCopyingPhraseForLocale;
+
+      for (const phrase of NAME_COPYING_PHRASES) {
+        const en = phraseForLocale(phrase, 'en');
+        expect(en).not.toBe(phrase);
+        expect(matchesNameCopyingPhrase(en, phrase)).toBe(true);
+        expect(matchesNameCopyingPhrase(en.toLowerCase(), phrase)).toBe(true);
+      }
+      expect(phraseForLocale('Nam mô A Di Đà Phật', 'en')).toBe('Namo Amitabha Buddha');
+      expect(phraseForLocale('Ôm Ma Ni Pát Mê Hùm', 'en')).toBe('Om Mani Padme Hum');
+      expect(reconcileNameCopyingInput('Nam mô A Di Đà Phật', 'namo amitabha buddha', false, 'en')).toBe('NAMO AMITABHA BUDDHA');
+      expect(reconcileNameCopyingInput('Ôm Ma Ni Pát Mê Hùm', 'om mani padme hum', false, 'en')).toBe('OM MANI PADME HUM');
+    });
+  });
 });

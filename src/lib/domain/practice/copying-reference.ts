@@ -57,6 +57,7 @@ export interface AnnotatedCopyReferenceProjection {
 
 const legacyVersion = 'nfc-v1-9200da84a127a286b52e';
 const currentVersion = 'word-rev2-400aa28e606f74278649';
+const englishDiaTangVersion = 'en-v1-40703098764141b98d37';
 const aligns: Alignment[] = ['left', 'center', 'right', 'justify'];
 const invalid = () => new Error('invalid_copy_reference_source');
 
@@ -81,6 +82,22 @@ export function buildCopyReferenceSections(book: CopyBook): CopyReferenceSection
     ranges: chapter.blocks.map((block, index) => ({ chapter: chapter.number, block: index, start: 0, end: copySourceText(block).length })),
   }));
   if (book.id !== 'dia-tang') return sections;
+  if (book.version === englishDiaTangVersion) {
+    const openingBlockCount = 18;
+    const closingStartBlock = 17;
+    if (sections[0].ranges.length <= openingBlockCount || sections[12].ranges.length <= closingStartBlock) throw invalid();
+    const openingRanges = sections[0].ranges.slice(0, openingBlockCount);
+    const firstRanges = sections[0].ranges.slice(openingBlockCount);
+    const lastRanges = sections[12].ranges.slice(0, closingStartBlock);
+    const closingRanges = sections[12].ranges.slice(closingStartBlock);
+    sections[0] = { ...sections[0], ranges: firstRanges };
+    sections[12] = { ...sections[12], ranges: lastRanges };
+    return [
+      { ...sections[0], id: `${book.id}:opening`, title: 'OPENING PRAYERS BEFORE SUTRA RECITATION', kind: 'opening', ranges: openingRanges },
+      ...sections,
+      { ...sections[12], id: `${book.id}:closing`, title: 'VOWS & MERIT DEDICATION', kind: 'closing', ranges: closingRanges },
+    ];
+  }
   const legacy = book.version === legacyVersion;
   if (!legacy && book.version !== currentVersion) throw invalid();
   const opening = { block: legacy ? 14 : 19, offset: legacy ? 417 : 464 };
@@ -202,7 +219,9 @@ function italicParts(runs: SourceRun[]): Array<SourceRun & { italic: boolean }> 
 export function projectCopyReferenceSection(book: CopyBook, section: CopyReferenceSection, fallbackLayouts?: CopyReferenceLayouts): CopyReferenceProjection {
   validateBook(book);
   if (section.bookId !== book.id || section.sourceVersion !== book.version || !book.chapters[section.chapter - 1]) throw invalid();
-  const layouts = book.id === 'dia-tang' && book.version === legacyVersion ? undefined : book.layouts ?? fallbackLayouts;
+  const layouts = (book.id === 'dia-tang' && book.version === legacyVersion) || book.version.startsWith('en-')
+    ? undefined
+    : book.layouts ?? fallbackLayouts;
   const parts = italicParts(layouts ? layoutRuns(book, section.chapter, layouts) : markupRuns(book, section.chapter));
   const lines: Array<{ chapter: number; sourceParagraph: number; align: Alignment; parts: CopyReferencePart[] }> = [];
   for (const range of section.ranges) {

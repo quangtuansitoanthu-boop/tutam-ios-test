@@ -420,7 +420,7 @@
           value={activeVolumePopover === 'music' ? musicVolume : ambientVolume}
           oninput={(e) => handleVolumeInput(activeVolumePopover as 'music' | 'ambient', Number((e.currentTarget as HTMLInputElement).value))}
           class="meditation-volume-slider"
-          aria-label={activeVolumePopover === 'music' ? 'Nhạc thiền volume slider' : 'Âm thanh khác volume slider'}
+          aria-label={activeVolumePopover === 'music' ? (isEn ? 'Meditation music volume slider' : 'Nhạc thiền volume slider') : (isEn ? 'Ambient sound volume slider' : 'Âm thanh khác volume slider')}
         />
       </div>
 

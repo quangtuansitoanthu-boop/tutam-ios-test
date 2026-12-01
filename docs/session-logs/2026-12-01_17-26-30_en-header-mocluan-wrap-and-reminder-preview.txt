@@ -1,0 +1,27 @@
+Thời gian: 2026-12-01 17:26:30 +07:00 (Asia/Ho_Chi_Minh)
+Phạm vi:
+1. Chuyển ngữ tiêu đề header/footer và hậu tố `<title>` sang tiếng Anh (`Buddhist Practice`) khi bật English mode.
+2. Sửa lỗi tràn ngang thánh hiệu `.ml-sacred-name` ở màn hình Mộc Luân Chiêm Sát khi bật English mode (`NAMO KSITIGARBHA BODHISATTVA MAHASATTVA`).
+3. Cập nhật `PresenceChip.svelte` giữ nguyên `aria-label` tiếng Việt mặc định (`master-shell.test.ts`) và dùng tiếng Anh khi truyền `label` tiếng Anh.
+4. Cập nhật bản xem trước tương tác `preview-daily-reminder.html` (chưa sửa `HomeDailyReminders.svelte`, chờ người dùng duyệt): tăng cỡ số & chữ ô lịch âm (`92px`, `40px` số ngày, `13.5px` nhãn `Âm lịch`) và cho khung cảnh báo Thọ Khang Bảo Giám tràn sát 2 bên + sát đáy thẻ với cỡ chữ lớn hơn (`13.2px`).
+
+Ngân sách D1/API: 0 HTTP request, 0 lượt gọi D1, 0 SQL query, 0 row đọc/ghi.
+
+File đã tạo/sửa:
+- src/lib/i18n/translations.ts (`en.header.appTitle`, `appTitleLine1`, `appTitleLine2`, `en.footer.brandName` -> `Buddhist Practice` / `Buddhist` / `Practice`)
+- src/lib/i18n/divination-ui.ts (`en.quanAm.pageTitle`, `en.mocLuan.pageTitle` -> `... · Buddhist Practice`)
+- src/routes/tu-tap/giai-mong/+page.svelte (hậu tố `<title>` theo locale)
+- src/routes/tu-tap/nhip-sinh-hoc/+page.svelte (hậu tố `<title>` theo locale)
+- src/routes/tu-tap/chep-danh-hieu/+page.svelte (hậu tố `<title>` theo locale)
+- src/lib/components/practice/divination/MocLuanDivinationScreen.svelte (`.ml-sacred-name`: bỏ `white-space: nowrap`, thêm `max-width: 100%; white-space: normal; text-wrap: balance; overflow-wrap: break-word;`)
+- src/lib/components/presence/PresenceChip.svelte (`aria-label` tương thích cả VI mặc định và EN)
+- tests/unit/practice/divination-ui.test.ts (bỏ ngoại lệ `Tu Tập Phật Pháp`, kiểm tra `en.header` và `.ml-sacred-name`)
+- Artifact preview: C:\Users\Admin\.gemini\antigravity\brain\c72497b1-c6ed-426b-a4a0-968176aebf98\preview-daily-reminder.html
+
+Kết quả kiểm tra thực tế:
+- `npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/divination-ui.test.ts tests/component/shell/master-shell.test.ts`: PASS (2 files, 20/20 tests).
+- `npm run check`: PASS (`svelte-check found 0 errors and 0 warnings`).
+- `npm run build:mobile`: PASS (đã build và đồng bộ assets sang cả Android và iOS).
+
+Blocker: Không có.
+Bước tiếp theo: Chờ người dùng xác nhận bản xem trước `preview-daily-reminder.html` (kiểu lịch tờ vs `23/10`, gọn đầu câu vs giữ câu cũ) trước khi áp dụng vào `HomeDailyReminders.svelte` / `translations.ts`.

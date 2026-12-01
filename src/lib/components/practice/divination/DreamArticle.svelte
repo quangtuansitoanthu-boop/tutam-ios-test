@@ -5,6 +5,7 @@
 
   interface Props {
     entry: DreamEntry;
+    lang?: 'vi' | 'en';
     copy: DreamCopy;
     note: string;
     pending: boolean;
@@ -15,7 +16,7 @@
     onSave: () => void;
     onRetry: () => void;
   }
-  let { entry, copy, note, pending, status, canSave, storageError, onNote, onSave, onRetry }: Props = $props();
+  let { entry, lang = 'vi', copy, note, pending, status, canSave, storageError, onNote, onSave, onRetry }: Props = $props();
   let readingPercent = $state(100);
 
   function changeReadingSize(delta: number): void {
@@ -23,7 +24,7 @@
   }
 </script>
 
-<article class="dream-article div-card" aria-labelledby="dream-article-title" lang="vi" style:--dream-reading-scale={readingPercent / 100}>
+<article class="dream-article div-card" aria-labelledby="dream-article-title" {lang} style:--dream-reading-scale={readingPercent / 100}>
   <header class="dream-sheet-hero">
     <span class="dream-reference">{copy.reference}</span>
     <h2 id="dream-article-title" class="dream-sheet-title" tabindex="-1">

@@ -57,6 +57,13 @@ jobs:
               }
           }
           GRADLE
+          mkdir -p android/app/src/debug
+          cat > android/app/src/debug/AndroidManifest.xml <<'MANIFEST'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+              <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+          </manifest>
+          MANIFEST
+          trap 'rm -rf android/app/src/debug' EXIT
           bash android/gradlew -p android --no-daemon -Dorg.gradle.jvmargs=-Xmx4096m \
             --init-script "$RUNNER_TEMP/tutam-qa.init.gradle" \
             :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest
@@ -139,6 +146,7 @@ jobs:
           run('shell', 'svc', 'wifi', 'disable')
           run('shell', 'svc', 'data', 'disable')
           run('shell', 'settings', 'put', 'global', 'mobile_data', '0')
+          run('shell', 'wm', 'dismiss-keyguard')
           run('shell', 'input', 'keyevent', '82')
           for _ in range(40):
               connectivity = run('shell', 'dumpsys', 'connectivity')
@@ -231,6 +239,9 @@ jobs:
           }
           (root / 'instrumentation-summary.json').write_text(json.dumps(result, indent=2))
           print(json.dumps({k: v for k, v in result.items() if k != 'cases'}, indent=2))
+          non_passing = [x for x in terminal if x['code'] != 0]
+          if non_passing:
+              print('NON-PASSING CASES:', json.dumps(non_passing, indent=2))
           assert not timed_out and exit_code == 0, f'Instrumentation failed/timed out (exit={exit_code}, timedOut={timed_out})'
           assert codes == [-1], f'Expected Android Activity.RESULT_OK (-1), got {codes}'
           assert len(set(declared)) == 1 and declared[0] > 0, f'Unexpected declared test count: {declared}'

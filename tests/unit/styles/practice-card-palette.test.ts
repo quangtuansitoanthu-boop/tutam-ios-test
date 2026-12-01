@@ -335,4 +335,12 @@ describe('Tu Tap 19-card palette single source of truth', () => {
     expect(session).toContain('Volume2');
     expect(session).toContain('aria-label={modelChantActive ? t.modelChantStop : t.modelChantPlay}');
   });
+
+  it('clears and extends QuoteCardModal toastTimer to 7500ms with readable label font size', () => {
+    const quoteModal = readFileSync('src/lib/components/reader/QuoteCardModal.svelte', 'utf8');
+    expect(quoteModal).toContain('toastTimer');
+    expect(quoteModal).toContain('clearTimeout(toastTimer)');
+    expect(quoteModal).toContain('7500');
+    expect(quoteModal).toMatch(/\.quote-card-toast\s*\{[^}]*font-size:\s*var\(--font-size-label\)/s);
+  });
 });

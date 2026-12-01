@@ -136,7 +136,7 @@
       return chapter ? [copySourceText(chapter.blocks[block])] : [];
     },
     getLocale: () => locale.current,
-    getSpeechLocale: () => 'vi',
+    getSpeechLocale: () => (locale.current === 'en' ? 'en' : 'vi'),
     initialRate: untrack(() => speechRate),
     onAdvance: handleAdvanceSpeech,
     onState: state => {
@@ -178,11 +178,17 @@
   async function openSpeechSettings() {
     sampleSpeech.pause();
     if (nativePlatform() === 'ios') {
-      message = localizeUi('Hãy mở Cài đặt iPhone → Trợ năng → Nội dung được đọc để tải giọng tiếng Việt.');
+      message = localizeUi(locale.current === 'en'
+        ? 'Hãy mở Cài đặt iPhone → Trợ năng → Nội dung được đọc để tải giọng tiếng Anh.'
+        : 'Hãy mở Cài đặt iPhone → Trợ năng → Nội dung được đọc để tải giọng tiếng Việt.');
       return;
     }
     try { await getNativeReaderSpeech()?.openSettings(); }
-    catch { message = localizeUi('Hãy mở Cài đặt Android → Chuyển văn bản thành giọng nói để tải giọng tiếng Việt.'); }
+    catch {
+      message = localizeUi(locale.current === 'en'
+        ? 'Hãy mở Cài đặt Android → Chuyển văn bản thành giọng nói để tải giọng tiếng Anh.'
+        : 'Hãy mở Cài đặt Android → Chuyển văn bản thành giọng nói để tải giọng tiếng Việt.');
+    }
   }
   onMount(() => {
     const hasNativeSpeech = Boolean(getNativeReaderSpeech());
@@ -565,7 +571,7 @@
       await workspace.flushLocal();
       if (current !== ticket) return;
       const { loadCopyBook } = await import('$lib/browser/scripture-copying-sources');
-      const currentBook = (await loadCopyBook(selected))!;
+      const currentBook = (await loadCopyBook(selected, undefined, locale.current))!;
       if (current !== ticket) return;
       const nextSnapshot = await bookRuns.startNewEdition(scope, book, currentBook);
       if (current !== ticket) return;
@@ -612,7 +618,7 @@
     text = draft.texts[block] ?? ''; acceptedText = text; issues = []; checked = false;
     editorPages = [0]; editorPage = 0; pageTurnPending = false; archivePreview = null; caretPosition = null;
   }
-  async function loadLocal(nextScope: string, id: CopyBookId, number: number) {
+  async function loadLocal(nextScope: string, id: CopyBookId, number: number, nextLocale: 'vi' | 'en' = locale.current) {
     const referenceTarget = pendingReferenceNavigation?.scope === nextScope && pendingReferenceNavigation.bookId === id
       && pendingReferenceNavigation.chapter === number ? pendingReferenceNavigation : null;
     pendingReferenceNavigation = null;
@@ -648,10 +654,12 @@
               if (current !== ticket) return;
               const savedChapter = source?.chapters[copy.chapter - 1];
               if (!source || !savedChapter || copy.texts.length !== savedChapter.blocks.length) throw new Error('invalid_copy_source');
-              latestCopy = copy;
-              if (id !== copy.sutraId || number !== copy.chapter) {
-                selected = copy.sutraId; chapterNumber = copy.chapter;
-                return;
+              if (copy.sourceVersion.startsWith('en-') === (nextLocale === 'en')) {
+                latestCopy = copy;
+                if (id !== copy.sutraId || number !== copy.chapter) {
+                  selected = copy.sutraId; chapterNumber = copy.chapter;
+                  return;
+                }
               }
             }
           } catch {
@@ -660,15 +668,15 @@
           }
         }
       }
-      const currentBook = (await loadCopyBook(id))!;
+      const currentBook = (await loadCopyBook(id, undefined, nextLocale))!;
       const editions = copyBookEditionKeys(currentBook);
       if (current !== ticket) return;
       await workspace.flushLocal();
       if (current !== ticket) return;
       const edition = await bookRuns.selectEdition(nextScope, editions);
       if (current !== ticket) return;
-      const candidate = latestCopy?.sutraId === id && latestCopy.chapter === number ? latestCopy : null;
-      const loaded = (await loadCopyBook(id, edition.version))!;
+      const candidate = latestCopy?.sutraId === id && latestCopy.chapter === number && latestCopy.sourceVersion.startsWith('en-') === (nextLocale === 'en') ? latestCopy : null;
+      const loaded = (await loadCopyBook(id, edition.version, nextLocale))!;
       if (current !== ticket) return;
       let snapshot = await bookRuns.ensure(nextScope, loaded);
       if (!snapshot.mode && snapshot.drafts.some(value => value.texts.some(Boolean))) {
@@ -731,12 +739,12 @@
     }
   }
   $effect(() => {
-    const currentScope = scope, currentBook = selected, currentChapter = chapterNumber;
+    const currentScope = scope, currentBook = selected, currentChapter = chapterNumber, currentLocale = locale.current;
     if (mounted) {
       void queryClient.cancelQueries({ queryKey: serverStateKeys.scriptureCopying.all });
       if (previousOwner !== currentScope) queryClient.removeQueries({ queryKey: serverStateKeys.scriptureCopying.all });
       previousOwner = currentScope;
-      untrack(() => void loadLocal(currentScope, currentBook, currentChapter));
+      untrack(() => void loadLocal(currentScope, currentBook, currentChapter, currentLocale));
     }
   });
 
@@ -746,7 +754,7 @@
     const source = await loadCopyBook(copy.sutraId, copy.sourceVersion);
     if (current !== ticket) return;
     if (!source || !source.chapters[copy.chapter - 1] || copy.texts.length !== source.chapters[copy.chapter - 1].blocks.length) throw new Error('invalid_copy_source');
-    const currentBook = (await loadCopyBook(copy.sutraId))!;
+    const currentBook = (await loadCopyBook(copy.sutraId, undefined, copy.sourceVersion.startsWith('en-') ? 'en' : 'vi'))!;
     if (current !== ticket) return;
     if (source.version !== draft.sourceVersion) {
       const restoredSnapshot = await bookRuns.read(scope, source);
@@ -793,7 +801,7 @@
       if (!draft.unsentBackupRunId && unsentEdition) {
         const principal = scope, id = selected, version = unsentEdition;
         const { loadCopyBook } = await import('$lib/browser/scripture-copying-sources');
-        const currentBook = (await loadCopyBook(id))!, previousBook = await loadCopyBook(id, version);
+        const currentBook = (await loadCopyBook(id, undefined, locale.current))!, previousBook = await loadCopyBook(id, version);
         if (current !== ticket) return;
         if (!previousBook) throw new Error('invalid_copy_source');
         await workspace.flushLocal();
@@ -1046,7 +1054,7 @@
       }
       await workspace.replaceFromCloud({ ...draft!, runId: copy.runId, practiceRunId: copy.runId, texts: copy.texts, savedTexts: copy.texts, revision: copy.revision, savedAt: copy.savedAt, pending: null, block: 0 });
       if (current !== ticket) return;
-      const currentBook = (await loadCopyBook(selected))!;
+      const currentBook = (await loadCopyBook(selected, undefined, restoredBook.version.startsWith('en-') ? 'en' : 'vi'))!;
       if (current !== ticket) return;
       await bookRuns.activateEdition(scope, currentBook, restoredBook.version);
       if (current !== ticket) return;
@@ -1214,7 +1222,10 @@
   });
   const sourceSentences = $derived.by(() => {
     if (loading || !chapter || !draft || draft.sutraId !== selected || draft.chapter !== chapterNumber) return [];
-    const source = chapter.blocks[block], layout = book?.layouts?.[chapterNumber - 1]?.[block] ?? sourceLayouts[selected as keyof typeof sourceLayouts]?.[chapterNumber - 1]?.[block];
+    const source = chapter.blocks[block];
+    const layout = book?.version.startsWith('en-')
+      ? undefined
+      : (book?.layouts?.[chapterNumber - 1]?.[block] ?? sourceLayouts[selected as keyof typeof sourceLayouts]?.[chapterNumber - 1]?.[block]);
     if (typeof source !== 'string') return [];
     return copyingSentences(chapter.blocks, block, layout ? copySourceLayoutLines(source, layout) : undefined);
   });
@@ -1242,7 +1253,7 @@
     referenceIndex + 1, referenceSections.length,
   ));
   const referenceProjection = $derived(book && referenceSection
-    ? projectCopyReferenceSection(book, referenceSection, sourceLayouts[selected as keyof typeof sourceLayouts])
+    ? projectCopyReferenceSection(book, referenceSection, book.version.startsWith('en-') ? undefined : sourceLayouts[selected as keyof typeof sourceLayouts])
     : { lines: [] });
   const sourceSentenceGroups = $derived(annotateCopyReferenceProjection(referenceProjection, referenceActiveSource).lines);
   async function chooseReference(index: number) {
@@ -1592,7 +1603,7 @@
       <nav class="books" aria-label={localizeUi("Chọn bộ kinh")}>
         {#each COPYING_BOOKS as item, index}
           <button type="button" class:active={selected === item.id} aria-pressed={selected === item.id} disabled={!mounted || loading || networkBusy} onclick={() => void prepareCopying(item.id)}>
-            <span class="book-number">0{index + 1}</span><strong>{item.title}</strong><small>{item.count} {localizeUi(item.unit)}</small>
+            <span class="book-number">0{index + 1}</span><strong>{localizeUi(item.title)}</strong><small>{item.count} {localizeUi(item.unit)}</small>
             {#if selected === item.id}<Check size={18} class="selected-mark" aria-hidden="true" />{/if}
           </button>
         {/each}
@@ -1615,7 +1626,7 @@
     </section>
     {#if showIntro}<aside class="notice" aria-labelledby="copy-notice-title"><div class="notice-body"><h2 id="copy-notice-title">{localizeUi("Bản chép được lưu ở đâu?")}</h2><p>{localizeUi(COPY_NOTICE)}</p></div><button type="button" onclick={dismissIntro}>{localizeUi("Đã hiểu")}</button></aside>{/if}
   {:else if step === 'mode'}
-    <header class="choose-header"><h1 bind:this={modeTitle} tabindex="-1">{localizeUi('Chọn cách chép kinh')}</h1><p class="copy-book-title">{selectedBookInfo?.title}</p></header>
+    <header class="choose-header"><h1 bind:this={modeTitle} tabindex="-1">{localizeUi('Chọn cách chép kinh')}</h1><p class="copy-book-title">{selectedBookInfo ? localizeUi(selectedBookInfo.title) : ''}</p></header>
     <section class="selection-section mode-selection" aria-labelledby="copy-mode-legend">
       <p>{localizeUi('Mỗi lượt chép sử dụng một chế độ. Muốn đổi chế độ, hãy kết thúc lượt hiện tại và bắt đầu lại từ đầu.')}</p>
       <fieldset disabled={loading || restarting || networkBusy}><legend id="copy-mode-legend">{localizeUi('Chế độ chép')}</legend><div class="copy-mode-options">
@@ -1629,11 +1640,11 @@
     <header class="choose-header"><h1 bind:this={modeTitle} tabindex="-1">{localizeUi('Đã kết thúc lượt chép')}</h1><p>{localizeUi('Bản cũ được giữ để xem lại. Lượt mới bắt đầu từ đầu và được chọn lại chế độ.')}</p></header>
     <section class="selection-section ended-copying">{#if localError}<p role="alert" class="error">{localStatus}</p>{/if}<button class="primary" type="button" disabled={loading || restarting || networkBusy} onclick={() => void startAfterFinish()}>{localizeUi('Bắt đầu lượt mới')}</button></section>
   {:else if step === 'guide'}
-    <header class="choose-header"><span class="eyebrow">{localizeUi('BƯỚC 2 · CHUẨN BỊ')}</span><h1 bind:this={preparationTitle} tabindex="-1">{localizeUi('Hướng dẫn trước khi chép kinh')}</h1><p class="copy-book-title">{selectedBookInfo?.title}</p></header>
+    <header class="choose-header"><span class="eyebrow">{localizeUi('BƯỚC 2 · CHUẨN BỊ')}</span><h1 bind:this={preparationTitle} tabindex="-1">{localizeUi('Hướng dẫn trước khi chép kinh')}</h1><p class="copy-book-title">{selectedBookInfo ? localizeUi(selectedBookInfo.title) : ''}</p></header>
     <ol class="stepper" aria-label={localizeUi('Các bước chép kinh')}><li><span>1</span>{localizeUi('Chọn kinh')}</li><li aria-current="step"><span>2</span>{localizeUi('Hướng dẫn')}</li><li><span>3</span>{localizeUi('Chép kinh')}</li></ol>
     <CopyingPreparation />
     <section class="selection-section" aria-labelledby="copy-preparation-book">
-      <h2 id="copy-preparation-book">{selectedBookInfo?.title}</h2>
+      <h2 id="copy-preparation-book">{selectedBookInfo ? localizeUi(selectedBookInfo.title) : ''}</h2>
       <div class="chapter-choice"><label for="copy-chapter">{localizeUi('Phẩm / quyển')}</label><select id="copy-chapter" disabled={networkBusy} value={chapterNumber} onchange={e => onSelectChapter(Number(e.currentTarget.value))}>{#if book}{#each book.chapters as item}<option value={item.number}>{item.title}</option>{/each}{/if}</select></div>
       {#if loading}<p role="status" class="muted">{localizeUi('Đang mở bản chép trên máy…')}</p>{:else if localError}<p role="alert" class="error">{localStatus}</p>{:else if draft?.texts.some(Boolean)}<p class="resume-note">{localizeUi('Có bản chép trên máy · Tiếp tục từ đoạn {0}', block + 1)}</p>{/if}
       <button class="primary start-copying" data-testid="confirm-copying-guide" type="button" disabled={loading || !chapter || !draft || networkBusy} onclick={beginWriting}><PenLine size={20} aria-hidden="true" />{localizeUi('Tôi đã đọc, tiếp tục chép')}<ChevronRight size={19} aria-hidden="true" /></button>
@@ -1682,7 +1693,7 @@
           {#if speechState === 'playing' || speechState === 'paused' || speechState === 'loading'}<p class="speech-status" role="status"><span aria-hidden="true"></span>{localizeUi(speechState === 'playing' ? 'Đang đọc kinh mẫu' : speechState === 'paused' ? 'Đã dừng · Đọc tiếp để tiếp tục' : 'Đang chuẩn bị đọc…')}</p>{/if}
           {#if sourceVisible}
             <!-- svelte-ignore a11y_no_noninteractive_tabindex (The reference scroll area must be keyboard accessible.) -->
-            <div id="copy-source-text" bind:this={sourceElement} class="source notranslate" translate="no" lang="vi" class:admin-copy={canPaste} role="document" tabindex="0" aria-label={localizeUi('Nội dung kinh mẫu')} style:font-size={sourceFontSize + 'px'} oncopy={disallow} oncut={disallow} oncontextmenu={disallow}>
+            <div id="copy-source-text" bind:this={sourceElement} class="source notranslate" translate="no" lang={locale.current === 'en' ? 'en' : 'vi'} class:admin-copy={canPaste} role="document" tabindex="0" aria-label={localizeUi('Nội dung kinh mẫu')} style:font-size={sourceFontSize + 'px'} oncopy={disallow} oncut={disallow} oncontextmenu={disallow}>
               {#each sourceSentenceGroups as group}<p class="source-paragraph" style:text-align={group.align}>{#each group.groups as run}<span class="source-line" class:source-line--current={run.sentence !== undefined && run.sentence === currentSentence} class:source-line--reading={run.sentence !== undefined && speechState === 'playing' && run.sentence === readingSentence} data-copy-sentence={run.sentence} aria-current={run.sentence !== undefined && run.sentence === currentSentence ? 'true' : undefined}>{#each run.parts as part}<span data-copy-word={part.word} class:source-guidance={part.italic} class:source-word--current={run.sentence !== undefined && run.sentence === currentSentence && part.word === currentWord} class:source-word--reading={run.sentence !== undefined && speechState === 'playing' && run.sentence === readingSentence && (readingWord === undefined || part.word === readingWord)}>{#if part.bold}<strong>{part.text}</strong>{:else}{part.text}{/if}</span>{/each}</span>{/each}</p>{/each}
             </div>
           {/if}

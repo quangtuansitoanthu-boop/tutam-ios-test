@@ -15,10 +15,13 @@
     MOC_LUAN_WHEELS,
     formatVietnamDateKey,
     getMocLuanRitual,
+    loadMocLuanDatasetEn,
     resolveMocLuanEntry,
+    resolveMocLuanEntryEn,
     rollMocLuanRound,
     sumMocLuanRounds,
     type DivinationHistoryEntry,
+    type MocLuanEnBundle,
     type MocLuanResolvedEntry,
   } from '$lib/domain/practice/divination';
   import {
@@ -36,7 +39,18 @@
   const copy = $derived(getDivinationCopy(locale.current === 'en'));
   const principalId = $derived(session.value.authenticated ? session.value.user?.id ?? null : null);
   const actionAudioPrincipal = $derived(JSON.stringify([principalId, session.value.user?.role ?? 'guest']));
-  const ritual = getMocLuanRitual();
+  const baseRitual = getMocLuanRitual();
+  let enBundle = $state<MocLuanEnBundle | null>(null);
+
+  $effect(() => {
+    if (locale.current === 'en' && !enBundle) {
+      void loadMocLuanDatasetEn().then((bundle) => {
+        if (!disposed) enBundle = bundle;
+      });
+    }
+  });
+
+  const ritual = $derived(locale.current === 'en' && enBundle ? enBundle.ritual : baseRitual);
 
   let stage = $state<Stage>('ritual');
   let chantCount = $state<number>(0);
@@ -48,6 +62,13 @@
   let rounds = $state<number[]>([]);
   let lastFaces = $state<(number | null)[]>([null, null, null, null, null, null]);
   let resolvedEntry = $state<MocLuanResolvedEntry | null>(null);
+  const displayEntry = $derived(
+    resolvedEntry
+      ? locale.current === 'en' && enBundle
+        ? (resolveMocLuanEntryEn(resolvedEntry.id, enBundle) ?? resolvedEntry)
+        : resolvedEntry
+      : null,
+  );
   let savedResult = $state(false);
 
   let history = $state<DivinationHistoryEntry[]>([]);
@@ -183,23 +204,23 @@
   }
 
   async function saveCurrentResult(): Promise<void> {
-    if (!resolvedEntry || historyPending) return;
+    if (!displayEntry || historyPending) return;
     if (savedResult) {
       showToast(copy.savedHistoryToast);
       return;
     }
-    const result = resolvedEntry;
+    const result = displayEntry;
     const roundSummary = rounds.length === 3 ? ` (${rounds.join(' + ')})` : '';
     const entry: DivinationHistoryEntry = {
-      id: `ml-${Date.now()}-${resolvedEntry.id}`,
+      id: `ml-${Date.now()}-${displayEntry.id}`,
       kind: 'moc-luan',
       dateKey: formatVietnamDateKey(),
       createdAt: new Date().toISOString(),
-      resultNumber: resolvedEntry.id,
-      title: `Số ${resolvedEntry.id}${roundSummary}`,
+      resultNumber: displayEntry.id,
+      title: copy.mocLuan.historyTitle(displayEntry.id, roundSummary),
       topicLabel: petitionTopic.trim() || copy.noNote,
       rounds: [...rounds],
-      summary: `${resolvedEntry.scope.badge} — ${resolvedEntry.text}`,
+      summary: `${copy.mocLuan.scopeBadge(displayEntry.scope.id)} — ${displayEntry.text}`,
     };
     historyPending = true;
     const res = await saveDivinationHistoryEntry(principalId, entry);
@@ -207,7 +228,7 @@
     historyPending = false;
     if (res.ok) {
       history = res.entries;
-      if (resolvedEntry === result) savedResult = true;
+      if (displayEntry === result) savedResult = true;
     }
     showToast(res.ok ? copy.savedHistoryToast : copy.storageErrorToast);
   }
@@ -253,15 +274,15 @@
   </div>
 
   <!-- Thanh 3 bước -->
-  <nav class="ml-stepper" aria-label="Tiến trình Chiêm Luân Tướng Pháp">
+  <nav class="ml-stepper" aria-label={copy.mocLuan.stepperAria}>
     <span class="ml-step-pill" class:ml-step-pill--active={stage === 'ritual'}>
-      1. Hành nghi thức
+      {copy.mocLuan.step1}
     </span>
     <span class="ml-step-pill" class:ml-step-pill--active={stage === 'roll'}>
-      2. Gieo Mộc Luân
+      {copy.mocLuan.step2}
     </span>
     <span class="ml-step-pill" class:ml-step-pill--active={stage === 'result'}>
-      3. Kết quả 189
+      {copy.mocLuan.step3}
     </span>
   </nav>
 
@@ -270,6 +291,9 @@
       <header class="ml-ritual-header">
         <h2 class="ml-ritual-title">{ritual.title}</h2>
         <p class="ml-ritual-sub">{ritual.subtitle}</p>
+        {#if locale.current === 'en' && !enBundle && copy.vietnameseContentNotice}
+          <p class="ml-ritual-opening">{copy.vietnameseContentNotice}</p>
+        {/if}
         <p class="ml-ritual-opening">
           <ItalicParensText text={ritual.openingNote} />
         </p>
@@ -277,7 +301,7 @@
 
       <!-- I. Đảnh lễ -->
       <section class="ml-ritual-sec">
-        <h3 class="div-section-accent-heading">I. ĐẢNH LỄ TAM BẢO VÀ ĐỊA TẠNG BỒ TÁT</h3>
+        <h3 class="div-section-accent-heading">{copy.mocLuan.ritualSec1}</h3>
         <div class="ml-homage-list">
           {#each ritual.homages as item, idx (idx)}
             <div class="ml-homage-card">
@@ -292,8 +316,8 @@
 
       <!-- II. Kệ & Văn quán tưởng cúng dường -->
       <section class="ml-ritual-sec">
-        <h3 class="div-section-accent-heading">II. QUÁN TƯỞNG CÚNG DƯỜNG</h3>
-        <p class="ml-posture-note"><em>(Quỳ gối, chắp tay)</em></p>
+        <h3 class="div-section-accent-heading">{copy.mocLuan.ritualSec2}</h3>
+        <p class="ml-posture-note"><em>{copy.mocLuan.ritualPostureKneel}</em></p>
         <div class="ml-verse-box">
           {#each ritual.offeringVerse as line, idx (idx)}
             <p class="ml-verse-line">{line}</p>
@@ -308,14 +332,14 @@
 
       <!-- III. Nhất tâm ngưỡng cáo (Tác bạch) -->
       <section class="ml-ritual-sec">
-        <h3 class="div-section-accent-heading">III. NHẤT TÂM TÁC BẠCH</h3>
+        <h3 class="div-section-accent-heading">{copy.mocLuan.ritualSec3}</h3>
         <p class="ml-petition-lead">{ritual.petitionLead}</p>
         <p class="ml-prose ml-petition-template">
           <ItalicParensText text={ritual.petitionTemplate} />
         </p>
 
         <label for="mlPetitionInput" class="ml-field-label">
-          Nội dung sự việc cần thỉnh thị <span class="ml-opt">(tùy chọn, giúp đối chiếu kết quả)</span>
+          {copy.mocLuan.petitionLabel} <span class="ml-opt">{copy.mocLuan.petitionOptional}</span>
         </label>
         <textarea
           id="mlPetitionInput"
@@ -323,15 +347,15 @@
           rows="4"
           bind:value={petitionTopic}
           maxlength="300"
-          placeholder="Ghi một sự việc cần chiêm sát…"
+          placeholder={copy.mocLuan.petitionPlaceholder}
         ></textarea>
       </section>
 
       <!-- IV. Xưng niệm Thánh hiệu -->
       <section class="ml-ritual-sec">
-        <h3 class="div-section-accent-heading">IV. XƯNG NIỆM VÀ THỈNH NGUYỆN</h3>
+        <h3 class="div-section-accent-heading">{copy.mocLuan.ritualSec4}</h3>
         <div class="ml-chant-card">
-          <p class="ml-posture-note"><em>(Quỳ gối, nhất tâm xưng niệm)</em></p>
+          <p class="ml-posture-note"><em>{copy.mocLuan.ritualPostureChant}</em></p>
           <p class="ml-sacred-name">{ritual.sacredName}</p>
           <p class="ml-sacred-note">
             <ItalicParensText text={ritual.sacredNameNote} />
@@ -342,7 +366,7 @@
               class="div-btn div-btn--soft ml-chant-count-btn"
               onclick={() => (chantCount += 1)}
             >
-              Đếm câu niệm ({chantCount}/1.000)
+              {copy.mocLuan.chantCountBtn(chantCount)}
             </button>
             <button
               type="button"
@@ -350,13 +374,13 @@
               disabled={chantCount === 0}
               onclick={() => (chantCount = 0)}
             >
-              Đặt lại
+              {copy.mocLuan.resetBtn}
             </button>
           </div>
         </div>
 
         <p class="ml-posture-note">
-          <em>(Hướng về Tôn Tượng Địa Tạng Bồ Tát, chắp tay thành kính)</em>
+          <em>{copy.mocLuan.ritualPostureBow}</em>
         </p>
         <p class="ml-prose">
           <ItalicParensText text={ritual.closingPrayer} />
@@ -367,9 +391,7 @@
       <footer class="ml-confirm-footer">
         <label class="ml-confirm-label">
           <input type="checkbox" class="ml-confirm-checkbox" bind:checked={ritualConfirmed} />
-          <span>
-            Tôi xác nhận đã hành lễ, cúng dường, tác bạch, xưng niệm 1.000 câu và đọc lời thỉnh nguyện.
-          </span>
+          <span>{copy.mocLuan.confirmCheckboxText}</span>
         </label>
         <button
           type="button"
@@ -377,30 +399,30 @@
           disabled={!ritualConfirmed}
           onclick={enterRollStage}
         >
-          Xác nhận xong — Vào gieo Mộc Luân →
+          {copy.mocLuan.confirmProceedBtn}
         </button>
       </footer>
     </article>
   {:else if stage === 'roll'}
     <div class="div-card div-card--padded ml-roll-card">
       <div class="ml-roll-header">
-        <span class="ml-roll-eyebrow">BỘ MỘC LUÂN THỨ BA · 6 BÁNH XE GỖ HƯƠNG</span>
-        <h2 class="ml-roll-title">GIEO 3 LẦN CỘNG TỔNG (1 – 189)</h2>
-        <p class="ml-prose">{ritual.castingInstruction}</p>
+        <span class="ml-roll-eyebrow">{copy.mocLuan.rollEyebrow}</span>
+        <h2 class="ml-roll-title">{copy.mocLuan.rollTitle}</h2>
+        <p class="ml-prose">{copy.mocLuan.castingInstruction || ritual.castingInstruction}</p>
       </div>
 
       <div class="ml-rounds-bar">
         {#each [1, 2, 3] as r (r)}
           <div class="ml-round-chip" class:ml-round-chip--done={rounds[r - 1] !== undefined}>
-            <span class="ml-round-k">Lần {r}</span>
+            <span class="ml-round-k">{copy.mocLuan.roundLabel(r)}</span>
             <strong class="ml-round-v">{rounds[r - 1] !== undefined ? rounds[r - 1] : '—'}</strong>
           </div>
         {/each}
       </div>
 
       <div class="ml-total-row">
-        <span>6 khối Mộc Luân (3 mặt số + 1 mặt trống)</span>
-        <strong>Tổng: {runningTotal}</strong>
+        <span>{copy.mocLuan.wheelsMeta}</span>
+        <strong>{copy.mocLuan.totalLabel(runningTotal)}</strong>
       </div>
 
       <!-- Giữ mặt số động; chất liệu pha lê dùng chung một vùng ảnh đã duyệt. -->
@@ -437,14 +459,14 @@
                   {/if}
                 </svg>
               </div>
-              <span class="ml-wheel-name">Luân {wheel.idx}</span>
+              <span class="ml-wheel-name">{copy.mocLuan.wheelName(wheel.idx)}</span>
               <span class="ml-wheel-status">
                 {#if face === null}
                   {wheel.faces[0]}·{wheel.faces[1]}·{wheel.faces[2]}·∅
                 {:else if face === 0}
-                  Trống (0)
+                  {copy.mocLuan.wheelEmpty}
                 {:else}
-                  Mặt số {face}
+                  {copy.mocLuan.wheelFace(face)}
                 {/if}
               </span>
             </div>
@@ -454,12 +476,10 @@
 
       {#if zeroSumAllThree}
         <div class="div-warning-box" role="alert">
-          <strong>Tổng 3 lần bằng 0 (Tướng Vô sở hữu):</strong> Cả 3 lần đều rơi vào 6 mặt trống. Theo
-          <em>Kinh Chiêm Sát</em>, hành giả nên tạm dừng, chí thành sám hối nghiệp chướng và lễ bái Bồ Tát
-          Địa Tạng rồi mới gieo lại lượt mới.
+          <strong>{copy.mocLuan.zeroSumTitle}</strong>{copy.mocLuan.zeroSumBodyBefore}<em>{copy.mocLuan.zeroSumSutra}</em>{copy.mocLuan.zeroSumBodyAfter}
         </div>
         <button type="button" class="div-btn div-btn--primary div-btn--full" onclick={returnToRitual}>
-          Gieo lại
+          {copy.mocLuan.redrawBtn}
         </button>
       {:else}
         <button
@@ -469,33 +489,35 @@
           onclick={rollRound}
         >
           {rolling
-            ? `Đang gieo 6 thanh gỗ (Lần ${rounds.length + 1} / 3)…`
-            : `Gieo 6 Mộc Luân (Lần ${Math.min(3, rounds.length + 1)} / 3)`}
+            ? copy.mocLuan.rollingBtn(rounds.length + 1)
+            : copy.mocLuan.rollBtn(rounds.length + 1)}
         </button>
       {/if}
     </div>
-  {:else if resolvedEntry}
+  {:else if displayEntry}
     <article class="div-card ml-result-card">
       <!-- Phần 1: Phiếu kết quả -->
       <header class="ml-res-hero">
-        <span class="ml-scope-badge">{resolvedEntry.scope.badge}</span>
-        <h2 class="ml-res-title">TƯỚNG CHIÊM SÁT SỐ {String(resolvedEntry.id).padStart(2, '0')}</h2>
-        <p class="ml-res-role">{resolvedEntry.scope.realmRole}</p>
+        <span class="ml-scope-badge">{copy.mocLuan.scopeBadge(displayEntry.scope.id)}</span>
+        <h2 class="ml-res-title">{copy.mocLuan.resultTitle(String(displayEntry.id).padStart(2, '0'))}</h2>
+        <p class="ml-res-role">{copy.mocLuan.scopeRole(displayEntry.scope.id)}</p>
+        {#if locale.current === 'en' && !enBundle && copy.vietnameseContentNotice}
+          <p class="ml-res-role">{copy.vietnameseContentNotice}</p>
+        {/if}
 
         {#if rounds.length === 3}
           <div class="ml-res-chips">
-            <span class="ml-res-chip">Lần 1: <strong>{rounds[0]}</strong></span>
-            <span class="ml-res-chip">Lần 2: <strong>{rounds[1]}</strong></span>
-            <span class="ml-res-chip">Lần 3: <strong>{rounds[2]}</strong></span>
+            <span class="ml-res-chip">{copy.mocLuan.roundChip(1)} <strong>{rounds[0]}</strong></span>
+            <span class="ml-res-chip">{copy.mocLuan.roundChip(2)} <strong>{rounds[1]}</strong></span>
+            <span class="ml-res-chip">{copy.mocLuan.roundChip(3)} <strong>{rounds[2]}</strong></span>
           </div>
         {/if}
 
         <div class="ml-canon-box">
-          <span class="ml-canon-eyebrow">{resolvedEntry.quotation ? 'NGUYÊN VĂN KINH CHIÊM SÁT' : 'DIỄN Ý CÂU KINH CHIÊM SÁT'}</span>
-          <p class="ml-canon-quote">{resolvedEntry.text}</p>
+          <span class="ml-canon-eyebrow">{displayEntry.quotation ? copy.mocLuan.canonQuotationEyebrow : copy.mocLuan.canonParaphraseEyebrow}</span>
+          <p class="ml-canon-quote">{displayEntry.text}</p>
           <p class="ml-canon-source">
-            Kinh Chiêm Sát Thiện Ác Nghiệp Báo · Quyển Thượng · Câu số {resolvedEntry.id} / 189
-            {#if resolvedEntry.quotation} · Chuyển ngữ: Như Hòa{:else} · Đối chiếu bản Hán T0839{/if}
+            {copy.mocLuan.canonSource(displayEntry.id, displayEntry.quotation)}
           </p>
         </div>
       </header>
@@ -503,49 +525,48 @@
       <!-- Đối chiếu nội dung tác bạch nếu có -->
       {#if petitionTopic.trim()}
         <div class="ml-topic-echo-box">
-          <h3 class="div-section-accent-heading">Đối chiếu với sự việc bạn đã tác bạch</h3>
+          <h3 class="div-section-accent-heading">{copy.mocLuan.topicEchoHeading}</h3>
           <p class="ml-topic-echo-quote">“{petitionTopic.trim()}”</p>
-          <p class="ml-prose">{resolvedEntry.topicGuide}</p>
+          <p class="ml-prose">{copy.mocLuan.topicGuide}</p>
         </div>
       {/if}
 
       <!-- Phần 2: 3 mục phân tích chuyên sâu -->
       <div class="ml-res-sections">
         <section class="ml-res-sec">
-          <h3 class="div-section-accent-heading"><span>I. Tóm lược lời giảng <em>(HT. Thích Mộng Tham)</em></span></h3>
-          <p class="ml-prose ml-prose--multiline">{resolvedEntry.lecture}</p>
+          <h3 class="div-section-accent-heading"><span>{copy.mocLuan.sec1HeadingBefore}<em>{copy.mocLuan.sec1HeadingNote}</em></span></h3>
+          <p class="ml-prose ml-prose--multiline">{displayEntry.lecture}</p>
         </section>
 
         <section class="ml-res-sec ml-res-sec--divider">
-          <h3 class="div-section-accent-heading">II. Phân tích chuyên sâu &amp; Ứng dụng tu học</h3>
-          {#each resolvedEntry.deepMeaning.split('\n\n').filter(Boolean) as paragraph, index (index)}
+          <h3 class="div-section-accent-heading">{copy.mocLuan.sec2Heading}</h3>
+          {#each displayEntry.deepMeaning.split('\n\n').filter(Boolean) as paragraph, index (index)}
             <p class="ml-prose"><ItalicParensText text={paragraph} /></p>
           {/each}
           <div class="ml-guidance-box">
-            <div class="ml-guidance-label">Điều nên giữ &amp; Điều cần thận trọng</div>
-            <p class="ml-prose">{resolvedEntry.guidance}</p>
+            <div class="ml-guidance-label">{copy.mocLuan.guidanceLabel}</div>
+            <p class="ml-prose">{displayEntry.guidance}</p>
           </div>
         </section>
 
         <section class="ml-res-sec ml-res-sec--divider">
-          <h3 class="div-section-accent-heading">III. Pháp hành trì, Sám hối &amp; Hoàn mãn</h3>
-          <p class="ml-prose">{resolvedEntry.practice}</p>
+          <h3 class="div-section-accent-heading">{copy.mocLuan.sec3Heading}</h3>
+          <p class="ml-prose">{displayEntry.practice}</p>
           <p class="ml-completion-note">
-            Sau khi chiêm sát, hãy thành tâm tri ân Tam Bảo và Đức Địa Tạng Bồ Tát. Trở về với
-            chánh niệm, giữ ngũ giới và thực hành thập thiện để chuyển hóa nghiệp duyên.
+            {copy.mocLuan.completionNote}
           </p>
         </section>
       </div>
 
       <footer class="ml-res-footer">
         <button type="button" class="div-btn div-btn--primary ml-btn-redraw" onclick={startNextRound}>
-          Gieo lượt mới
+          {copy.mocLuan.newRoundBtn}
         </button>
         <button type="button" class="div-btn div-btn--soft" disabled={historyPending} onclick={saveCurrentResult}>
           {copy.saveHistoryBtn}
         </button>
         <button type="button" class="div-btn" onclick={returnToRitual}>
-          Xem nghi thức
+          {copy.mocLuan.viewRitualBtn}
         </button>
       </footer>
     </article>
@@ -556,7 +577,7 @@
   {/if}
 
   <DivinationHistoryPanel
-    title="Lịch sử Mộc Luân Chiêm Sát (trên máy)"
+    title={copy.mocLuan.historyPanelTitle}
     entries={history}
     onSelectEntry={openHistoryEntry}
     onClear={handleClearHistory}
@@ -745,12 +766,16 @@
   }
   .ml-sacred-name {
     margin: 2px 0;
+    max-width: 100%;
     font-family: var(--font-reader);
     font-size: clamp(12.5px, 3.6vw, 17.5px);
     font-weight: 800;
+    line-height: 1.35;
     letter-spacing: 0.02em;
     color: var(--brown-dark);
-    white-space: nowrap;
+    white-space: normal;
+    text-wrap: balance;
+    overflow-wrap: break-word;
   }
   .ml-sacred-note {
     margin: 0;

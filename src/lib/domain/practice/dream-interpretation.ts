@@ -61,6 +61,27 @@ const deceasedScripture: DreamScripture[] = [
   },
 ];
 
+const deceasedScriptureEn: DreamScripture[] = [
+  {
+    title: 'Chapter 6 — The Tathagata’s Praises · Paraphrase',
+    source: 'KSITIGARBHA BODHISATTVA PURVAPRANIDHANA SUTRA · Paraphrased from Ven. Thich Tri Tinh’s Vietnamese translation',
+    quotation: false,
+    paragraphs: [
+      'In the passage addressed to Bodhisattva Samantabhadra, the sutra mentions dreaming of spirits or departed relatives appearing sorrowful or frightened. The Buddha’s teaching is not meant to frighten those who remain, but to point out the most practical way to help departed loved ones: cultivate wholesome deeds and dedicate the merit to them.',
+      'The sutra encourages family members to stand before the images of the Buddhas and Bodhisattvas with a sincere heart and recite — or invite others to recite — the Ksitigarbha Sutra three or seven times. This summary follows the spirit of that passage to offer a steady practice, rather than judging a departed loved one’s realm from a single sad dream.',
+    ],
+  },
+  {
+    title: 'Chapter 7 — Benefiting the Living and the Departed · Paraphrase',
+    source: 'KSITIGARBHA BODHISATTVA PURVAPRANIDHANA SUTRA · Paraphrased from Ven. Thich Tri Tinh’s Vietnamese translation',
+    quotation: false,
+    paragraphs: [
+      'This chapter encourages relatives of the newly departed to diligently cultivate wholesome deeds, especially during the forty-nine days after passing. The heart of the teaching lies in filial respect, living virtuously, and doing practical good so that both the departed and the living find peace.',
+      'The sutra uses the image of seven parts of merit to highlight the value of practice: the departed receives one part, while six parts return to the one who generates wholesome deeds. Reciting sutras, chanting the Buddha’s name, giving, or making offerings may be done according to one’s means with sincerity — and the forty-nine-day period is a reminder to honor memory and nurture merit, not a sign that every dream is an ill omen.',
+    ],
+  },
+];
+
 export const DREAM_ENTRIES: readonly DreamEntry[] = (symbols as DreamEntry[]).map(entry =>
   entry.category === 'nguoi-da-khuat' || entry.id === 'ban-tho'
     ? { ...entry, scripture: deceasedScripture }
@@ -70,6 +91,25 @@ export const DREAM_ENTRIES: readonly DreamEntry[] = (symbols as DreamEntry[]).ma
 export const DREAM_ENTRY_COUNT = DREAM_ENTRIES.length;
 
 const entriesById = new Map(DREAM_ENTRIES.map(entry => [entry.id, entry]));
+
+let dreamEntriesEnCache: readonly DreamEntry[] | null = null;
+let dreamEntriesEnPromise: Promise<readonly DreamEntry[]> | null = null;
+
+export async function loadDreamEntriesEn(): Promise<readonly DreamEntry[]> {
+  if (dreamEntriesEnCache) return dreamEntriesEnCache;
+  if (!dreamEntriesEnPromise) {
+    dreamEntriesEnPromise = import('$lib/data/dream-symbols-en.json').then((mod) => {
+      const raw = (mod.default ?? mod) as readonly DreamEntry[];
+      dreamEntriesEnCache = raw.map((entry) =>
+        entry.category === 'nguoi-da-khuat' || entry.id === 'ban-tho'
+          ? { ...entry, scripture: deceasedScriptureEn }
+          : entry,
+      );
+      return dreamEntriesEnCache;
+    });
+  }
+  return dreamEntriesEnPromise;
+}
 
 export const POPULAR_DREAM_IDS = [
   'nguoi-mat',
@@ -84,23 +124,25 @@ export const POPULAR_DREAM_IDS = [
   'cho',
 ] as const;
 
-export function getDreamEntry(id: string): DreamEntry | undefined {
-  return entriesById.get(id);
+export function getDreamEntry(id: string, entries: readonly DreamEntry[] = DREAM_ENTRIES): DreamEntry | undefined {
+  if (entries === DREAM_ENTRIES) return entriesById.get(id);
+  return entries.find(entry => entry.id === id);
 }
 
 /** Trả về tối đa `limit` giấc mơ tiêu biểu cho danh sách tra cứu nhiều mặc định. */
-export function getPopularDreamEntries(limit = 10): DreamEntry[] {
+export function getPopularDreamEntries(limit = 10, entries: readonly DreamEntry[] = DREAM_ENTRIES): DreamEntry[] {
+  const map = entries === DREAM_ENTRIES ? entriesById : new Map(entries.map(entry => [entry.id, entry]));
   const picked: DreamEntry[] = [];
   const seen = new Set<string>();
   for (const id of POPULAR_DREAM_IDS) {
-    const entry = entriesById.get(id);
+    const entry = map.get(id);
     if (entry && !seen.has(entry.id)) {
       picked.push(entry);
       seen.add(entry.id);
       if (picked.length >= limit) return picked;
     }
   }
-  for (const entry of DREAM_ENTRIES) {
+  for (const entry of entries) {
     if (!seen.has(entry.id)) {
       picked.push(entry);
       seen.add(entry.id);
@@ -110,7 +152,7 @@ export function getPopularDreamEntries(limit = 10): DreamEntry[] {
   return picked;
 }
 
-export function filterDreamEntries(query: string, category = 'all'): DreamEntry[] {
+export function filterDreamEntries(query: string, category = 'all', entries: readonly DreamEntry[] = DREAM_ENTRIES): DreamEntry[] {
   const normalizePhrase = (value: string) => removeVietnameseDiacritics(value).replace(/\s+/g, ' ');
   const phrase = normalizePhrase(query);
   const rank = (entry: DreamEntry): number => {
@@ -119,7 +161,7 @@ export function filterDreamEntries(query: string, category = 'all'): DreamEntry[
     return Number(entry.keywords.some(keyword => normalizePhrase(keyword) === phrase)
       || entry.scenarioGroups.some(group => group.items.some(scenario => normalizePhrase(scenario.title) === phrase)));
   };
-  return DREAM_ENTRIES.filter(entry =>
+  return entries.filter(entry =>
     (category === 'all' || entry.category === category)
     && matchesVietnameseSearch([
       entry.title, entry.short, ...entry.keywords,

@@ -11,7 +11,7 @@
     loadDreamJournal, saveDreamJournalEntry, deleteDreamJournalEntry, clearDreamJournal,
     type DreamJournalEntry,
   } from '$lib/browser/spiritual-tools-storage';
-  import { DREAM_ENTRIES, DREAM_TOPICS, filterDreamEntries, getDreamEntry, getPopularDreamEntries, type DreamEntry } from '$lib/domain/practice/dream-interpretation';
+  import { DREAM_ENTRIES, DREAM_TOPICS, filterDreamEntries, getDreamEntry, getPopularDreamEntries, loadDreamEntriesEn, type DreamEntry } from '$lib/domain/practice/dream-interpretation';
   import { getDreamCopy } from '$lib/i18n/dream-ui';
   import DreamArticle from './DreamArticle.svelte';
   import DreamJournalPanel from './DreamJournalPanel.svelte';
@@ -47,13 +47,23 @@
   let focusEntryId = '';
   let wasDetailOpen = false;
 
-  const filtered = $derived(filterDreamEntries(query, category));
+  let enEntries = $state<readonly DreamEntry[] | null>(null);
+  $effect(() => {
+    if (isEnglish && !enEntries) {
+      void loadDreamEntriesEn().then((loaded) => {
+        if (!disposed) enEntries = loaded;
+      });
+    }
+  });
+  const activeEntries = $derived(isEnglish && enEntries ? enEntries : DREAM_ENTRIES);
+
+  const filtered = $derived(filterDreamEntries(query, category, activeEntries));
   const hasQuery = $derived(query.trim().length > 0);
   const selectedTopic = $derived(DREAM_TOPICS.find((topic) => topic.id === category));
-  const displayedEntries = $derived(!selectedTopic && !hasQuery ? getPopularDreamEntries() : filtered);
-  const detailOpen = $derived(mobile && Boolean(page.state.dreamDetail && getDreamEntry(page.state.dreamDetail)));
+  const displayedEntries = $derived(!selectedTopic && !hasQuery ? getPopularDreamEntries(10, activeEntries) : filtered);
+  const detailOpen = $derived(mobile && Boolean(page.state.dreamDetail && getDreamEntry(page.state.dreamDetail, activeEntries)));
   const selected = $derived(detailOpen
-    ? getDreamEntry(page.state.dreamDetail ?? '')
+    ? getDreamEntry(page.state.dreamDetail ?? '', activeEntries)
     : displayedEntries.find((entry) => entry.id === selectedId) ?? displayedEntries[0]);
 
   function handleBack(): void {
@@ -152,7 +162,7 @@
   }
 
   async function openJournal(entry: DreamJournalEntry): Promise<void> {
-    const dream = getDreamEntry(entry.dreamId);
+    const dream = getDreamEntry(entry.dreamId, activeEntries);
     if (!dream) { status = copy.removedArticle; return; }
     query = '';
     category = 'all';
@@ -291,6 +301,7 @@
     {#if selected && (!mobile || detailOpen)}
       <DreamArticle
         entry={selected}
+        lang={isEnglish && enEntries ? 'en' : 'vi'}
         {copy}
         status={noteStatus}
         note={drafts[selected.id] ?? ''}

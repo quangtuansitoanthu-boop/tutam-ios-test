@@ -605,7 +605,11 @@
   function openFeedbackEmail() {
     triggerHaptic("light");
     const email = "tutap.phatphap26@gmail.com";
-    const subject = encodeURIComponent("Góp ý ứng dụng Tu Tập Phật Pháp");
+    const subject = encodeURIComponent(
+      localeStore.current === "en"
+        ? "Feedback for Tu Tập Phật Pháp app"
+        : "Góp ý ứng dụng Tu Tập Phật Pháp",
+    );
     const mailtoUrl = "mailto:" + email + "?subject=" + subject;
     window.location.href = mailtoUrl;
   }
@@ -624,7 +628,10 @@
       await navigator.clipboard.writeText("tutap.phatphap26@gmail.com");
       if (attempt !== emailCopyAttempt) return;
       copiedEmail = true;
-      feedbackMessage = "📋 Đã sao chép email: tutap.phatphap26@gmail.com";
+      feedbackMessage =
+        localeStore.current === "en"
+          ? "📋 Email copied: tutap.phatphap26@gmail.com"
+          : "📋 Đã sao chép email: tutap.phatphap26@gmail.com";
       emailCopyTimer = setTimeout(() => {
         copiedEmail = false;
         emailCopyTimer = null;
@@ -734,7 +741,9 @@
           feedbackMessage =
             data.message ||
             data.error?.message ||
-            "Không thể xóa tài khoản. Vui lòng thử lại sau.";
+            (localeStore.current === "en"
+              ? "Unable to delete account. Please try again later."
+              : "Không thể xóa tài khoản. Vui lòng thử lại sau.");
           deletingAccount = false;
           deleteAccountModalOpen = false;
           return;

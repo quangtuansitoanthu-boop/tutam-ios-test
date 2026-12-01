@@ -34,12 +34,10 @@
       <div class="div-guide-header">
         <div class="div-guide-header-copy">
           <span class="div-guide-eyebrow">
-            {kind === 'quan-am' ? 'HƯỚNG DẪN XIN XĂM' : 'HƯỚNG DẪN CHIÊM SÁT'}
+            {kind === 'quan-am' ? copy.guide.quanAmEyebrow : copy.guide.mocLuanEyebrow}
           </span>
           <h2 id="divGuideTitle" class="div-guide-title">
-            {kind === 'quan-am'
-              ? 'QUAN ÂM LINH XĂM (100 QUẺ)'
-              : 'MỘC LUÂN CHIÊM SÁT (189 TƯỚNG)'}
+            {kind === 'quan-am' ? copy.guide.quanAmTitle : copy.guide.mocLuanTitle}
           </h2>
         </div>
         <button
@@ -56,68 +54,28 @@
       <div class="div-guide-body">
         {#if kind === 'quan-am'}
           <p class="div-guide-lead">
-            <strong>Quan Âm Linh Xăm</strong> dùng để thỉnh ý các công việc thường nhật trong đời sống
-            (gia đạo, công danh, cầu tài, xuất hành, hôn nhân, cầu tự, bệnh tật, kiện tụng, tìm vật…).
+            <ItalicParensText text={copy.guide.quanAmLead} />
           </p>
           <ol class="div-guide-steps">
-            <li>
-              <strong>Quy tắc mỗi ngày một việc:</strong> Mỗi ngày xin 1 việc gì thì chỉ gieo đúng
-              <em>(1 lần)</em>; sau khi niệm danh hiệu Ngài Quán Thế Âm Bồ Tát <em>(3 lần)</em>, tâm
-              phải chí thành xin gia hộ thì kết quả mới ứng nghiệm đúng.
-            </li>
-            <li>
-              <strong>Chọn rõ việc &amp; khấn nguyện:</strong> Định tâm đúng <strong>1 việc duy nhất</strong>
-              trong danh sách, xưng niệm danh hiệu Quán Thế Âm Bồ Tát trước khi lắc ống tre.
-            </li>
-            <li>
-              <strong>Bước 1 — Lắc ống tre:</strong> Bấm nút lắc ống tre chậm rãi để rút ngẫu nhiên
-              <em>(1 thẻ quẻ từ 1 đến 100)</em>.
-            </li>
-            <li>
-              <strong>Bước 2 — Xin keo âm dương (đủ 3 lần):</strong> Tung 2 đồng tiền cổ tối đa
-              <em>(3 lần)</em>. Mỗi lần có 1 Sấp 1 Ngửa là <strong>Thánh keo</strong>. Chỉ cần ít nhất
-              <em>(1 lần Thánh keo)</em> trong 3 lần tung thì quẻ được chuẩn y. Nếu cả 3 lần không được
-              Thánh keo, bấm <strong>Gieo lại</strong> để lắc quẻ mới.
-            </li>
-            <li>
-              <strong>Đọc giải nghĩa &amp; tu tâm:</strong> Đối chiếu thơ xăm, lời bàn, điển tích và
-              phương diện đã chọn; giữ lòng thiện lành, làm việc phước đức để chuyển hóa nhân duyên.
-            </li>
+            {#each copy.guide.quanAmSteps as step, idx (idx)}
+              <li><ItalicParensText text={step} /></li>
+            {/each}
           </ol>
         {:else}
           <p class="div-guide-lead">
-            <ItalicParensText
-              text="Theo Kinh Chiêm Sát Thiện Ác Nghiệp Báo · Quyển Thượng, pháp Mộc Luân Chiêm Sát là phương tiện Đức Địa Tạng Bồ Tát dạy giúp người tu thời Mạt Pháp kiểm chứng tín tâm, sám hối diệt tội và soi xét nhân quả ba đời (1 – 189)."
-            />
+            <ItalicParensText text={copy.guide.mocLuanLead} />
           </p>
           <ol class="div-guide-steps">
-            <li>
-              <strong>Chuẩn bị &amp; hành nghi thức trước khi gieo:</strong> Thực hành đầy đủ nghi thức
-              <strong>Chiêm Luân Tướng Pháp</strong>: dâng hương cúng nước, đảnh lễ Tam Bảo và Bồ Tát
-              Địa Tạng, đọc kệ và văn quán tưởng cúng dường, tác bạch sự việc cần thỉnh, nhất tâm
-              xưng niệm <em>(1.000 câu)</em> danh hiệu <strong>Nam Mô Địa Tạng Bồ Tát Ma Ha Tát</strong>,
-              đọc lời thỉnh nguyện rồi tích xác nhận.
-            </li>
-            <li>
-              <strong>Cấu tạo Bộ Mộc Luân Thứ Ba (6 khối gỗ):</strong> Mỗi khối gỗ vát 4 mặt gồm 3 mặt
-              khắc số chữ Hán (từ <em>1–3</em> trên Luân 1 đến <em>16–18</em> trên Luân 6) và 1 mặt trống
-              giá trị <em>(0)</em>.
-            </li>
-            <li>
-              <strong>Gieo 3 lần cộng tổng (0 – 189):</strong> Tổng 3 lần bằng <strong>0</strong> là
-              tướng <em>Vô sở hữu</em> — kinh khuyên tạm dừng, chí thành sám hối rồi gieo lại. Từ
-              <strong>1 – 160</strong> xét việc <strong>đời hiện tại</strong> (nhóm <em>1–49</em> xét
-              công phu tu tập; <em>50–160</em> xét nhân duyên đời sống); từ <strong>161 – 171</strong>
-              soi gốc <strong>đời quá khứ</strong>; từ <strong>172 – 189</strong> soi hướng chuyển sinh
-              <strong>đời tương lai</strong>.
-            </li>
+            {#each copy.guide.mocLuanSteps as step, idx (idx)}
+              <li><ItalicParensText text={step} /></li>
+            {/each}
           </ol>
         {/if}
       </div>
 
       <div class="div-guide-footer">
         <button type="button" class="div-btn div-btn--primary" onclick={onClose}>
-          Đã hiểu
+          {copy.understoodBtn}
         </button>
       </div>
     </div>
@@ -208,9 +166,6 @@
     display: flex;
     flex-direction: column;
     gap: 10px;
-  }
-  .div-guide-steps strong {
-    color: var(--text);
   }
   .div-guide-footer {
     padding: 12px 18px;

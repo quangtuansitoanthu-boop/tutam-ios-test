@@ -1141,7 +1141,7 @@
         {testing ? '...' : t.testBtn}
       </button>
       {#if syncing}
-        <span class="reminder-sync-indicator">⏳ Đang đồng bộ...</span>
+        <span class="reminder-sync-indicator">{isEn ? '⏳ Syncing...' : '⏳ Đang đồng bộ...'}</span>
       {/if}
     </div>
     </SettingsSection>

@@ -11,7 +11,7 @@
 </script>
 
 {#if !hidden && count !== null}
-  <span class="presence-chip" aria-label={`Khoảng ${formatCount(count)} người đang truy cập`}>
+  <span class="presence-chip" aria-label={label === 'đang xem' ? `Khoảng ${formatCount(count)} người đang truy cập` : `Approximately ${formatCount(count)} ${label}`}>
     <span class="presence-dot" aria-hidden="true"></span>
     <span>{formatCount(count)} {label}</span>
   </span>

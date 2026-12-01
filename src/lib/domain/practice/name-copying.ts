@@ -1,4 +1,4 @@
-import { ROSARY_PHRASES, type RosaryPhrase } from './guided-sessions';
+import { ROSARY_PHRASE_EN, ROSARY_PHRASES, type RosaryPhrase } from './guided-sessions';
 
 export const NAME_COPYING_ROUND_SIZE = 108;
 export const NAME_COPYING_MANTRA_LEGACY_LABELS = ['Om Mani Pad Me Hum', 'Om Mani PAD ME HUM'];
@@ -9,13 +9,23 @@ export const NAME_COPYING_PHRASES: NameCopyingPhrase[] = [
   'Ôm Ma Ni Pát Mê Hùm'
 ];
 
+export function nameCopyingPhraseForLocale(phrase: NameCopyingPhrase, locale: 'vi' | 'en' = 'vi'): string {
+  if (locale !== 'en') return phrase;
+  if (phrase === 'Ôm Ma Ni Pát Mê Hùm') return 'Om Mani Padme Hum';
+  return ROSARY_PHRASE_EN[phrase] ?? phrase;
+}
+
 export function nameCopyingChoiceId(phrase: NameCopyingPhrase): string {
   return phrase.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/đ/g, 'd').replace(/[^a-z0-9]+/g, '-');
 }
 
-export function matchesNameCopyingPhrase(line: string, phrase: NameCopyingPhrase): boolean {
-  const normalize = (text: string) => text.normalize('NFC').trim().replace(/\s+/gu, ' ').toLocaleUpperCase('vi-VN');
-  return normalize(line) === normalize(phrase);
+export function matchesNameCopyingPhrase(line: string, phrase: NameCopyingPhrase, locale?: 'vi' | 'en'): boolean {
+  const normalize = (text: string, lang: 'vi' | 'en') =>
+    text.normalize('NFC').trim().replace(/\s+/gu, ' ').toLocaleUpperCase(lang === 'en' ? 'en-US' : 'vi-VN');
+  if (locale === 'vi') return normalize(line, 'vi') === normalize(phrase, 'vi');
+  if (locale === 'en') return normalize(line, 'en') === normalize(nameCopyingPhraseForLocale(phrase, 'en'), 'en');
+  return normalize(line, 'vi') === normalize(phrase, 'vi')
+    || normalize(line, 'en') === normalize(nameCopyingPhraseForLocale(phrase, 'en'), 'en');
 }
 
 function foldVietnameseWord(word: string): string {
@@ -30,11 +40,14 @@ function foldVietnameseWord(word: string): string {
 export function reconcileNameCopyingInput(
   phrase: NameCopyingPhrase,
   incoming: string,
-  commit = false
+  commit = false,
+  locale: 'vi' | 'en' = 'vi'
 ): string {
   if (!incoming.trim()) return incoming;
 
-  const targetWords = phrase.normalize('NFC').trim().split(/\s+/u).map((w) => w.toLocaleUpperCase('vi-VN'));
+  const upperLocale = locale === 'en' ? 'en-US' : 'vi-VN';
+  const targetPhrase = nameCopyingPhraseForLocale(phrase, locale);
+  const targetWords = targetPhrase.normalize('NFC').trim().split(/\s+/u).map((w) => w.toLocaleUpperCase(upperLocale));
   const hasTrailingSpace = /\s$/u.test(incoming);
   const trimmedStart = incoming.trimStart();
   const leadingSpace = incoming.slice(0, incoming.length - trimmedStart.length);
@@ -52,7 +65,7 @@ export function reconcileNameCopyingInput(
     const isCompletedWord = !isLastTypedWord || hasTrailingSpace || commit;
     if (foldVietnameseWord(token) !== foldVietnameseWord(targetWord)) return token;
     const exactFinalWord = isLastTypedWord && idx === targetWords.length - 1
-      && token.normalize('NFC').toLocaleUpperCase('vi-VN') === targetWord;
+      && token.normalize('NFC').toLocaleUpperCase(upperLocale) === targetWord;
     if (isCompletedWord || exactFinalWord) {
       return targetWord;
     }
@@ -62,7 +75,7 @@ export function reconcileNameCopyingInput(
   const joined = leadingSpace + rebuilt.join('');
   // Trim trailing space once the complete phrase is matched so validation triggers cleanly.
   if (hasTrailingSpace) {
-    if (wordCount === targetWords.length && matchesNameCopyingPhrase(joined, phrase)) {
+    if (wordCount === targetWords.length && matchesNameCopyingPhrase(joined, phrase, locale)) {
       return targetWords.join(' ');
     }
     return `${joined} `;

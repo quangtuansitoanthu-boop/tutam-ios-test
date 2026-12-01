@@ -98,7 +98,7 @@
     </button>
     {/if}
     {#if currentBgImage.endsWith('/thich-quang-duc.webp')}
-      <span class="art-credit">Ảnh: <a href="https://commons.wikimedia.org/wiki/File:Th%C3%ADch_Qu%E1%BA%A3ng_%C4%90%E1%BB%A9c_cropped.jpg" target="_blank" rel="noopener noreferrer">Ngô Trung</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a> · {isEn ? 'resized' : 'đã thu nhỏ'}</span>
+      <span class="art-credit">{isEn ? 'Photo:' : 'Ảnh:'} <a href="https://commons.wikimedia.org/wiki/File:Th%C3%ADch_Qu%E1%BA%A3ng_%C4%90%E1%BB%A9c_cropped.jpg" target="_blank" rel="noopener noreferrer">Ngô Trung</a> · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a> · {isEn ? 'resized' : 'đã thu nhỏ'}</span>
     {/if}
     <span class="visually-hidden">{hoangDao.isHoangDao ? (isEn ? 'Auspicious day' : 'Ngày Hoàng Đạo') : (isEn ? 'Inauspicious day' : 'Ngày Hắc Đạo')}</span>
   </footer>

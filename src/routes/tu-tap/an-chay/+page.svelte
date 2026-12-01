@@ -6,11 +6,21 @@
   import { solarToLunar } from '$lib/components/lunar/lunar-calendar';
   import { hasDessertRotation, ingredientMeasureHint, isVeganDessert, matchesVeganRegion, quantityText, recipeStep, sameVeganDish, shoppingItems, veganMealPlan, ROTATING_VEGAN_VERSION, VEGAN_GROUPS, VEGAN_MEAL_REGIONS, VEGAN_REGIONS, vietnamWeek, weekDate, type OfflineRecipe, type VeganMealRegion, type VeganWeek } from '$lib/contracts/vegan-week';
   import { veganUi } from '$lib/i18n/vegan-ui';
+  import { buildVeganIngredientTranslationMap, loadEnglishVeganRecipes, localizeVeganRecipe, type VeganRecipeTranslationMap } from '$lib/i18n/vegan-recipes';
   import { getLocaleContext } from '$lib/stores/locale.svelte';
 
   const locale = getLocaleContext();
   const c = $derived(veganUi[locale.current === 'en' ? 'en' : 'vi']);
   const lang = $derived(locale.current === 'en' ? 'en' : 'vi');
+  let englishRecipes = $state.raw<VeganRecipeTranslationMap | null>(null);
+  $effect(() => {
+    if (lang !== 'en' || englishRecipes) return;
+    let cancelled = false;
+    void loadEnglishVeganRecipes().then((map) => {
+      if (!cancelled) englishRecipes = map;
+    }).catch(() => undefined);
+    return () => { cancelled = true; };
+  });
   const settingsKey = 'tutam:vegan-settings:v1';
   const minRecipeFontScale = 90;
   const maxRecipeFontScale = 150;
@@ -37,14 +47,36 @@
 
   const regionalMeals = $derived(menu ? hasDessertRotation(menu) : false);
   const mealPlan = $derived(menu ? veganMealPlan(menu, mealRegion) : []);
+  const ingredientLookup = $derived(
+    lang === 'en' && menu && englishRecipes ? buildVeganIngredientTranslationMap(menu.recipes, englishRecipes) : null,
+  );
+  function displayRecipe(item: OfflineRecipe): OfflineRecipe {
+    return lang === 'en' && englishRecipes ? localizeVeganRecipe(item, englishRecipes) : item;
+  }
+  function displayIngredientName(name: string): string {
+    return ingredientLookup?.names.get(name.toLocaleLowerCase('vi').normalize('NFC')) ?? name;
+  }
+  function displayIngredientNote(note?: string): string | undefined {
+    return note ? (ingredientLookup?.notes.get(note) ?? note) : note;
+  }
+  const activeRecipe = $derived(recipe ? displayRecipe(recipe) : null);
   const todaysIngredients = $derived(ingredientsFor([calendar.day]));
   const shopping = $derived(ingredientsFor(wholeWeek ? dayIndices : [day]));
   const scope = $derived(checklistKey(wholeWeek ? 'week' : day));
   const todayDate = $derived(weekDate(calendar.today, 0));
   const lunar = $derived(solarToLunar(todayDate.getUTCDate(), todayDate.getUTCMonth() + 1, todayDate.getUTCFullYear()));
-  const searchIndex = $derived((menu?.recipes ?? []).map(item => ({
-    item, terms: [item.name, ...item.ingredients.map(ingredient => ingredient.name)].map(searchText),
-  })));
+  const searchIndex = $derived((menu?.recipes ?? []).map(item => {
+    const localized = displayRecipe(item);
+    return {
+      item,
+      terms: [
+        item.name,
+        localized.name,
+        ...item.ingredients.map(ingredient => ingredient.name),
+        ...localized.ingredients.map(ingredient => ingredient.name),
+      ].map(searchText),
+    };
+  }));
   const searchQuery = $derived(searchText(query.trim()));
   const filtered = $derived(searchIndex.filter(({ item, terms }) =>
     (!group || item.group === group) && (menu?.version === 1 || matchesVeganRegion(item.region, region))
@@ -215,7 +247,7 @@
 {#snippet ingredientAmount(item: { name: string; unit: string; note?: string }, quantity: number | null)}
   {@const hint = ingredientMeasureHint(item.name, quantity, item.unit, lang)}
   <span>
-    {quantityText(quantity, item.unit, lang) || item.note}
+    {quantityText(quantity, item.unit, lang) || displayIngredientNote(item.note)}
     {#if hint}<small>{hint}</small>{/if}
   </span>
 {/snippet}
@@ -244,7 +276,7 @@
               {#if menu?.version === ROTATING_VEGAN_VERSION && dishIndex === 2 && isVeganDessert(item)}
                 <em class="dish-tag">{c.dessertLabel}</em>
               {/if}
-              <span>{item.name}</span>
+              <span>{displayRecipe(item).name}</span>
             </span>
             <span class="dish-view">{c.viewRecipe}<ArrowRight size={16} aria-hidden="true" /></span>
           </button>
@@ -282,7 +314,7 @@
     <details class="card meal-disclosure">
       <summary><h2>{c.todayIngredients}</h2><ChevronDown size={20} aria-hidden="true" /></summary>
       {#each todaysIngredients as item (item.key)}
-        <div class="row"><span>{item.name}</span>{@render ingredientAmount(item, item.quantity)}</div>
+        <div class="row"><span>{displayIngredientName(item.name)}</span>{@render ingredientAmount(item, item.quantity)}</div>
       {/each}
     </details>
   {:else if tab === 1}
@@ -309,7 +341,7 @@
       {#each shopping as item (item.key)}
         <label class="row check">
           <input type="checkbox" checked={checks[scope]?.[item.key] === amountKey(item)} onchange={event => toggle(item, event.currentTarget.checked)} />
-          <span>{item.name}</span>{@render ingredientAmount(item, item.quantity)}
+          <span>{displayIngredientName(item.name)}</span>{@render ingredientAmount(item, item.quantity)}
         </label>
       {/each}
     </details>
@@ -330,7 +362,7 @@
     <section class="card" aria-label={c.tabs[2]}>
       {#each filtered as item (item.id)}
         <button class="row dish" type="button" onclick={event => openRecipe(event, item)}>
-          <span><strong>{item.name}</strong><small>{#if item.region}{c.regions[VEGAN_REGIONS.indexOf(item.region)]} · {/if}{c.groups[VEGAN_GROUPS.indexOf(item.group)]} · {item.minutes} {c.minutes}</small></span>
+          <span><strong>{displayRecipe(item).name}</strong><small>{#if item.region}{c.regions[VEGAN_REGIONS.indexOf(item.region)]} · {/if}{c.groups[VEGAN_GROUPS.indexOf(item.group)]} · {item.minutes} {c.minutes}</small></span>
           <ChevronRight size={18} aria-hidden="true" />
         </button>
       {:else}<p>{c.empty}</p>{/each}
@@ -338,17 +370,17 @@
   {/if}
 </main>
 
-{#if recipe}
+{#if activeRecipe}
   <dialog class="recipe-screen" use:modalDialog aria-labelledby={recipeId} tabindex="-1" oncancel={event => { event.preventDefault(); recipe = null; }}>
     <header class="recipe-header" data-dialog-glass>
       <div class="recipe-header-inner">
         <button class="recipe-back" type="button" aria-label={c.recipeBack} data-modal-focus onclick={() => recipe = null}><ArrowLeft size={22} aria-hidden="true" /></button>
-        <h2 id={recipeId}>{recipe.name}</h2>
+        <h2 id={recipeId}>{activeRecipe.name}</h2>
       </div>
     </header>
     <div class="recipe-content" style:--recipe-font-size={recipeFontScale + '%'}>
       <div class="recipe-toolbar">
-        <span>{recipe.minutes} {c.minutes}</span>
+        <span>{activeRecipe.minutes} {c.minutes}</span>
         <div class="picker font-picker">
           <button type="button" aria-label={c.smallerText} disabled={recipeFontScale === minRecipeFontScale} onclick={() => changeRecipeFont(-10)}>A−</button>
           <button type="button" aria-label={c.largerText} disabled={recipeFontScale === maxRecipeFontScale} onclick={() => changeRecipeFont(10)}>A+</button>
@@ -357,17 +389,17 @@
       </div>
       <section class="card">
         <h3>{c.ingredients}</h3>
-        {#each recipe.ingredients as item, index (index)}
+        {#each activeRecipe.ingredients as item, index (index)}
           <div class="row">
             <span>{item.name}{#if item.quantity !== null && item.note}<small>{item.note}</small>{/if}</span>
-            {@render ingredientAmount(item, item.quantity === null ? null : item.quantity * servings / recipe.servings)}
+            {@render ingredientAmount(item, item.quantity === null ? null : item.quantity * servings / activeRecipe.servings)}
           </div>
         {/each}
       </section>
       <section class="card">
         <h3>{c.steps}</h3>
         <ol>
-          {#each recipe.steps as step, index (index)}<li>{recipeStep(recipe, step, servings, lang)}</li>{/each}
+          {#each activeRecipe.steps as step, index (index)}<li>{recipeStep(activeRecipe, step, servings, lang)}</li>{/each}
         </ol>
       </section>
     </div>

@@ -1,0 +1,33 @@
+Thoi gian (Asia/Ho_Chi_Minh): 2026-12-01 16:06:00
+Pham vi:
+- Trien khai tron bo 3 nhom dong bo giao dien UI/UX (Nhom 1, Nhom 2, Nhom 3) trong pham vi tutam-mobile.
+- Theo doi va xac nhan ket qua CI iOS GitHub Actions Run 46608394822 tren repo cong khai tutam-ios-test.
+
+Quyet dinh & Thay doi da thuc hien:
+1. Nhom 1 (The Thap Trai & Callout Tho Khang Bao Giam):
+   - src/lib/components/practice/catalog/PracticeCatalog.svelte: Giu nguyen 8 bo token --entry-tint/mid/end/ink; gioi han chieu cao ::before khi .thap-trai-banner mo rong; boc .content trong nen doc inset tuong phan cao (rgba(255,255,255,0.88) light / rgba(18,14,26,0.68) dark) va lam sac net .banner-kiengdam-chip.
+   - src/lib/components/lunar/ThapTraiBannerMessage.svelte: Nang cap .warning thanh callout co border-inline-start: 3px solid var(--danger-text) va nen color-mix dung token, dong bo ca ThapTraiBanner lan HomeDailyReminders.
+   - src/lib/components/lunar/ThapTraiBanner.svelte: Doi .notification-icon-btn sang Lucide <Bell />, doi .banner-kiengdam-chip sang var(--danger-text).
+
+2. Nhom 2 (Co chu <select>, Swatch nen giay, Icon Lucide & Nut noi FAB):
+   - src/lib/styles/ui-refresh.css: Bo `select` khoi quy tac ep --font-size-input !important tren native/pointer:coarse (giu nguyen input va textarea de chong iOS focus-zoom).
+   - src/lib/components/practice/reader/PracticeSession.svelte: Them --swatch-border cho 6 mau giay, tang kich thuoc swatch 28px va vong active vang ro net; bo tron dong bo select voi cum A- 15px A+ B; thay icon nut Cuon & Nghe tung mau bang Lucide (ArrowDownToLine/Pause, Volume2/Square) nhung giu nguyen aria-label goc de khong vo E2E.
+   - Thay icon emoji tren nut/header sang Lucide: DownloadGate.svelte (ArrowDownToLine), MeditationChooser.svelte (VolumeX/Volume1/Volume2), MeditationScreen.svelte (VolumeX/Volume1/Volume2), NotificationPromptModal.svelte (Bell), NativeStartupNotificationPrompt.svelte (Bell). Giu nguyen cac chuoi co emoji bi test khoa (testBtn '🔔 Gửi thử thông báo mẫu', badge tam dung thien, v.v.).
+   - src/lib/components/practice/reader/PracticeFloatingControls.svelte: Giu nguyen pointer-events:none;touch-action:pan-y; tinh chinh .ttr-fabs gon hon o trang thai thu gon (opacity .44, right: 8px tren mobile, nut 44px).
+
+3. Nhom 3 (Android Status Bar & Navigation Bar khi mo <dialog> / Bottom Sheet):
+   - android/app/src/main/java/vn/quangtu/tutam/AppSystemBarsPlugin.java: Mo rong setStyle ho tro tuy chon navigationBackgroundColor & navigationDark qua SplitBarsDrawable (ve nua tren = mau status bar lam diu, nua duoi = mau sheet), van giu nguyen cac API va chuoi kiem tra trong android-edge-to-edge.test.ts.
+   - src/lib/browser/native-system-bars.ts: Bo sung acquireNativeDialogDim(options) pha mau 45% den khop ::backdrop tren Android va tu phuc hoi mau goc khi dong het dialog.
+   - src/lib/browser/modal-dialog.ts: Tu dong nhan dien dialog full-screen dac, bottom sheet, hay modal giua man hinh de goi acquireNativeDialogDim va giai phong khi destroy().
+
+4. Kiem thu TDD & Xac minh thuc te:
+   - tests/unit/styles/practice-card-palette.test.ts (22 tests) & tests/unit/native-system-bars.test.ts (24 tests) & tests/unit/practice/practice-fab-controller.test.ts (6 tests) & tests/unit/modal-dialog.test.ts (2 tests): 54/54 PASS.
+   - npm run check: 0 errors, 0 warnings.
+   - npm run test:deployment: 23/23 files (219/219 tests) PASS.
+   - Android Gradle (:app:compileDebugJavaWithJavac :app:testDebugUnitTest): BUILD SUCCESSFUL.
+   - npm run build:mobile: PASS (da dong bo ca android/ va ios/).
+   - GitHub Actions Run 46608394822 (codex/qa-ios-opt-20261201, commit b233173a): completed / success (ios (smoke) PASS).
+   - Da day commit eedb5e16c09cc3b066f03b14a1be39c4892af39e len nhanh codex/qa-ios-opt-20261201 cua tutam-ios-test.git.
+
+Buoc tiep theo:
+- Theo doi run CI iOS moi sau khi day ban cap nhat UI (neu can) va test truc quan tren thiet bi Android/iOS.

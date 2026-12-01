@@ -4,13 +4,16 @@
   import { onMount, tick } from 'svelte';
   import { goto } from '$app/navigation';
   import { createInterfaceTranslator } from '$lib/i18n/copying-interface';
-  import { NAME_COPYING_PHRASES, NAME_COPYING_ROUND_SIZE, nameCopyingChoiceId, matchesNameCopyingPhrase, reconcileNameCopyingInput, isNameCopyingNextKey, shouldAdvanceNameCopyingKey, type NameCopyingPhrase } from '$lib/domain/practice/name-copying';
+  import { getLocaleContext } from '$lib/stores/locale.svelte';
+  import { NAME_COPYING_PHRASES, NAME_COPYING_ROUND_SIZE, nameCopyingChoiceId, nameCopyingPhraseForLocale, matchesNameCopyingPhrase, reconcileNameCopyingInput, isNameCopyingNextKey, shouldAdvanceNameCopyingKey, type NameCopyingPhrase } from '$lib/domain/practice/name-copying';
   import { NAME_COPYING_COPY as copy } from '$lib/domain/practice/name-copying-copy';
   import { createNameCopyingDraft, readNameCopyingDraft, saveNameCopyingDraft, completeNameCopyingRound, nameCopyingTotal, completeNameCopyingSession, resetNameCopyingData, type NameCopyingDraft } from '$lib/browser/name-copying-storage';
   import PracticeConfirmDialog from '$lib/components/practice/dialog/PracticeConfirmDialog.svelte';
 
   let { principal }: { principal: string | null } = $props();
   const t = createInterfaceTranslator();
+  const locale = getLocaleContext();
+  const activeLocale = $derived<'vi' | 'en'>(locale.current === 'en' ? 'en' : 'vi');
   let draft = $state(createNameCopyingDraft());
   let ready = $state(false);
   let storageBlocked = $state(false);
@@ -25,6 +28,7 @@
   let showCompleteConfirm = $state(false);
   let resetCounter = $state(0);
   const target = $derived(draft.selected);
+  const displayTarget = $derived(nameCopyingPhraseForLocale(target, activeLocale));
   const lines = $derived(draft.lines[draft.selected]);
   const valid = $derived(lines.map(line => matchesNameCopyingPhrase(line, draft.selected)));
   const count = $derived(valid.filter(Boolean).length);
@@ -103,7 +107,7 @@
     const input = inputs[index];
     const atEnd = input?.selectionStart === value.length && input.selectionEnd === value.length;
     // Sửa giữa dòng giữ nguyên DOM/range của bàn phím; chỉ tự khớp khi đang viết tiếp cuối dòng.
-    const nextValue = composing || !atEnd ? value : reconcileNameCopyingInput(target, value, false);
+    const nextValue = composing || !atEnd ? value : reconcileNameCopyingInput(target, value, false, activeLocale);
     draft.lines[draft.selected][index] = nextValue;
     roundNotice = '';
     if (lineMismatchNotice) lineMismatchNotice = '';
@@ -117,7 +121,7 @@
   function commitLine(index: number) {
     const current = draft.lines[draft.selected][index];
     if (!current || !current.trim()) return;
-    const reconciled = reconcileNameCopyingInput(target, current, true);
+    const reconciled = reconcileNameCopyingInput(target, current, true, activeLocale);
     if (reconciled !== current) {
       draft.lines[draft.selected][index] = reconciled;
       save();
@@ -189,7 +193,7 @@
         type="button"
         class="toast-close"
         onclick={() => (lineMismatchNotice = '')}
-        aria-label="Đóng"
+        aria-label={t('Đóng')}
       >✕</button>
     </div>
   {/if}
@@ -215,13 +219,13 @@
     <legend id="name-copying-title-label">{t(copy.choose)}</legend>
     <select id="name-copying-title" aria-labelledby="name-copying-title-label" value={draft.selected} onchange={event => choose(event.currentTarget.value as NameCopyingPhrase)}>
       {#each NAME_COPYING_PHRASES as kind (kind)}
-        <option value={kind}>{kind}</option>
+        <option value={kind}>{nameCopyingPhraseForLocale(kind, activeLocale)}</option>
       {/each}
     </select>
   </fieldset>
-  <section class="paper" aria-label={target}>
+  <section class="paper" aria-label={displayTarget}>
     <div class="guide">
-      <h2>{target}</h2>
+      <h2>{displayTarget}</h2>
       <strong>{t(copy.progress)}: {count} / {NAME_COPYING_ROUND_SIZE}</strong>
       <progress max={NAME_COPYING_ROUND_SIZE} value={count} aria-label={t(copy.progress)}></progress>
       <p>{t(copy.guidance)}</p>
@@ -234,7 +238,7 @@
         {#each lines as line, index (index)}
           <div class="line" class:valid={valid[index]}>
             <label for={`name-line-${index}`}><span aria-hidden="true">{index + 1}.</span><span class="sr-only">{t(copy.line, index + 1)}</span></label>
-            <input bind:this={inputs[index]} id={`name-line-${index}`} name={`name-line-${index}`} bind:value={() => draft.lines[draft.selected][index], (value: string) => inputLine(value, index)} maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint={index === NAME_COPYING_ROUND_SIZE - 1 ? 'done' : 'next'} placeholder={target}
+            <input bind:this={inputs[index]} id={`name-line-${index}`} name={`name-line-${index}`} bind:value={() => draft.lines[draft.selected][index], (value: string) => inputLine(value, index)} maxlength="200" autocomplete="off" spellcheck="false" enterkeyhint={index === NAME_COPYING_ROUND_SIZE - 1 ? 'done' : 'next'} placeholder={displayTarget}
               oncompositionstart={() => composing = true} oninput={event => { composing = event instanceof InputEvent && event.isComposing; }} oncompositionend={event => { composing = false; inputLine(event.currentTarget.value, index, true); }} onblur={() => { commitLine(index); void finishRound(); }}
               onkeydown={event => focusNext(event, index)} onpaste={blockPaste} ondrop={blockPaste}
               aria-describedby={line.trim() ? `name-status-${index}` : undefined} />

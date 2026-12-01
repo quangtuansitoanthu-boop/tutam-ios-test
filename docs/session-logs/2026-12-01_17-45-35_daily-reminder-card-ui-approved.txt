@@ -1,0 +1,21 @@
+Thời gian: 2026-12-01 17:45:35 +07:00 (Asia/Ho_Chi_Minh)
+Phạm vi: Triển khai thiết kế đã duyệt cho thẻ Lịch Nhắc Nhở Trong Ngày (`HomeDailyReminders.svelte` + `ThapTraiBannerMessage.svelte`).
+
+Quyết định đã chốt:
+- Cột lịch âm không khung/nền, đặt trực tiếp trên nền thẻ với 3 tầng (`THÁNG {month}` / số ngày `64px` / `Âm lịch`), dãn đều theo chiều cao khối chữ (`justify-content: space-between`) và đường ngăn dọc mảnh bên phải.
+- Đoạn Thập Trai dùng cỡ chữ `--font-size-card-title` (`13.5px`), màu `--text` đậm nét, phần nhấn mạnh `<strong>` rõ ràng trên cả sáng và tối.
+- Dải cảnh báo Thọ Khang Bảo Giám giữ nguyên câu chữ gốc (`Giữ câu cũ`), tràn sát 2 bên và sát mép đáy thẻ (`.warning-only .warning`), bỏ vạch dọc đỏ bên trái.
+- Ngân sách D1/API: 0 HTTP request, 0 lượt gọi D1, 0 SQL query, 0 row đọc/ghi.
+
+File đã sửa:
+- src/lib/components/home/HomeDailyReminders.svelte (cột lịch âm 3 tầng không khung, số ngày `calc(64px * var(--ui-font-scale, 1))`, chữ Thập Trai tương phản cao, hỗ trợ Dark Mode)
+- src/lib/components/lunar/ThapTraiBannerMessage.svelte (style `.warning-only .warning` tràn sát đáy thẻ, không vạch dọc trái)
+- tests/component/lunar/thap-trai-banner-message.test.ts (bổ sung test kiểm tra cột lịch âm 3 tầng và dải cảnh báo tràn đáy)
+
+Kết quả kiểm tra thực tế:
+- `npx vitest run --config tests/unit/vitest.config.ts tests/component/lunar/thap-trai-banner-message.test.ts`: PASS (1 file, 19/19 tests).
+- `npm run check`: PASS (`svelte-check found 0 errors and 0 warnings`).
+- `npm run build:mobile`: PASS (đã build và đồng bộ assets sang cả Android và iOS).
+
+Blocker: Không có.
+Bước tiếp theo: Không có.

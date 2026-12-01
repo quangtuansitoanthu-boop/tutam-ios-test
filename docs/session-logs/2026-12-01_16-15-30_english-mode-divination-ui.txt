@@ -1,0 +1,33 @@
+Thời gian: 2026-12-01 16:15:30 +07:00 (Asia/Ho_Chi_Minh)
+Phạm vi: Chuyển ngữ hoàn chỉnh giao diện English mode cho Quan Âm Linh Xăm, Mộc Luân Chiêm Sát, Hộp thoại hướng dẫn và các mục UI tiếng Việt còn sót rải rác trong ứng dụng.
+
+Quyết định đã chốt:
+- Giữ nguyên toàn bộ câu chữ tiếng Việt khi locale là `vi` và giữ nguyên cấu trúc lưu lịch sử `DivinationHistoryEntry`.
+- Thêm thông báo `vietnameseContentNotice` khi bật English mode ở Quan Âm Linh Xăm và Mộc Luân Chiêm Sát (nhất quán với Giải Mộng và Tiểu sử chư Phật) để người dùng biết nội dung thơ xăm, lời bàn và kinh văn chiêm sát gốc hiện đang dùng bản tiếng Việt.
+- Ngân sách D1/API: 0 HTTP request, 0 lượt gọi D1, 0 SQL query, 0 row đọc/ghi.
+
+File đã tạo/sửa:
+- tests/unit/practice/divination-ui.test.ts (mới — unit test TDD kiểm tra bộ từ điển VI/EN và key còn thiếu trong copying-interface-en.json)
+- src/lib/i18n/divination-ui.ts (mở rộng đầy đủ UI copy VI/EN cho `quanAm`, `mocLuan`, `guide`, `vietnameseContentNotice`, `understoodBtn`)
+- src/routes/tu-tap/quan-am-linh-xam/+page.svelte (chuyển ngữ `<title>`)
+- src/routes/tu-tap/moc-luan-chiem-sat/+page.svelte (chuyển ngữ `<title>`)
+- src/lib/components/practice/divination/QuanAmDivinationScreen.svelte (chuyển ngữ toàn bộ UI Bước 1/2/3, danh sách chủ đề, ghi chú nội dung tiếng Việt, tiêu đề lịch sử)
+- src/lib/components/practice/divination/MocLuanDivinationScreen.svelte (chuyển ngữ toàn bộ UI stepper, nghi thức, màn gieo 6 luân, màn kết quả 189 tướng, ghi chú nội dung tiếng Việt, tiêu đề lịch sử)
+- src/lib/components/practice/divination/DivinationGuideDialog.svelte (chuyển ngữ toàn bộ hướng dẫn Quan Âm & Mộc Luân; bỏ CSS rule thừa `.div-guide-steps strong`)
+- src/lib/i18n/copying-interface-en.json (thêm `"Công cụ bản chép": "Copying tools"`, `"Chữ nghiêng": "Italic"`)
+- src/routes/ca-nhan/+page.svelte (chuyển ngữ tiêu đề email góp ý, toast sao chép email, lỗi fallback xóa tài khoản)
+- src/lib/components/practice/reminder/PracticeReminderCard.svelte (chuyển ngữ `⏳ Syncing...`)
+- src/lib/components/home/BuddhistDailyArtCard.svelte (chuyển ngữ nhãn `Photo:`)
+- src/lib/components/practice/meditation/MeditationScreen.svelte (chuyển ngữ `aria-label` thanh trượt âm lượng)
+- src/lib/components/presence/PresenceChip.svelte (chuyển ngữ `aria-label` theo `label` truyền vào)
+- src/lib/components/practice/name-copying/NameCopying.svelte (chuyển ngữ `aria-label` nút đóng)
+- src/lib/components/library/SectionTabs.svelte (chuyển ngữ `aria-label` danh mục bài viết)
+
+Kết quả kiểm tra thực tế:
+- `npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/divination-ui.test.ts tests/unit/practice/practice-divination.test.ts`: PASS (2 files, 17/17 tests).
+- `npx vitest run --config tests/unit/vitest.config.ts tests/component/practice/divination-reading-font.test.ts`: PASS (1 file, 1/1 test).
+- `npm run check`: PASS (`svelte-check found 0 errors and 0 warnings`).
+- `npm run build:mobile`: PASS (đã build và đồng bộ assets sang Android và iOS).
+
+Blocker: Không có.
+Bước tiếp theo: Nếu cần dịch tiếp dữ liệu nội dung 100 quẻ Quan Âm (`src/lib/data/quan-am-linh-xam.json`) hoặc 189 tướng Mộc Luân (`src/lib/data/moc-luan-chiem-sat.json`), có thể lập kế hoạch riêng cho tầng dữ liệu.

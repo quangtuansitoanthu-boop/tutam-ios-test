@@ -187,4 +187,17 @@ describe('Thập Trai banner message', () => {
     expect(text).toContain('phát tâm ăn chay');
     expect(text).not.toContain('Kính mời đạo hữu tinh tấn tu tập.');
   });
+
+  it('renders the 3-tier lunar column inside thaptrai-top and full-bleed warning band when kiengDam is present', () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-10-31T05:00:00Z'));
+    const html = render(HomeDailyReminders, { props: { selectedDate: new Date(2026, 10, 1) } }).body;
+    expect(html).toContain('thaptrai-lunar-pill__month');
+    expect(html).toContain('Tháng 9');
+    expect(html).toContain('>23<');
+    expect(html).toContain('Âm lịch');
+    expect(html).toContain('thaptrai-top');
+    expect(html).toContain('thaptrai-warning-full');
+    expect(html).toContain('warning-only');
+  });
 });

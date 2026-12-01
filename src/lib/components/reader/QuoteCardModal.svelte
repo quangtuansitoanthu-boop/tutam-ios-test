@@ -25,6 +25,7 @@
   let selectedTheme = $state<QuoteThemeKey>('lotus-dawn');
   let canvasElement = $state<HTMLCanvasElement | null>(null);
   let toastMessage = $state('');
+  let toastTimer: ReturnType<typeof setTimeout> | null = null;
   let isGenerating = $state(false);
   const backgrounds = new Map<QuoteThemeKey, Promise<HTMLImageElement>>();
   const loadedBackgrounds = new Map<QuoteThemeKey, HTMLImageElement>();
@@ -77,10 +78,12 @@
   }
 
   function showToast(msg: string): void {
+    if (toastTimer) clearTimeout(toastTimer);
     toastMessage = msg;
-    setTimeout(() => {
+    toastTimer = setTimeout(() => {
+      toastTimer = null;
       if (toastMessage === msg) toastMessage = '';
-    }, 2800);
+    }, 7500);
   }
 
   function renderCard(): void {
@@ -158,7 +161,10 @@
         if (!cancelled) { previewLoading = false; previewFailed = true; showToast(copy.error); }
       }
     });
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+      if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    };
   });
 
   async function downloadImage(): Promise<void> {
@@ -511,7 +517,7 @@
     color: var(--bg);
     padding: 8px 16px;
     border-radius: 20px;
-    font-size:var(--font-size-meta);
+    font-size: var(--font-size-label);
     font-weight: 600;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     max-width: calc(100% - 24px);

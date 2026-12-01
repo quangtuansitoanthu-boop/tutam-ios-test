@@ -23,6 +23,10 @@ import org.junit.runner.RunWith;
 public class StartupReadingTimeTest {
     @Test public void coldLauncherIntentKeepsTitleOpaqueWhenHomeIsReadyImmediately() throws Exception {
         var instrumentation = InstrumentationRegistry.getInstrumentation();
+        android.content.Context target = instrumentation.getTargetContext();
+        android.content.SharedPreferences prefs = target.getSharedPreferences("startup-artwork", android.content.Context.MODE_PRIVATE);
+        String previousLocale = prefs.getString("locale", null);
+        StartupArtworkView.rememberLocale(target, "vi");
         ActivityLifecycleMonitor lifecycle = ActivityLifecycleMonitorRegistry.getInstance();
         AtomicLong firstDraw = new AtomicLong(-1);
         AtomicLong firstFade = new AtomicLong(-1);
@@ -39,10 +43,16 @@ public class StartupReadingTimeTest {
                 if (cover.isAttachedToWindow() && cover.getAlpha() == 1f) firstDraw.compareAndSet(-1, now);
                 else if (firstDraw.get() >= 0 && firstFade.compareAndSet(-1, now)) faded.countDown();
             });
+            cover.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
+                @Override public void onViewAttachedToWindow(View v) {}
+                @Override public void onViewDetachedFromWindow(View v) {
+                    if (firstDraw.get() >= 0 && firstFade.compareAndSet(-1, SystemClock.uptimeMillis())) faded.countDown();
+                }
+            });
             ((MainActivity) activity).finishStartupScreen();
         };
         // StartupActivity passes this extra. Capacitor redelivers this same intent inside onCreate.
-        Intent launch = new Intent(instrumentation.getTargetContext(), MainActivity.class)
+        Intent launch = new Intent(target, MainActivity.class)
             .putExtra(StartupArtworkView.EXTRA_INDEX, 0)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         instrumentation.runOnMainSync(() -> lifecycle.addLifecycleCallback(observe));
@@ -52,6 +62,8 @@ public class StartupReadingTimeTest {
             assertTrue("Native title was opaque for only " + opaque + " ms", opaque >= 3000);
         } finally {
             instrumentation.runOnMainSync(() -> lifecycle.removeLifecycleCallback(observe));
+            if (previousLocale == null) prefs.edit().remove("locale").apply();
+            else prefs.edit().putString("locale", previousLocale).apply();
         }
     }
 }

@@ -1,0 +1,34 @@
+Thời gian: 2026-12-01 16:48:15 +07:00 (Asia/Ho_Chi_Minh)
+Phạm vi:
+1. Sửa bố cục thẻ Nhắc nhở trong ngày (`HomeDailyReminders.svelte` + `ThapTraiBannerMessage.svelte`): đưa ô lịch âm lên cùng hàng với phần thông báo Thập Trai và cho khung cảnh báo Thọ Khang Bảo Giám tràn hết chiều ngang thẻ.
+2. Dịch hoàn chỉnh toàn bộ 3 bộ dữ liệu nội dung sang tiếng Anh và tích hợp lazy-load cho English mode:
+   - Quan Âm Linh Xăm: 100 quẻ (`src/lib/data/quan-am-linh-xam-en.json`)
+   - Mộc Luân Chiêm Sát: bài văn nghi thức, 6 cụm giảng, 189 tướng (`src/lib/data/moc-luan-chiem-sat-en.json`)
+   - Giải Mộng: 120 bài giải mộng + diễn ý Kinh Địa Tạng Phẩm 6–7 (`src/lib/data/dream-symbols-en.json`)
+
+Quyết định đã chốt:
+- Dùng dynamic `import(...)` có cache trong `divination.ts` và `dream-interpretation.ts` để người dùng tiếng Việt không tốn dung lượng bundle khởi tạo, còn English mode tải ngầm và dùng offline đầy đủ trên Web, Android, iOS.
+- Đối chiếu chủ đề Quan Âm (`findAspectForTopic`) qua index từ bản gốc tiếng Việt để đảm bảo khớp chính xác ở cả VI và EN.
+- Ngân sách D1/API: 0 HTTP request, 0 lượt gọi D1, 0 SQL query, 0 row đọc/ghi.
+
+File đã tạo/sửa:
+- src/lib/components/lunar/ThapTraiBannerMessage.svelte (thêm prop `part?: 'all' | 'main' | 'warning'`)
+- src/lib/components/home/HomeDailyReminders.svelte (bố cục `.thaptrai-top` + `.thaptrai-warning-full`)
+- src/lib/data/quan-am-linh-xam-en.json (mới — 100 quẻ tiếng Anh)
+- src/lib/data/moc-luan-chiem-sat-en.json (mới — nghi thức + 189 tướng tiếng Anh)
+- src/lib/data/dream-symbols-en.json (mới — 120 bài giải mộng tiếng Anh)
+- src/lib/domain/practice/divination.ts (`loadQuanAmSticksEn`, `getQuanAmStickEn`, `loadMocLuanDatasetEn`, `resolveMocLuanEntryEn`, cập nhật `findAspectForTopic`)
+- src/lib/components/practice/divination/QuanAmDivinationScreen.svelte (nạp và hiển thị `displayStick`, `levelBadgeTone` hỗ trợ EN)
+- src/lib/components/practice/divination/MocLuanDivinationScreen.svelte (nạp và hiển thị `ritual` + `displayEntry` EN)
+- src/lib/domain/practice/dream-interpretation.ts (`deceasedScriptureEn`, `loadDreamEntriesEn`, hỗ trợ truyền `entries` vào `getDreamEntry`/`getPopularDreamEntries`/`filterDreamEntries`)
+- src/lib/components/practice/divination/DreamInterpretationScreen.svelte (nạp `enEntries` và truyền `activeEntries` + `lang`)
+- src/lib/components/practice/divination/DreamArticle.svelte (nhận prop `lang`)
+- tests/unit/practice/divination-ui.test.ts (bổ sung kiểm tra toàn bộ 3 bộ JSON EN, khớp ID/độ dài và không sót dấu tiếng Việt)
+
+Kết quả kiểm tra thực tế:
+- `npx vitest run --config tests/unit/vitest.config.ts tests/unit/practice/divination-ui.test.ts tests/unit/practice/practice-divination.test.ts tests/unit/practice/dream-interpretation.test.ts`: PASS (3 files, 32/32 tests).
+- `npm run check`: PASS (`svelte-check found 0 errors and 0 warnings`).
+- `npm run build:mobile`: PASS (đã build và đồng bộ assets sang cả Android và iOS).
+
+Blocker: Không có.
+Bước tiếp theo: Không có; sẵn sàng kiểm tra trực quan trên thiết bị/trình duyệt.
